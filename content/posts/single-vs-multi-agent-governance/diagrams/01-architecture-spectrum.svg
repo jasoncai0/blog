@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">单 Agent、模块化单体与多 Agent 架构四层对照矩阵</title>
+<desc id="f1-d">对比三种 Agent 架构在上下文连续性、执行成本、团队协作防回归与安全权限物理隔离四个层面的技术取舍与治理边界。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f1-subtitle { font-size: 13.5px; fill: #475569; }
+  .f1-col-hdr { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+  .f1-col-sub { font-size: 11px; fill: rgba(255,255,255,0.88); }
+  .f1-tier-badge { font-size: 13.5px; font-weight: 800; fill: #FFFFFF; }
+  .f1-tier-sub { font-size: 11.8px; font-weight: 600; fill: #334155; }
+  .f1-card-title { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .f1-card-tag { font-size: 11.2px; fill: #334155; }
+  .f1-card-meta { font-size: 10.5px; font-weight: 600; fill: #475569; }
+  .f1-footer { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f1-shadow" x="-5%" y="-5%" width="110%" height="115%">
+  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="819" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+<text x="32" y="42" class="f1-title">Agent 架构光谱对照：单体 Loop × 模块化单体 × 多 Agent 微服务</text>
+<text x="32" y="66" class="f1-subtitle">前两层属于技术指标的内部权衡（Trade-off），后两层属于组织协作、防旁路回归与权限隔离的治理硬边界</text>
+
+<rect x="28" y="88" width="156" height="46" rx="8" fill="#1E293B"/>
+<text x="106" y="109" text-anchor="middle" class="f1-col-hdr">审视维度</text>
+<text x="106" y="125" text-anchor="middle" class="f1-col-sub">Trade-off vs Governance</text>
+
+<rect x="198" y="88" width="336" height="46" rx="8" fill="#1A73E8"/>
+<text x="366" y="109" text-anchor="middle" class="f1-col-hdr">单 Agent 主循环（单体 Monolith）</text>
+<text x="366" y="125" text-anchor="middle" class="f1-col-sub">单一线性上下文 · 全量共享状态与工具</text>
+
+<rect x="554" y="88" width="336" height="46" rx="8" fill="#0F766E"/>
+<text x="722" y="109" text-anchor="middle" class="f1-col-hdr">单 Loop + 按需技能路由（模块化单体）</text>
+<text x="722" y="125" text-anchor="middle" class="f1-col-sub">代码按模块解耦 · 运行时动态挂载局部工具</text>
+
+<rect x="910" y="88" width="342" height="46" rx="8" fill="#D97757"/>
+<text x="1081" y="109" text-anchor="middle" class="f1-col-hdr">多 Agent 编排（微服务 Microservices）</text>
+<text x="1081" y="125" text-anchor="middle" class="f1-col-sub">独立上下文窗口 · 契约通信与进程隔离</text>
+
+<!-- Layer 1: Context & Implicit State -->
+<rect x="28" y="148" width="1224" height="150" rx="10" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.2"/>
+<rect x="44" y="168" width="124" height="28" rx="14" fill="#9333EA"/>
+<text x="106" y="187" text-anchor="middle" class="f1-tier-badge">上下文权衡</text>
+<text x="106" y="216" text-anchor="middle" class="f1-tier-sub">连续性 vs 信噪比</text>
+<text x="106" y="235" text-anchor="middle" class="f1-tier-sub">Context Dynamics</text>
+
+<rect x="206" y="160" width="320" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="220" y="186" class="f1-card-title">隐式决策零丢失，长程易堆积噪音</text>
+<text x="220" y="210" class="f1-card-tag">· 第 3 步的代码风格与边界假设直通第 50 步</text>
+<text x="220" y="231" class="f1-card-tag">· 原始网页与报错堆积主窗口，引发注意力衰减</text>
+<text x="220" y="264" class="f1-card-meta">Cognition 首推：连续写任务保持单线程轨迹</text>
+
+<rect x="562" y="160" width="320" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="576" y="186" class="f1-card-title">保留主线记忆，按阶段懒加载指令</text>
+<text x="576" y="210" class="f1-card-tag">· 按需读取 SKILL.md，省去静态无关规则占用</text>
+<text x="576" y="231" class="f1-card-tag">· 大体积工具观测值仍落在同一主窗口内</text>
+<text x="576" y="264" class="f1-card-meta">适合多技能单兵系统，仍需配合会话摘要压缩</text>
+
+<rect x="918" y="160" width="326" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="932" y="186" class="f1-card-title">子窗口垃圾回收，跨节点交接有折损</text>
+<text x="932" y="210" class="f1-card-tag">· 只读子窗口吞掉 50K 原始废料，仅回传 300 字结论</text>
+<text x="932" y="231" class="f1-card-tag">· 并行写节点看不到彼此推理，易产出自相矛盾代码</text>
+<text x="932" y="264" class="f1-card-meta">广度搜索准确率 +90.2%，串行强依赖任务退化</text>
+
+<!-- Layer 2: Cost, Latency & Prompt Complexity -->
+<rect x="28" y="312" width="1224" height="150" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+<rect x="44" y="332" width="124" height="28" rx="14" fill="#2563EB"/>
+<text x="106" y="351" text-anchor="middle" class="f1-tier-badge">效率与提示词</text>
+<text x="106" y="380" text-anchor="middle" class="f1-tier-sub">账单 vs 动作空间</text>
+<text x="106" y="399" text-anchor="middle" class="f1-tier-sub">Cost &amp; Tool Scale</text>
+
+<rect x="206" y="324" width="320" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="220" y="350" class="f1-card-title">Token 倍率最低，工具超 20 个易退化</text>
+<text x="220" y="374" class="f1-card-tag">· 共享前缀 KV 缓存命中高，实测约普通对话 4x</text>
+<text x="220" y="395" class="f1-card-tag">· 塞入几十个工具与长尾补丁后，参数幻觉率上升</text>
+<text x="220" y="428" class="f1-card-meta">瓶颈：全局 System Prompt 膨胀成大泥球</text>
+
+<rect x="562" y="324" width="320" height="126" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2" filter="url(#f1-shadow)"/>
+<rect x="562" y="324" width="5" height="126" rx="2" fill="#10B981"/>
+<text x="576" y="350" class="f1-card-title">低开销收敛候选工具槽位 ★</text>
+<text x="576" y="374" class="f1-card-tag">· 语义路由每轮只暴露 3–5 个高度相关工具</text>
+<text x="576" y="395" class="f1-card-tag">· 无跨 Agent 背景重放税，账单接近单 Agent</text>
+<text x="576" y="428" class="f1-card-meta">单团队扩展工具库时的首选折中形态</text>
+
+<rect x="918" y="324" width="326" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="932" y="350" class="f1-card-title">局部提示词极简，总 Token 飙升至 15x</text>
+<text x="932" y="374" class="f1-card-tag">· 单节点职责单一，可按难易绑定异构大小模型</text>
+<text x="932" y="395" class="f1-card-tag">· 背景重复注入与交接序列化吃掉 3.75x 额外开销</text>
+<text x="932" y="428" class="f1-card-meta">风险：上游路由偏差沿调用链逐跳放大</text>
+
+<!-- Layer 3: Team Ownership & Regression Governance -->
+<rect x="28" y="476" width="1224" height="150" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+<rect x="44" y="496" width="124" height="28" rx="14" fill="#059669"/>
+<text x="106" y="515" text-anchor="middle" class="f1-tier-badge">项目与团队治理</text>
+<text x="106" y="544" text-anchor="middle" class="f1-tier-sub">康威定律与防回归</text>
+<text x="106" y="563" text-anchor="middle" class="f1-tier-sub">Team &amp; Eval Isolation</text>
+
+<rect x="206" y="488" width="320" height="126" rx="8" fill="rgba(255,255,255,0.65)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="220" y="514" class="f1-card-title">全局概率耦合：旁路合入污染主循环</text>
+<text x="220" y="538" class="f1-card-tag">· 团队 B 加 10 行边缘特判，改变全局注意力分布</text>
+<text x="220" y="559" class="f1-card-tag">· 团队 A 黄金评测集静默退化，发版排期互相锁死</text>
+<text x="220" y="592" class="f1-card-meta">痛点：System Prompt 沦为无类型检查的全局变量</text>
+
+<rect x="562" y="488" width="320" height="126" rx="8" fill="rgba(255,255,255,0.65)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="576" y="514" class="f1-card-title">静态代码分目录，运行时概率未隔离</text>
+<text x="576" y="538" class="f1-card-tag">· Git 目录按业务组设 CODEOWNERS 独立评审</text>
+<text x="576" y="559" class="f1-card-tag">· 一旦同轮命中两个模块，提示词仍在同一窗口互扰</text>
+<text x="576" y="592" class="f1-card-meta">每次变更仍需跑全链路集成回归套件</text>
+
+<rect x="918" y="488" width="326" height="126" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2" filter="url(#f1-shadow)"/>
+<rect x="918" y="488" width="5" height="126" rx="2" fill="#10B981"/>
+<text x="932" y="514" class="f1-card-title">强类型契约解耦：独立评测与独立发布 ★</text>
+<text x="932" y="538" class="f1-card-tag">· 节点间靠 JSON Schema 交接，屏除自然语言串扰</text>
+<text x="932" y="559" class="f1-card-tag">· 各团队基于 Mock 输入跑独立 CI Eval，互不阻塞</text>
+<text x="932" y="592" class="f1-card-meta">类比微服务：牺牲通信开销换取组织自治边界</text>
+
+<!-- Layer 4: Security & Blast Radius -->
+<rect x="28" y="640" width="1224" height="136" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+<rect x="44" y="658" width="124" height="28" rx="14" fill="#D97706"/>
+<text x="106" y="677" text-anchor="middle" class="f1-tier-badge">安全与爆炸半径</text>
+<text x="106" y="706" text-anchor="middle" class="f1-tier-sub">凭证与权限边界</text>
+<text x="106" y="725" text-anchor="middle" class="f1-tier-sub">Blast Radius &amp; RBAC</text>
+
+<rect x="206" y="652" width="320" height="112" rx="8" fill="rgba(255,255,255,0.65)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="220" y="678" class="f1-card-title">读写同窗：间接注入可直达高危工具</text>
+<text x="220" y="702" class="f1-card-tag">· 读外部网页/邮件与改库发信共用同一上下文</text>
+<text x="220" y="723" class="f1-card-tag">· 纯靠提示词警告无法 100% 阻断越权工具调用</text>
+<text x="220" y="750" class="f1-card-meta">爆炸半径：等同于挂载工具集的最高权限并集</text>
+
+<rect x="562" y="652" width="320" height="112" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="576" y="678" class="f1-card-title">依赖外部确定性网关做动作拦截</text>
+<text x="576" y="702" class="f1-card-tag">· 需在 Harness 外围额外部署白名单代理或审批流</text>
+<text x="576" y="723" class="f1-card-tag">· 模型推理层本身未隔离不可信文本与高危意图</text>
+<text x="576" y="750" class="f1-card-meta">适合内部可信语料或带版本控制回滚的本地开发</text>
+
+<rect x="918" y="652" width="326" height="112" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2" filter="url(#f1-shadow)"/>
+<rect x="918" y="652" width="5" height="112" rx="2" fill="#10B981"/>
+<text x="932" y="678" class="f1-card-title">进程与密钥级物理隔离（零信任分域） ★</text>
+<text x="932" y="702" class="f1-card-tag">· 外网读取 Agent 容器内无数据库与支付密钥</text>
+<text x="932" y="723" class="f1-card-tag">· 仅允许输出受限枚举字段交由下游内网节点校验</text>
+<text x="932" y="750" class="f1-card-meta">合规刚需：跨安全域场景无法用单 Agent 替代</text>
+
+<text x="32" y="798" class="f1-footer">★ 核心判断：前两行是模型能力内部此消彼长的权衡；后两行（防止旁路合入带崩主循环、隔离跨安全域凭证）才是企业拆分多 Agent 的决定性推手。</text>
+</svg>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f3-t f3-d">
+<title id="f3-t">生产 Agent 架构演进与治理边界管线</title>
+<desc id="f3-d">从业务需求进入三道架构判定闸门，分流至单主循环、模块化单体、只读子窗口降噪或强契约多 Agent，并经契约与回归门禁闭环。</desc>
+<defs>
+<style>
+  .f3-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f3-subtitle { font-size: 13.5px; fill: #475569; }
+  .f3-stage-hdr { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .f3-card-title { font-size: 13.6px; font-weight: 700; fill: #0F172A; }
+  .f3-card-sub { font-size: 11.4px; fill: #334155; }
+  .f3-card-meta { font-size: 10.6px; font-weight: 600; fill: #475569; }
+  .f3-badge { font-size: 11.5px; font-weight: 800; fill: #FFFFFF; }
+  .f3-footer { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f3-shadow" x="-5%" y="-5%" width="110%" height="115%">
+  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f3-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+</marker>
+<marker id="f3-arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M0 0 L10 5 L0 10 Z" fill="#D97706"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="679" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+<text x="32" y="42" class="f3-title">从单体 Loop 到多 Agent 微服务的演进判定与防护管线</text>
+<text x="32" y="66" class="f3-subtitle">默认停留在单线程主循环；仅当命中「动作空间膨胀、高噪只读检索、跨团队/跨安全域治理」三道红线时逐级演进</text>
+
+<!-- Stage Headers -->
+<rect x="32" y="88" width="186" height="36" rx="8" fill="#1E293B"/>
+<text x="125" y="111" text-anchor="middle" class="f3-stage-hdr">1. 业务与变更压力</text>
+
+<rect x="256" y="88" width="248" height="36" rx="8" fill="#1A73E8"/>
+<text x="380" y="111" text-anchor="middle" class="f3-stage-hdr">2. 架构拆分三问闸门</text>
+
+<rect x="548" y="88" width="468" height="36" rx="8" fill="#0F766E"/>
+<text x="782" y="111" text-anchor="middle" class="f3-stage-hdr">3. 四种工程落地形态（按最小必要隔离度选型）</text>
+
+<rect x="1058" y="88" width="190" height="36" rx="8" fill="#D97757"/>
+<text x="1153" y="111" text-anchor="middle" class="f3-stage-hdr">4. 治理与回归门禁</text>
+
+<!-- Top Feedback Corridor (y=146, cleanly above all cards) -->
+<path d="M 1153 242 L 1153 154 Q 1153 146, 1143 146 L 440 146 Q 430 146, 430 154 L 430 228" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#f3-arr-warn)"/>
+<rect x="616" y="133" width="332" height="20" rx="4" fill="#FFFFFF"/>
+<text x="782" y="147" text-anchor="middle" class="f3-card-meta" style="fill:#B45309;">底座窗口与指令遵循升级 → 重新过闸门回收冗余技术拆分</text>
+
+<!-- Stage 1 Box -->
+<rect x="32" y="270" width="186" height="196" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#f3-shadow)"/>
+<rect x="32" y="270" width="5" height="196" rx="2" fill="#1E293B"/>
+<text x="48" y="300" class="f3-card-title">演进触发信号</text>
+<text x="48" y="326" class="f3-card-sub">· 工具数突破 15–20 个</text>
+<text x="48" y="348" class="f3-card-sub">· 单次翻找十万字原始文档</text>
+<text x="48" y="370" class="f3-card-sub">· 多业务组频繁合入旁路规则</text>
+<text x="48" y="392" class="f3-card-sub">· 外部不可信输入接内部写库</text>
+<line x1="48" y1="410" x2="202" y2="410" stroke="#E2E8F0" stroke-width="1"/>
+<text x="48" y="432" class="f3-card-meta">未命中以上任一信号：</text>
+<text x="48" y="450" class="f3-card-meta" style="fill:#1D4ED8;">直接保持纯粹单 Agent</text>
+
+<line x1="218" y1="368" x2="248" y2="368" stroke="#64748B" stroke-width="1.8" marker-end="url(#f3-arr)"/>
+
+<!-- Stage 2 Box -->
+<rect x="256" y="236" width="248" height="264" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4" filter="url(#f3-shadow)"/>
+<rect x="256" y="236" width="5" height="264" rx="2" fill="#2563EB"/>
+<text x="274" y="264" class="f3-card-title">三道结构边界检验</text>
+
+<rect x="274" y="280" width="214" height="54" rx="6" fill="#FFFFFF" stroke="#DBEAFE"/>
+<text x="286" y="300" class="f3-card-sub" style="font-weight:700;">闸门 A：是否跨团队 / 跨安全域？</text>
+<text x="286" y="319" class="f3-card-meta">是 → 强制拆进程与凭证（形态 D）</text>
+
+<rect x="274" y="344" width="214" height="54" rx="6" fill="#FFFFFF" stroke="#DBEAFE"/>
+<text x="286" y="364" class="f3-card-sub" style="font-weight:700;">闸门 B：是否海量高噪只读检索？</text>
+<text x="286" y="383" class="f3-card-meta">是 → 派生临时只读子窗口（形态 C）</text>
+
+<rect x="274" y="408" width="214" height="54" rx="6" fill="#FFFFFF" stroke="#DBEAFE"/>
+<text x="286" y="428" class="f3-card-sub" style="font-weight:700;">闸门 C：是否仅工具与规则过多？</text>
+<text x="286" y="447" class="f3-card-meta">是 → 改按需挂载模块化单体（形态 B）</text>
+
+<text x="274" y="484" class="f3-card-meta" style="fill:#1D4ED8;">铁律：共享状态写入永不并发拆分</text>
+
+<!-- Stage 3 Branches -->
+<!-- Branch A: Pure Monolith -->
+<rect x="548" y="166" width="468" height="100" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#f3-shadow)"/>
+<rect x="564" y="179" width="94" height="24" rx="12" fill="#2563EB"/>
+<text x="611" y="195" text-anchor="middle" class="f3-badge">形态 A · 单体</text>
+<text x="670" y="196" class="f3-card-title">单线程线性主循环（Single-Agent Loop）</text>
+<text x="564" y="223" class="f3-card-sub">全量保留动作与观测轨迹，工具 ≤ 15 个，单团队闭环维护</text>
+<text x="564" y="246" class="f3-card-meta">开销基准：~4x Token · 零交接损耗 · 适合强连续编码与排障</text>
+
+<!-- Branch B: Modular Monolith -->
+<rect x="548" y="278" width="468" height="100" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" filter="url(#f3-shadow)"/>
+<rect x="548" y="278" width="5" height="100" rx="2" fill="#10B981"/>
+<rect x="564" y="291" width="116" height="24" rx="12" fill="#059669"/>
+<text x="622" y="307" text-anchor="middle" class="f3-badge">形态 B · 模块化 ★</text>
+<text x="692" y="308" class="f3-card-title">单 Loop + 按需技能加载 / 语义工具路由</text>
+<text x="564" y="335" class="f3-card-sub">目录按领域拆分 SKILL.md，每轮仅注入 3–5 个匹配工具 Schema</text>
+<text x="564" y="358" class="f3-card-meta">兼顾单窗口隐式记忆与低提示词熵增，省去多 Agent 3.75x 通信税</text>
+
+<!-- Branch C: Read-Only Subagent GC -->
+<rect x="548" y="390" width="468" height="100" rx="10" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.2" filter="url(#f3-shadow)"/>
+<rect x="564" y="403" width="116" height="24" rx="12" fill="#9333EA"/>
+<text x="622" y="419" text-anchor="middle" class="f3-badge">形态 C · 栈帧降噪</text>
+<text x="692" y="420" class="f3-card-title">主控独占写 + 无状态只读子窗口（GC）</text>
+<text x="564" y="447" class="f3-card-sub">子窗口并发消化海量网页/日志后即刻销毁，主窗口只收净结论</text>
+<text x="564" y="470" class="f3-card-meta">读写硬分界：子代理禁挂写工具，写决策 100% 留回主控单线程</text>
+
+<!-- Branch D: Contract Multi-Agent -->
+<rect x="548" y="502" width="468" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8" filter="url(#f3-shadow)"/>
+<rect x="548" y="502" width="5" height="114" rx="2" fill="#D97706"/>
+<rect x="564" y="516" width="116" height="24" rx="12" fill="#D97706"/>
+<text x="622" y="532" text-anchor="middle" class="f3-badge">形态 D · 微服务 ★</text>
+<text x="692" y="533" class="f3-card-title">强契约多 Agent（按组织归属与 RBAC 分域）</text>
+<text x="564" y="561" class="f3-card-sub">独立进程、独立凭证金库、独立模型档位与 StepBudget 限额</text>
+<text x="564" y="582" class="f3-card-sub">禁止透传自由对话历史，强制用强类型结构化状态机交接</text>
+<text x="564" y="603" class="f3-card-meta">开销 ~15x Token：用算力税换取防旁路污染与跨安全域合规</text>
+
+<!-- Connectors Stage 2 -> Stage 3 -->
+<path d="M 504 368 C 526 368, 522 216, 540 216" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+<path d="M 504 368 C 526 368, 522 328, 540 328" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+<path d="M 504 368 C 526 368, 522 440, 540 440" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+<path d="M 504 368 C 526 368, 522 559, 540 559" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+
+<!-- Connectors Stage 3 -> Stage 4 -->
+<path d="M 1016 216 C 1038 216, 1034 368, 1050 368" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+<path d="M 1016 328 C 1038 328, 1034 368, 1050 368" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+<path d="M 1016 440 C 1038 440, 1034 368, 1050 368" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+<path d="M 1016 559 C 1038 559, 1034 368, 1050 368" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+
+<!-- Stage 4 Box -->
+<rect x="1058" y="242" width="190" height="252" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4" filter="url(#f3-shadow)"/>
+<rect x="1058" y="242" width="5" height="252" rx="2" fill="#EA580C"/>
+<text x="1076" y="272" class="f3-card-title">持续验证与熔断</text>
+<text x="1076" y="298" class="f3-card-sub">· 出入参 Schema 强校验</text>
+<text x="1076" y="320" class="f3-card-sub">· 单节点 Mock 单元评测</text>
+<text x="1076" y="342" class="f3-card-sub">· 20–50 条黄金轨迹回归</text>
+<text x="1076" y="364" class="f3-card-sub">· 全局 StepBudget 熔断</text>
+<line x1="1076" y1="382" x2="1232" y2="382" stroke="#FED7AA" stroke-width="1.2"/>
+<text x="1076" y="404" class="f3-card-sub" style="font-weight:700;fill:#9A3412;">新代际模型升级后：</text>
+<text x="1076" y="424" class="f3-card-meta">复测旧拆分是否仍承重；</text>
+<text x="1076" y="442" class="f3-card-meta">无增益的子节点及时合并</text>
+<text x="1076" y="474" class="f3-card-meta" style="fill:#059669;">CI 全绿 → 准予独立上线</text>
+
+<text x="32" y="654" class="f3-footer">★ 演进铁律：因模型能力短板而拆出的子 Agent 会随模型换代而淘汰；因团队职责边界与跨安全域合规拆出的多 Agent 则会像微服务一样长期存续。</text>
+</svg>

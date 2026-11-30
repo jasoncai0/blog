@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">Agent 架构选型二维象限：状态写入耦合度 vs 项目治理与信噪比压力</title>
+<desc id="f2-d">横轴衡量任务的状态写入连续性，纵轴衡量团队/安全治理边界与原始上下文噪音，划分四大典型工程落区。</desc>
+<defs>
+<style>
+  .f2-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f2-subtitle { font-size: 13.5px; fill: #475569; }
+  .f2-axis-lbl { font-size: 12.5px; font-weight: 700; fill: #334155; }
+  .f2-tick { font-size: 11.5px; fill: #64748B; }
+  .f2-zone-lbl { font-size: 12.5px; font-weight: 800; }
+  .f2-zone-sub { font-size: 11px; font-weight: 600; fill: #475569; }
+  .f2-m-name { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f2-m-note { font-size: 11px; fill: #475569; }
+  .f2-footer { font-size: 11px; fill: #64748B; }
+</style>
+<linearGradient id="f2-bgGrad" x1="0" y1="1" x2="1" y2="0">
+  <stop offset="0%" stop-color="#EFF6FF" stop-opacity="0.48"/>
+  <stop offset="52%" stop-color="#ECFDF5" stop-opacity="0.45"/>
+  <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0.55"/>
+</linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="759" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+<text x="32" y="42" class="f2-title">Agent 架构决策二维梯度：状态写入耦合度 × 治理与上下文隔离压力</text>
+<text x="32" y="66" class="f2-subtitle">横轴越靠右越要求共享完整执行轨迹（禁并发写）；纵轴越高越要求拆分进程或临时子窗口（隔离旁路变更、凭证与噪音）</text>
+
+<!-- Legend row -->
+<circle cx="585" cy="90" r="6" fill="#1A73E8"/>
+<text x="597" y="94" class="f2-tick" style="font-weight:700;fill:#1E293B;">单 Agent / 模块化单体</text>
+<circle cx="775" cy="90" r="6" fill="#0F766E"/>
+<text x="787" y="94" class="f2-tick" style="font-weight:700;fill:#1E293B;">主控单写 + 只读子 Agent 降噪</text>
+<circle cx="1005" cy="90" r="6" fill="#D97757"/>
+<text x="1017" y="94" class="f2-tick" style="font-weight:700;fill:#1E293B;">强契约多 Agent 微服务</text>
+
+<!-- Plot box: x=120..1220 (w=1100), y=114..654 (h=540) -->
+<rect x="120" y="114" width="1100" height="540" fill="url(#f2-bgGrad)" stroke="#CBD5E1" stroke-width="1.2" rx="8"/>
+
+<!-- Danger overlay top-right (High Write Coupling + Blind Multi-Agent Swarm) -->
+<rect x="690" y="114" width="530" height="236" fill="#FEF2F2" opacity="0.68" rx="6"/>
+<rect x="690" y="114" width="530" height="236" fill="none" stroke="#FCA5A5" stroke-width="1.4" stroke-dasharray="6,4" rx="6"/>
+
+<!-- Quadrant divider lines -->
+<line x1="690" y1="114" x2="690" y2="654" stroke="#94A3B8" stroke-dasharray="6,5" stroke-width="1.4"/>
+<line x1="120" y1="350" x2="1220" y2="350" stroke="#94A3B8" stroke-dasharray="6,5" stroke-width="1.4"/>
+<line x1="120" y1="498" x2="690" y2="498" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+
+<!-- Vertical grid ticks -->
+<line x1="280" y1="114" x2="280" y2="654" stroke="#CBD5E1" stroke-dasharray="3,4" stroke-width="1"/>
+<text x="280" y="674" text-anchor="middle" class="f2-tick">纯无状态只读 / 独立分片</text>
+<line x1="510" y1="114" x2="510" y2="654" stroke="#CBD5E1" stroke-dasharray="3,4" stroke-width="1"/>
+<text x="510" y="674" text-anchor="middle" class="f2-tick">低耦合局部写入（Schema 受控）</text>
+<line x1="860" y1="114" x2="860" y2="654" stroke="#CBD5E1" stroke-dasharray="3,4" stroke-width="1"/>
+<text x="860" y="674" text-anchor="middle" class="f2-tick">跨模块串行状态演进</text>
+<line x1="1090" y1="114" x2="1090" y2="654" stroke="#CBD5E1" stroke-dasharray="3,4" stroke-width="1"/>
+<text x="1090" y="674" text-anchor="middle" class="f2-tick">跨文件强耦合连续写</text>
+
+<!-- Horizontal level labels on Y axis -->
+<text x="108" y="185" text-anchor="end" class="f2-tick">跨安全域</text>
+<text x="108" y="201" text-anchor="end" class="f2-tick">多部门合规</text>
+<text x="108" y="295" text-anchor="end" class="f2-tick">多团队共建</text>
+<text x="108" y="311" text-anchor="end" class="f2-tick">旁路规则频发</text>
+<text x="108" y="422" text-anchor="end" class="f2-tick">单团队维护</text>
+<text x="108" y="438" text-anchor="end" class="f2-tick">高噪检索输入</text>
+<text x="108" y="575" text-anchor="end" class="f2-tick">单团队维护</text>
+<text x="108" y="591" text-anchor="end" class="f2-tick">低噪干净输入</text>
+
+<!-- Axis titles -->
+<text x="670" y="702" text-anchor="middle" class="f2-axis-lbl">状态写入耦合度与隐式决策密度（越靠右越需要共享单一上下文轨迹）</text>
+<text x="32" y="384" text-anchor="middle" transform="rotate(-90 32 384)" class="f2-axis-lbl">项目治理边界（团队数 / 安全域）与上下文噪音压力</text>
+
+<!-- Zone headers -->
+<text x="138" y="140" class="f2-zone-lbl" fill="#C2410C">象限 I：强契约多 Agent 区（按团队职责与 RBAC 安全域物理拆分）</text>
+<text x="138" y="157" class="f2-zone-sub">代表架构：进程隔离节点 + 强类型 JSON Schema 网关 + 独立 Mock 评测集</text>
+
+<text x="708" y="140" class="f2-zone-lbl" fill="#B91C1C">象限 II：多写并发禁区（《Don't Build Multi-Agents》反模式）</text>
+<text x="708" y="157" class="f2-zone-sub">破局解法：禁止拆成并行写 Swarm；写合并与验收必须收归单一主脑</text>
+
+<text x="138" y="376" class="f2-zone-lbl" fill="#047857">象限 III：上下文垃圾回收区（单人开发唯一必拆多 Agent 场景）</text>
+<text x="138" y="393" class="f2-zone-sub">代表架构：主 Loop 独占写权限 + 临时无状态只读子窗口吞吐海量原始文本</text>
+
+<text x="708" y="636" class="f2-zone-lbl" fill="#1D4ED8">象限 IV：单 Agent 与模块化单体甜点区（默认起点，工具增多改按需路由）</text>
+
+<!-- Data points in Quadrant I (Top-Left: High Governance/Security, Controlled/Decoupled Write) -->
+<circle cx="195" cy="198" r="13" fill="#D97757" opacity="0.18"/>
+<circle cx="195" cy="198" r="8.5" fill="#D97757" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="212" y="194" class="f2-m-name">百份并购合同分片审查</text>
+<text x="212" y="210" class="f2-m-note">每份合同独立 Agent 建单页，零并发覆写</text>
+
+<circle cx="385" cy="252" r="14" fill="#D97757" opacity="0.18"/>
+<circle cx="385" cy="252" r="9" fill="#D97757" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="402" y="248" class="f2-m-name">外网邮件解析 → 内部财务改库</text>
+<text x="402" y="264" class="f2-m-note">跨安全域硬隔离：读取节点无 DB 凭证</text>
+
+<circle cx="265" cy="310" r="14" fill="#D97757" opacity="0.18"/>
+<circle cx="265" cy="310" r="9" fill="#D97757" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="282" y="306" class="f2-m-name">企业客服总台（售后 / 账单 / 风控多组共建）</text>
+<text x="282" y="322" class="f2-m-note">康威定律主导：防旁路规则污染他组黄金评测集</text>
+
+<!-- Data points in Quadrant II (Top-Right: Forbidden Swarm vs Centralized Lead Fix) -->
+<circle cx="1135" cy="206" r="14" fill="#DC2626" opacity="0.20"/>
+<circle cx="1135" cy="206" r="9" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1117" y="201" text-anchor="end" class="f2-m-name" style="fill:#991B1B;">× 反例：多 Agent 并行写同一代码库</text>
+<text x="1117" y="217" text-anchor="end" class="f2-m-note">隐式假设冲突（马力欧背景配 Flappy Bird 角色）</text>
+
+<circle cx="748" cy="288" r="13" fill="#0F766E" opacity="0.18"/>
+<circle cx="748" cy="288" r="8.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="765" y="284" class="f2-m-name">多模块全栈交付（Lead 审批 + 持久任务板）</text>
+<text x="765" y="300" class="f2-m-note">任务落外部库，写合并与终验严格收归单一 Lead</text>
+
+<!-- Transition arrow from Forbidden point down to Single Writer -->
+<path d="M 1135 222 L 1135 424" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="1123" y="332" text-anchor="end" class="f2-m-note" style="fill:#B91C1C;font-weight:700;">写权限收拢回单主线 ↓</text>
+
+<!-- Data points in Quadrant III (Mid-Left: Read-only Context GC) -->
+<circle cx="195" cy="422" r="14" fill="#0F766E" opacity="0.18"/>
+<circle cx="195" cy="422" r="9.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="212" y="418" class="f2-m-name">广度优先多源调研（Anthropic 实测 +90.2%）</text>
+<text x="212" y="434" class="f2-m-note">15x Token 换取子窗口并行过滤原始网页噪音</text>
+
+<circle cx="625" cy="472" r="13" fill="#0F766E" opacity="0.18"/>
+<circle cx="625" cy="472" r="8.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="608" y="468" text-anchor="end" class="f2-m-name">大型仓库代码探索子代理</text>
+<text x="608" y="484" text-anchor="end" class="f2-m-note">只读搜索定位行号，主 Loop 负责改代码</text>
+
+<!-- Data points in Quadrant IV (Bottom & Bottom-Right: Single Agent / Modular Monolith) -->
+<circle cx="1135" cy="442" r="15" fill="#1A73E8" opacity="0.18"/>
+<circle cx="1135" cy="442" r="10" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1117" y="438" text-anchor="end" class="f2-m-name">跨文件重构与长链路排障（Devin / 编码主循环）</text>
+<text x="1117" y="454" text-anchor="end" class="f2-m-note">强连续状态：每一步修改依赖前序全部隐式上下文</text>
+
+<circle cx="805" cy="544" r="14" fill="#1A73E8" opacity="0.18"/>
+<circle cx="805" cy="544" r="9" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="822" y="540" class="f2-m-name">50+ 工具个人工程助手（模块化单体）</text>
+<text x="822" y="556" class="f2-m-note">单 Loop + 按需加载 Skill，避免 3.75x 通信税</text>
+
+<circle cx="290" cy="568" r="12" fill="#1A73E8" opacity="0.18"/>
+<circle cx="290" cy="568" r="8" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="307" y="564" class="f2-m-name">单一业务 SOP 自动化脚本</text>
+<text x="307" y="580" class="f2-m-note">工具 ≤ 10 个，单 Agent 直接闭环（约 4x Token）</text>
+
+<text x="32" y="736" class="f2-footer">注：Token 倍率与准确率增益引自 Anthropic《How we built our multi-agent research system》(2025-06)；右上禁区反例引自 Cognition《Don't Build Multi-Agents》(2025-06)。</text>
+</svg>
