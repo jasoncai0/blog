@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="f2-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#c2410c"/>
+    </marker>
+    <marker id="f2-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#15803d"/>
+    </marker>
+    <style>
+      .f2-bg { fill: #fcfcfa; stroke: #e5e5e0; stroke-width: 1.5; }
+      .f2-title { font-size: 18px; font-weight: 700; fill: #1f2937; }
+      .f2-sub { font-size: 12.5px; fill: #6b7280; }
+      .f2-step { fill: #ffffff; stroke: #334155; stroke-width: 1.8; }
+      .f2-guard { fill: #f8fafc; stroke: #475569; stroke-width: 1.8; }
+      .f2-fix { fill: #fff7ed; stroke: #c2410c; stroke-width: 1.8; stroke-dasharray: 6 3; }
+      .f2-done-outer { fill: #f0fdf4; stroke: #15803d; stroke-width: 2.2; }
+      .f2-done-inner { fill: none; stroke: #15803d; stroke-width: 1.2; }
+      .f2-num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .f2-st-h { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .f2-st-b { font-size: 12px; fill: #334155; }
+      .f2-code { font-size: 11.5px; fill: #475569; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .f2-lbl-ok { font-size: 11.5px; font-weight: 700; fill: #15803d; }
+      .f2-lbl-warn { font-size: 11.5px; font-weight: 700; fill: #c2410c; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="1104" height="504" rx="12" class="f2-bg"/>
+
+  <text x="32" y="40" class="f2-title">单轮 Coding Agent 状态机与两道守卫回路</text>
+  <text x="32" y="62" class="f2-sub">实线为正常推进主干，橙色虚线为故障拦截回路：未通过开场冒烟测试绝不领新需求，未通过端到端实测绝不改写 passes</text>
+
+  <!-- Main horizontal pipeline (Y center = 240) -->
+  <!-- Node 1: Get Bearings -->
+  <rect x="32" y="176" width="184" height="128" rx="14" class="f2-step"/>
+  <circle cx="56" cy="202" r="12" fill="#334155"/>
+  <text x="56" y="206" text-anchor="middle" class="f2-num">1</text>
+  <text x="76" y="207" class="f2-st-h">环境定向与读档</text>
+  <text x="48" y="234" class="f2-code">pwd（确认工作目录）</text>
+  <text x="48" y="254" class="f2-code">claude-progress.txt</text>
+  <text x="48" y="274" class="f2-code">git log --oneline -20</text>
+  <text x="48" y="292" class="f2-st-b">读 feature_list.json</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M216,240 L256,240" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#f2-arr-main)"/>
+
+  <!-- Node 2: Boot & Smoke Check -->
+  <rect x="260" y="176" width="192" height="128" rx="14" class="f2-guard"/>
+  <circle cx="284" cy="202" r="12" fill="#334155"/>
+  <text x="284" y="206" text-anchor="middle" class="f2-num">2</text>
+  <text x="304" y="207" class="f2-st-h">启动与基线冒烟</text>
+  <text x="276" y="234" class="f2-code">./init.sh 拉起本地服务</text>
+  <text x="276" y="256" class="f2-st-b">用 Puppeteer 跑通核心</text>
+  <text x="276" y="274" class="f2-st-b">存量链路（新建会话并</text>
+  <text x="276" y="292" class="f2-st-b">收发一条完整消息）</text>
+
+  <!-- Guard 1 Loop (Top): Smoke Test Failed -->
+  <rect x="250" y="88" width="212" height="52" rx="10" class="f2-fix"/>
+  <text x="356" y="110" text-anchor="middle" class="f2-lbl-warn">守卫 1：发现前序遗留破损</text>
+  <text x="356" y="128" text-anchor="middle" class="f2-st-b">立即修旧 Bug 或 git revert 恢复</text>
+  <path d="M320,176 L320,144" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#f2-arr-warn)"/>
+  <path d="M392,140 L392,172" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#f2-arr-warn)"/>
+  <text x="308" y="164" text-anchor="end" class="f2-lbl-warn">破损</text>
+  <text x="404" y="164" class="f2-st-b">重测</text>
+
+  <!-- Arrow 2 -> 3 (Smoke OK) -->
+  <path d="M452,240 L512,240" stroke="#15803d" stroke-width="2.2" fill="none" marker-end="url(#f2-arr-ok)"/>
+  <text x="482" y="230" text-anchor="middle" class="f2-lbl-ok">基线健康</text>
+
+  <!-- Node 3: Single Feature Implementation -->
+  <rect x="516" y="176" width="184" height="128" rx="14" class="f2-step"/>
+  <circle cx="540" cy="202" r="12" fill="#334155"/>
+  <text x="540" y="206" text-anchor="middle" class="f2-num">3</text>
+  <text x="560" y="207" class="f2-st-h">单特性增量编码</text>
+  <text x="532" y="236" class="f2-st-b">选最高优先级且状态为</text>
+  <text x="532" y="256" class="f2-code">passes: false</text>
+  <text x="532" y="276" class="f2-st-b">的单一特性集中实现</text>
+  <text x="532" y="294" class="f2-st-b">（严禁跨特性贪多）</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M700,240 L740,240" stroke="#1e293b" stroke-width="2" fill="none" marker-end="url(#f2-arr-main)"/>
+
+  <!-- Node 4: End-to-End Browser Verification -->
+  <rect x="744" y="176" width="184" height="128" rx="14" class="f2-guard"/>
+  <circle cx="768" cy="202" r="12" fill="#334155"/>
+  <text x="768" y="206" text-anchor="middle" class="f2-num">4</text>
+  <text x="788" y="207" class="f2-st-h">真人视角实机自检</text>
+  <text x="760" y="236" class="f2-st-b">用 Puppeteer MCP 按</text>
+  <text x="760" y="256" class="f2-code">steps[] 逐条点按截图</text>
+  <text x="760" y="276" class="f2-st-b">禁仅凭 curl 或单元测试</text>
+  <text x="760" y="294" class="f2-st-b">直接判定完工</text>
+
+  <!-- Guard 2 Loop (Bottom): E2E Failed -->
+  <rect x="556" y="366" width="332" height="54" rx="10" class="f2-fix"/>
+  <text x="722" y="388" text-anchor="middle" class="f2-lbl-warn">守卫 2：页面渲染或端到端链路未跑通</text>
+  <text x="722" y="408" text-anchor="middle" class="f2-st-b">保持 passes: false，定位修复代码盲区后重新跑实机验证</text>
+  <path d="M836,304 L836,362" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#f2-arr-warn)"/>
+  <path d="M608,366 L608,308" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#f2-arr-warn)"/>
+  <text x="846" y="338" class="f2-lbl-warn">实测失败</text>
+  <text x="598" y="338" text-anchor="end" class="f2-st-b">回修代码</text>
+
+  <!-- Arrow 4 -> 5 (E2E Passed) -->
+  <path d="M928,240 L968,240" stroke="#15803d" stroke-width="2.2" fill="none" marker-end="url(#f2-arr-ok)"/>
+  <text x="948" y="230" text-anchor="middle" class="f2-lbl-ok">通过</text>
+
+  <!-- Node 5: Clean State Commit (Double-bordered terminal state) -->
+  <rect x="972" y="164" width="124" height="152" rx="14" class="f2-done-outer"/>
+  <rect x="977" y="169" width="114" height="142" rx="10" class="f2-done-inner"/>
+  <circle cx="998" cy="194" r="12" fill="#15803d"/>
+  <text x="998" y="198" text-anchor="middle" class="f2-num">5</text>
+  <text x="1016" y="199" class="f2-st-h" fill="#14532d">干净交接</text>
+  <text x="986" y="228" class="f2-code" fill="#14532d">passes: true</text>
+  <text x="986" y="250" class="f2-code" fill="#14532d">git commit</text>
+  <text x="986" y="272" class="f2-st-b" fill="#14532d">追加进度摘要</text>
+  <text x="986" y="294" class="f2-st-b" fill="#14532d">结束本轮窗口</text>
+
+  <!-- Bottom Legend / Invariant Bar -->
+  <line x1="32" y1="454" x2="1088" y2="454" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="32" y="482" class="f2-st-b">核心不变式：每个会话结束时工作区必须满足主分支合入标准（无遗留未提交脏改动、无破坏性缺陷、日志与提交对齐），下一班次无需替前人收拾残局。</text>
+</svg>

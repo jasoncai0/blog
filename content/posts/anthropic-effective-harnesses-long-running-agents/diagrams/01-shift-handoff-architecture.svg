@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#3b5bdb"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0ca678"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#d97706"/>
+    </marker>
+    <style>
+      .f1-bg { fill: #fcfcfa; stroke: #e5e5e0; stroke-width: 1.5; }
+      .f1-title { font-size: 18px; font-weight: 700; fill: #1f2937; }
+      .f1-sub { font-size: 12.5px; fill: #6b7280; }
+      .f1-win-init { fill: #eef2ff; stroke: #3b5bdb; stroke-width: 1.8; }
+      .f1-win-code { fill: #ecfdf5; stroke: #0ca678; stroke-width: 1.8; }
+      .f1-win-dots { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .f1-bus { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+      .f1-art { fill: #ffffff; stroke: #f59e0b; stroke-width: 1.4; }
+      .f1-base { fill: #f3f4f6; stroke: #9ca3af; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .f1-h-init { font-size: 14px; font-weight: 700; fill: #1e3a8a; }
+      .f1-h-code { font-size: 14px; font-weight: 700; fill: #065f46; }
+      .f1-h-bus { font-size: 13.5px; font-weight: 700; fill: #92400e; }
+      .f1-art-t { font-size: 13px; font-weight: 700; fill: #1f2937; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .f1-body { font-size: 12px; fill: #374151; }
+      .f1-muted { font-size: 11.5px; fill: #6b7280; }
+      .f1-tag { font-size: 11px; font-weight: 600; }
+      .f1-wall { stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="1104" height="544" rx="12" class="f1-bg"/>
+
+  <!-- Header -->
+  <text x="32" y="40" class="f1-title">跨上下文窗口双阶段接力架构：首轮建账本，后续按轮单特性闭环</text>
+  <text x="32" y="62" class="f1-sub">会话之间零内存共享（竖虚线为上下文清空边界），完全依赖磁盘四件套完成跨班次状态交接</text>
+
+  <!-- Top Row: Context Windows (Ephemeral Sessions) -->
+  <!-- Window 1: Initializer -->
+  <rect x="32" y="84" width="270" height="156" rx="10" class="f1-win-init"/>
+  <rect x="46" y="96" width="96" height="22" rx="4" fill="#3b5bdb"/>
+  <text x="94" y="111" text-anchor="middle" fill="#ffffff" class="f1-tag">窗口 #1 · 首轮</text>
+  <text x="152" y="112" class="f1-h-init">Initializer Agent</text>
+  <text x="48" y="138" class="f1-body">输入：首轮专用初始化提示词</text>
+  <text x="48" y="160" class="f1-body">1. 将高层需求拆成 200+ 验收项</text>
+  <text x="48" y="180" class="f1-body">2. 编写一键启动脚本 init.sh</text>
+  <text x="48" y="200" class="f1-body">3. 建进度文件并完成首次提交</text>
+  <text x="48" y="224" class="f1-muted">不写完整业务代码，专职搭环境</text>
+
+  <!-- Context Boundary 1 -->
+  <line x1="322" y1="84" x2="322" y2="232" class="f1-wall"/>
+  <text x="322" y="246" text-anchor="middle" class="f1-muted">窗口清空</text>
+
+  <!-- Window 2: Coding Session 2 -->
+  <rect x="342" y="84" width="290" height="156" rx="10" class="f1-win-code"/>
+  <rect x="356" y="96" width="96" height="22" rx="4" fill="#0ca678"/>
+  <text x="404" y="111" text-anchor="middle" fill="#ffffff" class="f1-tag">窗口 #2 · 续跑</text>
+  <text x="462" y="112" class="f1-h-code">Coding Agent（班次 1）</text>
+  <text x="358" y="138" class="f1-body">输入：增量编码提示词（新窗口零记忆）</text>
+  <text x="358" y="160" class="f1-body">1. 读进度与 git log，跑冒烟自检</text>
+  <text x="358" y="180" class="f1-body">2. 只挑 1 条 passes:false 特性实现</text>
+  <text x="358" y="200" class="f1-body">3. Puppeteer 端到端验证通过后提交</text>
+  <text x="358" y="224" class="f1-muted">结束时必须保持可合入 main 的干净状态</text>
+
+  <!-- Context Boundary 2 -->
+  <line x1="652" y1="84" x2="652" y2="232" class="f1-wall"/>
+  <text x="652" y="246" text-anchor="middle" class="f1-muted">窗口清空</text>
+
+  <!-- Window 3..N -->
+  <rect x="672" y="84" width="112" height="156" rx="10" class="f1-win-dots"/>
+  <text x="728" y="154" text-anchor="middle" class="f1-h-code" fill="#475569">窗口 #3…k</text>
+  <text x="728" y="178" text-anchor="middle" class="f1-muted">逐轮推进</text>
+  <text x="728" y="198" text-anchor="middle" class="f1-muted">单特性闭环</text>
+
+  <!-- Context Boundary 3 -->
+  <line x1="800" y1="84" x2="800" y2="232" class="f1-wall"/>
+  <text x="800" y="246" text-anchor="middle" class="f1-muted">窗口清空</text>
+
+  <!-- Window N -->
+  <rect x="816" y="84" width="272" height="156" rx="10" class="f1-win-code"/>
+  <rect x="830" y="96" width="96" height="22" rx="4" fill="#0ca678"/>
+  <text x="878" y="111" text-anchor="middle" fill="#ffffff" class="f1-tag">窗口 #N · 收官</text>
+  <text x="936" y="112" class="f1-h-code">Coding Agent（末班）</text>
+  <text x="832" y="138" class="f1-body">输入：同一份增量编码提示词</text>
+  <text x="832" y="160" class="f1-body">1. 冒烟验证存量功能无回退</text>
+  <text x="832" y="180" class="f1-body">2. 攻克最后一项未通特性并实测</text>
+  <text x="832" y="200" class="f1-body">3. 全部 200+ 项 passes 翻转为 true</text>
+  <text x="832" y="224" class="f1-muted">按账本客观判据收工，杜绝提前报捷</text>
+
+  <!-- Arrows between Top Windows and Disk Spine -->
+  <!-- Initializer writes down -->
+  <path d="M167,240 L167,294" stroke="#3b5bdb" stroke-width="2.2" fill="none" marker-end="url(#f1-arr-indigo)"/>
+  <rect x="105" y="255" width="124" height="22" rx="4" fill="#eef2ff"/>
+  <text x="167" y="270" text-anchor="middle" fill="#1e3a8a" class="f1-tag">首轮一次性初始化写入</text>
+
+  <!-- Coding #2 read & write -->
+  <path d="M445,296 L445,244" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#f1-arr-amber)"/>
+  <text x="435" y="273" text-anchor="end" fill="#92400e" class="f1-tag">开场读取定向</text>
+  <path d="M525,240 L525,294" stroke="#0ca678" stroke-width="2.2" fill="none" marker-end="url(#f1-arr-teal)"/>
+  <text x="535" y="273" fill="#065f46" class="f1-tag">收尾提交更新</text>
+
+  <!-- Coding #N read & write -->
+  <path d="M915,296 L915,244" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#f1-arr-amber)"/>
+  <text x="905" y="273" text-anchor="end" fill="#92400e" class="f1-tag">开场读取定向</text>
+  <path d="M990,240 L990,294" stroke="#0ca678" stroke-width="2.2" fill="none" marker-end="url(#f1-arr-teal)"/>
+  <text x="1000" y="273" fill="#065f46" class="f1-tag">收尾提交更新</text>
+
+  <!-- Middle Row: Persistent Workspace State Bus -->
+  <rect x="32" y="298" width="1056" height="158" rx="10" class="f1-bus"/>
+  <text x="52" y="324" class="f1-h-bus">工作区磁盘持久化交接总线（跨窗口唯一状态源）</text>
+
+  <!-- 4 Artifacts -->
+  <rect x="52" y="338" width="244" height="102" rx="8" class="f1-art"/>
+  <text x="68" y="362" class="f1-art-t">feature_list.json</text>
+  <text x="68" y="384" class="f1-body">200+ 端到端步骤清单</text>
+  <text x="68" y="404" class="f1-body">初始全标 passes: false</text>
+  <text x="68" y="424" class="f1-muted">只准改布尔值，严禁删改条目</text>
+
+  <rect x="310" y="338" width="244" height="102" rx="8" class="f1-art"/>
+  <text x="326" y="362" class="f1-art-t">claude-progress.txt</text>
+  <text x="326" y="384" class="f1-body">按班次追加的结构化工作日志</text>
+  <text x="326" y="404" class="f1-body">记录已完成项与当前阻塞点</text>
+  <text x="326" y="424" class="f1-muted">新窗口数秒内掌握最近上下文</text>
+
+  <rect x="568" y="338" width="244" height="102" rx="8" class="f1-art"/>
+  <text x="584" y="362" class="f1-art-t">init.sh</text>
+  <text x="584" y="384" class="f1-body">标准开发服启动与环境脚本</text>
+  <text x="584" y="404" class="f1-body">供每轮开场直接拉起本地服务</text>
+  <text x="584" y="424" class="f1-muted">省去每轮重复试探启动命令</text>
+
+  <rect x="826" y="338" width="244" height="102" rx="8" class="f1-art"/>
+  <text x="842" y="362" class="f1-art-t">git history</text>
+  <text x="842" y="384" class="f1-body">首轮基线提交 + 每轮增量提交</text>
+  <text x="842" y="404" class="f1-body">git log -20 对照变更轨迹</text>
+  <text x="842" y="424" class="f1-muted">改坏时随时 git revert 回退</text>
+
+  <!-- Bottom Row: Shared Identical Substrate -->
+  <rect x="32" y="474" width="1056" height="58" rx="8" class="f1-base"/>
+  <text x="560" y="500" text-anchor="middle" font-size="13px" font-weight="700" fill="#374151">共享同一套底层运行时：Claude Agent SDK + 相同的系统提示词 + 相同的工具集（Bash / 文件读写 / Puppeteer MCP）</text>
+  <text x="560" y="520" text-anchor="middle" class="f1-muted">注：Initializer 与 Coding Agent 共用同一套宿主代码，唯一差异是首个上下文窗口与后续窗口传入的用户提示词不同</text>
+</svg>
