@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" role="img" aria-label="AgentTeams v1.2.9 研发小队从 GitHub Issue 到待审核 PR 的五泳道交付与提交锚定链路">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfa; }
+      .f1-frame { fill: none; stroke: #dedcd5; stroke-width: 1.2; }
+      .f1-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 700; fill: #1c242b; }
+      .f1-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 12.5px; fill: #5a6570; }
+      .f1-lane-even { fill: #f6f7f8; }
+      .f1-lane-odd { fill: #ffffff; }
+      .f1-lane-human { fill: #fdf8f0; }
+      .f1-lane-rail { fill: #f1f7f5; }
+      .f1-lane-sep { stroke: #e3e5e8; stroke-width: 1; }
+      .f1-role { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1f2933; }
+      .f1-role-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #64707d; }
+      .f1-human-box { fill: #fffaf2; stroke: #c97a1e; stroke-width: 1.6; rx: 6; }
+      .f1-agent-box { fill: #f4f8fb; stroke: #2b6cb0; stroke-width: 1.5; rx: 6; }
+      .f1-qa-box { fill: #f2faf7; stroke: #1e7e68; stroke-width: 1.6; rx: 6; }
+      .f1-pin-box { fill: #ffffff; stroke: #1e7e68; stroke-width: 1.5; stroke-dasharray: 5 3; rx: 5; }
+      .f1-node-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 12.5px; font-weight: 600; fill: #1a242f; }
+      .f1-node-d { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #52606d; }
+      .f1-edge-flow { fill: none; stroke: #2b6cb0; stroke-width: 1.7; }
+      .f1-edge-human { fill: none; stroke: #c97a1e; stroke-width: 1.7; }
+      .f1-edge-pin { fill: none; stroke: #1e7e68; stroke-width: 1.5; stroke-dasharray: 4 3; }
+      .f1-step-badge { fill: #2b6cb0; }
+      .f1-human-badge { fill: #c97a1e; }
+      .f1-qa-badge { fill: #1e7e68; }
+      .f1-badge-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 10.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .f1-edge-lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 10.8px; fill: #3e4c59; }
+      .f1-legend { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #495460; }
+    </style>
+    <marker id="f1-arr-blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#2b6cb0"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#c97a1e"/>
+    </marker>
+    <marker id="f1-arr-green" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#1e7e68"/>
+    </marker>
+  </defs>
+
+  <rect class="f1-bg" x="0" y="0" width="1160" height="620" rx="8"/>
+  <rect class="f1-frame" x="14" y="14" width="1132" height="592" rx="6"/>
+
+  <!-- Header & Legend -->
+  <text class="f1-title" x="34" y="46">从 GitHub Issue 到待审核 PR：五角色职责泳道与提交指纹锚定</text>
+  <text class="f1-sub" x="34" y="68">人类只握住立项确认、写权限审批与合入裁决三道阀门；开发提交与独立测试通过同一 Commit SHA 硬绑定</text>
+
+  <rect x="706" y="34" width="14" height="10" rx="2" fill="#fffaf2" stroke="#c97a1e" stroke-width="1.5"/>
+  <text class="f1-legend" x="726" y="43">人工确认 / 审批阀门</text>
+  <rect x="854" y="34" width="14" height="10" rx="2" fill="#f4f8fb" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text class="f1-legend" x="874" y="43">AI 角色节点</text>
+  <line x1="964" y1="39" x2="988" y2="39" stroke="#1e7e68" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text class="f1-legend" x="994" y="43">锁定版本与产物引用</text>
+
+  <!-- Swimlanes (x=24..1136) -->
+  <!-- Lane 1: Human (y=86..170) -->
+  <rect class="f1-lane-human" x="24" y="86" width="1112" height="84"/>
+  <!-- Lane 2: Leader (y=170..254) -->
+  <rect class="f1-lane-odd" x="24" y="170" width="1112" height="84"/>
+  <!-- Lane 3: Issue Analyst (y=254..338) -->
+  <rect class="f1-lane-even" x="24" y="254" width="1112" height="84"/>
+  <!-- Lane 4: Dev Engineer (y=338..422) -->
+  <rect class="f1-lane-odd" x="24" y="338" width="1112" height="84"/>
+  <!-- Lane 5: QA Engineer (y=422..506) -->
+  <rect class="f1-lane-even" x="24" y="422" width="1112" height="84"/>
+  <!-- Lane 6: Artifact & SHA Rail (y=506..590) -->
+  <rect class="f1-lane-rail" x="24" y="506" width="1112" height="84"/>
+
+  <line class="f1-lane-sep" x1="24" y1="86" x2="1136" y2="86"/>
+  <line class="f1-lane-sep" x1="24" y1="170" x2="1136" y2="170"/>
+  <line class="f1-lane-sep" x1="24" y1="254" x2="1136" y2="254"/>
+  <line class="f1-lane-sep" x1="24" y1="338" x2="1136" y2="338"/>
+  <line class="f1-lane-sep" x1="24" y1="422" x2="1136" y2="422"/>
+  <line class="f1-lane-sep" x1="24" y1="506" x2="1136" y2="506"/>
+  <line class="f1-lane-sep" x1="24" y1="590" x2="1136" y2="590"/>
+  <line class="f1-lane-sep" x1="178" y1="86" x2="178" y2="590"/>
+
+  <!-- Left Role Headers -->
+  <text class="f1-role" x="38" y="122">人类管理员</text>
+  <text class="f1-role-sub" x="38" y="142">需求确认 · 授权 · 合入</text>
+
+  <text class="f1-role" x="38" y="206">研发 Leader</text>
+  <text class="f1-role-sub" x="38" y="226">30m 巡检 · 编排 · 总验收</text>
+
+  <text class="f1-role" x="38" y="290">Issue 分析员</text>
+  <text class="f1-role-sub" x="38" y="310">影响范围 · 验收标准</text>
+
+  <text class="f1-role" x="38" y="374">开发工程师</text>
+  <text class="f1-role-sub" x="38" y="394">编码实现 · 草稿 PR</text>
+
+  <text class="f1-role" x="38" y="458">测试工程师</text>
+  <text class="f1-role-sub" x="38" y="478">用例设计 · 独立实测</text>
+
+  <text class="f1-role" x="38" y="542" fill="#165b4c">任务产物与版本轨</text>
+  <text class="f1-role-sub" x="38" y="562">内核交接 · 拒绝口头转述</text>
+
+  <!-- Step 1: Leader Patrol (x=196..326, lane 2) -->
+  <rect class="f1-agent-box" x="196" y="183" width="132" height="58"/>
+  <circle class="f1-step-badge" cx="212" cy="200" r="9"/>
+  <text class="f1-badge-txt" x="212" y="204">1</text>
+  <text class="f1-node-t" x="227" y="204">只读巡检仓库</text>
+  <text class="f1-node-d" x="208" y="225">每 30 分钟扫描新 Issue</text>
+
+  <!-- Step 2: Human Confirm Issue (x=214..354, lane 1) -->
+  <rect class="f1-human-box" x="214" y="99" width="144" height="58"/>
+  <circle class="f1-human-badge" cx="230" cy="116" r="9"/>
+  <text class="f1-badge-txt" x="230" y="120">2</text>
+  <text class="f1-node-t" x="245" y="120">管理员确认立项</text>
+  <text class="f1-node-d" x="226" y="141">核实需求边界后建单</text>
+
+  <!-- Step 3: Leader Plan DAG (x=378..514, lane 2) -->
+  <rect class="f1-agent-box" x="378" y="183" width="138" height="58"/>
+  <circle class="f1-step-badge" cx="394" cy="200" r="9"/>
+  <text class="f1-badge-txt" x="394" y="204">3</text>
+  <text class="f1-node-t" x="409" y="204">定义依赖与标准</text>
+  <text class="f1-node-d" x="390" y="225">任务系统接管就绪派单</text>
+
+  <!-- Step 4: Analyst Scope (x=384..528, lane 3) -->
+  <rect class="f1-agent-box" x="384" y="267" width="146" height="58"/>
+  <circle class="f1-step-badge" cx="400" cy="284" r="9"/>
+  <text class="f1-badge-txt" x="400" y="288">4</text>
+  <text class="f1-node-t" x="415" y="288">梳理影响与准则</text>
+  <text class="f1-node-d" x="396" y="309">冻结可核对验收条目</text>
+
+  <!-- Artifact A: Spec (lane 6) -->
+  <rect class="f1-pin-box" x="392" y="520" width="138" height="54"/>
+  <text class="f1-node-t" x="406" y="542" fill="#165b4c">验收规格产物</text>
+  <text class="f1-node-d" x="406" y="560">范围清单 + 验收判据</text>
+
+  <!-- Step 5: Dev Engineer + Human Tool Approval (x=572..736) -->
+  <rect class="f1-human-box" x="576" y="99" width="156" height="58"/>
+  <circle class="f1-human-badge" cx="592" cy="116" r="9"/>
+  <text class="f1-badge-txt" x="592" y="120">5b</text>
+  <text class="f1-node-t" x="609" y="120">独立工具授权卡</text>
+  <text class="f1-node-d" x="588" y="141">审批 git push / 创建 PR</text>
+
+  <rect class="f1-agent-box" x="572" y="351" width="164" height="58"/>
+  <circle class="f1-step-badge" cx="588" cy="368" r="9"/>
+  <text class="f1-badge-txt" x="588" y="372">5a</text>
+  <text class="f1-node-t" x="605" y="372">编码并提草稿 PR</text>
+  <text class="f1-node-d" x="584" y="393">产出代码变更与待测提交</text>
+
+  <!-- Artifact B: Draft PR @ SHA (lane 6) -->
+  <rect class="f1-pin-box" x="578" y="520" width="166" height="54"/>
+  <text class="f1-node-t" x="592" y="542" fill="#165b4c">Draft PR @ 固定 SHA</text>
+  <text class="f1-node-d" x="592" y="560">待测源码版本不可漂移</text>
+
+  <!-- Step 6: QA Engineer Independent Test (x=780..944, lane 5) -->
+  <rect class="f1-qa-box" x="780" y="435" width="164" height="58"/>
+  <circle class="f1-qa-badge" cx="796" cy="452" r="9"/>
+  <text class="f1-badge-txt" x="796" y="456">6</text>
+  <text class="f1-node-t" x="811" y="456">独立测试指定提交</text>
+  <text class="f1-node-d" x="792" y="477">用例设计 + 实测截图报告</text>
+
+  <!-- Artifact C: QA Report bound to SHA (lane 6) -->
+  <rect class="f1-pin-box" x="786" y="520" width="164" height="54"/>
+  <text class="f1-node-t" x="800" y="542" fill="#165b4c">验收报告 + 实测截图</text>
+  <text class="f1-node-d" x="800" y="560">显式绑定同一待测 SHA</text>
+
+  <!-- Step 7: Leader Final Check & Summary (x=974..1120, lane 2) -->
+  <rect class="f1-agent-box" x="974" y="183" width="148" height="58"/>
+  <circle class="f1-step-badge" cx="990" cy="200" r="9"/>
+  <text class="f1-badge-txt" x="990" y="204">7</text>
+  <text class="f1-node-t" x="1005" y="204">汇总总体验收</text>
+  <text class="f1-node-d" x="986" y="225">回传原会话（未过则返工）</text>
+
+  <!-- Step 8: Human Merge PR (x=974..1120, lane 1) -->
+  <rect class="f1-human-box" x="974" y="99" width="148" height="58"/>
+  <circle class="f1-human-badge" cx="990" cy="116" r="9"/>
+  <text class="f1-badge-txt" x="990" y="120">8</text>
+  <text class="f1-node-t" x="1005" y="120">审阅报告并 Merge</text>
+  <text class="f1-node-d" x="986" y="141">确认报告对应送审版本</text>
+
+  <!-- Edges & Connectors -->
+  <!-- 1 -> 2 -->
+  <path class="f1-edge-human" d="M262,183 L262,161" marker-end="url(#f1-arr-amber)"/>
+  <!-- 2 -> 3 -->
+  <path class="f1-edge-human" d="M358,128 L432,128 L432,179" marker-end="url(#f1-arr-amber)"/>
+  <text class="f1-edge-lbl" x="366" y="122">确认建单</text>
+
+  <!-- 3 -> 4 -->
+  <path class="f1-edge-flow" d="M454,241 L454,263" marker-end="url(#f1-arr-blue)"/>
+  <!-- 4 -> Spec -->
+  <path class="f1-edge-pin" d="M457,325 L457,516" marker-end="url(#f1-arr-green)"/>
+  <!-- Spec -> 5a (kernel handoff) -->
+  <path class="f1-edge-flow" d="M530,547 L552,547 L552,380 L568,380" marker-end="url(#f1-arr-blue)"/>
+  <text class="f1-edge-lbl" x="470" y="348">内核派发</text>
+
+  <!-- 5a <-> 5b Tool Approval -->
+  <path class="f1-edge-human" d="M642,351 L642,161" marker-end="url(#f1-arr-amber)"/>
+  <path class="f1-edge-human" d="M668,157 L668,347" marker-end="url(#f1-arr-amber)"/>
+  <text class="f1-edge-lbl" x="675" y="250">授权回执</text>
+
+  <!-- 5a -> Draft PR SHA -->
+  <path class="f1-edge-pin" d="M654,409 L654,516" marker-end="url(#f1-arr-green)"/>
+
+  <!-- Draft PR SHA -> 6 QA -->
+  <path class="f1-edge-flow" d="M744,547 L762,547 L762,464 L776,464" marker-end="url(#f1-arr-blue)"/>
+  <text class="f1-edge-lbl" x="754" y="458" text-anchor="end">交接指定提交</text>
+
+  <!-- 6 QA -> QA Report -->
+  <path class="f1-edge-pin" d="M862,493 L862,516" marker-end="url(#f1-arr-green)"/>
+
+  <!-- QA Report + Draft PR -> 7 Leader -->
+  <path class="f1-edge-flow" d="M950,547 L1048,547 L1048,245" marker-end="url(#f1-arr-blue)"/>
+  <text class="f1-edge-lbl" x="1040" y="406" text-anchor="end">报告 + PR 版本回传</text>
+
+  <!-- 7 Leader -> 8 Human Merge -->
+  <path class="f1-edge-human" d="M1048,183 L1048,161" marker-end="url(#f1-arr-amber)"/>
+</svg>

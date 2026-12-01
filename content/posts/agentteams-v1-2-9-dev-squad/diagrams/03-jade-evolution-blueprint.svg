@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" role="img" aria-label="自研 Jade TeamBoard 对照 AgentTeams v1.2.9 的四项机制升级与重底座不照搬边界">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfa; }
+      .f3-frame { fill: none; stroke: #dedcd5; stroke-width: 1.2; }
+      .f3-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 700; fill: #1c242b; }
+      .f3-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 12.5px; fill: #5a6570; }
+      .f3-col-left { fill: #f5f6f8; stroke: #cbd2d9; stroke-width: 1.3; rx: 8; }
+      .f3-col-right { fill: #f1f8f6; stroke: #9bc5b9; stroke-width: 1.5; rx: 8; }
+      .f3-col-h1 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #334e68; }
+      .f3-col-h2 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 14.5px; font-weight: 700; fill: #155e4c; }
+      .f3-item-old { fill: #ffffff; stroke: #bcc6d0; stroke-width: 1.2; rx: 6; }
+      .f3-item-new { fill: #ffffff; stroke: #1e7e68; stroke-width: 1.5; rx: 6; }
+      .f3-item-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 12.8px; font-weight: 700; fill: #1a242f; }
+      .f3-item-d { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11.2px; fill: #52606d; }
+      .f3-bridge { fill: none; stroke: #1e7e68; stroke-width: 1.8; }
+      .f3-num-circle { fill: #1e7e68; }
+      .f3-num-txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .f3-delta-lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; fill: #155e4c; text-anchor: middle; }
+      .f3-nogo-box { fill: #fbf5f2; stroke: #c46d53; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 8; }
+      .f3-nogo-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 700; fill: #8c3d27; }
+      .f3-nogo-p { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #5c4038; }
+    </style>
+    <marker id="f3-arr-green" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#1e7e68"/>
+    </marker>
+  </defs>
+
+  <rect class="f3-bg" x="0" y="0" width="1160" height="640" rx="8"/>
+  <rect class="f3-frame" x="14" y="14" width="1132" height="612" rx="6"/>
+
+  <text class="f3-title" x="34" y="46">对自研 Agent Team（Jade TeamBoard / 协同画布）的架构演进映射</text>
+  <text class="f3-sub" x="34" y="68">吸收内核自动交接、版本指纹验收、分卡回执与句柄外置四项机制；明确拒绝在单机工具里照搬多容器重底座</text>
+
+  <!-- Left Column: Jade 1.4.0 Status Quo (x=30..486, y=86..504) -->
+  <rect class="f3-col-left" x="30" y="86" width="456" height="418"/>
+  <text class="f3-col-h1" x="50" y="114">现状基线 · Jade 1.4.0 TeamBoard</text>
+
+  <!-- Row 1 Left (y=130..210) -->
+  <rect class="f3-item-old" x="48" y="130" width="420" height="80"/>
+  <text class="f3-item-t" x="64" y="154">调度唤醒：靠 Lead 模型手工转述催办</text>
+  <text class="f3-item-d" x="64" y="176">任务变 COMPLETED 不唤醒成员；Lead 需调 wait_agent 轮询，</text>
+  <text class="f3-item-d" x="64" y="194">再用自然语言摘要 send_message 叫醒下游，损耗隐式细节</text>
+
+  <!-- Row 2 Left (y=222..302) -->
+  <rect class="f3-item-old" x="48" y="222" width="420" height="80"/>
+  <text class="f3-item-t" x="64" y="246">工作区与验收：共享单一目录 + 软提示范围</text>
+  <text class="f3-item-d" x="64" y="268">全员指向同一 Workspace.open(root)，writeScopes 仅提示不加锁；</text>
+  <text class="f3-item-d" x="64" y="286">开发边改代码、验证边跑测试时易出现待测版本漂移</text>
+
+  <!-- Row 3 Left (y=314..394) -->
+  <rect class="f3-item-old" x="48" y="314" width="420" height="80"/>
+  <text class="f3-item-t" x="64" y="338">交互与中断：子成员禁提问 + 纠偏需打断当前轮</text>
+  <text class="f3-item-d" x="64" y="360">子成员剥离 ask_user 统一回传 Lead；运行中途补充约束时</text>
+  <text class="f3-item-d" x="64" y="378">缺少步间热插队通道，重启后外部写工具无待核实回执态</text>
+
+  <!-- Row 4 Left (y=406..486) -->
+  <rect class="f3-item-old" x="48" y="406" width="420" height="80"/>
+  <text class="f3-item-t" x="64" y="430">上下文与探针：单会话落盘，跨成员靠消息正文</text>
+  <text class="f3-item-d" x="64" y="452">ToolOutputStore 仅管单 run 超 3 万字符裁剪；跨成员缺正式</text>
+  <text class="f3-item-d" x="64" y="470">产物表；/healthz 只验进程存活，不验模型密钥与配额可用</text>
+
+  <!-- Right Column: Upgraded Target (x=674..1130, y=86..504) -->
+  <rect class="f3-col-right" x="674" y="86" width="456" height="418"/>
+  <text class="f3-col-h2" x="694" y="114">吸收升级 · 面向下一版自研 Team 内核</text>
+
+  <!-- Row 1 Right (y=130..210) -->
+  <rect class="f3-item-new" x="692" y="130" width="420" height="80"/>
+  <text class="f3-item-t" x="708" y="154" fill="#134e3f">内核自动交接：blocker 全清即投递结构化信封</text>
+  <text class="f3-item-d" x="708" y="176">TeamService 监听上游验收通过事件，自动拼装产物路径与版本，</text>
+  <text class="f3-item-d" x="708" y="194">推入就绪成员 inbox；Leader 仅在失败、返工与收尾时介入</text>
+
+  <!-- Row 2 Right (y=222..302) -->
+  <rect class="f3-item-new" x="692" y="222" width="420" height="80"/>
+  <text class="f3-item-t" x="708" y="246" fill="#134e3f">版本指纹锁死：worktree / CRDT 快照强校验</text>
+  <text class="f3-item-d" x="708" y="268">编码侧写独立 git worktree（画布侧锁 CRDT snapshot 版本号）；</text>
+  <text class="f3-item-d" x="708" y="286">独立测试角色只读拉取该 SHA 出报告，强制比对送审与实测指纹</text>
+
+  <!-- Row 3 Right (y=314..394) -->
+  <rect class="f3-item-new" x="692" y="314" width="420" height="80"/>
+  <text class="f3-item-t" x="708" y="338" fill="#134e3f">双回执 + 步间 Steer + 外部副作用幂等回执</text>
+  <text class="f3-item-d" x="708" y="360">Answer 与 Approval 回执分表校验；AgentLoop 步间读取 steer 队列</text>
+  <text class="f3-item-d" x="708" y="378">保住 KV 缓存；git push / 建 PR 落盘 PENDING_VERIFY 防重放</text>
+
+  <!-- Row 4 Right (y=406..486) -->
+  <rect class="f3-item-new" x="692" y="406" width="420" height="80"/>
+  <text class="f3-item-t" x="708" y="430" fill="#134e3f">两级文件引用 + 原生协议 1-Token 健康探针</text>
+  <text class="f3-item-d" x="708" y="452">会话内大返回走本地 Spill 路径，跨成员交接走 TaskArtifact 句柄；</text>
+  <text class="f3-item-d" x="708" y="470">组队前用真实配置模型跑最小原生探测，提前拦截密钥失效与限流</text>
+
+  <!-- Center Delta Bridges (x=468..688) -->
+  <!-- Bridge 1 -->
+  <path class="f3-bridge" d="M468,170 L686,170" marker-end="url(#f3-arr-green)"/>
+  <circle class="f3-num-circle" cx="580" cy="154" r="11"/>
+  <text class="f3-num-txt" x="580" y="158">1</text>
+  <text class="f3-delta-lbl" x="580" y="188">省去转述税（1–2 天）</text>
+
+  <!-- Bridge 2 -->
+  <path class="f3-bridge" d="M468,262 L686,262" marker-end="url(#f3-arr-green)"/>
+  <circle class="f3-num-circle" cx="580" cy="246" r="11"/>
+  <text class="f3-num-txt" x="580" y="250">2</text>
+  <text class="f3-delta-lbl" x="580" y="280">消灭脏读验收（2 天）</text>
+
+  <!-- Bridge 3 -->
+  <path class="f3-bridge" d="M468,354 L686,354" marker-end="url(#f3-arr-green)"/>
+  <circle class="f3-num-circle" cx="580" cy="338" r="11"/>
+  <text class="f3-num-txt" x="580" y="342">3</text>
+  <text class="f3-delta-lbl" x="580" y="372">免打断 + 防误放行（2 天）</text>
+
+  <!-- Bridge 4 -->
+  <path class="f3-bridge" d="M468,446 L686,446" marker-end="url(#f3-arr-green)"/>
+  <circle class="f3-num-circle" cx="580" cy="430" r="11"/>
+  <text class="f3-num-txt" x="580" y="434">4</text>
+  <text class="f3-delta-lbl" x="580" y="464">控上下文与启动失败（1 天）</text>
+
+  <!-- Bottom Non-Goal Boundary Bar (y=520..608) -->
+  <rect class="f3-nogo-box" x="30" y="520" width="1100" height="88"/>
+  <text class="f3-nogo-h" x="50" y="546">明确不照搬的产品外壳边界（单人本地编码与中小团队嵌入式场景）</text>
+  <text class="f3-nogo-p" x="50" y="570">1. 不引入 Matrix IM（Tuwunel + Element）与多容器编排：企业多人跨运行时的可见房间需要 1.21–1.44 GiB 共享底座，本地单 JVM 内存队列已够用。</text>
+  <text class="f3-nogo-p" x="50" y="592">2. 不为凑角色强拆耦合编码步骤：同一模块改代码保持单开发节点串行写，只把「独立测试验收」与「高噪只读检索」拆成独立窗口。</text>
+</svg>

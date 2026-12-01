@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 590" role="img" aria-label="AgentTeams v1.2.9 任务状态机自动推进、带版本返工、回执恢复与三通道人机控制面">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfa; }
+      .f2-frame { fill: none; stroke: #dedcd5; stroke-width: 1.2; }
+      .f2-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 700; fill: #1c242b; }
+      .f2-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 12.5px; fill: #5a6570; }
+      .f2-zone { fill: #f6f8fa; stroke: #d7dfe7; stroke-width: 1.2; rx: 8; }
+      .f2-zone-ctrl { fill: #fbfaf7; stroke: #ded7ca; stroke-width: 1.2; rx: 8; }
+      .f2-zone-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #334155; }
+      .f2-state { fill: #ffffff; stroke: #315b8a; stroke-width: 1.8; rx: 22; }
+      .f2-state-run { fill: #eef5fc; stroke: #1e5694; stroke-width: 2.2; rx: 22; }
+      .f2-state-done-outer { fill: #f1faf6; stroke: #1b7a5e; stroke-width: 2; rx: 24; }
+      .f2-state-done-inner { fill: none; stroke: #1b7a5e; stroke-width: 1.3; rx: 19; }
+      .f2-st-name { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 13.5px; font-weight: 700; fill: #172330; text-anchor: middle; }
+      .f2-st-desc { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #52606d; text-anchor: middle; }
+      .f2-edge-main { fill: none; stroke: #1e5694; stroke-width: 1.9; }
+      .f2-edge-recover { fill: none; stroke: #1b7a5e; stroke-width: 1.7; stroke-dasharray: 6 3; }
+      .f2-edge-rework { fill: none; stroke: #b84a39; stroke-width: 1.8; }
+      .f2-pill-rec { fill: #edf8f4; stroke: #95d0be; stroke-width: 1; rx: 4; }
+      .f2-pill-rew { fill: #fdf2f0; stroke: #e3aba2; stroke-width: 1; rx: 4; }
+      .f2-lbl-rec { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #155e48; text-anchor: middle; }
+      .f2-lbl-rew { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #9b3526; text-anchor: middle; }
+      .f2-edge-lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #334e68; text-anchor: middle; }
+      .f2-card-steer { fill: #ffffff; stroke: #1b7a5e; stroke-width: 1.7; rx: 6; }
+      .f2-card-ask { fill: #ffffff; stroke: #315b8a; stroke-width: 1.6; stroke-dasharray: 5 3; rx: 6; }
+      .f2-card-appr { fill: #fffaf8; stroke: #b84a39; stroke-width: 2; rx: 6; }
+      .f2-card-appr-in { fill: none; stroke: #e29e93; stroke-width: 1; rx: 4; }
+      .f2-card-h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; }
+      .f2-card-p { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; font-size: 11.3px; fill: #485665; }
+      .f2-wall { stroke: #b84a39; stroke-width: 1.6; stroke-dasharray: 3 3; }
+    </style>
+    <marker id="f2-arr-blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#1e5694"/>
+    </marker>
+    <marker id="f2-arr-green" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#1b7a5e"/>
+    </marker>
+    <marker id="f2-arr-red" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0,0.5 L9,4 L0,7.5 Z" fill="#b84a39"/>
+    </marker>
+  </defs>
+
+  <rect class="f2-bg" x="0" y="0" width="1160" height="590" rx="8"/>
+  <rect class="f2-frame" x="14" y="14" width="1132" height="562" rx="6"/>
+
+  <text class="f2-title" x="34" y="46">内核任务状态机与三通道人机控制面：自动交接、版本返工与回执隔离</text>
+  <text class="f2-sub" x="34" y="68">上半区由任务内核按依赖与验收结果自动推进；下半区将运行中 Steer、补充提问与高危工具审批物理拆开</text>
+
+  <!-- Upper Zone: Kernel State Machine (y=86..330) -->
+  <rect class="f2-zone" x="28" y="86" width="1104" height="244"/>
+  <text class="f2-zone-h" x="46" y="112">A. 任务内核状态机（Leader 只负责首尾定界与异常介入，中间交接由内核自动触发）</text>
+
+  <!-- Top Left-to-Right Rework Arc: S4 (x=840,y=198) -> y=140 -> S2 (x=356,y=194) -->
+  <path class="f2-edge-rework" d="M840,198 L840,140 L356,140 L356,194" marker-end="url(#f2-arr-red)"/>
+  <rect class="f2-pill-rew" x="392" y="126" width="408" height="26"/>
+  <text class="f2-lbl-rew" x="596" y="143">未通过 / 需求变更：沿用原任务 ID 返工，附带被拒产物版本与原因</text>
+
+  <!-- 5 State Nodes (y=198..262) -->
+  <!-- S1: Plan Locked (x=52..204) -->
+  <rect class="f2-state" x="52" y="198" width="152" height="64"/>
+  <text class="f2-st-name" x="128" y="225">1. 计划锁定</text>
+  <text class="f2-st-desc" x="128" y="245">目标 · 依赖 · 负责人</text>
+
+  <!-- S2: Ready & Handoff (x=274..438) -->
+  <rect class="f2-state" x="274" y="198" width="164" height="64"/>
+  <text class="f2-st-name" x="356" y="225">2. 就绪派单</text>
+  <text class="f2-st-desc" x="356" y="245">注入上游确认产物</text>
+
+  <!-- S3: Worker Running (x=512..684) -->
+  <rect class="f2-state-run" x="512" y="198" width="172" height="64"/>
+  <text class="f2-st-name" x="598" y="225">3. Worker 执行中</text>
+  <text class="f2-st-desc" x="598" y="245">接单 · 调工具 · 提产物</text>
+
+  <!-- S4: Acceptance Check (x=758..922) -->
+  <rect class="f2-state" x="758" y="198" width="164" height="64"/>
+  <text class="f2-st-name" x="840" y="225">4. 节点与总验收</text>
+  <text class="f2-st-desc" x="840" y="245">核验产物与版本一致性</text>
+
+  <!-- S5: Terminal Accepted (x=984..1110, double border) -->
+  <rect class="f2-state-done-outer" x="984" y="196" width="126" height="68"/>
+  <rect class="f2-state-done-inner" x="989" y="201" width="116" height="58"/>
+  <text class="f2-st-name" x="1047" y="225" fill="#145a44">5. 已交付</text>
+  <text class="f2-st-desc" x="1047" y="245">回传原发起会话</text>
+
+  <!-- Crash Recovery Self-Loop on S3 top-right (x=556..640, y=166..198), right side label -->
+  <path class="f2-edge-recover" d="M566,198 C566,166 632,166 632,194" marker-end="url(#f2-arr-green)"/>
+  <rect class="f2-pill-rec" x="62" y="284" width="424" height="28"/>
+  <text class="f2-lbl-rec" x="274" y="302">中断恢复：读已完成阶段 + 工具回执（外部副作用置「待核实」防重放）</text>
+  <path class="f2-edge-recover" d="M486,298 L534,298 L534,266" marker-end="url(#f2-arr-green)"/>
+
+  <!-- Forward State Transitions -->
+  <path class="f2-edge-main" d="M204,230 L270,230" marker-end="url(#f2-arr-blue)"/>
+  <text class="f2-edge-lbl" x="237" y="221">依赖满足</text>
+
+  <path class="f2-edge-main" d="M438,230 L508,230" marker-end="url(#f2-arr-blue)"/>
+  <text class="f2-edge-lbl" x="473" y="221">内核派发</text>
+
+  <path class="f2-edge-main" d="M684,230 L754,230" marker-end="url(#f2-arr-blue)"/>
+  <text class="f2-edge-lbl" x="719" y="221">提交产物</text>
+
+  <path class="f2-edge-main" d="M922,230 L980,230" marker-end="url(#f2-arr-blue)"/>
+  <text class="f2-edge-lbl" x="951" y="221">通过</text>
+
+  <!-- Lower Zone: Orthogonal Human-in-the-Loop Control Plane (y=368..558) -->
+  <rect class="f2-zone-ctrl" x="28" y="368" width="1104" height="190"/>
+  <text class="f2-zone-h" x="46" y="394">B. 挂载在「3. Worker 执行中」的三条正交人机控制通道</text>
+
+  <!-- Channel 1: Native Steer (x=48..382, y=420..542) -->
+  <rect class="f2-card-steer" x="48" y="420" width="334" height="122"/>
+  <text class="f2-card-h" x="66" y="446" fill="#155e48">通道 1 · 执行中原生 Steer（实线热注入）</text>
+  <text class="f2-card-p" x="66" y="470">· 私聊补充文本直接送入运行中会话，已启动工具继续跑</text>
+  <text class="f2-card-p" x="66" y="492">· 免去「先打断 → 拼接历史 → 重开一轮」的缓存重算</text>
+  <text class="f2-card-p" x="66" y="514">· QwenPaw 走中断续接兜底；「停止」明确取消子进程</text>
+
+  <!-- Channel 2: Wait for Answer Card (x=414..736, y=420..542) -->
+  <rect class="f2-card-ask" x="414" y="420" width="322" height="122"/>
+  <text class="f2-card-h" x="432" y="446" fill="#1e5694">通道 2 · 等待回答卡（信息补全回执）</text>
+  <text class="f2-card-p" x="432" y="470">· 触发条件：需求存在歧义或缺少运行参数时发起提问</text>
+  <text class="f2-card-p" x="432" y="492">· 回执类型：Answer Receipt，仅作为对话上下文续跑</text>
+  <text class="f2-card-p" x="432" y="514">· 辅助机制：主动助手默认每 3 小时按需推送相关进展</text>
+
+  <!-- Isolation Wall between Ask and Approval -->
+  <line class="f2-wall" x1="756" y1="416" x2="756" y2="546"/>
+  <text class="f2-lbl-rew" x="756" y="410">回执隔离墙</text>
+
+  <!-- Channel 3: Wait for Tool Approval Card (x=776..1112, y=420..542) -->
+  <rect class="f2-card-appr" x="776" y="420" width="336" height="122"/>
+  <rect class="f2-card-appr-in" x="780" y="424" width="328" height="114"/>
+  <text class="f2-card-h" x="794" y="446" fill="#9b3526">通道 3 · 等待审批卡（高危工具独立授权）</text>
+  <text class="f2-card-p" x="794" y="470">· 触发条件：敏感工具与 MCP 写操作（如推代码、建 PR）</text>
+  <text class="f2-card-p" x="794" y="492">· 回执类型：Approval Receipt，独立记录批准与拒绝</text>
+  <text class="f2-card-p" x="794" y="514">· 安全保证：绝不把普通聊天回复误判为工具执行授权</text>
+
+  <!-- Clean Zero-Overlap Connectors from Cards up to S3 Running (x=512..684, y=262) -->
+  <!-- Card 1 exits right-top x=366,y=420 -> y=406 (below title x=46..415) -> x=568 -> y=266 -->
+  <path class="f2-edge-recover" style="stroke-dasharray:none" d="M366,420 L366,406 L568,406 L568,266" marker-end="url(#f2-arr-green)"/>
+  <!-- Card 2 exits x=606,y=420 (to the right of title!) -> straight up to y=266 -->
+  <path class="f2-edge-main" style="stroke-dasharray:5 3" d="M606,420 L606,266" marker-end="url(#f2-arr-blue)"/>
+  <!-- Card 3 exits x=944,y=420 -> y=348 (in gap between zones y=330..368!) -> x=646 -> y=266 -->
+  <path class="f2-edge-rework" d="M944,420 L944,348 L646,348 L646,266" marker-end="url(#f2-arr-red)"/>
+</svg>
