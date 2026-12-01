@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">局内实时多模态 NPC Agent 流式驱动与数值护栏管线</title>
+<desc id="f2-d">玩家语音与局内事件经流式网关、上下文组装与三级模型路由，通过句级切分流式合成语音表情，并经确定性护栏回写游戏状态。</desc>
+<defs>
+<style>
+  .f2-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f2-subtitle { font-size: 13.5px; fill: #475569; }
+  .f2-stage-hdr { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+  .f2-card-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f2-card-sub { font-size: 11.4px; fill: #334155; }
+  .f2-card-meta { font-size: 10.6px; font-weight: 600; fill: #475569; }
+  .f2-badge { font-size: 11.5px; font-weight: 800; fill: #FFFFFF; }
+  .f2-footer { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f2-shadow" x="-5%" y="-5%" width="110%" height="115%">
+  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f2-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M0 0 L10 5 L0 10 Z" fill="#64748B"/>
+</marker>
+<marker id="f2-arr-async" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M0 0 L10 5 L0 10 Z" fill="#059669"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="679" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+<text x="32" y="42" class="f2-title">局内实时 NPC Agent 流式驱动与确定性护栏管线（TTFA ≤ 800ms）</text>
+<text x="32" y="66" class="f2-subtitle">旁路异步解耦 60FPS 主循环；固定前缀命中 KV Cache，按标点流式下发语音与面部骨骼帧，强类型状态机阻断越权改库</text>
+
+<!-- Stage Headers -->
+<rect x="28" y="88" width="210" height="36" rx="8" fill="#1E293B"/>
+<text x="133" y="111" text-anchor="middle" class="f2-stage-hdr">1. 多模态接入网关</text>
+
+<rect x="270" y="88" width="256" height="36" rx="8" fill="#1A73E8"/>
+<text x="398" y="111" text-anchor="middle" class="f2-stage-hdr">2. 上下文组装与复杂度路由</text>
+
+<rect x="560" y="88" width="446" height="36" rx="8" fill="#0F766E"/>
+<text x="783" y="111" text-anchor="middle" class="f2-stage-hdr">3. 三级推理分流与句级流式合成</text>
+
+<rect x="1040" y="88" width="212" height="36" rx="8" fill="#D97757"/>
+<text x="1146" y="111" text-anchor="middle" class="f2-stage-hdr">4. 权威护栏与记忆沉淀</text>
+
+<!-- Stage 1 Card -->
+<rect x="28" y="236" width="210" height="220" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#f2-shadow)"/>
+<rect x="28" y="236" width="5" height="220" rx="2" fill="#1E293B"/>
+<text x="46" y="266" class="f2-card-title">客户端与长连接接入</text>
+<text x="46" y="292" class="f2-card-sub">· 玩家麦克风音频流 (Opus)</text>
+<text x="46" y="314" class="f2-card-sub">· 视野实体与战局状态快照</text>
+<text x="46" y="336" class="f2-card-sub">· 队伍频道文本与快捷信号</text>
+<line x1="46" y1="354" x2="222" y2="354" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="46" y="378" class="f2-card-sub" style="font-weight:700;">WebSocket / gRPC 流式网关</text>
+<text x="46" y="400" class="f2-card-meta">流式 ASR 首字切分：120–160ms</text>
+<text x="46" y="420" class="f2-card-meta">敏感词与注入前置过滤：&lt; 15ms</text>
+<text x="46" y="440" class="f2-card-meta" style="fill:#0F766E;">不阻塞客户端 16.6ms 渲染帧</text>
+
+<!-- Stage 2 Card -->
+<rect x="270" y="204" width="256" height="284" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4" filter="url(#f2-shadow)"/>
+<rect x="270" y="204" width="5" height="284" rx="2" fill="#2563EB"/>
+<text x="288" y="234" class="f2-card-title">Agent Runtime 上下文层</text>
+
+<rect x="284" y="248" width="228" height="54" rx="6" fill="#FFFFFF" stroke="#DBEAFE"/>
+<text x="294" y="268" class="f2-card-sub" style="font-weight:700;">静态前缀：世界观 + 角色卡 + 枚举定义</text>
+<text x="294" y="288" class="f2-card-meta">亲和路由锁节点 → 90%+ 命中 KV Cache</text>
+
+<rect x="284" y="312" width="228" height="54" rx="6" fill="#FFFFFF" stroke="#DBEAFE"/>
+<text x="294" y="332" class="f2-card-sub" style="font-weight:700;">分层记忆：短期战局帧 + 长期关系画像</text>
+<text x="294" y="352" class="f2-card-meta">混合召回历史恩怨标签，Token 预算硬截断</text>
+
+<rect x="284" y="376" width="228" height="60" rx="6" fill="#FFFFFF" stroke="#DBEAFE"/>
+<text x="294" y="396" class="f2-card-sub" style="font-weight:700;">Router Agent 实时分流判定</text>
+<text x="294" y="414" class="f2-card-meta">帧级走位交端侧 RL；闲聊走轻量 Flash；</text>
+<text x="294" y="430" class="f2-card-meta">多方欺骗博弈与支线转折升档推理模型</text>
+
+<text x="288" y="468" class="f2-card-meta" style="fill:#1D4ED8;">耗时预算：检索 + 路由 ≤ 45ms</text>
+
+<line x1="238" y1="346" x2="262" y2="346" stroke="#64748B" stroke-width="1.8" marker-end="url(#f2-arr)"/>
+
+<!-- Stage 3 Branch 1: Edge RL -->
+<rect x="560" y="144" width="446" height="112" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2" filter="url(#f2-shadow)"/>
+<rect x="576" y="158" width="108" height="24" rx="12" fill="#D97706"/>
+<text x="630" y="174" text-anchor="middle" class="f2-badge">支路 A · 帧级控制</text>
+<text x="696" y="175" class="f2-card-title">端侧强化学习 Policy / 行为树截断</text>
+<text x="576" y="203" class="f2-card-sub">瞄准掩体、格斗立回、寻路避障等高频动作直接在端侧或战斗服推理</text>
+<text x="576" y="226" class="f2-card-meta">响应延迟：5–20ms · 零 Token 消耗 · 成本较纯大模型轮询降低 90%</text>
+
+<!-- Stage 3 Branch 2: Fast Streaming LLM + TTS (Core Highlight) -->
+<rect x="560" y="272" width="446" height="148" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2" filter="url(#f2-shadow)"/>
+<rect x="560" y="272" width="5" height="148" rx="2" fill="#10B981"/>
+<rect x="576" y="286" width="118" height="24" rx="12" fill="#059669"/>
+<text x="635" y="302" text-anchor="middle" class="f2-badge">支路 B · 主力交互 ★</text>
+<text x="706" y="303" class="f2-card-title">轻量高速模型 + 句级流式 TTS/表情</text>
+<text x="576" y="331" class="f2-card-sub">1. 轻量模型首字输出（TTFT 180–250ms），遇首个逗号/句号立即切分短句</text>
+<text x="576" y="353" class="f2-card-sub">2. 流式 TTS 边合成音频切片，边同步解算 Audio2Face 面部骨骼 BlendShape</text>
+<text x="576" y="375" class="f2-card-sub">3. 尾段并行输出结构化意图 JSON（如 FollowCover / OfferClue）交下游校验</text>
+<text x="576" y="401" class="f2-card-meta">端到端首包听感延迟（TTFA）：500–800ms（较串行等待整段缩短 65%）</text>
+
+<!-- Stage 3 Branch 3: Deep Reasoning MoA -->
+<rect x="560" y="436" width="446" height="120" rx="10" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.2" filter="url(#f2-shadow)"/>
+<rect x="576" y="450" width="108" height="24" rx="12" fill="#9333EA"/>
+<text x="630" y="466" text-anchor="middle" class="f2-badge">支路 C · 深度博弈</text>
+<text x="696" y="467" class="f2-card-title">旗舰推理模型 / 多智能体协同（MoA）</text>
+<text x="576" y="495" class="f2-card-sub">狼人杀阵营伪装发言、复杂剧情分支推演、跨 NPC 社交传闻扩散</text>
+<text x="576" y="518" class="f2-card-meta">先下发「思考态微表情 / 语气词」掩蔽 1.5–3s 推理耗时，再接流式播报</text>
+<text x="576" y="539" class="f2-card-meta">低频触发（占比 &lt; 10%），单会话设置硬性 StepBudget 熔断</text>
+
+<!-- Arrows Stage 2 -> Stage 3 -->
+<path d="M 526 346 C 544 346, 538 200, 552 200" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+<line x1="526" y1="346" x2="552" y2="346" stroke="#64748B" stroke-width="1.8" marker-end="url(#f2-arr)"/>
+<path d="M 526 346 C 544 346, 538 496, 552 496" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+
+<!-- Stage 4: Guardrail & Memory Writeback -->
+<rect x="1040" y="182" width="212" height="196" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4" filter="url(#f2-shadow)"/>
+<rect x="1040" y="182" width="5" height="196" rx="2" fill="#EA580C"/>
+<text x="1058" y="212" class="f2-card-title">权威状态机护栏</text>
+<text x="1058" y="236" class="f2-card-sub">· JSON Schema 强类型解析</text>
+<text x="1058" y="258" class="f2-card-sub">· 动作白名单与距离/CD 校验</text>
+<text x="1058" y="280" class="f2-card-sub">· 折扣/掉落硬上限截断</text>
+<line x1="1058" y1="296" x2="1236" y2="296" stroke="#FED7AA" stroke-width="1.2"/>
+<text x="1058" y="318" class="f2-card-sub" style="font-weight:700;fill:#9A3412;">越权或超时处理：</text>
+<text x="1058" y="340" class="f2-card-meta">丢弃非法工具调用，无缝回退</text>
+<text x="1058" y="358" class="f2-card-meta">预设行为树保底动作</text>
+
+<rect x="1040" y="402" width="212" height="154" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#f2-shadow)"/>
+<rect x="1040" y="402" width="5" height="154" rx="2" fill="#0F766E"/>
+<text x="1058" y="432" class="f2-card-title">异步记忆蒸馏与落库</text>
+<text x="1058" y="456" class="f2-card-sub">· 旁路 Kafka 消费对话轨迹</text>
+<text x="1058" y="478" class="f2-card-sub">· 提炼玩家偏好与好感度增量</text>
+<text x="1058" y="500" class="f2-card-sub">· 更新资产树与向量记忆库</text>
+<text x="1058" y="528" class="f2-card-meta" style="fill:#059669;">零主链路延迟开销</text>
+
+<!-- Arrows Stage 3 -> Stage 4 -->
+<path d="M 1006 200 C 1022 200, 1018 265, 1032 265" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+<path d="M 1006 346 C 1022 346, 1018 285, 1032 285" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#f2-arr)"/>
+<path d="M 1006 496 C 1022 496, 1018 310, 1032 310" fill="none" stroke="#64748B" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+<line x1="1146" y1="378" x2="1146" y2="394" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#f2-arr-async)"/>
+
+<!-- Feedback loop back to Context -->
+<path d="M 1146 556 L 1146 592 L 398 592 L 398 496" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#f2-arr-async)"/>
+<text x="772" y="584" text-anchor="middle" class="f2-card-meta" style="fill:#059669;">异步记忆闭环：本轮交互沉淀为结构化画像标签，供下一轮或跨局召回</text>
+
+<text x="32" y="652" class="f2-footer">★ 核心铁律：语音流走旁路分片直推客户端降延迟；状态变更走服务端强类型枚举校验防注入，任何提示词越狱都无法直接修改背包、货币或战斗伤害。</text>
+</svg>

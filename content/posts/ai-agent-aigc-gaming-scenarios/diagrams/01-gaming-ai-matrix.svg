@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">2026 游戏场景 AIGC 与 AI Agent 全景架构矩阵</title>
+<desc id="f1-d">按延迟红线与状态写权限将游戏 AI 应用切分为局内交互、资产管线、测试仿真与买量运营四大工程域。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f1-subtitle { font-size: 13.5px; fill: #475569; }
+  .f1-col-hdr { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+  .f1-col-sub { font-size: 11px; fill: rgba(255,255,255,0.88); }
+  .f1-tier-badge { font-size: 13.5px; font-weight: 800; fill: #FFFFFF; }
+  .f1-tier-sub { font-size: 11.5px; font-weight: 600; fill: #334155; }
+  .f1-card-title { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .f1-card-tag { font-size: 11.2px; fill: #334155; }
+  .f1-card-meta { font-size: 10.5px; font-weight: 600; fill: #475569; }
+  .f1-footer { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f1-shadow" x="-5%" y="-5%" width="110%" height="115%">
+  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="819" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+<text x="32" y="42" class="f1-title">游戏场景 AIGC 与 AI Agent 四大工程域矩阵（2026 工业化基线）</text>
+<text x="32" y="66" class="f1-subtitle">按单次响应延迟红线与游戏状态写权限分层；每域对齐生成能力、智能体编排与后端底座</text>
+
+<!-- Column Headers -->
+<rect x="28" y="88" width="160" height="44" rx="8" fill="#1E293B"/>
+<text x="108" y="109" text-anchor="middle" class="f1-col-hdr">工程域与约束</text>
+<text x="108" y="124" text-anchor="middle" class="f1-col-sub">Latency · State Scope</text>
+
+<rect x="202" y="88" width="338" height="44" rx="8" fill="#1A73E8"/>
+<text x="371" y="109" text-anchor="middle" class="f1-col-hdr">AIGC 内容与多模态生成</text>
+<text x="371" y="124" text-anchor="middle" class="f1-col-sub">2D / 3D / 语音面部 / 神经渲染 / 视频切片</text>
+
+<rect x="556" y="88" width="338" height="44" rx="8" fill="#D97757"/>
+<text x="725" y="109" text-anchor="middle" class="f1-col-hdr">AI Agent 认知与决策编排</text>
+<text x="725" y="124" text-anchor="middle" class="f1-col-sub">Memory · Skill / MCP · 多模型路由 · RL</text>
+
+<rect x="910" y="88" width="342" height="44" rx="8" fill="#0F766E"/>
+<text x="1081" y="109" text-anchor="middle" class="f1-col-hdr">工程底座与商业化护栏</text>
+<text x="1081" y="124" text-anchor="middle" class="f1-col-sub">流式网关 · 资产权限树 · 算力池 · OLAP</text>
+
+<!-- Row 1: In-Game Native & NPC (Purple) -->
+<rect x="28" y="145" width="1224" height="152" rx="10" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.2"/>
+<rect x="44" y="163" width="128" height="28" rx="14" fill="#9333EA"/>
+<text x="108" y="182" text-anchor="middle" class="f1-tier-badge">域一：局内交互</text>
+<text x="108" y="211" text-anchor="middle" class="f1-tier-sub">首包 ≤ 800ms</text>
+<text x="108" y="230" text-anchor="middle" class="f1-tier-sub">受控枚举写状态</text>
+<text x="108" y="254" text-anchor="middle" class="f1-card-meta">NPC / 战术队友 / 推理局</text>
+
+<rect x="210" y="156" width="322" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="224" y="182" class="f1-card-title">实时语音与面部骨骼驱动</text>
+<text x="224" y="205" class="f1-card-tag">· 流式 TTS 情感合成 + Audio2Face 权重帧</text>
+<text x="224" y="226" class="f1-card-tag">· 长上下文世界观约束下的动态台词与传闻</text>
+<text x="224" y="252" class="f1-card-meta">代表：NVIDIA ACE、育碧 NEO NPC 动态即兴台词</text>
+
+<rect x="564" y="156" width="322" height="130" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2" filter="url(#f1-shadow)"/>
+<rect x="564" y="156" width="5" height="130" rx="2" fill="#10B981"/>
+<text x="580" y="182" class="f1-card-title">分层记忆 + 多智能体博弈路由 ★</text>
+<text x="580" y="205" class="f1-card-tag">· 短期战局帧 + 长期关系画像向量按需召回</text>
+<text x="580" y="226" class="f1-card-tag">· 端侧 RL 截断高频动作，Router 分流博弈推理</text>
+<text x="580" y="252" class="f1-card-meta">代表：《逆水寒》MoA、《暗区突围》队友、《太空杀》</text>
+
+<rect x="918" y="156" width="324" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="932" y="182" class="f1-card-title">WebSocket/gRPC 流式网关与数值护栏</text>
+<text x="932" y="205" class="f1-card-tag">· 固定人设前缀亲和路由，高命中 KV Cache 降本</text>
+<text x="932" y="226" class="f1-card-tag">· 强类型动作枚举校验，禁 LLM 直写金币/血量表</text>
+<text x="932" y="252" class="f1-card-meta">指标：全链路流式首包由 1.5s–2.5s 压至 500–800ms</text>
+
+<!-- Row 2: R&D Asset Pipeline (Blue) -->
+<rect x="28" y="310" width="1224" height="152" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+<rect x="44" y="328" width="128" height="28" rx="14" fill="#2563EB"/>
+<text x="108" y="347" text-anchor="middle" class="f1-tier-badge">域二：研发管线</text>
+<text x="108" y="376" text-anchor="middle" class="f1-tier-sub">秒级至分钟级异步</text>
+<text x="108" y="395" text-anchor="middle" class="f1-tier-sub">人工验收后入引擎</text>
+<text x="108" y="419" text-anchor="middle" class="f1-card-meta">原画 / 3D / 配音 / 关卡</text>
+
+<rect x="210" y="321" width="322" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="224" y="347" class="f1-card-title">分层 2D、3D-DiT 网格与多语种配音</text>
+<text x="224" y="370" class="f1-card-tag">· ComfyUI 图层分离 PSD + 法线/粗糙度 PBR 贴图</text>
+<text x="224" y="391" class="f1-card-tag">· 图生规整布线 Mesh、程序化城市白盒与音色克隆</text>
+<text x="224" y="417" class="f1-card-meta">代表：混元 3D 2.0、GiiNEX（25km² 白盒 5天→25分）</text>
+
+<rect x="564" y="321" width="322" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="578" y="347" class="f1-card-title">渐进式资产上下文与引擎 MCP 编排</text>
+<text x="578" y="370" class="f1-card-tag">· Discovery→Activation→Execution 逐级召回设定集</text>
+<text x="578" y="391" class="f1-card-tag">· 调 Unity/Unreal MCP 自动摆件、UV 检查与落表</text>
+<text x="578" y="417" class="f1-card-meta">收益：2D 概念与图标渗透率 &gt;80%，初稿周期缩减 70%</text>
+
+<rect x="918" y="321" width="324" height="130" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2" filter="url(#f1-shadow)"/>
+<rect x="918" y="321" width="5" height="130" rx="2" fill="#10B981"/>
+<text x="934" y="347" class="f1-card-title">租户资产权限树 + CRDT 协同画布 ★</text>
+<text x="934" y="370" class="f1-card-tag">· 角色/世界观/LoRA 统一资源树鉴权与血缘追踪</text>
+<text x="934" y="391" class="f1-card-tag">· 人与 Agent 无锁并发改白盒，断线重连自动收敛</text>
+<text x="934" y="417" class="f1-card-meta">闭环：生成 → 画布协同精修 → 规范校验 → 回写复用</text>
+
+<!-- Row 3: Automated QA & World Models (Green) -->
+<rect x="28" y="475" width="1224" height="152" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+<rect x="44" y="493" width="128" height="28" rx="14" fill="#059669"/>
+<text x="108" y="512" text-anchor="middle" class="f1-tier-badge">域三：测试仿真</text>
+<text x="108" y="541" text-anchor="middle" class="f1-tier-sub">20–60FPS / 离线并发</text>
+<text x="108" y="560" text-anchor="middle" class="f1-tier-sub">沙箱只读或仿真态</text>
+<text x="108" y="584" text-anchor="middle" class="f1-card-meta">跑图 QA / 平衡性 / 世界模型</text>
+
+<rect x="210" y="486" width="322" height="130" rx="8" fill="rgba(255,255,255,0.65)" stroke="#94A3B8" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="224" y="512" class="f1-card-title">神经世界模型（前沿原型与训练场）</text>
+<text x="224" y="535" class="f1-card-tag">· 动作条件自回归/扩散帧预测，跳过显式网格光栅化</text>
+<text x="224" y="556" class="f1-card-tag">· 适合玩法原型验证与 RL 合成数据，暂不替代竞技引擎</text>
+<text x="224" y="582" class="f1-card-meta">代表：DeepMind Genie 3 (720p@24fps)、GameNGen</text>
+
+<rect x="564" y="486" width="322" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="578" y="512" class="f1-card-title">视觉跑图 Agent + 强化学习对抗集群</text>
+<text x="578" y="535" class="f1-card-tag">· VLM 读渲染帧模拟键鼠，抓穿模、死路与多语言截断</text>
+<text x="578" y="556" class="f1-card-tag">· 多流派 RL Bot 百万局无头对打，压测胜率与通胀漏洞</text>
+<text x="578" y="582" class="f1-card-meta">代表：Google SIMA、Capcom 云端跑图、《火影忍者》RL</text>
+
+<rect x="918" y="486" width="324" height="130" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="932" y="512" class="f1-card-title">云游戏异构 GPU 池与潮汐混部调度</text>
+<text x="932" y="535" class="f1-card-tag">· 晚高峰保在线会话，凌晨切优先级队列跑 QA 与烘焙</text>
+<text x="932" y="556" class="f1-card-tag">· 存算分离快照秒级拉起千路并发测试容器</text>
+<text x="932" y="582" class="f1-card-meta">指标：显卡利用率提升 35%，测试与渲染实例降本 30%</text>
+
+<!-- Row 4: UA & Live-Ops (Amber) -->
+<rect x="28" y="640" width="1224" height="136" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+<rect x="44" y="656" width="128" height="28" rx="14" fill="#D97706"/>
+<text x="108" y="675" text-anchor="middle" class="f1-tier-badge">域四：买量运营</text>
+<text x="108" y="704" text-anchor="middle" class="f1-tier-sub">秒级触达 / 小时迭代</text>
+<text x="108" y="723" text-anchor="middle" class="f1-tier-sub">策略引擎频控执行</text>
+<text x="108" y="746" text-anchor="middle" class="f1-card-meta">UA 投放 / 活动 / 风控</text>
+
+<rect x="210" y="650" width="322" height="116" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="224" y="675" class="f1-card-title">千人千面买量视频与区域化素材裂变</text>
+<text x="224" y="697" class="f1-card-tag">· 文生视频 + 数字人口播批量混剪前 3 秒高转化钩子</text>
+<text x="224" y="718" class="f1-card-tag">· 自动适配数十国语言配音、字幕与渠道尺寸规范</text>
+<text x="224" y="742" class="f1-card-meta">收益：日均十万级创意迭代，有效素材消耗提升 20%+</text>
+
+<rect x="564" y="650" width="322" height="116" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" filter="url(#f1-shadow)"/>
+<text x="578" y="675" class="f1-card-title">Agentic Live-Ops 与多模态舆情治理</text>
+<text x="578" y="697" class="f1-card-tag">· 实时识别流失征兆与卡关点，生成分层破冰策略参数</text>
+<text x="578" y="718" class="f1-card-tag">· 200ms 内拦截外挂引流黑话，按小时聚类社区舆情</text>
+<text x="578" y="742" class="f1-card-meta">闭环：日志采集 → 归因诊断 → 策略推荐 → 自动盯盘</text>
+
+<rect x="918" y="650" width="324" height="116" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="2.2" filter="url(#f1-shadow)"/>
+<rect x="918" y="650" width="5" height="116" rx="2" fill="#10B981"/>
+<text x="934" y="675" class="f1-card-title">OLAP 实时归因 + 规则引擎 + Credit 中台 ★</text>
+<text x="934" y="697" class="f1-card-tag">· ClickHouse 秒级聚合 CTR/CVR/ROI 反哺素材生成</text>
+<text x="934" y="718" class="f1-card-tag">· 触点+频控规则底座执行礼包，高消耗玩法扣减点卡</text>
+<text x="934" y="742" class="f1-card-meta">链路：auth → payment → marketing → task/credit</text>
+
+<text x="32" y="800" class="f1-footer">★ 工程焦点：AIGC 解决高通量资产与买量供给，AI Agent 解决动态交互与自动化运营；两者必须挂在确定性状态护栏、资产权限树与算力计量底座之上。</text>
+</svg>
