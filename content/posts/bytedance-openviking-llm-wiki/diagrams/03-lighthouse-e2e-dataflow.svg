@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" role="img" aria-label="灯塔项目从异构文档建库编译到三层检索溯源的端到端数据流">
+  <defs>
+    <marker id="f3-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f3-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f3-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+    .f3-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12px; fill: #64748b; }
+    .f3-col-hdr { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .f3-col-uri { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0f766e; }
+    .f3-card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; }
+    .f3-card-warn { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.4; }
+    .f3-card-wiki { fill: #ffffff; stroke: #0d9488; stroke-width: 1.5; }
+    .f3-card-side { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.3; }
+    .f3-card-ret { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.4; }
+    .f3-t { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f3-p { font-size: 11.5px; fill: #334155; }
+    .f3-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+    .f3-pill-r { fill: #fee2e2; stroke: #f87171; stroke-width: 1; }
+    .f3-pill-t { fill: #ccfbf1; stroke: #2dd4bf; stroke-width: 1; }
+    .f3-pill-b { fill: #dbeafe; stroke: #60a5fa; stroke-width: 1; }
+    .f3-pill-txt { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+  </style>
+
+  <g class="f3-root">
+    <rect x="4" y="4" width="1192" height="682" rx="12" class="f3-bg"/>
+
+    <text x="28" y="34" class="f3-h1">端到端数据流实例：「灯塔项目」四份异构冲突文档从 Wiki 编译到三层检索溯源</text>
+    <text x="28" y="54" class="f3-sub">左：只读原始资料（含规则矛盾） → 中：ov compile 生成互链 Markdown、冲突块与 L0/L1 摘要 → 右：search() 意图重写、精排与按需读 L2</text>
+
+    <!-- ==================== STAGE 1: RAW SOURCES (x=28..314) ==================== -->
+    <text x="28" y="84" class="f3-col-hdr">阶段 1 · 导入异构原始资料（只读）</text>
+    <text x="28" y="102" class="f3-col-uri">viking://resources/lighthouse-raw/</text>
+
+    <!-- Doc 1 -->
+    <rect x="28" y="116" width="286" height="86" rx="8" class="f3-card"/>
+    <text x="42" y="138" class="f3-t">project.md（立项说明）</text>
+    <text x="42" y="158" class="f3-p">• 运行在物理隔离内网，不支持云端同步</text>
+    <text x="42" y="177" class="f3-p">• 试点管理员每周五离线导出 CSV 报表</text>
+
+    <!-- Doc 2 -->
+    <rect x="28" y="216" width="286" height="86" rx="8" class="f3-card"/>
+    <text x="42" y="238" class="f3-t">meeting-2026-11.md（准备会纪要）</text>
+    <text x="42" y="258" class="f3-p">• 需提前准备登记模板并演练一次导出</text>
+    <text x="42" y="277" class="f3-p">• 试点结束日期与年度预算尚未确定</text>
+
+    <!-- Doc 3 (Conflict A) -->
+    <rect x="28" y="324" width="286" height="96" rx="8" class="f3-card-warn"/>
+    <text x="42" y="346" class="f3-t">access-guide.md（访问指南）</text>
+    <text x="42" y="367" class="f3-p">• 报表包含周期起止日期与成功/失败总数</text>
+    <text x="42" y="387" class="f3-p" style="fill:#b91c1c;font-weight:700;">• v2 生产报表允许免登录直接下载 CSV</text>
+
+    <!-- Conflict Clash Badge (pure text, no emoji) -->
+    <rect x="92" y="427" width="158" height="22" rx="11" class="f3-pill-r"/>
+    <text x="108" y="442" class="f3-pill-txt" style="fill:#991b1b;">▲▼ 同条件规则直接互斥</text>
+
+    <!-- Doc 4 (Conflict B) -->
+    <rect x="28" y="456" width="286" height="96" rx="8" class="f3-card-warn"/>
+    <text x="42" y="478" class="f3-t">security-policy.md（安全策略）</text>
+    <text x="42" y="499" class="f3-p">• 适用范围：全部 v2 生产环境报表导出</text>
+    <text x="42" y="519" class="f3-p" style="fill:#b91c1c;font-weight:700;">• 导出前必须完成账号登录鉴权</text>
+
+    <!-- CLI trigger footer -->
+    <rect x="28" y="572" width="286" height="84" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="40" y="593" class="f3-t" style="font-size:11.5px;">触发预编译（写时综合一次）</text>
+    <text x="40" y="613" class="f3-mono">ov compile --compile-name \</text>
+    <text x="40" y="630" class="f3-mono">  lighthouse-wiki</text>
+    <text x="40" y="647" class="f3-p" style="font-size:10.5px;">Skill: viking://agent/skills/llm-wiki</text>
+
+    <!-- Arrow Stage 1 -> Stage 2 -->
+    <line x1="314" y1="210" x2="366" y2="210" stroke="#0f766e" stroke-width="1.8" marker-end="url(#f3-arr-teal)"/>
+    <line x1="314" y1="438" x2="366" y2="355" stroke="#dc2626" stroke-width="1.8" marker-end="url(#f3-arr-red)"/>
+
+    <!-- ==================== STAGE 2: COMPILED WIKI & L0/L1 (x=370..786) ==================== -->
+    <text x="370" y="84" class="f3-col-hdr">阶段 2 · 编译落盘互链 Wiki 与 L0/L1 索引</text>
+    <text x="370" y="102" class="f3-col-uri">viking://resources/lighthouse-wiki/</text>
+
+    <!-- Index + Entity summary strip -->
+    <rect x="370" y="116" width="416" height="108" rx="8" class="f3-card-wiki"/>
+    <rect x="676" y="124" width="98" height="20" rx="4" class="f3-pill-t"/>
+    <text x="685" y="138" class="f3-pill-txt">L2 导航与实体</text>
+    <text x="386" y="138" class="f3-t">index.md  &amp;  entity/灯塔项目.md</text>
+    <text x="386" y="159" class="f3-p">• 聚合立项与会议：隔离内网运行，每周五离线导出 CSV</text>
+    <text x="386" y="179" class="f3-p">• 标注日期/预算未定；链向 ../concept/v2报表导出.md</text>
+    <text x="386" y="200" class="f3-mono" style="fill:#0f766e;">tags: has_conflict=false, conflict_num=0</text>
+
+    <!-- Conflict Concept Page Anatomy -->
+    <rect x="370" y="236" width="416" height="264" rx="8" class="f3-card-wiki"/>
+    <rect x="648" y="243" width="126" height="20" rx="4" class="f3-pill-r"/>
+    <text x="656" y="257" class="f3-pill-txt" style="fill:#991b1b;">has_conflict=true</text>
+    <text x="386" y="257" class="f3-t">concept/v2报表导出.md（L2 冲突页）</text>
+
+    <!-- Frontmatter & Body -->
+    <rect x="386" y="270" width="384" height="92" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="396" y="288" class="f3-mono">type: concept | title: v2 生产报表导出</text>
+    <text x="396" y="307" class="f3-p" style="font-weight:700;fill:#991b1b;">正文锚点句：「导出 v2 生产报表是否必须登录尚不明确。」</text>
+    <text x="396" y="327" class="f3-p">## 来源：- [access-guide](viking://.../access-guide.md)</text>
+    <text x="450" y="346" class="f3-p">- [security-policy](viking://.../security-policy.md)</text>
+
+    <!-- Trailer HTML Comment -->
+    <rect x="386" y="370" width="384" height="118" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-dasharray="4 3"/>
+    <text x="396" y="389" class="f3-mono" style="font-weight:700;fill:#92400e;">&lt;!-- CONFLICTS_CONTENT</text>
+    <text x="396" y="407" class="f3-mono">{"match_text": "导出 v2 生产报表是否必须登录尚不明确。",</text>
+    <text x="396" y="424" class="f3-mono"> "conflict_type": "fact", "severity": "high",</text>
+    <text x="396" y="441" class="f3-mono"> "state": "unfixed", "resolved_by": "",</text>
+    <text x="396" y="458" class="f3-mono"> "reason": "访问指南允许免登录，安全策略要求登录..."} --&gt;</text>
+    <text x="396" y="478" class="f3-p" style="font-size:10.5px;fill:#78350f;">write_wiki.py 硬校验 match_text 存在于正文；人工修复记录永久保留</text>
+
+    <!-- Downward arrow to L0/L1 sidecars -->
+    <line x1="578" y1="500" x2="578" y2="524" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#f3-arr-teal)"/>
+    <text x="588" y="516" class="f3-p" style="font-size:10.5px;fill:#0f766e;">SemanticQueue 自底向上异步聚合</text>
+
+    <!-- Sidecars L0 / L1 -->
+    <rect x="370" y="526" width="416" height="130" rx="8" class="f3-card-side"/>
+    <text x="386" y="548" class="f3-t">目录级语义 Sidecar 与向量库索引</text>
+    <text x="386" y="570" class="f3-mono">• .abstract.md (L0, ≤256字符)：灯塔离线导出与 v2 规范</text>
+    <text x="386" y="591" class="f3-mono">• .overview.md (L1, ≤4000字符)：目录简介 + 子页导航清单</text>
+    <text x="386" y="612" class="f3-p">• Vector DB：仅编码「正文 + directory」，隔离元数据噪声</text>
+    <text x="386" y="633" class="f3-p">• Rerank 标量：直接复用索引记录中的 abstract 摘要文本</text>
+
+    <!-- Arrows Stage 2 -> Stage 3 -->
+    <line x1="786" y1="578" x2="836" y2="285" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#f3-arr-blue)"/>
+    <line x1="786" y1="315" x2="836" y2="435" stroke="#0f766e" stroke-width="1.8" marker-end="url(#f3-arr-teal)"/>
+
+    <!-- ==================== STAGE 3: RETRIEVAL & GROUNDED ANSWER (x=840..1174) ==================== -->
+    <text x="840" y="84" class="f3-col-hdr">阶段 3 · 渐进式检索与溯源作答</text>
+    <text x="840" y="102" class="f3-col-uri">client.search() → client.read()</text>
+
+    <!-- Step R1: User Query -->
+    <rect x="840" y="116" width="334" height="74" rx="8" class="f3-card"/>
+    <text x="854" y="138" class="f3-t">① 用户 / Agent 提问</text>
+    <text x="854" y="160" class="f3-p">「灯塔 v2 报表每周几导出？导出要登录吗？」</text>
+    <text x="854" y="178" class="f3-mono" style="font-size:10px;">session_id 携带最近 5 条对话与压缩摘要</text>
+
+    <line x1="1007" y1="190" x2="1007" y2="214" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arr-dark)"/>
+
+    <!-- Step R2: Intent + Global Retrieval + Rerank -->
+    <rect x="840" y="216" width="334" height="142" rx="8" class="f3-card-ret"/>
+    <rect x="1072" y="224" width="90" height="20" rx="4" class="f3-pill-b"/>
+    <text x="1080" y="238" class="f3-pill-txt">THINKING</text>
+    <text x="854" y="238" class="f3-t">② 意图拆分 + 全局召回 + Rerank</text>
+    <text x="854" y="260" class="f3-p">1. IntentAnalyzer 生成 TypedQuery (RESOURCE)</text>
+    <text x="854" y="280" class="f3-p">2. 全局向量搜索召回 2×limit 条 L0/L1/L2 候选</text>
+    <text x="854" y="300" class="f3-p">3. 用 abstract 统一 Rerank 精排返回 Top-K：</text>
+    <text x="862" y="321" class="f3-mono" style="fill:#1d4ed8;">• entity/灯塔项目.md (score: 0.91)</text>
+    <text x="862" y="340" class="f3-mono" style="fill:#1d4ed8;">• concept/v2报表导出.md (has_conflict)</text>
+
+    <line x1="1007" y1="358" x2="1007" y2="384" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arr-dark)"/>
+
+    <!-- Step R3: On-demand L2 Read -->
+    <rect x="840" y="386" width="334" height="92" rx="8" class="f3-card"/>
+    <text x="854" y="408" class="f3-t">③ 按需加载 L2 详情与溯源校验</text>
+    <text x="854" y="429" class="f3-p">仅对精排命中的 2 篇页面调 client.read(uri)，</text>
+    <text x="854" y="449" class="f3-p">免去扫描 4 份原始文档；需要核实原话时再沿</text>
+    <text x="854" y="468" class="f3-p">页尾 viking:// 链接回跳原始文件。</text>
+
+    <line x1="1007" y1="478" x2="1007" y2="504" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f3-arr-teal)"/>
+
+    <!-- Step R4: Final Grounded Response -->
+    <rect x="840" y="506" width="334" height="150" rx="8" class="f3-card-wiki"/>
+    <text x="854" y="528" class="f3-t">④ 零幻觉输出（区分定论与未决冲突）</text>
+    <text x="854" y="551" class="f3-p">• 导出时间：每周五由管理员离线导出 CSV</text>
+    <text x="862" y="569" class="f3-mono" style="fill:#0f766e;">[出处: project.md]</text>
+    <text x="854" y="592" class="f3-p" style="fill:#991b1b;font-weight:700;">• 登录要求：现行规范存在高优未决冲突——</text>
+    <text x="862" y="612" class="f3-p">《访问指南》允许免登录下载，而《安全策略》</text>
+    <text x="862" y="631" class="f3-p">要求必须登录鉴权，需安全负责人裁决。</text>
+  </g>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 770" role="img" aria-label="OpenViking 增量编译与快照回滚交互时序图">
+  <defs>
+    <marker id="f2-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="f2-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f2-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="f2-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f2-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+    .f2-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-actor { fill: #f8fafc; stroke: #475569; stroke-width: 1.4; }
+    .f2-actor-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; }
+    .f2-actor-a { fill: #fff7ed; stroke: #d97706; stroke-width: 1.4; }
+    .f2-actor-t { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.4; }
+    .f2-actor-txt { font-size: 12.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .f2-actor-sub { font-size: 10.5px; fill: #475569; text-anchor: middle; }
+    .f2-life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 5; }
+    .f2-act-b { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.1; }
+    .f2-act-a { fill: #fef3c7; stroke: #d97706; stroke-width: 1.1; }
+    .f2-act-t { fill: #ccfbf1; stroke: #0d9488; stroke-width: 1.1; }
+    .f2-msg { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .f2-note { font-size: 10.5px; fill: #475569; }
+    .f2-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+    .f2-alt-ok { fill: #f0fdf4; fill-opacity: 0.6; stroke: #16a34a; stroke-width: 1.3; }
+    .f2-alt-err { fill: #fef2f2; fill-opacity: 0.6; stroke: #dc2626; stroke-width: 1.3; }
+    .f2-tag-ok { fill: #dcfce7; stroke: #16a34a; stroke-width: 1; }
+    .f2-tag-err { fill: #fee2e2; stroke: #dc2626; stroke-width: 1; }
+    .f2-mask { fill: #ffffff; fill-opacity: 0.94; }
+  </style>
+
+  <g class="f2-root">
+    <rect x="4" y="4" width="1212" height="762" rx="12" class="f2-bg"/>
+
+    <text x="28" y="34" class="f2-h1">命名配置增量编译与快照事务回滚时序（ov compile --compile-name）</text>
+    <text x="28" y="54" class="f2-sub">实线箭头：同步调用 / 原子写锁操作 ｜ 虚线箭头：异步返回、后台轮询与队列触发</text>
+
+    <!-- 5 Participant Headers: x = 90, 345, 625, 895, 1115 -->
+    <rect x="24" y="70" width="132" height="48" rx="7" class="f2-actor"/>
+    <text x="90" y="91" class="f2-actor-txt">CLI / Studio</text>
+    <text x="90" y="108" class="f2-actor-sub">调用方 / 定时调度</text>
+
+    <rect x="260" y="70" width="170" height="48" rx="7" class="f2-actor-b"/>
+    <text x="345" y="91" class="f2-actor-txt">CompileLifecycle</text>
+    <text x="345" y="108" class="f2-actor-sub">OpenViking 内核编排</text>
+
+    <rect x="540" y="70" width="170" height="48" rx="7" class="f2-actor-t"/>
+    <text x="625" y="91" class="f2-actor-txt">VikingFS (RAGFS)</text>
+    <text x="625" y="108" class="f2-actor-sub">路径锁 + Git 快照树</text>
+
+    <rect x="810" y="70" width="170" height="48" rx="7" class="f2-actor-a"/>
+    <text x="895" y="91" class="f2-actor-txt">VikingBot Runtime</text>
+    <text x="895" y="108" class="f2-actor-sub">AgentLoop + write_wiki</text>
+
+    <rect x="1034" y="70" width="162" height="48" rx="7" class="f2-actor"/>
+    <text x="1115" y="91" class="f2-actor-txt">SemanticQueue</text>
+    <text x="1115" y="108" class="f2-actor-sub">L0/L1 生成 + 向量库</text>
+
+    <!-- Lifelines -->
+    <line x1="90" y1="118" x2="90" y2="744" class="f2-life"/>
+    <line x1="345" y1="118" x2="345" y2="744" class="f2-life"/>
+    <line x1="625" y1="118" x2="625" y2="744" class="f2-life"/>
+    <line x1="895" y1="118" x2="895" y2="744" class="f2-life"/>
+    <line x1="1115" y1="118" x2="1115" y2="744" class="f2-life"/>
+
+    <!-- ALT Boxes placed behind activation bars so bars & text stay crisp -->
+    <rect x="295" y="514" width="640" height="100" rx="6" class="f2-alt-ok"/>
+    <rect x="295" y="628" width="856" height="102" rx="6" class="f2-alt-err"/>
+
+    <!-- Activation Bars -->
+    <rect x="339" y="140" width="12" height="580" rx="2" class="f2-act-b"/>
+    <rect x="619" y="190" width="12" height="82" rx="2" class="f2-act-t"/>
+    <rect x="889" y="308" width="12" height="188" rx="2" class="f2-act-a"/>
+    <rect x="1109" y="432" width="12" height="72" rx="2" class="f2-act-t"/>
+
+    <!-- Step 1: Submit (x=90..337, gap=247px) -->
+    <line x1="90" y1="150" x2="337" y2="150" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#f2-blue)"/>
+    <text x="98" y="143" class="f2-msg">① POST /api/v1/compile (name)</text>
+
+    <!-- Step 2: Immediate task_id return -->
+    <line x1="337" y1="176" x2="92" y2="176" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#f2-solid)"/>
+    <text x="98" y="170" class="f2-mono">② 202 → task_id: cmp_01abc</text>
+
+    <!-- Step 3: Lock & Snapshot (x=351..617, gap=266px) -->
+    <line x1="351" y1="198" x2="617" y2="198" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f2-teal)"/>
+    <text x="359" y="191" class="f2-msg">③ 加目标树锁 + commit_snapshot</text>
+
+    <line x1="617" y1="226" x2="353" y2="226" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#f2-teal)"/>
+    <text x="359" y="220" class="f2-mono">④ 返回 start_snapshot 与 skill 快照</text>
+
+    <!-- Step 4: Diff calculation -->
+    <line x1="351" y1="256" x2="617" y2="256" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-solid)"/>
+    <text x="359" y="249" class="f2-msg">⑤ diff_paths(base, head) 算变更</text>
+    <rect x="356" y="263" width="356" height="16" rx="3" class="f2-mask"/>
+    <text x="359" y="275" class="f2-note">若 diff_dirs 与 full_dirs 均无变更 → 直接标 noop 完成，跳过模型调用</text>
+
+    <!-- Step 5: Submit to Runtime (x=351..887, crosses x=625 lifeline -> mask!) -->
+    <rect x="356" y="294" width="386" height="16" rx="3" class="f2-mask"/>
+    <text x="359" y="306" class="f2-msg">⑥ POST /runtime/v1/tasks（携带 changes 计划与幂等键）</text>
+    <line x1="351" y1="314" x2="887" y2="314" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#f2-blue)"/>
+
+    <!-- Step 6: Runtime reads sources & existing wiki (x=631..889, gap=258px) -->
+    <line x1="889" y1="354" x2="633" y2="354" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-solid)"/>
+    <text x="640" y="347" class="f2-msg">⑦ 分页读增量源与存量目标页</text>
+    <text x="640" y="369" class="f2-mono">diff_paths / multi_read</text>
+
+    <!-- Step 7: Validate anchors & write Wiki (x=631..889, gap=258px) -->
+    <line x1="889" y1="410" x2="633" y2="410" stroke="#0f766e" stroke-width="1.7" marker-end="url(#f2-teal)"/>
+    <text x="640" y="403" class="f2-msg">⑧ write_wiki.py 校验锚点并写回</text>
+    <text x="640" y="425" class="f2-mono">ov write --tags has_conflict=...</text>
+
+    <!-- Step 8: Enqueue semantic & vector (x=625..1107, text placed in x=908..1104 clear of 889 bar!) -->
+    <line x1="625" y1="452" x2="1107" y2="452" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#f2-teal)"/>
+    <text x="908" y="444" class="f2-msg">⑨ 异步生成 L0/L1 与向量</text>
+    <text x="908" y="467" class="f2-note">刷新 .abstract / .overview</text>
+
+    <!-- Step 9: Runtime poll finish -->
+    <rect x="356" y="472" width="380" height="16" rx="3" class="f2-mask"/>
+    <text x="359" y="484" class="f2-msg">⑩ 轮询获知 Runtime 终态快照（completed / failed / cancelled）</text>
+    <line x1="889" y1="492" x2="353" y2="492" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#f2-solid)"/>
+
+    <!-- ALT Box 1 Content: Completed (placed at x >= 358 to the right of blue bar!) -->
+    <rect x="358" y="522" width="132" height="20" rx="4" class="f2-tag-ok"/>
+    <text x="366" y="536" class="f2-mono" style="font-weight:700;fill:#166534;">[分支 A: completed]</text>
+
+    <line x1="351" y1="564" x2="617" y2="564" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f2-teal)"/>
+    <text x="359" y="557" class="f2-msg">⑪A 锁下提交 finish_snapshot，统计增删改</text>
+    <rect x="356" y="572" width="560" height="34" rx="3" fill="#f0fdf4" fill-opacity="0.92"/>
+    <text x="359" y="585" class="f2-note">正常完成推进 source_commit = start_snapshot；若 partial 则保旧基线并记 partial_compile</text>
+    <text x="359" y="603" class="f2-mono" style="fill:#166534;">ov task status cmp_01abc → status: completed</text>
+
+    <!-- ALT Box 2 Content: Failed or Cancelled (placed at x >= 358 to the right of blue bar!) -->
+    <rect x="358" y="636" width="194" height="20" rx="4" class="f2-tag-err"/>
+    <text x="366" y="650" class="f2-mono" style="font-weight:700;fill:#991b1b;">[分支 B: failed / cancelled]</text>
+
+    <line x1="351" y1="678" x2="617" y2="678" stroke="#b91c1c" stroke-width="1.7" marker-end="url(#f2-red)"/>
+    <text x="359" y="671" class="f2-msg" style="fill:#991b1b;">⑪B fs.restore(to, start_snapshot) 原子回滚</text>
+    <rect x="356" y="684" width="520" height="16" rx="3" fill="#fef2f2" fill-opacity="0.92"/>
+    <text x="359" y="696" class="f2-note">清除半截写入文件，保持原 source_commit 基线不动，避免残缺页污染知识库</text>
+
+    <rect x="634" y="701" width="440" height="16" rx="3" fill="#fef2f2" fill-opacity="0.92"/>
+    <text x="638" y="713" class="f2-mono" style="fill:#991b1b;">⑫ _schedule_restore_reindex_for_paths 重建回滚路径向量</text>
+    <line x1="625" y1="719" x2="1107" y2="719" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#f2-red)"/>
+  </g>
+</svg>

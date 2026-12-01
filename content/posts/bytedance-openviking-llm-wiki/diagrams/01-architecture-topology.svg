@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" role="img" aria-label="OpenViking LLM Wiki 双平面系统架构拓扑图">
+  <defs>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f1-arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f1-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+    .f1-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone-blue { fill: #f8fafc; stroke: #93c5fd; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .f1-zone-amber { fill: #fffbeb; fill-opacity: 0.45; stroke: #fcd34d; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .f1-zone-title-b { font-size: 13.5px; font-weight: 700; fill: #1e40af; }
+    .f1-zone-title-a { font-size: 13.5px; font-weight: 700; fill: #92400e; }
+    .f1-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; }
+    .f1-box-b { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.4; }
+    .f1-box-a { fill: #fff7ed; stroke: #d97706; stroke-width: 1.4; }
+    .f1-box-t { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.4; }
+    .f1-node-t { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f1-node-s { font-size: 11.5px; fill: #475569; }
+    .f1-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #1e293b; }
+    .f1-edge-lbl { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    .f1-badge-b { fill: #dbeafe; stroke: #60a5fa; stroke-width: 1; }
+    .f1-badge-a { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1; }
+    .f1-badge-t { fill: #ccfbf1; stroke: #2dd4bf; stroke-width: 1; }
+    .f1-badge-txt { font-size: 10.5px; font-weight: 600; fill: #0f172a; }
+  </style>
+
+  <g class="f1-root">
+    <rect x="4" y="4" width="1172" height="652" rx="12" class="f1-bg"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f1-h1">OpenViking LLM Wiki 双平面拓扑：控制存储内核 vs 编译执行运行时</text>
+    <text x="28" y="54" class="f1-sub">实线：控制与写入调用 ｜ 虚线：快照比对与异步语义管线 ｜ 虚线外框：独立服务与鉴权边界</text>
+
+    <!-- Entry Bar (Top Left) -->
+    <rect x="28" y="72" width="460" height="54" rx="8" class="f1-box"/>
+    <text x="44" y="94" class="f1-node-t">调用入口层（CLI / Web Studio / SDK / Cron）</text>
+    <text x="44" y="113" class="f1-mono">ov compile create --compile-name  |  ov compile  |  client.search()</text>
+
+    <!-- Left Plane: OpenViking Kernel -->
+    <rect x="28" y="154" width="460" height="478" rx="10" class="f1-zone-blue"/>
+    <text x="44" y="177" class="f1-zone-title-b">控制与版本存储平面 · OpenViking Server</text>
+
+    <!-- Arrow Entry -> CompileService (placed at x=410 away from zone title) -->
+    <line x1="410" y1="126" x2="410" y2="190" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+    <rect x="272" y="131" width="132" height="18" rx="4" fill="#ffffff"/>
+    <text x="276" y="144" class="f1-edge-lbl">POST /api/v1/compile</text>
+
+    <!-- CompileService & CompileLifecycle -->
+    <rect x="44" y="192" width="428" height="104" rx="8" class="f1-box-b"/>
+    <text x="60" y="215" class="f1-node-t">CompileService &amp; CompileLifecycle</text>
+    <rect x="364" y="199" width="94" height="20" rx="4" class="f1-badge-b"/>
+    <text x="372" y="213" class="f1-badge-txt">幂等锁 &amp; 调度</text>
+    <text x="60" y="236" class="f1-node-s">1. 命名配置锁与目标目录排他锁（pathlock_acquire_tree）</text>
+    <text x="60" y="255" class="f1-node-s">2. 冻结 start_snapshot，对比 source_commit 切分 full_dirs / diff_dirs</text>
+    <text x="60" y="274" class="f1-node-s">3. 终态收尾：成功推进基线；失败/取消触发 fs.restore 原子回滚</text>
+
+    <!-- Arrow Lifecycle -> VikingFS -->
+    <line x1="160" y1="296" x2="160" y2="328" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f1-arr-teal)"/>
+    <text x="62" y="316" class="f1-node-s">树锁 / 快照 / 回滚</text>
+
+    <!-- VikingFS Box -->
+    <rect x="44" y="330" width="428" height="162" rx="8" class="f1-box-t"/>
+    <text x="60" y="353" class="f1-node-t">VikingFS 虚拟文件系统（统一寻址 viking://）</text>
+    <!-- VFS Tree Slice -->
+    <rect x="60" y="364" width="218" height="114" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1.1"/>
+    <text x="70" y="382" class="f1-mono">viking://</text>
+    <text x="70" y="400" class="f1-mono">├─ agent/skills/llm-wiki/</text>
+    <text x="70" y="418" class="f1-mono">├─ resources/raw-docs/</text>
+    <text x="70" y="436" class="f1-mono">└─ resources/team-wiki/</text>
+    <text x="70" y="454" class="f1-mono">   ├─ .abstract.md (L0)</text>
+    <text x="70" y="471" class="f1-mono">   └─ .overview.md (L1)</text>
+
+    <!-- SemanticQueue & TagProcessor -->
+    <rect x="290" y="364" width="168" height="114" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1.1"/>
+    <text x="300" y="384" class="f1-node-t" style="font-size:12px;">异步队列处理层</text>
+    <text x="300" y="404" class="f1-node-s">• SemanticQueue：</text>
+    <text x="308" y="421" class="f1-node-s">自底向上生成 L0/L1</text>
+    <text x="300" y="442" class="f1-node-s">• TagProcessor：</text>
+    <text x="308" y="459" class="f1-node-s">收敛冲突与目录标签</text>
+
+    <!-- Dual Storage Backends -->
+    <line x1="147" y1="492" x2="147" y2="524" stroke="#0f766e" stroke-width="1.5" marker-end="url(#f1-arr-teal)"/>
+    <line x1="369" y1="492" x2="369" y2="524" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f1-arr-teal)"/>
+
+    <rect x="44" y="526" width="206" height="90" rx="8" class="f1-box"/>
+    <text x="58" y="549" class="f1-node-t">RAGFS 快照树</text>
+    <rect x="172" y="534" width="66" height="18" rx="4" class="f1-badge-t"/>
+    <text x="179" y="547" class="f1-badge-txt">内容真源</text>
+    <text x="58" y="570" class="f1-node-s">存 L0/L1/L2 正文与附件</text>
+    <text x="58" y="590" class="f1-node-s">提供 commit_oid 与 diff</text>
+
+    <rect x="266" y="526" width="206" height="90" rx="8" class="f1-box"/>
+    <text x="280" y="549" class="f1-node-t">Vector DB 索引</text>
+    <rect x="392" y="534" width="68" height="18" rx="4" class="f1-badge-b"/>
+    <text x="400" y="547" class="f1-badge-txt">全局检索</text>
+    <text x="280" y="570" class="f1-node-s">存 URI + 向量 + directory</text>
+    <text x="280" y="590" class="f1-node-s">THINKING 2×召回 + 精排</text>
+
+    <!-- Right Plane: VikingBot Compile Runtime -->
+    <rect x="668" y="72" width="484" height="560" rx="10" class="f1-zone-amber"/>
+    <text x="686" y="98" class="f1-zone-title-a">编译执行平面 · VikingBot Agent Runtime</text>
+
+    <!-- BotCompileService Admission -->
+    <rect x="686" y="114" width="448" height="82" rx="8" class="f1-box-a"/>
+    <text x="702" y="137" class="f1-node-t">BotCompileService（准入控制、沙箱租约与模式分流）</text>
+    <text x="702" y="157" class="f1-node-s">共享模型并发信号量（_model_slots）｜ 独立任务沙箱健康续租</text>
+    <text x="702" y="176" class="f1-mono">bot.compile.mode = "simple" (默认)  |  "complex" (显式流水线)</text>
+
+    <!-- Branch arrows from BotCompileService -->
+    <path d="M820,196 L820,224" stroke="#b45309" stroke-width="1.6" marker-end="url(#f1-arr-amber)"/>
+    <path d="M1010,196 L1010,382" stroke="#b45309" stroke-width="1.6" marker-end="url(#f1-arr-amber)"/>
+
+    <!-- Mode 1: Simple Mode -->
+    <rect x="686" y="226" width="296" height="140" rx="8" class="f1-box"/>
+    <rect x="890" y="234" width="82" height="20" rx="4" class="f1-badge-a"/>
+    <text x="899" y="248" class="f1-badge-txt">默认 simple</text>
+    <text x="702" y="250" class="f1-node-t">单 AgentLoop 边读边写</text>
+    <text x="702" y="272" class="f1-node-s">• 逐页枚举源目录或固定快照 diff</text>
+    <text x="702" y="291" class="f1-node-s">• 按 llm-wiki 契约比对跨源冲突</text>
+    <text x="702" y="310" class="f1-node-s">• 调 write_wiki.py / openviking_write</text>
+    <text x="702" y="329" class="f1-node-s">• 实时回执写入 task.meta["outputs"]</text>
+    <text x="702" y="348" class="f1-mono" style="font-size:10.5px;">耗尽且有产出 → completed + warning</text>
+
+    <!-- Mode 2: Complex Pipeline Mode -->
+    <rect x="686" y="384" width="448" height="230" rx="8" class="f1-box"/>
+    <rect x="1026" y="392" width="96" height="20" rx="4" class="f1-badge-a"/>
+    <text x="1034" y="406" class="f1-badge-txt">显式 complex</text>
+    <text x="702" y="408" class="f1-node-t">Planner + 受限 AST 四算子流水线（Pipeline）</text>
+    <text x="702" y="428" class="f1-node-s">基于分片统计量生成 ≤8000 字符无循环 DSL，经 AST 白名单静态校验</text>
+
+    <!-- 4 Stage Boxes inside Complex Pipeline -->
+    <rect x="702" y="444" width="92" height="72" rx="6" class="f1-box-a"/>
+    <text x="728" y="465" class="f1-node-t">1. Map</text>
+    <text x="710" y="484" class="f1-node-s">并发读分片</text>
+    <text x="710" y="501" class="f1-node-s">产私有草稿</text>
+
+    <line x1="794" y1="480" x2="814" y2="480" stroke="#b45309" stroke-width="1.5" marker-end="url(#f1-arr-amber)"/>
+
+    <rect x="816" y="444" width="104" height="72" rx="6" class="f1-box-a"/>
+    <text x="834" y="465" class="f1-node-t">2. Shuffle</text>
+    <text x="824" y="484" class="f1-node-s">64×256 余弦</text>
+    <text x="824" y="501" class="f1-node-s">+ 召回旧目标</text>
+
+    <line x1="920" y1="480" x2="940" y2="480" stroke="#b45309" stroke-width="1.5" marker-end="url(#f1-arr-amber)"/>
+
+    <rect x="942" y="444" width="92" height="72" rx="6" class="f1-box-a"/>
+    <text x="956" y="465" class="f1-node-t">3. Reduce</text>
+    <text x="950" y="484" class="f1-node-s">跨源合并</text>
+    <text x="950" y="501" class="f1-node-s">标冲突锚点</text>
+
+    <line x1="1034" y1="480" x2="1052" y2="480" stroke="#b45309" stroke-width="1.5" marker-end="url(#f1-arr-amber)"/>
+
+    <rect x="1054" y="444" width="66" height="72" rx="6" class="f1-box-t"/>
+    <text x="1061" y="465" class="f1-node-t" style="font-size:12px;">Finalize</text>
+    <text x="1061" y="484" class="f1-node-s">校验链接</text>
+    <text x="1061" y="501" class="f1-node-s">批量发布</text>
+
+    <!-- Dynamic Review Loop -->
+    <rect x="702" y="534" width="418" height="64" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+    <text x="716" y="555" class="f1-node-t" style="font-size:12px;">review_stage 阶段后动态评审回路</text>
+    <text x="716" y="575" class="f1-node-s" style="font-size:11px;">每跑完一阶算子检查产物质量，按需替换后续未执行算子（记录 revisions）</text>
+    <path d="M988,516 L988,534" stroke="#475569" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#f1-arr-gray)"/>
+    <path d="M868,534 L868,516" stroke="#475569" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#f1-arr-gray)"/>
+
+    <!-- Cross-Plane Arrows (Middle Corridor x=488..668, 180px wide!) -->
+    <!-- 1. Dispatch Task -->
+    <line x1="472" y1="226" x2="684" y2="152" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+    <rect x="498" y="162" width="158" height="38" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="508" y="177" class="f1-edge-lbl">① 派发异步编译任务</text>
+    <text x="508" y="193" class="f1-mono" style="font-size:10px;">POST /runtime/v1/tasks</text>
+
+    <!-- 2. Scoped Reads & Snapshot Diff -->
+    <line x1="684" y1="286" x2="472" y2="366" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#f1-arr-gray)"/>
+    <rect x="496" y="300" width="162" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="506" y="315" class="f1-edge-lbl">② 受限读取与快照 Diff</text>
+    <text x="506" y="331" class="f1-mono" style="font-size:10px;">multi_read / diff_paths</text>
+
+    <!-- 3. Write Wiki & Conflict Tags -->
+    <line x1="684" y1="338" x2="472" y2="432" stroke="#0f766e" stroke-width="1.8" marker-end="url(#f1-arr-teal)"/>
+    <rect x="494" y="378" width="166" height="40" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="504" y="394" class="f1-edge-lbl">③ 校验锚点并写回产物</text>
+    <text x="504" y="410" class="f1-mono" style="font-size:10px;">write_wiki.py → ov write</text>
+  </g>
+</svg>
