@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" role="img" aria-label="单步潜空间去噪管线与参考图介入的四个张量切口">
+  <defs>
+    <style>
+      .f1-bg { fill: #ffffff; stroke: #e4e2dd; stroke-width: 1; }
+      .f1-title { font: 600 17px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2430; }
+      .f1-sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #666c7a; }
+      .f1-spine-box { fill: #f7f6f3; stroke: #2d3142; stroke-width: 1.6; }
+      .f1-backbone { fill: #fdfcfa; stroke: #2d3142; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .f1-op { fill: #ffffff; stroke: #4a5060; stroke-width: 1.4; }
+      .f1-port-warm { fill: #fff6f2; stroke: #bf4520; stroke-width: 1.8; }
+      .f1-port-blue { fill: #f2f7fc; stroke: #1f5f8b; stroke-width: 1.8; }
+      .f1-port-green { fill: #f2faf6; stroke: #2d6a4f; stroke-width: 1.8; }
+      .f1-badge-warm { fill: #bf4520; }
+      .f1-badge-blue { fill: #1f5f8b; }
+      .f1-badge-green { fill: #2d6a4f; }
+      .f1-badge-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #ffffff; }
+      .f1-node-h { font: 600 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2430; }
+      .f1-node-p { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #555b69; }
+      .f1-mono { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #454b59; }
+      .f1-edge-main { fill: none; stroke: #2d3142; stroke-width: 2; marker-end: url(#f1-arr-dark); }
+      .f1-edge-loop { fill: none; stroke: #5a6072; stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#f1-arr-gray); }
+      .f1-edge-warm { fill: none; stroke: #bf4520; stroke-width: 2; marker-end: url(#f1-arr-warm); }
+      .f1-edge-blue { fill: none; stroke: #1f5f8b; stroke-width: 2; marker-end: url(#f1-arr-blue); }
+      .f1-edge-green { fill: none; stroke: #2d6a4f; stroke-width: 2; stroke-dasharray: 6 3; marker-end: url(#f1-arr-green); }
+      .f1-edge-txt { fill: none; stroke: #6e7485; stroke-width: 1.6; marker-end: url(#f1-arr-gray); }
+    </style>
+    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 Z" fill="#2d3142"/>
+    </marker>
+    <marker id="f1-arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 Z" fill="#5a6072"/>
+    </marker>
+    <marker id="f1-arr-warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 Z" fill="#bf4520"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 Z" fill="#1f5f8b"/>
+    </marker>
+    <marker id="f1-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 Z" fill="#2d6a4f"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1158" height="618" rx="10" class="f1-bg"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="f1-title">潜空间去噪主干（中央水平轴）与四类参考图切口（上下汇流支路）</text>
+  <text x="32" y="60" class="f1-sub">冻结主干权重不变，所有参考图控制方案均归结为对起点潜变量、自注意力序列、交叉注意力键值或空间残差四处张量的改写</text>
+
+  <!-- Port 1: Img2Img (Top-Left) -->
+  <rect x="36" y="88" width="280" height="100" rx="8" class="f1-port-warm"/>
+  <rect x="48" y="100" width="62" height="20" rx="4" class="f1-badge-warm"/>
+  <text x="79" y="114" text-anchor="middle" class="f1-badge-txt">切口 ①</text>
+  <text x="118" y="115" class="f1-node-h">Img2Img / Inpaint</text>
+  <text x="48" y="139" class="f1-node-p">参考图 → VAE Encode → 按 s 混入高斯噪声</text>
+  <text x="48" y="160" class="f1-mono">z_t0 = mix(z_ref, noise, denoise=s)</text>
+  <text x="48" y="179" class="f1-node-p" fill="#bf4520">仅在进循环前替换起点，跳过前 (1-s) 步</text>
+
+  <!-- Text Prompt Baseline (Aligned above Cross-Attn left half) -->
+  <rect x="390" y="96" width="204" height="84" rx="8" class="f1-op"/>
+  <text x="406" y="122" class="f1-node-h">文本提示词（基准条件）</text>
+  <text x="406" y="144" class="f1-node-p">CLIP / T5 编码为词向量序列</text>
+  <text x="406" y="165" class="f1-mono">输出 K_text, V_text</text>
+
+  <!-- Port 3: IP-Adapter (Aligned above Cross-Attn right half) -->
+  <rect x="620" y="88" width="320" height="100" rx="8" class="f1-port-blue"/>
+  <rect x="632" y="100" width="62" height="20" rx="4" class="f1-badge-blue"/>
+  <text x="663" y="114" text-anchor="middle" class="f1-badge-txt">切口 ③</text>
+  <text x="702" y="115" class="f1-node-h">IP-Adapter / InstantID</text>
+  <text x="632" y="139" class="f1-node-p">参考图 → CLIP ViT / InsightFace → 图像 Token</text>
+  <text x="632" y="160" class="f1-mono">Out = Attn(Q,K_txt) + λ·Attn(Q,K_img)</text>
+  <text x="632" y="179" class="f1-node-p" fill="#1f5f8b">并联全局交叉注意力，跨坐标传递画风与五官</text>
+
+  <!-- Central Horizontal Spine -->
+  <!-- Start z_T -->
+  <rect x="44" y="280" width="160" height="86" rx="8" class="f1-spine-box"/>
+  <text x="124" y="308" text-anchor="middle" class="f1-node-h">初始带噪潜变量</text>
+  <text x="124" y="329" text-anchor="middle" class="f1-mono">z_T (或 z_t0)</text>
+  <text x="124" y="350" text-anchor="middle" class="f1-node-p">128×128×16 网格</text>
+
+  <!-- Backbone Container -->
+  <rect x="248" y="236" width="632" height="172" rx="10" class="f1-backbone"/>
+  <!-- Keep Backbone title on left half only (x=264..495) so x=520..620 vertical entry channel is 100% clear -->
+  <text x="264" y="260" class="f1-node-h">冻结去噪主干（UNet / DiT × N）</text>
+
+  <!-- Step Ops inside Backbone -->
+  <!-- Op A: Self-Attn -->
+  <rect x="268" y="276" width="176" height="92" rx="7" class="f1-op"/>
+  <text x="356" y="302" text-anchor="middle" class="f1-node-h">Self-Attention</text>
+  <text x="356" y="323" text-anchor="middle" class="f1-node-p">潜空间块内部全局互看</text>
+  <text x="356" y="344" text-anchor="middle" class="f1-mono">[Ref | Target] 序列</text>
+
+  <!-- Op B: Cross-Attn -->
+  <rect x="476" y="276" width="188" height="92" rx="7" class="f1-op"/>
+  <text x="570" y="302" text-anchor="middle" class="f1-node-h">Cross-Attention</text>
+  <text x="570" y="323" text-anchor="middle" class="f1-node-p">网格做 Q，检索语义 KV</text>
+  <text x="570" y="344" text-anchor="middle" class="f1-mono">文本路 + 图像路求和</text>
+
+  <!-- Op C: Spatial Add -->
+  <rect x="696" y="276" width="166" height="92" rx="7" class="f1-op"/>
+  <text x="779" y="302" text-anchor="middle" class="f1-node-h">空间特征合并 ⊕</text>
+  <text x="779" y="323" text-anchor="middle" class="f1-node-p">解码层 / Block 残差相加</text>
+  <text x="779" y="344" text-anchor="middle" class="f1-mono">h(x,y) + w·res(x,y)</text>
+
+  <!-- Scheduler Loop inside bottom strip of Backbone (x=420..720, y=388) -->
+  <path d="M 836 368 L 836 392 L 404 392 L 404 372" class="f1-edge-loop"/>
+  <rect x="488" y="381" width="256" height="20" rx="4" fill="#fdfcfa"/>
+  <text x="616" y="395" text-anchor="middle" class="f1-mono">Scheduler 循环 20–50 步 (t: T → 0)</text>
+
+  <!-- Clean z_0 & VAE Decode -->
+  <rect x="924" y="280" width="204" height="86" rx="8" class="f1-spine-box"/>
+  <text x="1026" y="307" text-anchor="middle" class="f1-node-h">干净潜变量 z_0 → 解码</text>
+  <text x="1026" y="328" text-anchor="middle" class="f1-node-p">VAE Decoder (×8 上采样)</text>
+  <text x="1026" y="349" text-anchor="middle" class="f1-mono">输出 1024×1024×3 RGB</text>
+
+  <!-- Bottom Port 4: DiT Token Concat (Bottom-Left) -->
+  <rect x="72" y="466" width="414" height="118" rx="8" class="f1-port-green"/>
+  <rect x="86" y="478" width="62" height="20" rx="4" class="f1-badge-green"/>
+  <text x="117" y="492" text-anchor="middle" class="f1-badge-txt">切口 ④</text>
+  <text x="156" y="493" class="f1-node-h">DiT 序列拼接（Flux Kontext / Reference-Only）</text>
+  <text x="86" y="518" class="f1-node-p">参考图经 VAE 切成干净 Patch，拼在噪声序列前端并加位置偏置</text>
+  <text x="86" y="540" class="f1-mono">seq = concat(z_ref_patches, z_t_patches)</text>
+  <text x="86" y="564" class="f1-node-p" fill="#2d6a4f">免 CLIP 压缩，目标块逐层直读参考图局部纹理与细小文字</text>
+
+  <!-- Bottom Port 2: ControlNet (Bottom-Right) -->
+  <rect x="526" y="466" width="474" height="118" rx="8" class="f1-port-warm"/>
+  <rect x="540" y="478" width="62" height="20" rx="4" class="f1-badge-warm"/>
+  <text x="571" y="492" text-anchor="middle" class="f1-badge-txt">切口 ②</text>
+  <text x="610" y="493" class="f1-node-h">ControlNet（Canny 线稿 / Depth 景深 / OpenPose 骨骼）</text>
+  <text x="540" y="518" class="f1-node-p">结构图进入可训练主干编码器副本，经 1×1 Zero Conv 输出二维特征图</text>
+  <text x="540" y="540" class="f1-mono">spatial_res(x, y) = zero_conv(encoder_copy(cond_img))</text>
+  <text x="540" y="564" class="f1-node-p" fill="#bf4520">同坐标 (x,y) 点对点强锁边缘与姿态，常在 75%–85% 采样步提前退场</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="204" y1="322" x2="264" y2="322" class="f1-edge-main"/>
+  <line x1="444" y1="322" x2="472" y2="322" class="f1-edge-main"/>
+  <line x1="664" y1="322" x2="692" y2="322" class="f1-edge-main"/>
+  <line x1="862" y1="322" x2="920" y2="322" class="f1-edge-main"/>
+
+  <!-- Port 1 -> z_T -->
+  <line x1="124" y1="188" x2="124" y2="276" class="f1-edge-warm"/>
+  <text x="134" y="236" class="f1-mono" fill="#bf4520">替换起点</text>
+
+  <!-- Text -> Cross-Attn (clean vertical channel at x=532) -->
+  <line x1="532" y1="180" x2="532" y2="272" class="f1-edge-txt"/>
+  <text x="478" y="218" class="f1-mono">文本 KV</text>
+
+  <!-- Port 3 -> Cross-Attn (clean angled/vertical channel at x=636 -> 612) -->
+  <line x1="636" y1="188" x2="612" y2="272" class="f1-edge-blue"/>
+  <text x="636" y="224" class="f1-mono" fill="#1f5f8b">+λ 并联图像注意力</text>
+
+  <!-- Port 4 -> Self-Attn (clean channel at x=336) -->
+  <line x1="336" y1="466" x2="336" y2="372" class="f1-edge-green"/>
+  <text x="236" y="434" class="f1-mono" fill="#2d6a4f">序列维 Concat</text>
+
+  <!-- Port 2 -> Spatial Add (clean channel at x=779) -->
+  <line x1="779" y1="466" x2="779" y2="372" class="f1-edge-warm"/>
+  <text x="790" y="434" class="f1-mono" fill="#bf4520">同坐标 (x,y) 相加</text>
+</svg>

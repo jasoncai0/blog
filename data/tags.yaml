@@ -85,3 +85,7 @@ pelican-test:
 anthropic-engineering:
   name: Anthropic 工程
   description: Anthropic Engineering 专栏核心原理拆解与周度新文追踪
+
+image-generation:
+  name: 图像生成
+  description: Diffusion 去噪机制、参考图条件控制与生图管线
