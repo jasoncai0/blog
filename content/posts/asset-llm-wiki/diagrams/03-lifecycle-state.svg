@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 520" role="img" aria-label="资产页七态状态机与权限收紧熔断回路图">
+  <defs>
+    <marker id="f3-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f3-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/>
+    </marker>
+    <marker id="f3-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f3-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .f3-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12px; fill: #64748b; }
+    .f3-state { fill: #f8fafc; stroke: #64748b; stroke-width: 1.5; }
+    .f3-state-act { fill: #ecfdf5; stroke: #0d9488; stroke-width: 2.2; }
+    .f3-state-warn { fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; }
+    .f3-state-rev { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; stroke-dasharray: 5 3; }
+    .f3-state-end { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .f3-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f3-name { font-size: 12px; font-weight: 600; fill: #334155; }
+    .f3-note { font-size: 11px; fill: #475569; }
+    .f3-edge { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    .f3-edge-r { font-size: 11px; font-weight: 600; fill: #b91c1c; }
+    .f3-edge-a { font-size: 11px; font-weight: 600; fill: #92400e; }
+    .f3-legend { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; }
+  </style>
+
+  <g class="f3-root">
+    <rect x="4" y="4" width="1132" height="512" rx="12" class="f3-bg"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f3-h1">资产语义页生命周期状态机：七态流转、review 冲突挂起与权限漂移即时熔断</text>
+    <text x="28" y="54" class="f3-sub">实线：常规编译与版本演进 ｜ 橙色：冲突挂起与过期告警 ｜ 红色虚线：底层权限收紧强制撤出检索池 ｜ 双描边：终态归档</text>
+
+    <!-- Upper Branch: review (x=310..510, y=82..164) & stale (x=646..856, y=82..164) -->
+    <rect x="304" y="82" width="216" height="82" rx="10" class="f3-state-rev"/>
+    <text x="320" y="106" class="f3-code" fill="#b91c1c">review_state = pending</text>
+    <text x="320" y="126" class="f3-note">同级互斥冲突停在 draft 待审</text>
+    <text x="320" y="145" class="f3-note">移出默认召回 · 派发 P1 工单</text>
+
+    <rect x="646" y="82" width="224" height="82" rx="10" class="f3-state-warn"/>
+    <text x="662" y="106" class="f3-code" fill="#92400e">stale · 陈旧态</text>
+    <text x="662" y="126" class="f3-note">新规范已废止或超 30 天未核验</text>
+    <text x="662" y="145" class="f3-note">降权可读，注入时强制附冲突提示</text>
+
+    <!-- Main Horizontal Spine (y=228..320) -->
+    <!-- 1. queued -->
+    <rect x="28" y="228" width="132" height="92" rx="10" class="f3-state"/>
+    <text x="42" y="254" class="f3-code">queued</text>
+    <text x="42" y="274" class="f3-name">待编译</text>
+    <text x="42" y="294" class="f3-note">30s 去抖合并</text>
+    <text x="42" y="309" class="f3-note">按引用热度出队</text>
+
+    <!-- 2. compiling -->
+    <rect x="198" y="228" width="144" height="92" rx="10" class="f3-state"/>
+    <text x="212" y="254" class="f3-code">compiling</text>
+    <text x="212" y="274" class="f3-name">编译中</text>
+    <text x="212" y="294" class="f3-note">链接实体 / 规划</text>
+    <text x="212" y="309" class="f3-note">单批 ≤ 15 页</text>
+
+    <!-- 3. draft -->
+    <rect x="380" y="228" width="152" height="92" rx="10" class="f3-state"/>
+    <text x="394" y="254" class="f3-code">draft</text>
+    <text x="394" y="274" class="f3-name">待校验草稿</text>
+    <text x="394" y="294" class="f3-note">Schema 校验 +</text>
+    <text x="394" y="309" class="f3-note">ACL 交集/拆页</text>
+
+    <!-- 4. active -->
+    <rect x="580" y="220" width="176" height="108" rx="10" class="f3-state-act"/>
+    <text x="596" y="248" class="f3-code" fill="#0f766e">active · 有效态</text>
+    <text x="596" y="269" class="f3-name">唯一默认优先命中态</text>
+    <text x="596" y="290" class="f3-note">同步挂载 asset_index</text>
+    <text x="596" y="308" class="f3-note">检索期仍做 60s 二次鉴权</text>
+
+    <!-- 5. superseded -->
+    <rect x="802" y="228" width="146" height="92" rx="10" class="f3-state"/>
+    <text x="816" y="254" class="f3-code">superseded</text>
+    <text x="816" y="274" class="f3-name">已被取代</text>
+    <text x="816" y="294" class="f3-note">写入 supersedes 边</text>
+    <text x="816" y="309" class="f3-note">保留历史版本快照</text>
+
+    <!-- 6. archived (Double Border Terminal State) -->
+    <rect x="984" y="228" width="128" height="92" rx="10" class="f3-state-end"/>
+    <rect x="989" y="233" width="118" height="82" rx="7" fill="none" stroke="#334155" stroke-width="1.2"/>
+    <text x="1000" y="256" class="f3-code">archived</text>
+    <text x="1000" y="276" class="f3-name">终态归档</text>
+    <text x="1000" y="295" class="f3-note">从目录移除</text>
+    <text x="1000" y="310" class="f3-note">边表仍可反查</text>
+
+    <!-- Spine Arrows -->
+    <line x1="160" y1="274" x2="196" y2="274" stroke="#334155" stroke-width="1.6" marker-end="url(#f3-arr-slate)"/>
+    <line x1="342" y1="274" x2="378" y2="274" stroke="#334155" stroke-width="1.6" marker-end="url(#f3-arr-slate)"/>
+    <line x1="532" y1="274" x2="578" y2="274" stroke="#0f766e" stroke-width="1.8" marker-end="url(#f3-arr-teal)"/>
+    <text x="555" y="264" text-anchor="middle" class="f3-edge" fill="#0f766e">全过</text>
+    <line x1="756" y1="274" x2="800" y2="274" stroke="#334155" stroke-width="1.6" marker-end="url(#f3-arr-slate)"/>
+    <text x="778" y="264" text-anchor="middle" class="f3-edge">新页生</text>
+    <line x1="948" y1="274" x2="982" y2="274" stroke="#334155" stroke-width="1.6" marker-end="url(#f3-arr-slate)"/>
+    <text x="965" y="264" text-anchor="middle" class="f3-edge">冷存</text>
+
+    <!-- Upper Branch Connectors -->
+    <!-- draft -> review -->
+    <line x1="418" y1="228" x2="418" y2="166" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#f3-arr-red)"/>
+    <text x="366" y="198" class="f3-edge-r">未决冲突</text>
+
+    <!-- review -> active (human adjudicated) -->
+    <path d="M520,124 L616,124 L616,218" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f3-arr-teal)"/>
+    <rect x="526" y="114" width="84" height="18" rx="3" fill="#ffffff"/>
+    <text x="568" y="127" text-anchor="middle" class="f3-edge" fill="#0f766e">人审打锁放行</text>
+
+    <!-- active -> stale -->
+    <line x1="696" y1="220" x2="696" y2="166" stroke="#b45309" stroke-width="1.6" marker-end="url(#f3-arr-amber)"/>
+    <text x="738" y="198" class="f3-edge-a">过期/旧色</text>
+
+    <!-- stale -> superseded -->
+    <path d="M870,124 L896,124 L896,226" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arr-slate)"/>
+    <text x="932" y="182" class="f3-edge">重编替换</text>
+
+    <!-- Direct archive when project closes (active -> archived) -->
+    <path d="M726,328 L726,366 L1048,366 L1048,322" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#f3-arr-slate)"/>
+    <rect x="818" y="356" width="144" height="18" rx="3" fill="#ffffff"/>
+    <text x="890" y="369" text-anchor="middle" class="f3-edge">项目结项 / 90 天零命中</text>
+
+    <!-- Lower Fault Circuit: ACL Tightening Downgrade (active -> draft within 5 min) -->
+    <path d="M642,328 L642,412 L456,412 L456,322" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#f3-arr-red)"/>
+    <rect x="470" y="401" width="164" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="552" y="415" text-anchor="middle" class="f3-edge-r">权限收紧事件 ≤ 5min 熔断降级</text>
+
+    <!-- Bottom Guardrail Summary Strip -->
+    <rect x="28" y="446" width="1084" height="48" rx="8" class="f3-legend"/>
+    <text x="44" y="468" class="f3-name">状态隔离不变量：</text>
+    <text x="152" y="468" class="f3-note">① 线上目录首跳仅索引 active 与带告警的 stale 页，queued / compiling / draft / review 对默认检索完全不可见；</text>
+    <text x="152" y="486" class="f3-note">② 任一状态绝不物理删除记录，archived 仅摘除目录投影，保留 asset_edge 血缘边满足历史产物溯源审计。</text>
+  </g>
+</svg>

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" role="img" aria-label="冷热两段式编译与 ACL 交集拆页数据流图">
+  <defs>
+    <marker id="f2-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f2-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/>
+    </marker>
+    <marker id="f2-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f2-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .f2-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-lane-cold { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.4; }
+    .f2-lane-hot { fill: #eff6ff; fill-opacity: 0.55; stroke: #93c5fd; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .f2-lane-t { font-size: 13px; font-weight: 700; fill: #0f766e; }
+    .f2-lane-b { font-size: 13px; font-weight: 700; fill: #1e40af; }
+    .f2-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; }
+    .f2-box-t { fill: #ffffff; stroke: #0d9488; stroke-width: 1.5; }
+    .f2-box-b { fill: #ffffff; stroke: #2563eb; stroke-width: 1.5; }
+    .f2-box-a { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+    .f2-box-r { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.4; }
+    .f2-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f2-desc { font-size: 11px; fill: #475569; }
+    .f2-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+    .f2-lbl { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    .f2-badge-t { fill: #ccfbf1; stroke: #2dd4bf; stroke-width: 1; }
+    .f2-badge-a { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1; }
+    .f2-badge-txt { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+  </style>
+
+  <g class="f2-root">
+    <rect x="4" y="4" width="1152" height="572" rx="12" class="f2-bg"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f2-h1">冷热两段式编译管线：入库 O(1) 轻量建档 vs 消费选票驱动跨页写扩散与 ACL 拆页</text>
+    <text x="28" y="54" class="f2-sub">解决「新资产创建时无法预判未来热度」：上传瞬间零跨页扩散，真实检索激活或画布引用后才触发 ≤15 页归并与裁决</text>
+
+    <!-- Left Shared Entry Column (x=28..254, width=226) -->
+    <rect x="28" y="80" width="226" height="202" rx="10" class="f2-box"/>
+    <text x="42" y="104" class="f2-title">资产事件入口（幂等去抖）</text>
+    <rect x="40" y="116" width="202" height="68" rx="6" class="f2-badge-a"/>
+    <text x="50" y="135" class="f2-badge-txt">1. 上传 / 画布产物入库</text>
+    <text x="50" y="154" class="f2-mono">artifact.created/updated</text>
+    <text x="50" y="172" class="f2-desc">30 秒去抖窗口合并同批变更</text>
+
+    <rect x="40" y="196" width="202" height="72" rx="6" class="f2-badge-t"/>
+    <text x="50" y="215" class="f2-badge-txt">2. 单源多模态解析</text>
+    <text x="50" y="234" class="f2-mono">parse_asset_facts()</text>
+    <text x="50" y="253" class="f2-desc">Caption / OCR / 色板 / sha256</text>
+
+    <!-- Upper Track: Stage 1 O(1) Base Page (x=290..1132, y=78..212) -->
+    <rect x="290" y="78" width="842" height="134" rx="10" class="f2-lane-cold"/>
+    <text x="308" y="102" class="f2-lane-t">第一段（冷路径 · 100% 新入库资产必经）：O(1) 恒定成本底座建档</text>
+
+    <rect x="308" y="116" width="250" height="80" rx="8" class="f2-box-t"/>
+    <text x="322" y="138" class="f2-title">生成单张 asset 底座页</text>
+    <text x="322" y="157" class="f2-desc">直接继承原件单节点 ACL</text>
+    <text x="322" y="175" class="f2-mono">写扩散页数 = 1 | status=active</text>
+
+    <rect x="594" y="116" width="248" height="80" rx="8" class="f2-box-t"/>
+    <text x="608" y="138" class="f2-title">挂载三级目录物化视图</text>
+    <text x="608" y="157" class="f2-desc">生成 ≤60 字单资产摘要供首跳检索</text>
+    <text x="608" y="175" class="f2-mono">解析失败标 unparsed（禁写空页）</text>
+
+    <rect x="878" y="116" width="236" height="80" rx="8" class="f2-box"/>
+    <text x="892" y="138" class="f2-title">冷资产驻留终点</text>
+    <text x="892" y="157" class="f2-desc">无人检索或引用则永久停在本层</text>
+    <text x="892" y="175" class="f2-desc">百图批量上传不触发跨页重算</text>
+
+    <!-- Arrows Upper Track -->
+    <line x1="254" y1="156" x2="306" y2="156" stroke="#0f766e" stroke-width="1.7" marker-end="url(#f2-arr-teal)"/>
+    <line x1="558" y1="156" x2="592" y2="156" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f2-arr-teal)"/>
+    <line x1="842" y1="156" x2="876" y2="156" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#f2-arr-slate)"/>
+
+    <!-- Trigger Gate Between Upper and Lower Track (x=28..254, y=316..548) -->
+    <rect x="28" y="316" width="226" height="232" rx="10" class="f2-box-a"/>
+    <text x="42" y="340" class="f2-title">真实消费选票门禁</text>
+    <text x="42" y="362" class="f2-desc">仅三类高价值信号放行扩编：</text>
+    <text x="42" y="384" class="f2-mono">• page.activated（激活）</text>
+    <text x="42" y="404" class="f2-mono">• artifact.referenced</text>
+    <text x="42" y="424" class="f2-mono">• brand.bound（入品牌包）</text>
+    <line x1="42" y1="440" x2="240" y2="440" stroke="#fcd34d" stroke-width="1.2"/>
+    <text x="42" y="462" class="f2-desc">同队列内按引用热度排优先级；</text>
+    <text x="42" y="481" class="f2-desc">画布回写增量重编上限 5 页，</text>
+    <text x="42" y="500" class="f2-desc">完整摄入写扩散上限 15 页，</text>
+    <text x="42" y="519" class="f2-desc">超限自动拆批异步消费。</text>
+
+    <!-- Arrow from Upper asset page down to Trigger Gate -->
+    <path d="M433,196 L433,228 L270,228 L270,360 L256,360" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#f2-arr-amber)"/>
+    <rect x="282" y="219" width="136" height="18" rx="4" fill="#ffffff"/>
+    <text x="350" y="232" text-anchor="middle" class="f2-lbl">线上命中或回写投票</text>
+
+    <!-- Lower Track: Stage 2 Demand-driven Fan-out & Adjudication (x=290..1132, y=248..552) -->
+    <rect x="290" y="248" width="842" height="304" rx="10" class="f2-lane-hot"/>
+    <text x="308" y="272" class="f2-lane-b">第二段（热路径 · 按需触发）：跨源实体链接、规则冲突裁决与多租户 ACL 交集拆页</text>
+
+    <!-- Step A: Entity Link & Plan -->
+    <rect x="308" y="292" width="212" height="118" rx="8" class="f2-box-b"/>
+    <text x="322" y="314" class="f2-title">实体链接与写扩散规划</text>
+    <text x="322" y="334" class="f2-desc">查目录定位关联页：</text>
+    <text x="322" y="352" class="f2-mono">brand / style / comparison</text>
+    <text x="322" y="371" class="f2-desc">判定 create / update / merge</text>
+    <text x="322" y="390" class="f2-mono">跳过 human_locked=true 页</text>
+
+    <!-- Step B: Rule Engine Adjudication -->
+    <rect x="556" y="292" width="232" height="118" rx="8" class="f2-box-b"/>
+    <text x="570" y="314" class="f2-title">确定性规则引擎裁决</text>
+    <text x="570" y="334" class="f2-desc">核对主色值/字号/禁用词/版本号</text>
+    <text x="570" y="353" class="f2-desc">新版受控规范 → 旧页标 stale</text>
+    <text x="570" y="372" class="f2-desc">模型仅写差异摘要，不替业务拍板</text>
+    <text x="570" y="391" class="f2-mono">wiki-lint --schema 门禁</text>
+
+    <!-- Branch from Rule Engine: Unresolved Conflict -> review -->
+    <rect x="556" y="450" width="232" height="82" rx="8" class="f2-box-r"/>
+    <text x="570" y="472" class="f2-title">同级互斥冲突 → pending 人审</text>
+    <text x="570" y="491" class="f2-desc">停在 draft 态，派发 P1 人审工单</text>
+    <text x="570" y="510" class="f2-desc">人工拍板后打锁防后续重编覆盖</text>
+
+    <line x1="672" y1="410" x2="672" y2="448" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#f2-arr-red)"/>
+    <rect x="680" y="420" width="88" height="17" rx="3" fill="#eff6ff"/>
+    <text x="724" y="432" text-anchor="middle" class="f2-lbl" fill="#b91c1c">无废止依据</text>
+
+    <!-- Step C: ACL Intersection Split -->
+    <rect x="826" y="292" width="288" height="106" rx="8" class="f2-box-t"/>
+    <text x="840" y="314" class="f2-title">分支 ①：ACL 交集非空（可共享）</text>
+    <text x="840" y="334" class="f2-mono">acl_domain = ∩(referenced_assets)</text>
+    <text x="840" y="353" class="f2-desc">写入单张合成页 + 血缘边 + source_hashes</text>
+    <text x="840" y="372" class="f2-desc">升为 active 并刷新三级目录摘要</text>
+
+    <rect x="826" y="426" width="288" height="106" rx="8" class="f2-box-a"/>
+    <text x="840" y="448" class="f2-title">分支 ②：ACL 交集为空（跨域拆页）</text>
+    <text x="840" y="468" class="f2-desc">禁止生成混合聚合页（零越权拼图）</text>
+    <text x="840" y="487" class="f2-desc">按 team_42 / team_99 拆成受限分片页</text>
+    <text x="840" y="506" class="f2-desc">公共目录仅留范围计数，隐藏受限名称</text>
+
+    <!-- Flow Arrows in Lower Track -->
+    <path d="M254,430 L278,430 L278,350 L306,350" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#f2-arr-blue)"/>
+    <line x1="520" y1="350" x2="554" y2="350" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#f2-arr-blue)"/>
+    <line x1="788" y1="342" x2="824" y2="342" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f2-arr-teal)"/>
+    <path d="M788,376 L806,376 L806,478 L824,478" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#f2-arr-amber)"/>
+  </g>
+</svg>

@@ -80,6 +80,24 @@
   "pre": 0,
   "table": 3
  },
+ "agentteams-v1-2-9-dev-squad": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
+ "ai-agent-aigc-gaming-scenarios": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 2
+ },
  "anthropic-effective-agents": {
   "figure": 4,
   "h1": 1,
@@ -89,13 +107,58 @@
   "pre": 0,
   "table": 1
  },
- "asset-llm-wiki": {
-  "figure": 5,
+ "anthropic-effective-harnesses-long-running-agents": {
+  "figure": 2,
   "h1": 1,
-  "h2": 12,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 2,
+  "table": 1
+ },
+ "anthropic-engineering-principles": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 6,
   "h3": 0,
   "hr": 0,
   "pre": 1,
+  "table": 1
+ },
+ "anthropic-migrating-api-to-rust": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
+ "anthropic-redesigning-source-control": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
+ "anthropic-strong-safety-evaluations": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
+ "asset-llm-wiki": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 6,
+  "h3": 0,
+  "hr": 0,
+  "pre": 2,
   "table": 5
  },
  "asset-tree-progressive-retrieval": {
@@ -124,6 +187,15 @@
   "hr": 0,
   "pre": 1,
   "table": 5
+ },
+ "bytedance-openviking-llm-wiki": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 7,
+  "h3": 0,
+  "hr": 0,
+  "pre": 2,
+  "table": 1
  },
  "canvas-preference-extraction": {
   "figure": 5,
@@ -286,6 +358,15 @@
   "hr": 0,
   "pre": 0,
   "table": 14
+ },
+ "diffusion-reference-image-generation": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
  },
  "dsh-agent-messaging": {
   "figure": 4,
@@ -926,6 +1007,15 @@
   "pre": 0,
   "table": 1
  },
+ "git-internals-merkle-dag-checkout-revert": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 6,
+  "h3": 4,
+  "hr": 0,
+  "pre": 3,
+  "table": 3
+ },
  "github-trending-2026-w47": {
   "figure": 3,
   "h1": 1,
@@ -936,6 +1026,15 @@
   "table": 2
  },
  "github-trending-2026-w48": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 7,
+  "h3": 4,
+  "hr": 0,
+  "pre": 0,
+  "table": 2
+ },
+ "github-trending-2026-w49": {
   "figure": 4,
   "h1": 1,
   "h2": 7,
@@ -1295,6 +1394,15 @@
   "pre": 1,
   "table": 1
  },
+ "pelican-bund-shanghai-3d": {
+  "figure": 0,
+  "h1": 1,
+  "h2": 3,
+  "h3": 0,
+  "hr": 0,
+  "pre": 0,
+  "table": 1
+ },
  "personal-agent-anatomy": {
   "figure": 7,
   "h1": 1,
@@ -1358,6 +1466,15 @@
   "pre": 0,
   "table": 2
  },
+ "single-vs-multi-agent-governance": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 6,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
  "subagent-dispatch": {
   "figure": 5,
   "h1": 1,
@@ -1366,6 +1483,15 @@
   "hr": 0,
   "pre": 5,
   "table": 1
+ },
+ "tencent-agent-eval-harness-flywheel": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 6,
+  "h3": 2,
+  "hr": 0,
+  "pre": 1,
+  "table": 4
  },
  "tool-calling-22": {
   "figure": 5,

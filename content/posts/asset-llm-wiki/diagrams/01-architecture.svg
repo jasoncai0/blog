@@ -1,93 +1,211 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="ct cd">
-  <title id="ct">改造后的资产层架构</title>
-  <desc id="cd">原件进编译 worker，产出资产页面与分层目录，注入器三档下钻，产品回写触发增量编译，巡检闭环</desc>
-  <rect x="0" y="0" width="960" height="640" fill="#f5f5f5" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <text x="36" y="28" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="8" fill="#5a6580" letter-spacing="1.1">ARCHITECTURE · 改造后的七层</text>
-  <text x="36" y="54" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="16" fill="#2d3142" font-weight="600">新增资产 Wiki，挂在资产层与上下文层之间</text>
-  <text x="924" y="54" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="9" fill="#5a6580" text-anchor="end" letter-spacing="0.6">页面是派生视图，可重建</text>
-  <rect x="36" y="100" width="888" height="28" fill="#f7efe4" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="36" y="100" width="4" height="28" fill="#bf4520"/>
-  <text x="52" y="119" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="8.5" fill="#2d3142" letter-spacing="0.4">L6 治理 · schema 版本 / 页面模板 / 灰度 / 回滚 / 审计</text>
-  <rect x="36" y="160" width="260" height="84" fill="#e9eff6" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="36" y="160" width="4" height="84" fill="#3d5a80"/>
-  <text x="50" y="178" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#3d5a80" letter-spacing="0.8">L2 · 资产层</text>
-  <text x="50" y="198" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">资产原件</text>
-  <text x="50" y="216" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">上传素材 / 生成产物 / 品牌资料</text>
-  <text x="50" y="232" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">sha256 · 版本只增不改</text>
-  <rect x="336" y="160" width="260" height="84" fill="#efeaf6" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="336" y="160" width="4" height="84" fill="#5b4b8a"/>
-  <text x="350" y="178" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#5b4b8a" letter-spacing="0.8">L2 · 编译</text>
-  <text x="350" y="198" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">编译 worker</text>
-  <text x="350" y="216" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">解析 → 实体 → 规划 → 写扩散</text>
-  <text x="350" y="232" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">上限 15 页 · 30s 去抖</text>
-  <rect x="636" y="160" width="260" height="84" fill="#f7efe4" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="636" y="160" width="4" height="84" fill="#bf4520"/>
-  <text x="650" y="178" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#bf4520" letter-spacing="0.8">L2 · 新增</text>
-  <text x="650" y="198" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">资产 Wiki</text>
-  <text x="650" y="216" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">7 类页面 + front matter 契约</text>
-  <text x="650" y="232" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">ACL 交集 · 血缘边</text>
-  <rect x="36" y="310" width="260" height="84" fill="#e9f2ed" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="36" y="310" width="4" height="84" fill="#2f6f5e"/>
-  <text x="50" y="328" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#2f6f5e" letter-spacing="0.8">L3 / L4 · 写</text>
-  <text x="50" y="348" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">回写</text>
-  <text x="50" y="366" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">产物 / 引用 / 调用结果</text>
-  <text x="50" y="382" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">事件触发增量编译</text>
-  <rect x="336" y="310" width="260" height="84" fill="#f8eae8" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="336" y="310" width="4" height="84" fill="#9b4b52"/>
-  <text x="350" y="328" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#9b4b52" letter-spacing="0.8">L5 · 巡检</text>
-  <text x="350" y="348" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">巡检 Agent</text>
-  <text x="350" y="366" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">7 类规则 + 模型只提议</text>
-  <text x="350" y="382" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">工单分级 · 冲突人审</text>
-  <rect x="636" y="310" width="260" height="84" fill="#ffffff" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="636" y="310" width="4" height="84" fill="#2f6f5e"/>
-  <text x="650" y="328" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#2f6f5e" letter-spacing="0.8">L2 · 目录</text>
-  <text x="650" y="348" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">目录 + 日志</text>
-  <text x="650" y="366" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">index 分层 · oplog 追加</text>
-  <text x="650" y="382" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">向量只做候选扩展</text>
-  <rect x="36" y="470" width="260" height="84" fill="#efeaf6" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="36" y="470" width="4" height="84" fill="#5b4b8a"/>
-  <text x="50" y="488" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#5b4b8a" letter-spacing="0.8">L4 · 编排</text>
-  <text x="50" y="508" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">设计 Agent</text>
-  <text x="50" y="526" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">Discovery → Activation → Execution</text>
-  <text x="50" y="542" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">读写钩子 · 灰度开关</text>
-  <rect x="336" y="470" width="260" height="84" fill="#f2ece2" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="336" y="470" width="4" height="84" fill="#a8752a"/>
-  <text x="350" y="488" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#a8752a" letter-spacing="0.8">L4 · 画布</text>
-  <text x="350" y="508" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">协同画布</text>
-  <text x="350" y="526" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">人机双层协同 · CRDT 合并</text>
-  <text x="350" y="542" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">保存即 artifact.created</text>
-  <rect x="636" y="470" width="260" height="84" fill="#e9eff6" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="636" y="470" width="4" height="84" fill="#3d5a80"/>
-  <text x="650" y="488" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="7.5" fill="#3d5a80" letter-spacing="0.8">L1 · 注入</text>
-  <text x="650" y="508" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="10" fill="#2d3142" font-weight="600">注入器</text>
-  <text x="650" y="526" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">目录 → 页面 → 原件三档</text>
-  <text x="650" y="542" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="8.5" fill="#5a6580">预算独立 · p95 120ms</text>
-  <line x1="296" y1="196" x2="332" y2="196" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="314" y="188" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5a6580" text-anchor="middle">入库</text>
-  <line x1="596" y1="196" x2="632" y2="196" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="614" y="188" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5a6580" text-anchor="middle">写页</text>
-  <line x1="766" y1="244" x2="766" y2="306" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="774" y="278" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5a6580">更新目录</text>
-  <line x1="766" y1="394" x2="766" y2="466" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="774" y="434" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5a6580">第一跳</text>
-  <line x1="636" y1="512" x2="600" y2="512" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <line x1="336" y1="512" x2="300" y2="512" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="318" y="504" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5a6580" text-anchor="middle">生成</text>
-  <line x1="166" y1="470" x2="166" y2="396" stroke="#4f5d75" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="174" y="440" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5a6580">产物回写</text>
-  <path d="M280 310 L350 248" fill="none" stroke="#5b4b8a" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#aru)"/>
-  <text x="292" y="292" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#5b4b8a">增量编译</text>
-  <path d="M600 310 L660 248" fill="none" stroke="#9b4b52" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arh)"/>
-  <text x="646" y="292" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#9b4b52">巡检</text>
-  <line x1="596" y1="352" x2="632" y2="352" stroke="#9b4b52" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arh)"/>
-  <text x="614" y="344" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="7.5" fill="#9b4b52" text-anchor="middle">工单</text>
-  <rect x="36" y="580" width="888" height="28" fill="#efeaf6" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
-  <rect x="36" y="580" width="4" height="28" fill="#5b4b8a"/>
-  <text x="52" y="599" font-family="'Geist Mono','SF Mono',ui-monospace,monospace" font-size="8.5" fill="#2d3142" letter-spacing="0.4">L0 模型 · 编译走批处理 / 查询走低延迟 / 裁判走小模型加规则引擎</text>
-  <text x="36" y="628" font-family="'Geist','PingFang SC','Noto Sans SC',system-ui,sans-serif" font-size="9" fill="#5a6580">读路径：目录 → 注入器 → Agent → 原件细节；写路径：画布 → 回写 → 编译 → 页面 → 目录。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" role="img" aria-label="多租户资产 Wiki 分层拓扑与单向投影架构图">
   <defs>
-    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4f5d75"/></marker>
-    <marker id="aru" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b4b8a"/></marker>
-    <marker id="arh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#9b4b52"/></marker>
+    <marker id="f1-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/>
+    </marker>
   </defs>
+  <style>
+    .f1-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f1-canvas { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .f1-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-band-read { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.4; }
+    .f1-band-core { fill: #f8fafc; stroke: #93c5fd; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .f1-band-raw { fill: #fffbeb; fill-opacity: 0.55; stroke: #fcd34d; stroke-width: 1.4; }
+    .f1-rail-gov { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; }
+    .f1-zone-lbl-t { font-size: 13px; font-weight: 700; fill: #0f766e; }
+    .f1-zone-lbl-b { font-size: 13px; font-weight: 700; fill: #1e40af; }
+    .f1-zone-lbl-a { font-size: 13px; font-weight: 700; fill: #92400e; }
+    .f1-zone-lbl-s { font-size: 13px; font-weight: 700; fill: #334155; }
+    .f1-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; }
+    .f1-card-b { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
+    .f1-card-t { fill: #ffffff; stroke: #14b8a6; stroke-width: 1.4; }
+    .f1-card-a { fill: #ffffff; stroke: #d97706; stroke-width: 1.4; }
+    .f1-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f1-desc { font-size: 11px; fill: #475569; }
+    .f1-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+    .f1-edge { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+    .f1-pill-b { fill: #dbeafe; stroke: #60a5fa; stroke-width: 1; }
+    .f1-pill-t { fill: #ccfbf1; stroke: #2dd4bf; stroke-width: 1; }
+    .f1-pill-a { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1; }
+    .f1-pill-txt { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+  </style>
+
+  <g class="f1-root">
+    <rect x="4" y="4" width="1152" height="652" rx="12" class="f1-canvas"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f1-h1">多租户资产 Wiki 分层拓扑：不可变底座、Postgres 真源单向投影与在线读写闭环</text>
+    <text x="28" y="54" class="f1-sub">实线箭头：同步调用与单向投影 ｜ 虚线箭头：异步事件、写扩散与巡检回路 ｜ 右侧竖栏：跨层鉴权与版本治理</text>
+
+    <!-- Top Tier: Online Read & CRDT Canvas Writeback (y=70..202) -->
+    <rect x="28" y="70" width="900" height="132" rx="10" class="f1-band-read"/>
+    <text x="44" y="91" class="f1-zone-lbl-t">在线消费与协同回写层（L1 上下文层 / L3 能力层 / L4 编排层）</text>
+
+    <!-- Node: Design Agent (x=44..304, width=260) -->
+    <rect x="44" y="102" width="260" height="84" rx="8" class="f1-card-t"/>
+    <text x="58" y="123" class="f1-title">设计 Agent 与 5 个 MCP 工具</text>
+    <text x="58" y="142" class="f1-mono">search/read/fetch/propose/lint</text>
+    <text x="58" y="161" class="f1-desc">先查目录 → 再读页面 → 按需取原件</text>
+    <text x="58" y="178" class="f1-desc">挂载租户级 5 分钟逃生灰度开关</text>
+
+    <!-- Node: 3-Tier Injector (x=362..634, width=272) -->
+    <rect x="362" y="102" width="272" height="84" rx="8" class="f1-card-t"/>
+    <text x="376" y="123" class="f1-title">三档预算注入器（P95 ≤ 120ms）</text>
+    <text x="376" y="142" class="f1-mono">0.3k 目录 → 1.2k 页面 → 4k 原件</text>
+    <text x="376" y="161" class="f1-desc">constraint 硬约束直通免裁切</text>
+    <text x="376" y="178" class="f1-desc">超预算自动降档，不截断安全红线</text>
+
+    <!-- Node: CRDT Canvas (x=680..912, width=232) -->
+    <rect x="680" y="102" width="232" height="84" rx="8" class="f1-card-a"/>
+    <text x="694" y="123" class="f1-title">CRDT 协同画布</text>
+    <text x="694" y="142" class="f1-desc">人机双层并发编辑自动合并</text>
+    <text x="694" y="161" class="f1-mono">保存发 artifact.created ≤30ms</text>
+    <text x="694" y="178" class="f1-desc">回写 references 边触发增量编译</text>
+
+    <!-- Arrows in Top Tier -->
+    <line x1="362" y1="144" x2="306" y2="144" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f1-arr-teal)"/>
+    <text x="334" y="136" text-anchor="middle" class="f1-edge">注入</text>
+    <path d="M260,186 C420,200 540,200 694,186" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr-slate)"/>
+    <rect x="442" y="186" width="76" height="15" rx="3" fill="#f0fdfa"/>
+    <text x="480" y="197" text-anchor="middle" class="f1-edge">交付生成稿</text>
+
+    <!-- Middle Tier: Asset Wiki Layer (y=256..476) -->
+    <rect x="28" y="256" width="900" height="220" rx="10" class="f1-band-core"/>
+    <!-- Left Zone Label and Right Zone Label separated from corridor x=304..372 -->
+    <text x="44" y="276" class="f1-zone-lbl-b">资产 Wiki 控制面（L0/L5）</text>
+    <text x="376" y="276" class="f1-zone-lbl-b">Postgres 唯一事实源 → 单向只读投影（L2 新增语义层）</text>
+
+    <!-- Left Sub-block: Compile & Lint Control (x=44..304, width=260) -->
+    <rect x="44" y="288" width="260" height="172" rx="8" class="f1-card"/>
+    <rect x="56" y="300" width="236" height="68" rx="6" class="f1-pill-b"/>
+    <text x="66" y="318" class="f1-pill-txt">compile_worker（两段式队列）</text>
+    <text x="66" y="336" class="f1-desc">30s 去抖 · 入库 O(1) · 消费扩编 ≤15页</text>
+    <text x="66" y="353" class="f1-desc">规则引擎裁冲突 · 锁 human_locked</text>
+
+    <rect x="56" y="378" width="236" height="68" rx="6" class="f1-pill-a"/>
+    <text x="66" y="396" class="f1-pill-txt">Review Agent（7 类规则巡检）</text>
+    <text x="66" y="414" class="f1-desc">孤儿/断链/过期/冲突/权限漂移</text>
+    <text x="66" y="431" class="f1-desc">结构自动修 · 事实矛盾派人审工单</text>
+
+    <!-- Right Sub-block: Postgres SoT (x=376..912, width=536) -->
+    <rect x="376" y="288" width="536" height="76" rx="8" class="f1-card-b"/>
+    <text x="392" y="309" class="f1-title">Postgres 唯一可写事实源（asset_page + asset_oplog）</text>
+    <text x="392" y="328" class="f1-desc">三组七类：锚定(asset/brand/product/project) · 合成(style/comparison) · 约束(constraint)</text>
+    <text x="392" y="348" class="f1-mono">Schema 强校验 | acl_domain 交集或拆页 | 七态流转 + review 挂起</text>
+
+    <!-- Three Unidirectional Projections (y=394..460) -->
+    <rect x="376" y="394" width="166" height="66" rx="8" class="f1-card"/>
+    <text x="388" y="415" class="f1-title">Markdown 投影</text>
+    <text x="388" y="433" class="f1-desc">固定六段 + 稳定 ID 链接</text>
+    <text x="388" y="450" class="f1-mono">[[asset:9781]]</text>
+
+    <rect x="561" y="394" width="166" height="66" rx="8" class="f1-card"/>
+    <text x="573" y="415" class="f1-title">asset_index 目录</text>
+    <text x="573" y="433" class="f1-desc">租户→类型→品牌/项目三级</text>
+    <text x="573" y="450" class="f1-mono">首跳 ≤50ms · ≤60 字</text>
+
+    <rect x="746" y="394" width="166" height="66" rx="8" class="f1-card"/>
+    <text x="758" y="415" class="f1-title">子树候选向量</text>
+    <text x="758" y="433" class="f1-desc">仅作目录未命中兜底扩展</text>
+    <text x="758" y="450" class="f1-mono">不当事实源 · 可随时重建</text>
+
+    <!-- Projection Arrows (Unidirectional) -->
+    <line x1="459" y1="364" x2="459" y2="392" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#f1-arr-blue)"/>
+    <line x1="644" y1="364" x2="644" y2="392" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#f1-arr-blue)"/>
+    <line x1="829" y1="364" x2="829" y2="392" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#f1-arr-blue)"/>
+    <rect x="664" y="369" width="144" height="17" rx="3" fill="#f8fafc"/>
+    <text x="736" y="381" text-anchor="middle" class="f1-edge">单向投影（禁反向同步）</text>
+
+    <!-- Worker <-> Postgres SoT (in upper half of corridor x=304..376) -->
+    <line x1="304" y1="316" x2="374" y2="316" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+    <rect x="322" y="298" width="36" height="15" rx="3" fill="#f8fafc"/>
+    <text x="340" y="309" text-anchor="middle" class="f1-edge">写页</text>
+
+    <line x1="376" y1="346" x2="306" y2="400" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#f1-arr-amber)"/>
+
+    <!-- Read Path from Projections routed cleanly at y=218 (upper gap track) -->
+    <path d="M561,427 L551,427 L551,378 L356,378 L356,218 L522,218 L522,188" fill="none" stroke="#0f766e" stroke-width="1.7" marker-end="url(#f1-arr-teal)"/>
+    <rect x="372" y="209" width="142" height="17" rx="4" fill="#ffffff"/>
+    <text x="443" y="221" text-anchor="middle" class="f1-edge" fill="#0f766e">目录首跳 + 页面正文激活</text>
+
+    <!-- Bottom Tier: Immutable Raw Assets, Resource Tree & Lineage (y=508..632) -->
+    <rect x="28" y="508" width="900" height="124" rx="10" class="f1-band-raw"/>
+    <text x="44" y="529" class="f1-zone-lbl-a">既有不可变原件与资源底座（L2 基础存储 · 页面写坏可从本层全量重建）</text>
+
+    <rect x="44" y="540" width="260" height="76" rx="8" class="f1-card-a"/>
+    <text x="58" y="562" class="f1-title">对象存储资产原件（只读事实源）</text>
+    <text x="58" y="581" class="f1-desc">上传图片/视频、画布产物、品牌规范</text>
+    <text x="58" y="599" class="f1-mono">sha256 内容寻址 · 版本只增不改</text>
+
+    <rect x="376" y="540" width="258" height="76" rx="8" class="f1-card"/>
+    <text x="390" y="562" class="f1-title">租户资源树（组织与分发）</text>
+    <text x="390" y="581" class="f1-desc">统一承载 Brand / 产品 / 项目空间</text>
+    <text x="390" y="599" class="f1-mono">asset_id 主键关联旁路 Wiki 页</text>
+
+    <rect x="662" y="540" width="250" height="76" rx="8" class="f1-card"/>
+    <text x="676" y="562" class="f1-title">血缘边表（asset_edge）</text>
+    <text x="676" y="581" class="f1-mono">derived / references / supersedes</text>
+    <text x="676" y="599" class="f1-desc">页面内联一跳，反向影响查边表</text>
+
+    <!-- Raw -> Compile Worker (clean vertical at x=140) -->
+    <line x1="140" y1="540" x2="140" y2="462" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#f1-arr-amber)"/>
+    <rect x="68" y="482" width="144" height="17" rx="4" fill="#ffffff"/>
+    <text x="140" y="494" text-anchor="middle" class="f1-edge">入库事件解析（只读原件）</text>
+
+    <!-- Raw -> Injector Tier 3 Execution routed cleanly via x=326 to y=218 -->
+    <path d="M304,578 L326,578 L326,218 L366,218 L366,188" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f1-arr-slate)"/>
+    <rect x="256" y="482" width="136" height="17" rx="4" fill="#ffffff"/>
+    <text x="324" y="494" text-anchor="middle" class="f1-edge">Execution 按需取原件</text>
+
+    <!-- CRDT Canvas -> Incremental Compile routed cleanly at y=240 (lower gap track, zero overlap with y=218) -->
+    <path d="M886,186 L886,240 L272,240 L272,286" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#f1-arr-amber)"/>
+    <rect x="668" y="231" width="194" height="17" rx="4" fill="#ffffff"/>
+    <text x="765" y="243" text-anchor="middle" class="f1-edge">画布回写 → 脏页增量重编 ≤5页</text>
+
+    <!-- Right-hand Vertical Rail: Cross-Layer ACL & Governance (x=948..1132) -->
+    <rect x="948" y="72" width="184" height="560" rx="10" class="f1-rail-gov"/>
+    <text x="964" y="96" class="f1-zone-lbl-s">跨层鉴权与治理（L6）</text>
+
+    <rect x="962" y="114" width="156" height="118" rx="8" class="f1-card"/>
+    <text x="974" y="136" class="f1-title">检索期二次鉴权</text>
+    <text x="974" y="156" class="f1-desc">租户 + 资源树 + 权限树</text>
+    <text x="974" y="175" class="f1-mono">ACL 缓存 TTL = 60s</text>
+    <text x="974" y="194" class="f1-desc">权限收紧广播主动失效</text>
+    <text x="974" y="213" class="f1-desc">5 分钟内页面打回 draft</text>
+
+    <rect x="962" y="256" width="156" height="128" rx="8" class="f1-card"/>
+    <text x="974" y="278" class="f1-title">编译期 ACL 交集</text>
+    <text x="974" y="298" class="f1-desc">过滤不可见源资产</text>
+    <text x="974" y="317" class="f1-mono">acl = ∩(asset_acls)</text>
+    <text x="974" y="336" class="f1-desc">交集为空严禁跨域合页</text>
+    <text x="974" y="355" class="f1-desc">自动拆分为受限分片页</text>
+    <text x="974" y="372" class="f1-desc">公共目录隐藏敏感名称</text>
+
+    <rect x="962" y="408" width="156" height="106" rx="8" class="f1-card"/>
+    <text x="974" y="430" class="f1-title">Schema 与人审契约</text>
+    <text x="974" y="450" class="f1-mono">wiki-lint --schema</text>
+    <text x="974" y="469" class="f1-desc">constraint 页人工签发</text>
+    <text x="974" y="488" class="f1-desc">human_locked 防重编覆盖</text>
+    <text x="974" y="505" class="f1-desc">模型分级路由与预算卡控</text>
+
+    <rect x="962" y="534" width="156" height="82" rx="8" class="f1-pill-t"/>
+    <text x="974" y="556" class="f1-title">统一权限树底座</text>
+    <text x="974" y="576" class="f1-desc">资产 / 会话 / 空间同源</text>
+    <text x="974" y="596" class="f1-desc">越权召回目标 = 0</text>
+
+    <!-- Rail Connectors -->
+    <line x1="948" y1="150" x2="914" y2="150" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f1-arr-teal)"/>
+    <line x1="948" y1="320" x2="914" y2="320" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f1-arr-blue)"/>
+    <line x1="948" y1="575" x2="914" y2="575" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f1-arr-slate)"/>
+  </g>
 </svg>

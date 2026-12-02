@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 680" role="img" aria-label="设计任务三档渐进注入、画布回写与巡检闭环时序图">
+  <defs>
+    <marker id="f4-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="f4-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="f4-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f4-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <style>
+    .f4-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f4-bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .f4-h1 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .f4-sub { font-size: 12px; fill: #64748b; }
+    .f4-actor { fill: #f8fafc; stroke: #64748b; stroke-width: 1.4; }
+    .f4-actor-b { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; }
+    .f4-actor-t { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
+    .f4-actor-a { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+    .f4-actor-t1 { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f4-actor-t2 { font-size: 10.5px; fill: #475569; }
+    .f4-life { stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .f4-phase-r { fill: #f0fdfa; fill-opacity: 0.45; stroke: #99f6e4; stroke-width: 1; }
+    .f4-phase-w { fill: #fffbeb; fill-opacity: 0.45; stroke: #fde68a; stroke-width: 1; }
+    .f4-phase-l { fill: #eff6ff; fill-opacity: 0.45; stroke: #bfdbfe; stroke-width: 1; }
+    .f4-phase-tag { font-size: 11px; font-weight: 700; }
+    .f4-msg { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .f4-note { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #334155; }
+  </style>
+
+  <g class="f4-root">
+    <rect x="4" y="4" width="1172" height="672" rx="12" class="f4-bg"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f4-h1">一次设计任务的读写与巡检时序：三档预算渐进注入、画布异步回写与分级巡检闭环</text>
+    <text x="28" y="54" class="f4-sub">实线箭头：在线同步请求（端到端注入 P95 ≤ 120ms，画布提交 ≤ 30ms） ｜ 虚线箭头：后台异步增量重编与巡检工单</text>
+
+    <!-- 5 Participant Headers (Centers: 110, 330, 565, 815, 1055) -->
+    <rect x="30" y="72" width="160" height="52" rx="8" class="f4-actor-a"/>
+    <text x="110" y="95" text-anchor="middle" class="f4-actor-t1">设计师 / CRDT 画布</text>
+    <text x="110" y="113" text-anchor="middle" class="f4-actor-t2">Brief 发起与协同编辑</text>
+
+    <rect x="245" y="72" width="170" height="52" rx="8" class="f4-actor-t"/>
+    <text x="330" y="95" text-anchor="middle" class="f4-actor-t1">设计 Agent（L3/L4）</text>
+    <text x="330" y="113" text-anchor="middle" class="f4-actor-t2">三跳检索与排版生成</text>
+
+    <rect x="470" y="72" width="190" height="52" rx="8" class="f4-actor-t"/>
+    <text x="565" y="95" text-anchor="middle" class="f4-actor-t1">三档注入器 &amp; 权限网关</text>
+    <text x="565" y="113" text-anchor="middle" class="f4-actor-t2">预算守卫 + 60s 二次鉴权</text>
+
+    <rect x="720" y="72" width="190" height="52" rx="8" class="f4-actor-b"/>
+    <text x="815" y="95" text-anchor="middle" class="f4-actor-t1">资产 Wiki &amp; 对象存储</text>
+    <text x="815" y="113" text-anchor="middle" class="f4-actor-t2">目录 / 页面表 / 只读原件</text>
+
+    <rect x="960" y="72" width="190" height="52" rx="8" class="f4-actor"/>
+    <text x="1055" y="95" text-anchor="middle" class="f4-actor-t1">编译 &amp; 巡检 Worker</text>
+    <text x="1055" y="113" text-anchor="middle" class="f4-actor-t2">增量写扩散 + 7 类规则扫描</text>
+
+    <!-- Phase Bands (drawn behind lifelines & arrows) -->
+    <rect x="24" y="140" width="1132" height="236" rx="8" class="f4-phase-r"/>
+    <text x="36" y="159" class="f4-phase-tag" fill="#0f766e">阶段 A · 在线渐进式读取与生成（同步热路径 · 总注入 P95 ≤ 120ms）</text>
+
+    <rect x="24" y="390" width="1132" height="136" rx="8" class="f4-phase-w"/>
+    <text x="36" y="409" class="f4-phase-tag" fill="#92400e">阶段 B · 画布保存回写与反向血缘脏页重编（保存钩子 ≤ 30ms · 端到端重编 ≤ 60s）</text>
+
+    <rect x="24" y="540" width="1132" height="116" rx="8" class="f4-phase-l"/>
+    <text x="36" y="559" class="f4-phase-tag" fill="#1e40af">阶段 C · 双通道巡检与人审闭环（1000 页批扫 ≤ 10min · 误报率 ≤ 10%）</text>
+
+    <!-- Lifelines -->
+    <line x1="110" y1="124" x2="110" y2="660" class="f4-life"/>
+    <line x1="330" y1="124" x2="330" y2="660" class="f4-life"/>
+    <line x1="565" y1="124" x2="565" y2="660" class="f4-life"/>
+    <line x1="815" y1="124" x2="815" y2="660" class="f4-life"/>
+    <line x1="1055" y1="124" x2="1055" y2="660" class="f4-life"/>
+
+    <!-- Step 1: User submits Brief -->
+    <line x1="110" y1="184" x2="326" y2="184" stroke="#334155" stroke-width="1.6" marker-end="url(#f4-arr-slate)"/>
+    <text x="218" y="176" text-anchor="middle" class="f4-msg">① 提交春季新品海报 Brief</text>
+
+    <!-- Step 2: Tier 1 Discovery -->
+    <line x1="330" y1="216" x2="561" y2="216" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f4-arr-teal)"/>
+    <text x="446" y="208" text-anchor="middle" class="f4-msg">② 第一跳 search_assets（0.3k 预算）</text>
+    <line x1="565" y1="226" x2="811" y2="226" stroke="#0f766e" stroke-width="1.5" marker-end="url(#f4-arr-teal)"/>
+    <text x="690" y="218" text-anchor="middle" class="f4-note">查三级目录 ≤50ms + ACL 二次过滤</text>
+    <line x1="815" y1="248" x2="334" y2="248" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#f4-arr-teal)"/>
+    <rect x="470" y="236" width="240" height="16" rx="3" fill="#f0fdfa"/>
+    <text x="590" y="248" text-anchor="middle" class="f4-note">返回 3–5 条可见候选页摘要</text>
+
+    <!-- Step 3: Tier 2 Activation -->
+    <line x1="330" y1="282" x2="561" y2="282" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f4-arr-teal)"/>
+    <text x="446" y="274" text-anchor="middle" class="f4-msg">③ 第二跳 read_asset_page（1.2k 预算）</text>
+    <line x1="565" y1="292" x2="811" y2="292" stroke="#0f766e" stroke-width="1.5" marker-end="url(#f4-arr-teal)"/>
+    <text x="690" y="284" text-anchor="middle" class="f4-note">读 brand/style + 直通 constraint 硬约束</text>
+
+    <!-- Step 4: Tier 3 Execution & Render to Canvas -->
+    <line x1="330" y1="328" x2="811" y2="328" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#f4-arr-blue)"/>
+    <rect x="458" y="314" width="268" height="17" rx="3" fill="#f0fdfa"/>
+    <text x="592" y="326" text-anchor="middle" class="f4-msg">④ 第三跳按需拉原件色板/裁切参数（≤4k）</text>
+
+    <line x1="330" y1="360" x2="114" y2="360" stroke="#334155" stroke-width="1.6" marker-end="url(#f4-arr-slate)"/>
+    <text x="220" y="352" text-anchor="middle" class="f4-msg">交付合规海报图层至协同画布</text>
+
+    <!-- Step 5: Canvas Save Hook -->
+    <line x1="110" y1="436" x2="811" y2="436" stroke="#b45309" stroke-width="1.6" marker-end="url(#f4-arr-amber)"/>
+    <rect x="256" y="421" width="380" height="18" rx="3" fill="#fffbeb"/>
+    <text x="446" y="434" text-anchor="middle" class="f4-msg">⑤ 画布微调保存：落盘新产物并发出 artifact.created（同步 ≤30ms）</text>
+
+    <!-- Step 6: Async Lineage & Dirty Page Incremental Recompile -->
+    <line x1="815" y1="468" x2="1051" y2="468" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#f4-arr-amber)"/>
+    <text x="935" y="460" text-anchor="middle" class="f4-note">⑥ 消费选票入队（30s 去抖）</text>
+
+    <line x1="1055" y1="504" x2="819" y2="504" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#f4-arr-blue)"/>
+    <rect x="830" y="489" width="212" height="18" rx="3" fill="#fffbeb"/>
+    <text x="936" y="502" text-anchor="middle" class="f4-note">写 references 边 · 重编脏页 ≤5页</text>
+
+    <!-- Step 7 & 8: Lint & Ticket / Auto-fix -->
+    <line x1="1055" y1="586" x2="819" y2="586" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#f4-arr-blue)"/>
+    <text x="935" y="578" text-anchor="middle" class="f4-msg">⑦ 规则初筛 + 小模型扫描 7 类缺陷，自动补链合并</text>
+
+    <line x1="1055" y1="632" x2="114" y2="632" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#f4-arr-amber)"/>
+    <rect x="410" y="617" width="356" height="18" rx="3" fill="#eff6ff"/>
+    <text x="588" y="630" text-anchor="middle" class="f4-msg">⑧ P0 越权/断链（≤1h 告警）与事实矛盾派发人审工单</text>
+  </g>
+</svg>
