@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e2e8f0; stroke-width: 1.5; }
+      .f1-h1 { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .f1-sub { font-size: 12.5px; fill: #475569; }
+      .f1-bad-zone { fill: #fff5f5; stroke: #e11d48; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .f1-bad-card { fill: #ffffff; stroke: #fda4af; stroke-width: 1.2; }
+      .f1-bad-tag { fill: #ffe4e6; stroke: #f43f5e; stroke-width: 1; }
+      .f1-good-zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .f1-card { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; }
+      .f1-teal-card { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.6; }
+      .f1-eval-card { fill: #0f766e; stroke: #0f766e; stroke-width: 1.5; }
+      .f1-vault-card { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .f1-sec-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .f1-bad-title { font-size: 14px; font-weight: 700; fill: #9f1239; }
+      .f1-node-t { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .f1-node-t-inv { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .f1-desc { font-size: 11.5px; fill: #334155; }
+      .f1-desc-inv { font-size: 11.5px; fill: #ccfbf1; }
+      .f1-bad-txt { font-size: 11.5px; fill: #881337; }
+      .f1-edge-lbl { font-size: 11px; font-weight: 600; fill: #0f766e; }
+      .f1-ruler-bg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f1-slice { fill: #ffffff; stroke: #64748b; stroke-width: 1.2; }
+      .f1-slice-h { font-size: 12px; font-weight: 700; fill: #0f766e; }
+      .f1-slice-b { font-size: 11px; fill: #334155; }
+      .f1-line { stroke: #475569; stroke-width: 1.5; fill: none; }
+      .f1-teal-line { stroke: #0d9488; stroke-width: 1.7; fill: none; }
+      .f1-warn-line { stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1104" height="604" rx="10" class="f1-bg"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="f1-h1">单体打包容器 vs 腾讯云 ADP 五块解耦 Harness 与五层归因标尺</text>
+  <text x="28" y="58" class="f1-sub">状态外置持久化、凭证隔离在沙箱外、评测层共享执行轨迹（Transcript），使长任务失败可直接定位到具体异常层</text>
+
+  <!-- LEFT: Monolithic CLI Anti-Pattern -->
+  <rect x="28" y="76" width="290" height="364" rx="8" class="f1-bad-zone"/>
+  <text x="44" y="102" class="f1-bad-title">传统单体容器（评测不可归因）</text>
+  <text x="44" y="120" class="f1-bad-txt">单容器混装全部状态与环境变量密钥</text>
+
+  <rect x="44" y="132" width="258" height="112" rx="6" class="f1-bad-card"/>
+  <text x="58" y="154" class="f1-node-t">混装用户容器（Pet Container）</text>
+  <text x="58" y="175" class="f1-desc">• Agent Loop + 本地内存 Session</text>
+  <text x="58" y="194" class="f1-desc">• 代码执行沙箱 + 文件系统混用</text>
+  <text x="58" y="213" class="f1-bad-txt">• ENV 明文存放 API Token / 业务凭证</text>
+  <text x="58" y="232" class="f1-desc">• 外挂黑盒评测只看最终输出文本</text>
+
+  <!-- 3 Failure consequences -->
+  <rect x="44" y="256" width="258" height="48" rx="5" class="f1-bad-tag"/>
+  <text x="56" y="275" class="f1-bad-title" style="font-size:12px;">✕ 容器崩溃即丢现场</text>
+  <text x="56" y="293" class="f1-bad-txt">无独立状态流，无法按历史轨迹回放复现</text>
+
+  <rect x="44" y="314" width="258" height="48" rx="5" class="f1-bad-tag"/>
+  <text x="56" y="333" class="f1-bad-title" style="font-size:12px;">✕ 进容器排障触碰用户隐私</text>
+  <text x="56" y="351" class="f1-bad-txt">研发需登录线上实例看日志，缺乏合规边界</text>
+
+  <rect x="44" y="372" width="258" height="52" rx="5" class="f1-bad-tag"/>
+  <text x="56" y="391" class="f1-bad-title" style="font-size:12px;">✕ Prompt 注入读取明文凭证</text>
+  <text x="56" y="409" class="f1-bad-txt">评测不敢用真实生产凭证，回归环境易脏</text>
+
+  <!-- Transition Arrow -->
+  <line x1="326" y1="256" x2="368" y2="256" class="f1-teal-line" marker-end="url(#f1-arr-teal)"/>
+  <text x="347" y="244" text-anchor="middle" class="f1-edge-lbl">五块</text>
+  <text x="347" y="274" text-anchor="middle" class="f1-edge-lbl">解耦</text>
+
+  <!-- RIGHT: Decoupled Harness -->
+  <rect x="376" y="76" width="716" height="364" rx="8" class="f1-good-zone"/>
+  <text x="394" y="102" class="f1-sec-title">Agent = Model + Harness（评测作为内置层与 Trace / Replay 同级）</text>
+
+  <!-- Top Row: Model + Agent Loop + Vault -->
+  <rect x="394" y="116" width="180" height="72" rx="6" class="f1-card"/>
+  <text x="408" y="139" class="f1-node-t">Model（推理内核）</text>
+  <text x="408" y="159" class="f1-desc">意图理解 · 规划推理</text>
+  <text x="408" y="176" class="f1-desc">生成工具调用与决策</text>
+
+  <line x1="574" y1="152" x2="606" y2="152" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="606" y1="162" x2="574" y2="162" class="f1-line" marker-end="url(#f1-arr)"/>
+
+  <rect x="610" y="116" width="236" height="72" rx="6" class="f1-teal-card"/>
+  <text x="624" y="139" class="f1-node-t">① Agent Loop（运行时编排）</text>
+  <text x="624" y="159" class="f1-desc">状态机驱动 · Checkpoint 断点续跑</text>
+  <text x="624" y="176" class="f1-desc">长任务中断无需从头重跑</text>
+
+  <!-- External Vault / Proxy -->
+  <rect x="872" y="116" width="202" height="72" rx="6" class="f1-vault-card"/>
+  <text x="886" y="139" class="f1-node-t" style="fill:#92400e;">安全层 Vault / Proxy</text>
+  <text x="886" y="159" class="f1-desc">凭证托管于沙箱隔离边界外</text>
+  <text x="886" y="176" class="f1-desc">评测安全代填真实凭证</text>
+
+  <!-- Dispatch arrows from Loop to 3 middle modules -->
+  <path d="M670,188 L670,206 L484,206 L484,224" class="f1-teal-line" marker-end="url(#f1-arr-teal)"/>
+  <line x1="728" y1="188" x2="728" y2="224" class="f1-teal-line" marker-end="url(#f1-arr-teal)"/>
+  <path d="M786,188 L786,206 L950,206 L950,224" class="f1-teal-line" marker-end="url(#f1-arr-teal)"/>
+  <line x1="973" y1="188" x2="973" y2="224" class="f1-warn-line" marker-end="url(#f1-arr-amber)"/>
+
+  <!-- Middle Row: Memory | Sandbox | Tools/MCP -->
+  <rect x="394" y="228" width="204" height="82" rx="6" class="f1-card"/>
+  <text x="408" y="250" class="f1-node-t">② Memory（状态层）</text>
+  <text x="408" y="270" class="f1-desc">短期 Session + 长期 Project</text>
+  <text x="408" y="288" class="f1-desc" style="fill:#0f766e;font-weight:600;">凭 SessionId 完整回放坏例</text>
+
+  <rect x="618" y="228" width="218" height="82" rx="6" class="f1-card"/>
+  <text x="632" y="250" class="f1-node-t">③ Sandbox（无状态沙箱）</text>
+  <text x="632" y="270" class="f1-desc">隔离跑代码 / 命令 / 浏览器</text>
+  <text x="632" y="288" class="f1-desc" style="fill:#0f766e;font-weight:600;">随时销毁重建，回归零污染</text>
+
+  <rect x="856" y="228" width="218" height="82" rx="6" class="f1-card"/>
+  <text x="870" y="250" class="f1-node-t">④ Tools / MCP（工具层）</text>
+  <text x="870" y="270" class="f1-desc">内置工具 + 外部 Connector</text>
+  <text x="870" y="288" class="f1-desc" style="fill:#92400e;font-weight:600;">经 Proxy 代签鉴权，密钥不落地</text>
+
+  <!-- Trace emission arrows down to Observability + Evaluation -->
+  <line x1="496" y1="310" x2="496" y2="342" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="727" y1="310" x2="727" y2="342" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="965" y1="310" x2="965" y2="342" class="f1-line" marker-end="url(#f1-arr)"/>
+
+  <!-- Bottom Row inside Harness: Observability + Built-in Evaluation -->
+  <rect x="394" y="346" width="332" height="78" rx="6" class="f1-card"/>
+  <text x="408" y="369" class="f1-node-t">⑤ Observability / Transcript（观测层）</text>
+  <text x="408" y="389" class="f1-desc">对话记录 · 模型与工具调用 · 耗时 · Token</text>
+  <text x="408" y="407" class="f1-desc">Logs / Traces / Metrics / Audit / Alerts</text>
+
+  <line x1="726" y1="385" x2="758" y2="385" class="f1-teal-line" marker-end="url(#f1-arr-teal)"/>
+
+  <rect x="762" y="346" width="312" height="78" rx="6" class="f1-eval-card"/>
+  <text x="776" y="369" class="f1-node-t-inv">内建评估与反馈层（Evaluation + Feedback）</text>
+  <text x="776" y="389" class="f1-desc-inv">共享同一份执行轨迹：测试集 · 人工标注</text>
+  <text x="776" y="407" class="f1-desc-inv">任务成功率 · 安全拦截率 · 轨迹归因 · 成本延迟</text>
+
+  <!-- Connector down to 5-Layer Fault Attribution Ruler -->
+  <line x1="918" y1="424" x2="918" y2="458" class="f1-teal-line" marker-end="url(#f1-arr-teal)"/>
+
+  <!-- BOTTOM FULL-WIDTH: 5-Layer Exception Attribution Ruler -->
+  <rect x="28" y="462" width="1064" height="132" rx="8" class="f1-ruler-bg"/>
+  <text x="46" y="487" class="f1-sec-title">可观测性反向支撑评测：五层异常定责标尺（「任务失败」直接下钻到具体抛出层）</text>
+
+  <rect x="46" y="500" width="196" height="78" rx="5" class="f1-slice"/>
+  <text x="58" y="521" class="f1-slice-h">L1 · API 层</text>
+  <text x="58" y="541" class="f1-slice-b">模型限流 / 网络抖动</text>
+  <text x="58" y="559" class="f1-slice-b">动作：Retry / Backoff / 刷凭证</text>
+
+  <rect x="254" y="500" width="196" height="78" rx="5" class="f1-slice"/>
+  <text x="266" y="521" class="f1-slice-h">L2 · Loop 层</text>
+  <text x="266" y="541" class="f1-slice-b">工具返回缺失 / 编排中断</text>
+  <text x="266" y="559" class="f1-slice-b">动作：补齐 tool_result / 恢复</text>
+
+  <rect x="462" y="500" width="200" height="78" rx="5" class="f1-slice"/>
+  <text x="474" y="521" class="f1-slice-h">L3 · Tool 层</text>
+  <text x="474" y="541" class="f1-slice-b">接口超时 / 参数报错</text>
+  <text x="474" y="559" class="f1-slice-b">动作：Timeout / Error 结构回传</text>
+
+  <rect x="674" y="500" width="196" height="78" rx="5" class="f1-slice"/>
+  <text x="686" y="521" class="f1-slice-h">L4 · Task 层</text>
+  <text x="686" y="541" class="f1-slice-b">后台子任务僵死 / 取消</text>
+  <text x="686" y="559" class="f1-slice-b">动作：Background Kill / Cleanup</text>
+
+  <rect x="882" y="500" width="194" height="78" rx="5" class="f1-slice"/>
+  <text x="894" y="521" class="f1-slice-h">L5 · Context 层</text>
+  <text x="894" y="541" class="f1-slice-b">窗口超预算 / 摘要失真</text>
+  <text x="894" y="559" class="f1-slice-b">动作：Budget / Compact / 折叠</text>
+</svg>

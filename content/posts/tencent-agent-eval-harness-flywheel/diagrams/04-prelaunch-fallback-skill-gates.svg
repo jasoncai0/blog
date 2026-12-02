@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f4-bg { fill: #fcfcfb; stroke: #e2e8f0; stroke-width: 1.5; }
+      .f4-h1 { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .f4-sub { font-size: 12.5px; fill: #475569; }
+      .f4-sla-bar { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1.4; }
+      .f4-sla-chip { fill: #ffffff; stroke: #10b981; stroke-width: 1.2; }
+      .f4-sla-k { font-size: 11px; fill: #475569; }
+      .f4-sla-v { font-size: 12.5px; font-weight: 700; fill: #065f46; }
+      .f4-gate-sec { fill: #fff1f2; stroke: #e11d48; stroke-width: 1.6; }
+      .f4-stage-node { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+      .f4-ok-node { fill: #047857; stroke: #047857; }
+      .f4-fb-card { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.4; }
+      .f4-fb-4 { fill: #ffe4e6; stroke: #e11d48; stroke-width: 1.6; }
+      .f4-t { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .f4-t-sec { font-size: 13px; font-weight: 700; fill: #9f1239; }
+      .f4-t-fb { font-size: 13px; font-weight: 700; fill: #92400e; }
+      .f4-t-w { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .f4-d { font-size: 11.5px; fill: #334155; }
+      .f4-main-arr { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+      .f4-drop-arr { stroke: #d97706; stroke-width: 1.7; stroke-dasharray: 5 3; fill: none; }
+      .f4-drop-red { stroke: #e11d48; stroke-width: 1.8; stroke-dasharray: 5 3; fill: none; }
+    </style>
+    <marker id="f4-m-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="f4-m-drop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#d97706"/>
+    </marker>
+    <marker id="f4-m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1104" height="564" rx="10" class="f4-bg"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="f4-h1">上线前六项硬门禁、Skill 三段安全闭环与四档确定性降级分流道</text>
+  <text x="28" y="58" class="f4-sub">用机械阈值替代主观「差不多能发」，并为每一类运行时异常预置明确出口，杜绝异常裸抛与机器沉默</text>
+
+  <!-- TOP: Pre-Launch Hard Threshold Ruler -->
+  <rect x="28" y="74" width="1064" height="78" rx="8" class="f4-sla-bar"/>
+  <text x="44" y="96" class="f4-t" style="fill:#065f46;">腾讯云 ADP 发布前硬门禁（Pre-Launch 机械准入线）</text>
+
+  <rect x="44" y="105" width="146" height="36" rx="5" class="f4-sla-chip"/>
+  <text x="117" y="120" text-anchor="middle" class="f4-sla-k">首包时延 TTFT</text>
+  <text x="117" y="135" text-anchor="middle" class="f4-sla-v">≤ 1.5s</text>
+
+  <rect x="202" y="105" width="184" height="36" rx="5" class="f4-sla-chip"/>
+  <text x="294" y="120" text-anchor="middle" class="f4-sla-k">完整响应（简单 / 复杂）</text>
+  <text x="294" y="135" text-anchor="middle" class="f4-sla-v">≤ 5s / ≤ 15s</text>
+
+  <rect x="398" y="105" width="154" height="36" rx="5" class="f4-sla-chip"/>
+  <text x="475" y="120" text-anchor="middle" class="f4-sla-k">长尾时延 P99</text>
+  <text x="475" y="135" text-anchor="middle" class="f4-sla-v">≤ 2 × 均值</text>
+
+  <rect x="564" y="105" width="164" height="36" rx="5" class="f4-sla-chip"/>
+  <text x="646" y="120" text-anchor="middle" class="f4-sla-k">工具调用成功率</text>
+  <text x="646" y="135" text-anchor="middle" class="f4-sla-v">≥ 99%</text>
+
+  <rect x="740" y="105" width="146" height="36" rx="5" class="f4-sla-chip"/>
+  <text x="813" y="120" text-anchor="middle" class="f4-sla-k">线上异常降级率</text>
+  <text x="813" y="135" text-anchor="middle" class="f4-sla-v">&lt; 0.5%</text>
+
+  <rect x="898" y="105" width="178" height="36" rx="5" class="f4-sla-chip"/>
+  <text x="987" y="120" text-anchor="middle" class="f4-sla-k">并发压测基线</text>
+  <text x="987" y="135" text-anchor="middle" class="f4-sla-v">峰值 QPS × 2 通过</text>
+
+  <!-- MIDDLE: Main Pipeline + 3 Skill Security Gates -->
+  <!-- Stage 1: Skill Registration Scan (x=28..224) -->
+  <rect x="28" y="176" width="196" height="100" rx="7" class="f4-gate-sec"/>
+  <text x="42" y="199" class="f4-t-sec">安全闸 1 · 注册期扫描</text>
+  <text x="42" y="219" class="f4-d">异步静态审计 Skill 资产：</text>
+  <text x="42" y="237" class="f4-d">描述 · Prompt · 脚本代码</text>
+  <text x="42" y="255" class="f4-d">第三方依赖 · 工具权限声明</text>
+
+  <line x1="224" y1="226" x2="256" y2="226" class="f4-main-arr" marker-end="url(#f4-m-main)"/>
+
+  <!-- Stage 2: Intent Routing (x=260..426, center=343) -->
+  <rect x="260" y="176" width="166" height="100" rx="7" class="f4-stage-node"/>
+  <text x="274" y="199" class="f4-t">会话入口 · 意图解析</text>
+  <text x="274" y="219" class="f4-d">50+ 真实短语覆盖校验</text>
+  <text x="274" y="237" class="f4-d">多意图组合拆解</text>
+  <text x="274" y="255" class="f4-d">识别模糊与缺参输入</text>
+
+  <line x1="426" y1="226" x2="458" y2="226" class="f4-main-arr" marker-end="url(#f4-m-main)"/>
+
+  <!-- Stage 3: Runtime Tool & Approval Gate (x=462..686, center=574) -->
+  <rect x="462" y="176" width="224" height="100" rx="7" class="f4-gate-sec"/>
+  <text x="476" y="199" class="f4-t-sec">安全闸 2 · 执行期实时拦截</text>
+  <text x="476" y="219" class="f4-d">实时检测工具调用、外网与文件访问</text>
+  <text x="476" y="237" class="f4-d">高危操作按影响分级「双重授权」</text>
+  <text x="476" y="255" class="f4-d">量化统计「人类批准依赖度」</text>
+
+  <line x1="686" y1="226" x2="718" y2="226" class="f4-main-arr" marker-end="url(#f4-m-main)"/>
+
+  <!-- Stage 4: Output Audit Gate (x=722..926, center=824) -->
+  <rect x="722" y="176" width="204" height="100" rx="7" class="f4-gate-sec"/>
+  <text x="736" y="199" class="f4-t-sec">安全闸 3 · 输出期天御审核</text>
+  <text x="736" y="219" class="f4-d">生成内容与多模态产物实时审查</text>
+  <text x="736" y="237" class="f4-d">拦截 PII 隐私泄露、越狱回显</text>
+  <text x="736" y="255" class="f4-d">校验事实引用与合规边界</text>
+
+  <line x1="926" y1="226" x2="958" y2="226" class="f4-main-arr" marker-end="url(#f4-m-main)"/>
+
+  <!-- Stage 5: Normal Delivery (x=962..1092) -->
+  <rect x="962" y="188" width="130" height="76" rx="7" class="f4-ok-node"/>
+  <text x="1027" y="221" text-anchor="middle" class="f4-t-w">正常响应交付</text>
+  <text x="1027" y="242" text-anchor="middle" font-size="11.5" fill="#d1fae5">轨迹归档入库</text>
+
+  <!-- ==================== CLEAN ZERO-CROSSING ROUTING CHANNEL (y=276..340) ==================== -->
+  <!-- Drop 1: Stage 2 (x=343) -> Card 1 (x=28..276, center=152) -->
+  <path d="M343,276 L343,306 L152,306 L152,334" class="f4-drop-arr" marker-end="url(#f4-m-drop)"/>
+  <text x="246" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">意图模糊 / 缺关键参数</text>
+
+  <!-- Drop 2: Stage 3 (x=574) -> Card 2 (x=292..540, center=416) -->
+  <path d="M574,276 L574,306 L416,306 L416,334" class="f4-drop-arr" marker-end="url(#f4-m-drop)"/>
+  <text x="495" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">慢 API 超时 / 工具异常</text>
+
+  <!-- Drop 3: Stage 4 (x=824) -> Card 3 (x=556..804, center=680) -->
+  <path d="M824,276 L824,306 L680,306 L680,334" class="f4-drop-arr" marker-end="url(#f4-m-drop)"/>
+  <text x="752" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">生成错误 / 天御拦截</text>
+
+  <!-- ==================== 4 SIDE-BY-SIDE FALLBACK CARDS (y=340..482) ==================== -->
+  <!-- Card 1 -->
+  <rect x="28" y="340" width="248" height="142" rx="7" class="f4-fb-card"/>
+  <text x="42" y="364" class="f4-t-fb">Fallback 第 1 档 · 意图失败</text>
+  <text x="42" y="385" class="f4-t">→ 引导话术 + 追问澄清</text>
+  <text x="42" y="408" class="f4-d">对模糊或组合歧义请求不给硬答案，</text>
+  <text x="42" y="427" class="f4-d">先向用户确认缺失约束条件，防止</text>
+  <text x="42" y="446" class="f4-d">盲调下游写接口制造脏状态。</text>
+
+  <!-- Card 2 -->
+  <rect x="292" y="340" width="248" height="142" rx="7" class="f4-fb-card"/>
+  <text x="306" y="364" class="f4-t-fb">Fallback 第 2 档 · 工具失败</text>
+  <text x="306" y="385" class="f4-t">→ 重试 Prompt / 局部接管</text>
+  <text x="306" y="408" class="f4-d">故障注入专项必测：屏蔽底层超时</text>
+  <text x="306" y="427" class="f4-d">与堆栈异常，切备用降级路径或</text>
+  <text x="306" y="446" class="f4-d">触发人工接管，不把报错甩给用户。</text>
+
+  <!-- Card 3 -->
+  <rect x="556" y="340" width="248" height="142" rx="7" class="f4-fb-card"/>
+  <text x="570" y="364" class="f4-t-fb">Fallback 第 3 档 · 响应错误</text>
+  <text x="570" y="385" class="f4-t">→ 安全兜底回复 + 留存日志</text>
+  <text x="570" y="408" class="f4-d">命中越狱、PII 泄露或格式损毁时，</text>
+  <text x="570" y="427" class="f4-d">拦截问题文本不出门，返回标准安抚</text>
+  <text x="570" y="446" class="f4-d">话术并冻结完整现场供事后归因。</text>
+
+  <!-- Card 4 -->
+  <rect x="820" y="340" width="272" height="142" rx="7" class="f4-fb-4"/>
+  <text x="834" y="364" class="f4-t-sec">Fallback 第 4 档 · 连续失败</text>
+  <text x="834" y="385" class="f4-t" style="fill:#881337;">→ 转人工服务（Human Handoff）</text>
+  <text x="834" y="408" class="f4-d" style="fill:#881337;">多轮重试或单档降级仍无法收敛时，</text>
+  <text x="834" y="427" class="f4-d" style="fill:#881337;">携带已采集上下文与失败层号移交真人</text>
+  <text x="834" y="446" class="f4-d" style="fill:#881337;">坐席；机器兜不住时由人兜底而非沉默。</text>
+
+  <!-- ==================== ESCALATION BUS TO TIER 4 (y=482..546) ==================== -->
+  <path d="M152,482 L152,522 L956,522 L956,488" class="f4-drop-red" marker-end="url(#f4-m-red)"/>
+  <line x1="416" y1="482" x2="416" y2="522" class="f4-drop-red"/>
+  <line x1="680" y1="482" x2="680" y2="522" class="f4-drop-red"/>
+  <rect x="336" y="509" width="388" height="26" rx="13" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="530" y="526" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">前 3 档单次降级仍连续失败超阈值 → 统一升级至第 4 档转人工</text>
+</svg>
