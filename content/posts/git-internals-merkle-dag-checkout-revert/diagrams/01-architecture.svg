@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 670" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfc; stroke: #e5e7eb; stroke-width: 1.5; }
+      .f1-h1 { font-size: 19px; font-weight: 700; fill: #111827; }
+      .f1-sub { font-size: 12.5px; fill: #6b7280; }
+      .f1-zone-mut { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .f1-zone-idx { fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; rx: 10; }
+      .f1-zone-odb { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.8; rx: 10; }
+      .f1-zone-ref { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; rx: 10; }
+      .f1-ztitle { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .f1-ztag-mut { font-size: 11px; font-weight: 600; fill: #92400e; }
+      .f1-ztag-imm { font-size: 11px; font-weight: 600; fill: #115e59; }
+      .f1-ztag-ref { font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+      .f1-card { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; rx: 6; }
+      .f1-card-imm { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; rx: 6; }
+      .f1-slot { fill: #ffffff; stroke: #f59e0b; stroke-width: 1.2; rx: 5; }
+      .f1-slot-hd { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; rx: 4; }
+      .f1-pack-box { fill: #ffffff; stroke: #0d9488; stroke-width: 1.4; stroke-dasharray: 5 3; rx: 8; }
+      .f1-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .f1-mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #334155; }
+      .f1-txt { font-size: 12.5px; fill: #1f2937; font-weight: 600; }
+      .f1-note { font-size: 11px; fill: #4b5563; }
+      .f1-edge-solid { fill: none; stroke: #334155; stroke-width: 1.6; }
+      .f1-edge-ptr { fill: none; stroke: #2563eb; stroke-width: 1.7; stroke-dasharray: 6 4; }
+      .f1-edge-odb { fill: none; stroke: #0f766e; stroke-width: 1.6; }
+      .f1-edge-delta { fill: none; stroke: #b45309; stroke-width: 1.7; }
+      .f1-pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .f1-lbl { font-size: 10.5px; fill: #334155; font-weight: 600; }
+    </style>
+    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1178" height="668" rx="12" class="f1-bg"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="f1-h1">Git 存储与状态分层架构：可变工作边界 vs 不可变内容寻址对象库</text>
+  <text x="28" y="60" class="f1-sub">写操作只向 .git/objects 追加不可变对象并原子移动 41B 引用文件；.git/index 用二进制 stat 缓存衔接工作区与目录树</text>
+
+  <!-- Legend top-right -->
+  <rect x="730" y="18" width="422" height="46" class="f1-pill"/>
+  <line x1="744" y1="34" x2="774" y2="34" class="f1-edge-solid" marker-end="url(#f1-arr-dark)"/>
+  <text x="781" y="38" class="f1-lbl">数据读写流</text>
+  <line x1="864" y1="34" x2="894" y2="34" class="f1-edge-ptr" marker-end="url(#f1-arr-blue)"/>
+  <text x="901" y="38" class="f1-lbl">可变引用指针</text>
+  <line x1="992" y1="34" x2="1022" y2="34" class="f1-edge-odb" marker-end="url(#f1-arr-teal)"/>
+  <text x="1029" y="38" class="f1-lbl">SHA-1 哈希指针</text>
+  <text x="744" y="55" class="f1-note">左侧与下侧可变（.lock 原子替换）；右侧绿区只追加、零原地修改</text>
+
+  <!-- ZONE 1: Working Tree -->
+  <rect x="28" y="82" width="212" height="362" class="f1-zone-mut"/>
+  <text x="42" y="108" class="f1-ztitle">1. Working Tree 工作区</text>
+  <text x="42" y="126" class="f1-note">宿主文件系统普通目录（可变）</text>
+
+  <rect x="42" y="144" width="184" height="48" class="f1-card"/>
+  <text x="54" y="164" class="f1-mono">README.md</text>
+  <text x="54" y="182" class="f1-note">ino=18749489 · 34 B</text>
+
+  <rect x="42" y="204" width="184" height="48" class="f1-card"/>
+  <text x="54" y="224" class="f1-mono">cmd/main.py</text>
+  <text x="54" y="242" class="f1-note">ino=18749581 · 42 B</text>
+
+  <rect x="42" y="264" width="184" height="48" class="f1-card"/>
+  <text x="54" y="284" class="f1-mono">lib/math.py</text>
+  <text x="54" y="302" class="f1-note">ino=18749606 · 32 B</text>
+
+  <rect x="42" y="330" width="184" height="96" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="54" y="350" class="f1-txt">切分支按子树剪枝</text>
+  <text x="54" y="370" class="f1-note">目标树与当前树 SHA 相同时，</text>
+  <text x="54" y="388" class="f1-note">不触发磁盘写调用，对应文件</text>
+  <text x="54" y="406" class="f1-note">inode 与纳秒 mtime 原地不变</text>
+
+  <!-- ZONE 2: .git/index binary cutaway -->
+  <rect x="308" y="82" width="328" height="362" class="f1-zone-idx"/>
+  <text x="324" y="108" class="f1-ztitle">2. .git/index 二进制暂存区</text>
+  <text x="520" y="108" class="f1-ztag-mut">[可变 · index.lock]</text>
+  <text x="324" y="126" class="f1-note">扁平排序路径表（无嵌套目录节点，实测 353 B）</text>
+
+  <rect x="324" y="140" width="296" height="40" class="f1-slot-hd"/>
+  <text x="336" y="157" class="f1-mono">Header 12B: "DIRC" | ver=2 | n=3</text>
+  <text x="336" y="173" class="f1-note">签名校验 + 版本号 + 已跟踪文件总条目数</text>
+
+  <rect x="324" y="188" width="296" height="58" class="f1-slot"/>
+  <text x="336" y="207" class="f1-mono">Stat Cache 40B: ctime|mtime|ino|size</text>
+  <text x="336" y="224" class="f1-note">git status 先做 lstat() 比对元数据；一致则</text>
+  <text x="336" y="239" class="f1-note">直接判定未改，免去重读全文算 SHA-1</text>
+
+  <rect x="324" y="254" width="296" height="72" class="f1-slot"/>
+  <text x="336" y="273" class="f1-mono">Entry Ptr: 20B SHA-1 | stage | path</text>
+  <text x="336" y="291" class="f1-note">stage=0：正常暂存条目（指向 ODB 内 blob）</text>
+  <text x="336" y="308" class="f1-note">stage=1/2/3：合并冲突时并存 base/ours/theirs</text>
+
+  <rect x="324" y="334" width="296" height="94" class="f1-slot"/>
+  <text x="336" y="353" class="f1-mono">Ext "TREE" + 20B Trailer SHA-1</text>
+  <text x="336" y="371" class="f1-note">缓存未失效子目录的 tree 哈希；git commit 时</text>
+  <text x="336" y="388" class="f1-note">未改动目录直接复用旧 tree，O(变更目录深度)</text>
+  <text x="336" y="405" class="f1-note">尾部 20B 校验整个 index 文件防磁盘位翻转</text>
+
+  <!-- ZONE 3: Immutable Object Database -->
+  <rect x="706" y="82" width="446" height="562" class="f1-zone-odb"/>
+  <text x="724" y="108" class="f1-ztitle">4. .git/objects 内容寻址对象库 (ODB)</text>
+  <text x="1020" y="108" class="f1-ztag-imm">[只追加 · 不可变]</text>
+  <text x="724" y="126" class="f1-note">键 = SHA-1("&lt;type&gt; &lt;size&gt;\0&lt;body&gt;")；前 2 位作目录，后 38 位作文件名</text>
+
+  <!-- Tag & Commit row (pushed down slightly to y=156 so top pointer channel y=142 is clean) -->
+  <rect x="724" y="156" width="162" height="92" class="f1-card-imm"/>
+  <rect x="728" y="160" width="154" height="84" rx="4" fill="none" stroke="#99f6e4" stroke-width="1"/>
+  <text x="738" y="178" class="f1-txt">tag（附注标签）</text>
+  <text x="738" y="196" class="f1-mono-sm">object &lt;commit&gt;</text>
+  <text x="738" y="213" class="f1-mono-sm">tagger + GPG 签名</text>
+  <text x="738" y="231" class="f1-note">锚定发布版本快照</text>
+
+  <rect x="914" y="156" width="222" height="98" class="f1-card-imm"/>
+  <rect x="918" y="160" width="214" height="90" rx="4" fill="none" stroke="#99f6e4" stroke-width="1"/>
+  <text x="928" y="178" class="f1-txt">commit（版本快照节点）</text>
+  <text x="928" y="196" class="f1-mono-sm">tree   602878b... (根树)</text>
+  <text x="928" y="212" class="f1-mono-sm">parent c27e619... (0..N个)</text>
+  <text x="928" y="228" class="f1-mono-sm">author / committer + 时间</text>
+  <text x="928" y="244" class="f1-note">构成只向旧节点指的 Merkle DAG</text>
+
+  <line x1="886" y1="202" x2="912" y2="202" class="f1-edge-odb" marker-end="url(#f1-arr-teal)"/>
+
+  <!-- Tree object -->
+  <rect x="724" y="276" width="412" height="78" class="f1-card-imm"/>
+  <rect x="728" y="280" width="404" height="70" rx="4" fill="none" stroke="#99f6e4" stroke-width="1"/>
+  <text x="738" y="299" class="f1-txt">tree（目录层级与权限映射，实测根树解压 105 B）</text>
+  <text x="738" y="319" class="f1-mono-sm">100644 blob 7bfdde4 README.md | 040000 tree 5c85228 cmd</text>
+  <text x="738" y="337" class="f1-note">文件名与可执行位存在 tree 中；同内容改名只产新 tree 复用原 blob</text>
+
+  <line x1="1025" y1="254" x2="1025" y2="274" class="f1-edge-odb" marker-end="url(#f1-arr-teal)"/>
+
+  <!-- Blob object -->
+  <rect x="724" y="376" width="412" height="68" class="f1-card-imm"/>
+  <rect x="728" y="380" width="404" height="60" rx="4" fill="none" stroke="#99f6e4" stroke-width="1"/>
+  <text x="738" y="399" class="f1-txt">blob（纯字节内容块，不含文件名与时间戳）</text>
+  <text x="738" y="418" class="f1-mono-sm">"blob 7\0# Calc\n" --zlib--&gt; 22 B (objects/d6/4dc264...)</text>
+  <text x="738" y="434" class="f1-note">跨目录、跨分支只要字节相同，全局只存唯一一份 blob</text>
+
+  <line x1="930" y1="354" x2="930" y2="374" class="f1-edge-odb" marker-end="url(#f1-arr-teal)"/>
+
+  <!-- Physical Packfile layer -->
+  <rect x="724" y="460" width="412" height="168" class="f1-pack-box"/>
+  <text x="738" y="482" class="f1-txt">物理压缩层：objects/pack/pack-*.pack + *.idx (git gc)</text>
+  <text x="738" y="500" class="f1-note">逻辑上每版仍是完整快照；物理落盘把旧版压成指向新版的反向差分链</text>
+
+  <rect x="738" y="516" width="106" height="64" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="748" y="535" class="f1-mono-sm">v1 旧版 blob</text>
+  <text x="748" y="551" class="f1-mono-sm">a0f6674</text>
+  <text x="748" y="568" class="f1-ztag-mut">Delta: 18 B</text>
+
+  <rect x="870" y="516" width="106" height="64" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="880" y="535" class="f1-mono-sm">v2 中间版</text>
+  <text x="880" y="551" class="f1-mono-sm">1d93a81</text>
+  <text x="880" y="568" class="f1-ztag-mut">Delta: 18 B</text>
+
+  <rect x="1002" y="516" width="120" height="64" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="1012" y="535" class="f1-mono-sm">v3 最新版</text>
+  <text x="1012" y="551" class="f1-mono-sm">3fa24ee</text>
+  <text x="1012" y="568" class="f1-ztag-imm">完整块: 652 B</text>
+
+  <path d="M 976 548 L 1000 548" class="f1-edge-delta" marker-end="url(#f1-arr-amber)"/>
+  <path d="M 790 580 Q 905 610 1052 582" class="f1-edge-delta" marker-end="url(#f1-arr-amber)"/>
+  <text x="738" y="616" class="f1-note">检出最新 HEAD 直接读取 depth=0 完整基准块，零差分重组开销</text>
+
+  <!-- ZONE 4: Mutable Refs & Reflog -->
+  <rect x="28" y="468" width="608" height="176" class="f1-zone-ref"/>
+  <text x="44" y="494" class="f1-ztitle">3. .git/HEAD、refs/ 与 logs/ 引用控制层</text>
+  <text x="478" y="494" class="f1-ztag-ref">[可变 · 41B 轻量指针]</text>
+
+  <rect x="44" y="512" width="184" height="62" class="f1-card"/>
+  <text x="56" y="531" class="f1-txt">.git/HEAD（检出锚点）</text>
+  <text x="56" y="549" class="f1-mono-sm">ref: refs/heads/main</text>
+  <text x="56" y="565" class="f1-note">裸写 40B SHA 即游离 HEAD</text>
+
+  <rect x="266" y="512" width="198" height="62" class="f1-card"/>
+  <text x="278" y="531" class="f1-txt">refs/heads/*（分支指针）</text>
+  <text x="278" y="549" class="f1-mono-sm">main     -&gt; b457130</text>
+  <text x="278" y="565" class="f1-mono-sm">feat/cli -&gt; 7f43dcf</text>
+
+  <line x1="228" y1="543" x2="264" y2="543" class="f1-edge-ptr" marker-end="url(#f1-arr-blue)"/>
+
+  <rect x="44" y="584" width="420" height="46" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="56" y="603" class="f1-txt">.git/logs/HEAD（本地 Reflog 操作账本，不随 push 上传）</text>
+  <text x="56" y="620" class="f1-mono-sm">old_sha  new_sha  user  time  action (commit/switch/reset)</text>
+
+  <rect x="480" y="512" width="142" height="118" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="492" y="533" class="f1-txt">为什么分支极轻</text>
+  <text x="492" y="553" class="f1-note">新建分支只写一个</text>
+  <text x="492" y="570" class="f1-note">41 字节文本文件</text>
+  <text x="492" y="587" class="f1-note">(40位十六进制哈希</text>
+  <text x="492" y="604" class="f1-note">+ 换行)，零对象</text>
+  <text x="492" y="621" class="f1-note">复制开销</text>
+
+  <!-- Cross-zone connectors (zero crossing any box!) -->
+  <!-- Working Tree <-> Index -->
+  <path d="M 240 196 L 306 196" class="f1-edge-solid" marker-end="url(#f1-arr-dark)"/>
+  <rect x="247" y="172" width="52" height="18" class="f1-pill"/>
+  <text x="254" y="185" class="f1-lbl">git add</text>
+
+  <path d="M 306 252 L 240 252" class="f1-edge-solid" marker-end="url(#f1-arr-dark)"/>
+  <rect x="244" y="258" width="58" height="18" class="f1-pill"/>
+  <text x="249" y="271" class="f1-lbl">checkout</text>
+
+  <!-- Index -> ODB (blob & tree) routed in x=636..706 gutter -->
+  <path d="M 636 290 L 664 290 L 664 410 L 722 410" class="f1-edge-solid" marker-end="url(#f1-arr-dark)"/>
+  <rect x="640" y="266" width="50" height="18" class="f1-pill"/>
+  <text x="645" y="279" class="f1-lbl">写 blob</text>
+
+  <path d="M 636 362 L 680 362 L 680 315 L 722 315" class="f1-edge-solid" marker-end="url(#f1-arr-dark)"/>
+  <rect x="639" y="368" width="62" height="18" class="f1-pill"/>
+  <text x="643" y="381" class="f1-lbl">write-tree</text>
+
+  <!-- Refs -> Commit pointer routed UP out of refs/heads/* top (y=512 -> y=502 -> x=694 -> y=142 -> x=1025 -> y=154) -->
+  <path d="M 365 512 L 365 502 L 694 502 L 694 142 L 1025 142 L 1025 154" class="f1-edge-ptr" marker-end="url(#f1-arr-blue)"/>
+  <rect x="665" y="454" width="56" height="18" class="f1-pill"/>
+  <text x="670" y="467" class="f1-lbl">指向快照</text>
+</svg>

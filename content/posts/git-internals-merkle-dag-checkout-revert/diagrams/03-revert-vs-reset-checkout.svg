@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 720" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfc; stroke: #e5e7eb; stroke-width: 1.5; }
+      .f3-h1 { font-size: 19px; font-weight: 700; fill: #111827; }
+      .f3-sub { font-size: 12.5px; fill: #6b7280; }
+      .f3-init { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; rx: 8; }
+      .f3-trk-a { fill: #f5f3ff; stroke: #6366f1; stroke-width: 1.6; rx: 10; }
+      .f3-trk-b { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; rx: 10; }
+      .f3-trk-c { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; rx: 10; }
+      .f3-tname-a { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .f3-tname-b { font-size: 13.5px; font-weight: 700; fill: #065f46; }
+      .f3-tname-c { font-size: 13.5px; font-weight: 700; fill: #991b1b; }
+      .f3-node { fill: #ffffff; stroke: #475569; stroke-width: 1.5; rx: 6; }
+      .f3-node-act-a { fill: #e0e7ff; stroke: #4f46e5; stroke-width: 1.8; rx: 6; }
+      .f3-node-act-b { fill: #d1fae5; stroke: #059669; stroke-width: 1.9; rx: 6; }
+      .f3-node-dng { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.4; stroke-dasharray: 4 3; rx: 6; }
+      .f3-badge-head { fill: #fef3c7; stroke: #d97706; stroke-width: 1.4; rx: 4; }
+      .f3-badge-br { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.4; rx: 4; }
+      .f3-badge-log { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.3; stroke-dasharray: 3 2; rx: 4; }
+      .f3-res-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 7; }
+      .f3-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; fill: #1e293b; font-weight: 600; }
+      .f3-mono-dim { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #6b7280; }
+      .f3-txt { font-size: 12px; fill: #1f2937; font-weight: 600; }
+      .f3-note { font-size: 11px; fill: #4b5563; }
+      .f3-dag { fill: none; stroke: #475569; stroke-width: 1.6; }
+      .f3-dag-dim { fill: none; stroke: #9ca3af; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .f3-mrg { fill: none; stroke: #059669; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .f3-ptr { fill: none; stroke: #2563eb; stroke-width: 1.6; }
+      .f3-ptr-red { fill: none; stroke: #dc2626; stroke-width: 1.7; }
+    </style>
+    <marker id="f3-arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f3-arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9ca3af"/>
+    </marker>
+    <marker id="f3-arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1178" height="718" rx="12" class="f3-bg"/>
+
+  <!-- Title -->
+  <text x="26" y="36" class="f3-h1">三种历史切换与回退路径同构对照：Switch/Checkout vs Revert vs Reset</text>
+  <text x="26" y="57" class="f3-sub">从同一仓库初始态出发，比较命令对「HEAD 锚点、分支指针、提交 DAG、暂存区与磁盘文件」的不同改写边界</text>
+
+  <!-- Initial State Strip -->
+  <rect x="26" y="72" width="1128" height="42" class="f3-init"/>
+  <text x="42" y="98" class="f3-txt">共同初始态：HEAD -&gt; main -&gt; C4 (c27e619，改 README)；中间提交 C2 (e56f918，改 lib/math.py)；独立分支 feat/cli -&gt; C3 (7f43dcf，从 C1 分叉改 cmd)</text>
+
+  <!-- Track A: switch / checkout -->
+  <rect x="26" y="128" width="1128" height="180" class="f3-trk-a"/>
+  <text x="44" y="152" class="f3-tname-a">路径 A · git switch feat/cli（等价 git checkout feat/cli）：移动 HEAD 符号指向，提交图零新增</text>
+
+  <rect x="44" y="192" width="108" height="44" class="f3-node"/>
+  <text x="56" y="211" class="f3-mono">C1 609753b</text>
+  <text x="56" y="227" class="f3-note">base</text>
+
+  <rect x="190" y="178" width="112" height="42" class="f3-node"/>
+  <text x="202" y="196" class="f3-mono">C2 e56f918</text>
+  <text x="202" y="212" class="f3-note">+sub (lib)</text>
+
+  <rect x="340" y="178" width="112" height="42" class="f3-node"/>
+  <text x="352" y="196" class="f3-mono">C4 c27e619</text>
+  <text x="352" y="212" class="f3-note">+usage</text>
+
+  <rect x="474" y="185" width="66" height="28" class="f3-badge-br"/>
+  <text x="490" y="203" class="f3-mono">main</text>
+  <line x1="474" y1="199" x2="454" y2="199" class="f3-ptr" marker-end="url(#f3-arr-blue)"/>
+
+  <rect x="190" y="242" width="116" height="44" class="f3-node-act-a"/>
+  <text x="202" y="261" class="f3-mono">C3 7f43dcf</text>
+  <text x="202" y="277" class="f3-note">+cli (cmd)</text>
+
+  <rect x="338" y="250" width="88" height="28" class="f3-badge-br"/>
+  <text x="349" y="268" class="f3-mono">feat/cli</text>
+  <line x1="338" y1="264" x2="308" y2="264" class="f3-ptr" marker-end="url(#f3-arr-blue)"/>
+
+  <rect x="454" y="250" width="76" height="28" class="f3-badge-head"/>
+  <text x="472" y="268" class="f3-mono">HEAD</text>
+  <line x1="454" y1="264" x2="428" y2="264" class="f3-ptr" marker-end="url(#f3-arr-blue)"/>
+
+  <line x1="190" y1="200" x2="154" y2="206" class="f3-dag" marker-end="url(#f3-arr-dark)"/>
+  <line x1="340" y1="199" x2="304" y2="199" class="f3-dag" marker-end="url(#f3-arr-dark)"/>
+  <line x1="190" y1="262" x2="154" y2="224" class="f3-dag" marker-end="url(#f3-arr-dark)"/>
+
+  <rect x="568" y="164" width="568" height="132" class="f3-res-card"/>
+  <text x="584" y="185" class="f3-txt">状态变更与安全护栏</text>
+  <text x="584" y="205" class="f3-note">1. 指针层：.git/HEAD 改写为 ref: refs/heads/feat/cli；main 原地保留指向 C4。</text>
+  <text x="584" y="224" class="f3-note">2. 树裁剪：unpack_trees(T4, Index, T3) 仅重写 SHA 不同的文件；同哈希子树整棵跳过。</text>
+  <text x="584" y="243" class="f3-note">3. 脏文件拦截：若 cmd/main.py 有未提交修改且与 T3 冲突，写盘前直接报错中止。</text>
+  <text x="584" y="262" class="f3-note">4. 游离变体：执行 git switch --detach 609753b 时，HEAD 裸存 40 位哈希，不移动分支。</text>
+  <text x="584" y="282" class="f3-mono">公共分支安全性：只改本地检出视图，完全不影响远端或其他分支</text>
+
+  <!-- Track B: revert -->
+  <rect x="26" y="322" width="1128" height="186" class="f3-trk-b"/>
+  <text x="44" y="346" class="f3-tname-b">路径 B · git revert e56f918（精准撤销历史中间提交 C2）：反向三路合并，在链尾追加新提交 C5</text>
+
+  <rect x="44" y="392" width="96" height="44" class="f3-node"/>
+  <text x="52" y="411" class="f3-mono">C1 (T1)</text>
+  <text x="52" y="427" class="f3-note">theirs</text>
+
+  <rect x="164" y="392" width="96" height="44" class="f3-node"/>
+  <text x="172" y="411" class="f3-mono">C2 (T2)</text>
+  <text x="172" y="427" class="f3-note">merge base</text>
+
+  <rect x="284" y="392" width="96" height="44" class="f3-node"/>
+  <text x="292" y="411" class="f3-mono">C4 (T4)</text>
+  <text x="292" y="427" class="f3-note">ours (HEAD)</text>
+
+  <rect x="408" y="388" width="116" height="52" class="f3-node-act-b"/>
+  <text x="418" y="409" class="f3-mono">C5 b457130</text>
+  <text x="418" y="428" class="f3-note">T5=保C4+撤C2</text>
+
+  <line x1="164" y1="414" x2="142" y2="414" class="f3-dag" marker-end="url(#f3-arr-dark)"/>
+  <line x1="284" y1="414" x2="262" y2="414" class="f3-dag" marker-end="url(#f3-arr-dark)"/>
+  <line x1="408" y1="414" x2="382" y2="414" class="f3-dag" marker-end="url(#f3-arr-dark)"/>
+
+  <path d="M 92 436 C 92 476, 430 476, 442 442" class="f3-mrg" marker-end="url(#f3-arr-green)"/>
+  <path d="M 212 392 C 212 364, 435 364, 450 386" class="f3-mrg" marker-end="url(#f3-arr-green)"/>
+  <text x="86" y="492" class="f3-note">反向三路合并输入：merge_trees(base = T2, ours = T4, theirs = T1)</text>
+
+  <rect x="430" y="452" width="114" height="26" class="f3-badge-br"/>
+  <text x="438" y="469" class="f3-mono">HEAD -&gt; main</text>
+  <line x1="486" y1="452" x2="486" y2="442" class="f3-ptr" marker-end="url(#f3-arr-blue)"/>
+
+  <rect x="568" y="358" width="568" height="138" class="f3-res-card"/>
+  <text x="584" y="379" class="f3-txt">为什么不直接拷回 C1 快照？</text>
+  <text x="584" y="399" class="f3-note">1. 保护后续改动：若直接回拷 T1，C4 新增的 README 说明 (7bfdde4) 会被一并抹掉。</text>
+  <text x="584" y="418" class="f3-note">2. 反向差分求交：对比 base(T2)-&gt;theirs(T1) 得知只需删 sub 函数，叠加到 ours(T4) 得 T5。</text>
+  <text x="584" y="437" class="f3-note">3. 自动哈希去重：T5 的 lib/ 算出的哈希恰好等于 C1 的 7a270c9，零重复存储。</text>
+  <text x="584" y="456" class="f3-note">4. 追加式历史：main 从 C4 前推到 C5 (parent=C4)，所有旧 commit 哈希保持不变。</text>
+  <text x="584" y="478" class="f3-mono">公共分支安全性：唯一允许在已 push 共享分支（如 main）上执行的回退方式</text>
+
+  <!-- Track C: hard reset -->
+  <rect x="26" y="522" width="1128" height="180" class="f3-trk-c"/>
+  <text x="44" y="546" class="f3-tname-c">路径 C · git reset --hard 609753b（强行把当前分支拨回 C1）：倒退分支指针，悬空后续提交</text>
+
+  <rect x="44" y="576" width="116" height="48" class="f3-node"/>
+  <text x="56" y="596" class="f3-mono">C1 609753b</text>
+  <text x="56" y="613" class="f3-note">T1 覆写工作区</text>
+
+  <rect x="206" y="576" width="112" height="48" class="f3-node-dng"/>
+  <text x="218" y="596" class="f3-mono-dim">C2 e56f918</text>
+  <text x="218" y="613" class="f3-note">分支不可达</text>
+
+  <rect x="364" y="576" width="112" height="48" class="f3-node-dng"/>
+  <text x="376" y="596" class="f3-mono-dim">C4 c27e619</text>
+  <text x="376" y="613" class="f3-note">分支不可达</text>
+
+  <line x1="206" y1="600" x2="162" y2="600" class="f3-dag-dim" marker-end="url(#f3-arr-gray)"/>
+  <line x1="364" y1="600" x2="320" y2="600" class="f3-dag-dim" marker-end="url(#f3-arr-gray)"/>
+
+  <rect x="44" y="644" width="124" height="28" class="f3-badge-br"/>
+  <text x="54" y="662" class="f3-mono">HEAD -&gt; main</text>
+  <line x1="102" y1="644" x2="102" y2="626" class="f3-ptr-red" marker-end="url(#f3-arr-red)"/>
+
+  <rect x="312" y="644" width="218" height="28" class="f3-badge-log"/>
+  <text x="324" y="662" class="f3-mono">logs/HEAD 仍记 c27e619</text>
+  <line x1="420" y1="644" x2="420" y2="626" class="f3-ptr-red" marker-end="url(#f3-arr-red)"/>
+
+  <rect x="568" y="558" width="568" height="132" class="f3-res-card"/>
+  <text x="584" y="579" class="f3-txt">三档幅度与救回窗口</text>
+  <text x="584" y="599" class="f3-note">1. --soft：只把 refs/heads/main 移回 C1；Index 与工作区原封不动（常用于合并碎提交）。</text>
+  <text x="584" y="618" class="f3-note">2. --mixed（默认）：移动 main + 用 T1 重置 Index；工作区保留改动变为未暂存。</text>
+  <text x="584" y="637" class="f3-note">3. --hard：移动 main + 重置 Index + 强制覆写已跟踪磁盘文件（未 add 改动永久丢失）。</text>
+  <text x="584" y="656" class="f3-note">4. 急救窗口：已提交过的 C4 仍留在 ODB，30 天内可执行 git reset --hard HEAD@{1} 恢复。</text>
+  <text x="584" y="676" class="f3-mono">公共分支安全性：重写历史导致远端分叉，禁止对共享分支执行后 force push</text>
+</svg>

@@ -89,3 +89,7 @@ anthropic-engineering:
 image-generation:
   name: 图像生成
   description: Diffusion 去噪机制、参考图条件控制与生图管线
+
+git:
+  name: Git
+  description: 内容寻址对象存储、提交有向无环图与分支回退机制
