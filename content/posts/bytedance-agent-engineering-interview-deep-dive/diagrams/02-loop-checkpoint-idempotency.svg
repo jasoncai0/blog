@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 552" width="1080" height="552">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f2-arr-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .f2-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f2-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+      .f2-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .f2-lane-bg1 { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .f2-lane-bg2 { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+      .f2-lane-bg3 { fill: #fcfaf5; stroke: #d6d3d1; stroke-width: 1; }
+      .f2-lane-lbl { font-size: 13px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+      .f2-lane-sub { font-size: 11px; fill: #64748b; text-anchor: middle; }
+      .f2-node { fill: #ffffff; stroke: #1e40af; stroke-width: 1.6; }
+      .f2-guard { fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .f2-term { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; }
+      .f2-crash { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.5; stroke-dasharray: 4 2.5; }
+      .f2-ledger { fill: #ffffff; stroke: #475569; stroke-width: 1.4; }
+      .f2-ntitle { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .f2-nsub { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .f2-gtxt { font-size: 11.5px; fill: #92400e; }
+      .f2-edge { fill: none; stroke: #334155; stroke-width: 1.5; marker-end: url(#f2-arr); }
+      .f2-edge-dash { fill: none; stroke: #b45309; stroke-width: 1.4; stroke-dasharray: 4 3; marker-end: url(#f2-arr-warn); }
+      .f2-elbl { font-size: 11.5px; font-weight: 500; fill: #334155; }
+      .f2-elbl-warn { font-size: 11.5px; font-weight: 600; fill: #92400e; }
+    </style>
+  </defs>
+
+  <g class="f2-root">
+    <rect x="2" y="2" width="1076" height="548" rx="10" class="f2-bg"/>
+    <text x="28" y="34" class="f2-title">Agent Runtime 循环防震荡三道闸门与跨实例崩溃幂等续跑状态机</text>
+
+    <!-- Swimlane 1: Runtime Loop -->
+    <rect x="24" y="52" width="1032" height="200" rx="8" class="f2-lane-bg1"/>
+    <text x="88" y="144" class="f2-lane-lbl">运行态主循环</text>
+    <text x="88" y="164" class="f2-lane-sub">Agent Event Loop</text>
+    <line x1="152" y1="52" x2="152" y2="252" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Loop-back top arc -->
+    <path d="M 784 114 L 784 74 L 234 74 L 234 114" class="f2-edge"/>
+    <text x="509" y="68" text-anchor="middle" class="f2-elbl">追加裁剪后的 Observation，推进 step_seq + 1</text>
+
+    <!-- S1 -->
+    <rect x="172" y="114" width="124" height="62" rx="6" class="f2-node"/>
+    <text x="234" y="140" class="f2-ntitle">1. 组装上下文</text>
+    <text x="234" y="160" class="f2-nsub">前缀保序 + 预算检查</text>
+
+    <path d="M 296 145 L 330 145" class="f2-edge"/>
+
+    <!-- S2 -->
+    <rect x="330" y="114" width="124" height="62" rx="6" class="f2-node"/>
+    <text x="392" y="140" class="f2-ntitle">2. 模型推理</text>
+    <text x="392" y="160" class="f2-nsub">CFG 语法约束输出</text>
+
+    <path d="M 454 145 L 488 145" class="f2-edge"/>
+
+    <!-- Guard Box -->
+    <rect x="488" y="94" width="194" height="116" rx="6" class="f2-guard"/>
+    <text x="585" y="116" class="f2-ntitle" style="fill:#92400e;">三道防震荡拦截闸</text>
+    <text x="500" y="138" class="f2-gtxt">1. 步数 &gt; 15 或超预算直接熔断</text>
+    <text x="500" y="159" class="f2-gtxt">2. 同名同参哈希连重 2 次阻断</text>
+    <text x="500" y="180" class="f2-gtxt">3. 原始堆栈脱敏为可操作错误码</text>
+    <text x="500" y="200" class="f2-gtxt">   回注纠偏提示促发重规划</text>
+
+    <!-- Reject feedback loop from Guard back to S1 with clean vertical clearance -->
+    <path d="M 585 210 L 585 240 L 234 240 L 234 176" class="f2-edge-dash"/>
+    <text x="410" y="233" text-anchor="middle" class="f2-elbl-warn">命中重复调用：不调下游，注入纠偏系统消息</text>
+
+    <path d="M 682 145 L 720 145" class="f2-edge"/>
+
+    <!-- S3 -->
+    <rect x="720" y="114" width="128" height="62" rx="6" class="f2-node"/>
+    <text x="784" y="140" class="f2-ntitle">3. 工具网关执行</text>
+    <text x="784" y="160" class="f2-nsub">三层鉴权 + 超时控制</text>
+
+    <path d="M 848 145 L 892 145" class="f2-edge"/>
+
+    <!-- S4 Terminal (double border) -->
+    <rect x="892" y="114" width="146" height="62" rx="6" class="f2-term"/>
+    <rect x="896" y="118" width="138" height="54" rx="4" fill="none" stroke="#15803d" stroke-width="1"/>
+    <text x="965" y="140" class="f2-ntitle" style="fill:#14532d;">4. 任务收敛终态</text>
+    <text x="965" y="160" class="f2-nsub" style="fill:#166534;">流式交付并归档轨迹</text>
+
+    <!-- Swimlane 2: Checkpoint & Lease -->
+    <rect x="24" y="266" width="1032" height="106" rx="8" class="f2-lane-bg2"/>
+    <text x="88" y="314" class="f2-lane-lbl">持久化账本层</text>
+    <text x="88" y="334" class="f2-lane-sub">MySQL + Redis 租约</text>
+    <line x1="152" y1="266" x2="152" y2="372" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Arrow S3 -> Ledger -->
+    <path d="M 784 176 L 784 286" class="f2-edge"/>
+    <text x="794" y="236" class="f2-elbl">每轮原子追加快照</text>
+
+    <rect x="172" y="286" width="668" height="66" rx="6" class="f2-ledger"/>
+    <line x1="356" y1="286" x2="356" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="556" y1="286" x2="556" y2="352" stroke="#cbd5e1" stroke-width="1"/>
+
+    <text x="264" y="313" class="f2-ntitle">会话租约锁</text>
+    <text x="264" y="335" class="f2-nsub">task_id + heartbeat_ttl</text>
+
+    <text x="456" y="313" class="f2-ntitle">快照序列状态</text>
+    <text x="456" y="335" class="f2-nsub">step_seq=6 | pending_calls</text>
+
+    <text x="698" y="313" class="f2-ntitle">确定性写操作幂等键</text>
+    <text x="698" y="335" class="f2-nsub">hash(task_id + step_seq + call_id)</text>
+
+    <!-- Crash Event -->
+    <rect x="866" y="286" width="172" height="66" rx="6" class="f2-crash"/>
+    <text x="952" y="313" class="f2-ntitle" style="fill:#991b1b;">容器 OOM / 滚动发版</text>
+    <text x="952" y="335" class="f2-nsub" style="fill:#b91c1c;">心跳断联触发异机接管</text>
+
+    <!-- Swimlane 3: Crash Replay -->
+    <rect x="24" y="386" width="1032" height="146" rx="8" class="f2-lane-bg3"/>
+    <text x="88" y="454" class="f2-lane-lbl">崩溃恢复分叉</text>
+    <text x="88" y="474" class="f2-lane-sub">Side-Effect Guard</text>
+    <line x1="152" y1="386" x2="152" y2="532" stroke="#d6d3d1" stroke-width="1"/>
+
+    <!-- Arrow Ledger -> Recovery -->
+    <path d="M 264 352 L 264 426" class="f2-edge"/>
+
+    <rect x="172" y="426" width="188" height="68" rx="6" class="f2-node"/>
+    <text x="266" y="454" class="f2-ntitle">新实例拉取最新快照</text>
+    <text x="266" y="476" class="f2-nsub">校验未决工具读写属性</text>
+
+    <!-- Upper recovery branch: Read-only -->
+    <path d="M 360 444 L 420 444 L 420 420 L 598 420" class="f2-edge"/>
+    <text x="506" y="412" text-anchor="middle" class="f2-elbl">is_mutating == false（只读）</text>
+
+    <rect x="598" y="396" width="440" height="48" rx="6" class="f2-term" style="stroke-width:1.4;"/>
+    <text x="818" y="417" class="f2-ntitle" style="fill:#14532d;">安全直接重放调用</text>
+    <text x="818" y="435" class="f2-nsub" style="fill:#166534;">重新拉取检索或查询接口，补齐 tool_result 续跑第 7 步</text>
+
+    <!-- Lower recovery branch: Mutating -->
+    <path d="M 360 476 L 420 476 L 420 494 L 598 494" class="f2-edge-dash"/>
+    <text x="506" y="512" text-anchor="middle" class="f2-elbl-warn">is_mutating == true（写副作用）</text>
+
+    <rect x="598" y="464" width="440" height="54" rx="6" class="f2-guard" style="stroke-dasharray:none;"/>
+    <text x="818" y="486" class="f2-ntitle" style="fill:#92400e;">凭幂等键核对账本或挂起确认</text>
+    <text x="818" y="506" class="f2-nsub" style="fill:#78350f;">下游已成单则直接回填旧结果跳过调用；不支持幂等则转人工审批</text>
+  </g>
+</svg>

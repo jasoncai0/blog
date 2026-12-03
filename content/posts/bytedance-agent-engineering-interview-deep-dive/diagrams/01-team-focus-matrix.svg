@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" width="1080" height="510">
+  <defs>
+    <style>
+      .f1-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f1-bg { fill: #fcfcfb; stroke: #e4e4df; stroke-width: 1.2; }
+      .f1-title { font-size: 16.5px; font-weight: 700; fill: #18181b; }
+      .f1-legend-txt { font-size: 12px; fill: #3f3f46; }
+      .f1-col-hdr { font-size: 13px; font-weight: 700; fill: #27272a; text-anchor: middle; }
+      .f1-team-box { fill: #f4f4f1; stroke: #d4d4ce; stroke-width: 1; }
+      .f1-team-name { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f1-team-sub { font-size: 11.5px; fill: #52525b; }
+      .f1-c-pri { fill: #eef4fb; stroke: #1e40af; stroke-width: 1.6; }
+      .f1-c-sec { fill: #fef8ee; stroke: #b45309; stroke-width: 1.3; stroke-dasharray: 4 2.5; }
+      .f1-c-bas { fill: #f7f7f5; stroke: #d4d4d0; stroke-width: 1; }
+      .f1-t-pri { font-size: 12px; font-weight: 600; fill: #1e3a8a; text-anchor: middle; }
+      .f1-t-sec { font-size: 12px; font-weight: 500; fill: #92400e; text-anchor: middle; }
+      .f1-t-bas { font-size: 12px; fill: #52525b; text-anchor: middle; }
+      .f1-stage-l { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.2; }
+      .f1-stage-r { fill: #fef3c7; stroke: #b45309; stroke-width: 1.2; }
+      .f1-stage-txt { font-size: 12px; font-weight: 600; fill: #27272a; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <g class="f1-root">
+    <rect x="2" y="2" width="1076" height="506" rx="10" class="f1-bg"/>
+
+    <text x="32" y="38" class="f1-title">字节跳动五大团队 Agent 研发考察权重与一二面职责分界</text>
+
+    <rect x="556" y="24" width="16" height="16" rx="3" class="f1-c-pri"/>
+    <text x="578" y="36" class="f1-legend-txt">实线深色：核心必考（连追 3 层）</text>
+
+    <rect x="774" y="24" width="16" height="16" rx="3" class="f1-c-sec"/>
+    <text x="796" y="36" class="f1-legend-txt">虚线暖色：重点结合项目</text>
+
+    <rect x="948" y="24" width="16" height="16" rx="3" class="f1-c-bas"/>
+    <text x="970" y="36" class="f1-legend-txt">浅框：常规基线</text>
+
+    <line x1="32" y1="54" x2="1048" y2="54" stroke="#e4e4df" stroke-width="1"/>
+
+    <text x="126" y="80" class="f1-col-hdr">业务团队与场景</text>
+    <text x="316" y="80" class="f1-col-hdr">1. 编排与状态机</text>
+    <text x="478" y="80" class="f1-col-hdr">2. 工具 / MCP / 沙箱</text>
+    <text x="640" y="80" class="f1-col-hdr">3. 上下文与权限检索</text>
+    <text x="802" y="80" class="f1-col-hdr">4. 推理网关与缓存</text>
+    <text x="964" y="80" class="f1-col-hdr">5. 协同 / 计费 / 评测</text>
+
+    <!-- Row 1: Coze / Doubao -->
+    <g transform="translate(0, 96)">
+      <rect x="32" y="0" width="188" height="58" rx="6" class="f1-team-box"/>
+      <text x="44" y="24" class="f1-team-name">豆包 / Coze（Flow）</text>
+      <text x="44" y="44" class="f1-team-sub">工作流编排与插件平台</text>
+
+      <rect x="240" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="316" y="24" class="f1-t-pri">DAG 与 ReAct 切分</text>
+      <text x="316" y="44" class="f1-t-pri">死循环三道熔断闸</text>
+
+      <rect x="402" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="478" y="24" class="f1-t-pri">百级插件两段召回</text>
+      <text x="478" y="44" class="f1-t-pri">CFG 语法约束解码</text>
+
+      <rect x="564" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="640" y="24" class="f1-t-sec">长出参外置引用裁剪</text>
+      <text x="640" y="44" class="f1-t-sec">长短期记忆冲突消解</text>
+
+      <rect x="726" y="0" width="152" height="58" rx="6" class="f1-c-bas"/>
+      <text x="802" y="24" class="f1-t-bas">跨模型迁移指令对齐</text>
+      <text x="802" y="44" class="f1-t-bas">SSE 流式帧背压控制</text>
+
+      <rect x="888" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="964" y="24" class="f1-t-sec">发版重启断点续跑</text>
+      <text x="964" y="44" class="f1-t-sec">单任务 Token ROI</text>
+    </g>
+
+    <!-- Row 2: TRAE -->
+    <g transform="translate(0, 166)">
+      <rect x="32" y="0" width="188" height="58" rx="6" class="f1-team-box"/>
+      <text x="44" y="24" class="f1-team-name">TRAE（AI Coding）</text>
+      <text x="44" y="44" class="f1-team-sub">仓库级理解与代码沙箱</text>
+
+      <rect x="240" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="316" y="24" class="f1-t-pri">单主循环 + 隔离子代理</text>
+      <text x="316" y="44" class="f1-t-pri">文件级快照与回滚</text>
+
+      <rect x="402" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="478" y="24" class="f1-t-pri">MicroVM 沙箱网络隔离</text>
+      <text x="478" y="44" class="f1-t-pri">补丁定位与缩进兜底</text>
+
+      <rect x="564" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="640" y="24" class="f1-t-pri">AST 符号调用链索引</text>
+      <text x="640" y="44" class="f1-t-pri">前缀保序阶梯式压缩</text>
+
+      <rect x="726" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="802" y="24" class="f1-t-sec">分阶段耗时火焰图</text>
+      <text x="802" y="44" class="f1-t-sec">Prefix Cache 命中保活</text>
+
+      <rect x="888" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="964" y="24" class="f1-t-pri">真实容器单测门禁</text>
+      <text x="964" y="44" class="f1-t-pri">执行轨迹退化回归</text>
+    </g>
+
+    <!-- Row 3: Feishu / Feilian -->
+    <g transform="translate(0, 236)">
+      <rect x="32" y="0" width="188" height="58" rx="6" class="f1-team-box"/>
+      <text x="44" y="24" class="f1-team-name">飞书 / 飞连</text>
+      <text x="44" y="44" class="f1-team-sub">企业协同与零信任运维</text>
+
+      <rect x="240" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="316" y="24" class="f1-t-sec">群聊网关防互回雪崩</text>
+      <text x="316" y="44" class="f1-t-sec">高危运维人工审批卡点</text>
+
+      <rect x="402" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="478" y="24" class="f1-t-pri">带外注入 Scoped JWT</text>
+      <text x="478" y="44" class="f1-t-pri">租户/资源树三层鉴权</text>
+
+      <rect x="564" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="640" y="24" class="f1-t-pri">ACL 位图前置向量过滤</text>
+      <text x="640" y="44" class="f1-t-pri">间接寻址零重刷索引</text>
+
+      <rect x="726" y="0" width="152" height="58" rx="6" class="f1-c-bas"/>
+      <text x="802" y="24" class="f1-t-bas">断线 cursor 增量补帧</text>
+      <text x="802" y="44" class="f1-t-bas">长耗时分布式锁续期</text>
+
+      <rect x="888" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="964" y="24" class="f1-t-sec">多跳检索相关性自检</text>
+      <text x="964" y="44" class="f1-t-sec">越权访问全链路审计</text>
+    </g>
+
+    <!-- Row 4: Volcano Engine -->
+    <g transform="translate(0, 306)">
+      <rect x="32" y="0" width="188" height="58" rx="6" class="f1-team-box"/>
+      <text x="44" y="24" class="f1-team-name">火山引擎（方舟）</text>
+      <text x="44" y="44" class="f1-team-sub">LLM Gateway 与推理底座</text>
+
+      <rect x="240" y="0" width="152" height="58" rx="6" class="f1-c-bas"/>
+      <text x="316" y="24" class="f1-t-bas">托管 Runtime 调度</text>
+      <text x="316" y="44" class="f1-t-bas">异步任务削峰隔离</text>
+
+      <rect x="402" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="478" y="24" class="f1-t-sec">多实例 MCP 状态粘性</text>
+      <text x="478" y="44" class="f1-t-sec">前端断连级联取消推理</text>
+
+      <rect x="564" y="0" width="152" height="58" rx="6" class="f1-c-bas"/>
+      <text x="640" y="24" class="f1-t-bas">KV 显存容量精确手算</text>
+      <text x="640" y="44" class="f1-t-bas">共享前缀侧信道防护</text>
+
+      <rect x="726" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="802" y="24" class="f1-t-pri">带负载上界亲和路由</text>
+      <text x="802" y="44" class="f1-t-pri">分页显存与 PD 分离</text>
+
+      <rect x="888" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="964" y="24" class="f1-t-pri">TPM 两阶段预占与结算</text>
+      <text x="964" y="44" class="f1-t-pri">多厂商异常熔断切换</text>
+    </g>
+
+    <!-- Row 5: Monetization / Commerce -->
+    <g transform="translate(0, 376)">
+      <rect x="32" y="0" width="188" height="58" rx="6" class="f1-team-box"/>
+      <text x="44" y="24" class="f1-team-name">商业化 / 电商 / 剪映</text>
+      <text x="44" y="44" class="f1-team-sub">创意画布与交易转化闭环</text>
+
+      <rect x="240" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="316" y="24" class="f1-t-sec">多模态串联流水线</text>
+      <text x="316" y="44" class="f1-t-sec">单步失败局部回退</text>
+
+      <rect x="402" y="0" width="152" height="58" rx="6" class="f1-c-bas"/>
+      <text x="478" y="24" class="f1-t-bas">渐进加载品牌资产树</text>
+      <text x="478" y="44" class="f1-t-bas">带噪表格/OCR 清洗</text>
+
+      <rect x="564" y="0" width="152" height="58" rx="6" class="f1-c-sec"/>
+      <text x="640" y="24" class="f1-t-sec">结构感知父子块索引</text>
+      <text x="640" y="44" class="f1-t-sec">用户偏好时间衰减召回</text>
+
+      <rect x="726" y="0" width="152" height="58" rx="6" class="f1-c-bas"/>
+      <text x="802" y="24" class="f1-t-bas">大小模型意图分流</text>
+      <text x="802" y="44" class="f1-t-bas">高频查询语义缓存</text>
+
+      <rect x="888" y="0" width="152" height="58" rx="6" class="f1-c-pri"/>
+      <text x="964" y="24" class="f1-t-pri">CRDT 人机无锁并发画布</text>
+      <text x="964" y="44" class="f1-t-pri">额度预冻结分段幂等核销</text>
+    </g>
+
+    <!-- Bottom Interview Round Split -->
+    <rect x="240" y="452" width="476" height="38" rx="6" class="f1-stage-l"/>
+    <text x="478" y="476" class="f1-stage-txt">一面主战场（50–60 min）：单机控制流拆解 + 工具/检索契约 + Bug-free 算法手撕</text>
+
+    <rect x="726" y="452" width="314" height="38" rx="6" class="f1-stage-r"/>
+    <text x="883" y="476" class="f1-stage-txt">二面主战场：高并发容错 + 缓存降本 + 轨迹评测</text>
+  </g>
+</svg>
