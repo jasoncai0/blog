@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1140" width="920" height="1140" role="img" aria-labelledby="f7-title f7-desc">
+  <title id="f7-title">一条用户消息在 Agent 中的完整流转</title>
+  <desc id="f7-desc">一条口播消息经过解析、选节注入、规划、生成、检查、修复、交付七个节点；契约层在解析、注入、检查、修复、回写五处生效。</desc>
+  <defs>
+    <style>
+      .f7-sans { font-family: Geist, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
+      .f7-mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .f7-eyebrow { font-size: 10px; letter-spacing: .14em; fill: #8a8f9e; font-weight: 600; }
+      .f7-title { font-size: 24px; font-weight: 700; fill: #2d3142; }
+      .f7-sub { font-size: 12.5px; fill: #5a6580; }
+      .f7-tag { font-size: 10px; fill: #8a8f9e; }
+      .f7-msg { font-size: 13px; fill: #2d3142; }
+      .f7-stage { font-size: 13.5px; font-weight: 600; fill: #2d3142; }
+      .f7-body { font-size: 11.5px; fill: #3f465c; }
+      .f7-art { font-size: 10.5px; fill: #3f465c; }
+      .f7-skill { font-size: 10px; fill: #bf4520; font-weight: 600; }
+      .f7-consume { font-size: 10px; fill: #8a8f9e; }
+      .f7-time { font-size: 10px; fill: #8a8f9e; }
+      .f7-note { font-size: 10.5px; fill: #5a6580; }
+      .f7-num { font-size: 10px; fill: #fff; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="920" height="1140" fill="#fbfaf7"/>
+
+  <text class="f7-sans f7-eyebrow" x="56" y="48">ONE MESSAGE · END TO END</text>
+  <text class="f7-sans f7-title" x="56" y="82">一句话走完 Agent</text>
+  <text class="f7-sans f7-sub" x="56" y="106">同一段口播，在七个节点上被解析、注入、检查、回写</text>
+
+  <rect x="56" y="128" width="808" height="104" rx="10" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-tag" x="72" y="150">用户消息 · T+0s</text>
+  <text class="f7-sans f7-msg" x="72" y="176">「新品海报，1080×1350，别太吵，高级一点。颜色跟官网走，</text>
+  <text class="f7-sans f7-msg" x="72" y="198">主色别铺满。标题大一点，但别加粗。右下角放二维码，别压到 logo。</text>
+  <text class="f7-sans f7-msg" x="72" y="220">今天就要，先出一版看看。」</text>
+
+  <line x1="92" y1="246" x2="92" y2="1076" stroke="#d8d2c4" stroke-width="2"/>
+
+  <!-- 1 -->
+  <circle cx="92" cy="270" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="274" text-anchor="middle">1</text>
+  <line x1="104" y1="270" x2="132" y2="270" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="252" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="276">解析成 brief</text>
+  <text class="f7-sans f7-skill" x="245" y="276">Skill · 槽位与缺口</text>
+  <text class="f7-sans f7-time" x="848" y="276" text-anchor="end">T+0.1s · 编排器</text>
+  <text class="f7-sans f7-body" x="148" y="297">五段意图归并；两句无法直接执行，先翻译或标 unknown。</text>
+  <rect x="140" y="308" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="327">task=1080×1350 · tone=cream/400 · locked=coral · layout=QR+logo · unknown=2</text>
+
+  <!-- 2 -->
+  <circle cx="92" cy="390" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="394" text-anchor="middle">2</text>
+  <line x1="104" y1="390" x2="132" y2="390" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="372" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="396">选节注入</text>
+  <text class="f7-sans f7-skill" x="212" y="396">Skill · 选节与预算</text>
+  <text class="f7-sans f7-time" x="848" y="396" text-anchor="end">T+0.2s · Skill</text>
+  <text class="f7-sans f7-body" x="148" y="417">只取本次四节；整份 30 KB 不常驻，锁定额度 1.2k token。</text>
+  <rect x="140" y="428" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="447">Overview + Colors + Typography + Layout → 1.2k token；locked 6 / layout 2 / unknown 2</text>
+
+  <!-- 3 -->
+  <circle cx="92" cy="510" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="514" text-anchor="middle">3</text>
+  <line x1="104" y1="510" x2="132" y2="510" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="492" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="516">规划图层</text>
+  <text class="f7-sans f7-consume" x="212" y="516">消费注入结果</text>
+  <text class="f7-sans f7-time" x="848" y="516" text-anchor="end">T+0.5s · 模型</text>
+  <text class="f7-sans f7-body" x="148" y="537">模型排图层，品牌值全部来自注入，不自行发挥。</text>
+  <rect x="140" y="548" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="567">layer: canvas / headline 64·400 / body 16 / QR 96px</text>
+
+  <!-- 4 -->
+  <circle cx="92" cy="630" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="634" text-anchor="middle">4</text>
+  <line x1="104" y1="630" x2="132" y2="630" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="612" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="636">首版生成</text>
+  <text class="f7-sans f7-consume" x="212" y="636">消费注入结果</text>
+  <text class="f7-sans f7-time" x="848" y="636" text-anchor="end">T+2.0s · 渲染器</text>
+  <text class="f7-sans f7-body" x="148" y="657">按图层计划出首版；缺产品图先用占位框。</text>
+  <rect x="140" y="668" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="687">poster-v1.png · 占位框 640×480 · QR bottom-right</text>
+
+  <!-- 5 -->
+  <circle cx="92" cy="750" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="754" text-anchor="middle">5</text>
+  <line x1="104" y1="750" x2="132" y2="750" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="732" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="756">六条检查</text>
+  <text class="f7-sans f7-skill" x="212" y="756">Skill · 规则与判定</text>
+  <text class="f7-sans f7-time" x="848" y="756" text-anchor="end">T+2.1s · Linter</text>
+  <text class="f7-sans f7-body" x="148" y="777">六条规则跑一遍，五条过；二维码压到 logo 安全区。</text>
+  <rect x="140" y="788" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="807">6 条 / 1 fail：qr 与 logo-safe 相交 6px，期望 0</text>
+
+  <!-- 6 -->
+  <circle cx="92" cy="870" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="874" text-anchor="middle">6</text>
+  <line x1="104" y1="870" x2="132" y2="870" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="852" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="876">修复与追问</text>
+  <text class="f7-sans f7-skill" x="225" y="876">Skill · 修复粒度</text>
+  <text class="f7-sans f7-time" x="848" y="876" text-anchor="end">T+2.3s · 编排器</text>
+  <text class="f7-sans f7-body" x="148" y="897">只改 QR 坐标，不动版式；两个 unknown 转提问与占位。</text>
+  <rect x="140" y="908" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="927">qr.x += 6 → 重渲染 → 6/6 pass · unknown：产品图、文案</text>
+
+  <!-- 7 -->
+  <circle cx="92" cy="990" r="12" fill="#2d3142"/>
+  <text class="f7-sans f7-num" x="92" y="994" text-anchor="middle">7</text>
+  <line x1="104" y1="990" x2="132" y2="990" stroke="#d8d2c4" stroke-width="1.5"/>
+  <rect x="132" y="972" width="732" height="104" rx="8" fill="#ffffff" stroke="#e6e1d6"/>
+  <text class="f7-sans f7-stage" x="148" y="996">交付与回写</text>
+  <text class="f7-sans f7-skill" x="225" y="996">Skill · 版本与回写</text>
+  <text class="f7-sans f7-time" x="848" y="996" text-anchor="end">T+3.0s · 编排器</text>
+  <text class="f7-sans f7-body" x="148" y="1017">交付 PNG、lint 报告、版本号；trace 记下用了哪版 spec。</text>
+  <rect x="140" y="1028" width="716" height="30" rx="4" fill="#f6f2e8"/>
+  <text class="f7-mono f7-art" x="148" y="1047">poster-final.png · lint 6/6 · spec v3 · trace 7f3a</text>
+
+  <text class="f7-sans f7-note" x="56" y="1114">Skill 在 1、2、5、6、7 生效；3、4 只消费它的输出。时间为示意，token 数为默认预算。</text>
+</svg>
