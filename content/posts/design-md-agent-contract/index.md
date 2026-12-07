@@ -1,8 +1,8 @@
 ---
 title: "134 份 DESIGN.md 里的设计 Agent 契约层"
 date: "2026-12-07T15:20:00+08:00"
-summary: "把 awesome-design-md 的 134 份 DESIGN.md 拆成值、判断、绑定、缺口四层，落到 Lovart 的 brand.md、生成后 lint、缺口降级、编辑协议与反向抽取，再把 134 份规格变成遵守度与区分度的双轴评测集。含 4 张图。"
-description: "awesome-design-md 的 134 份 DESIGN.md 能怎么用：YAML 值层、散文判断层、token 绑定、Known Gaps，以及设计 Agent 的 lint、缺口降级、编辑协议与双轴评测集。"
+summary: "把 awesome-design-md 的 134 份 DESIGN.md 拆成值、判断、绑定、缺口四层，落到 Lovart 的 brand.md、生成后 lint、缺口降级、编辑协议与反向抽取，再把 134 份规格变成遵守度与区分度的双轴评测集。再用五段口播演示契约层如何改写 prompt。含 6 张图。"
+description: "awesome-design-md 的 134 份 DESIGN.md 能怎么用：YAML 值层、散文判断层、token 绑定、Known Gaps，设计 Agent 的 lint、缺口降级、编辑协议与双轴评测集，以及五段口播如何被改写成受约束的 prompt。"
 tags: ["agent", "architecture", "evaluation"]
 slug: "design-md-agent-contract"
 ---
@@ -13,7 +13,7 @@ VoltAgent 的 awesome-design-md 把这部分写成了文件。仓库里 134 份 
 
 它的视觉分析准不准不在讨论范围。对做设计 Agent 的人，更值得看的是结构：哪些能直接搬，搬进 Lovart 要补哪一层，134 份文件除了当风格模板还能干什么。
 
-> 仓库数据取自 2026-12-07 的 main 分支，star 数 13.6 万。文中产品侧的阈值和耗时是默认值，不是线上实测。
+> 仓库数据取自 2026-12-07 的 main 分支，star 数 13.6 万。文中产品侧的阈值和耗时是默认值，不是线上实测；第四节的五段口播是构造的示例。
 
 ## 1. 它把设计知识拆成两份文档
 
@@ -23,7 +23,7 @@ VoltAgent 的 awesome-design-md 把这部分写成了文件。仓库里 134 份 
 
 先看体量。134 个品牌目录，合计 3.9 MB 文本，单份中位 30 KB、595 行，最小 4 KB，最大 44 KB。134 份里 124 份带 YAML 头，字段固定为 colors、typography、rounded、spacing、components；正文共享七节主干：Overview、Colors、Typography、Layout、Components、Elevation & Depth、Shapes。
 
-后来补的三节覆盖率依次下降：Responsive Behavior 53 份、Iteration Guide 52 份、Known Gaps 44 份。Do's and Don'ts 出现在 123 份里，共 856 条 Don't。剩下 10 份没有 YAML 头，沿用 README 描述的 Stitch 9 节格式，带一节 Agent Prompt Guide。README 列了这 9 节，124 份的主干却是另外七节，固定含 Shapes，而 README 的清单里没有它。这个错位先记下，第五节还会用到。
+后来补的三节覆盖率依次下降：Responsive Behavior 53 份、Iteration Guide 52 份、Known Gaps 44 份。Do's and Don'ts 出现在 123 份里，共 856 条 Don't。剩下 10 份没有 YAML 头，沿用 README 描述的 Stitch 9 节格式，带一节 Agent Prompt Guide。README 列了这 9 节，124 份的主干却是另外七节，固定含 Shapes，而 README 的清单里没有它。这个错位先记下，第六节还会用到。
 
 {{< fig "diagrams/01-corpus.svg" "134 份文件的构成：124 份是 YAML 加七节正文的第二代格式，10 份沿用 9 节；响应式、迭代指南、已知缺口是后补的三节，覆盖率依次下降。" >}}
 
@@ -117,7 +117,64 @@ deliver(art, report, spec.version)
 
 {{< fig "diagrams/03-loop.svg" "生成、校验、回写的闭环。lint 不过进修复，最多两轮；缺口分支去提问或降级；人改完的 diff 回写 spec，版本进 trace。" >}}
 
-## 4. 134 份 spec 的第二个用途：评测集
+## 4. 口播进来，契约层改写了什么
+
+把 DESIGN.md 当成一个技能看，它由三部分组成：注入的规则、归并出的槽位、生成后的检查。它不改用户原话，改的是每句话在 prompt 里的位置。原话照旧进上下文，契约层决定哪句变成槽位、哪句变成禁忌、哪句触发追问。
+
+一段口播被语音转写切开，通常是下面这样，停顿和改口都在。这段是构造的示例：
+
+| # | 原话 | 归成什么 | 哪层管 |
+|---|---|---|---|
+| V1 | 「新品海报，别太吵，高级一点。」 | 1080×1350；cream、400、1 个 coral | 值层 + Don't |
+| V2 | 「颜色跟官网走，主色别铺满，就点一下。」 | canvas `#faf9f5`；coral 仅 CTA + 1 callout | 配额 |
+| V3 | 「标题大一点，但别加粗，上次那个太土了。」 | display 48→64，weight 400 | Iteration Guide |
+| V4 | 「右下角放二维码，别压到 logo。」 | QR 槽位；与 logo 框相交检查 | brand.md 槽位 |
+| V5 | 「今天就要，先出一版看看。」 | 社交渠道；draft；不补印刷 | 渠道 + 缺口 |
+
+五段里有两处不能直接执行：「高级一点」没有可计算的定义，「别压到 logo」要先知道 logo 框在哪。契约层把前者翻译成已有的品牌规则，把后者变成模板坐标上的一次相交检测。翻译不了的留在 unknown，不猜。
+
+然后 prompt 只装这次要用的节。一份 spec 30 KB，这里注入约 1.2k token：
+
+```text
+role: brand-constrained design agent
+task: 1080x1350 launch poster, draft
+locked:
+  canvas: {colors.canvas} #faf9f5
+  accent: {colors.primary} #cc785c — CTA + one callout only
+  display: Copernicus 64/400 — bold forbidden
+  body: Inter 16/1.5
+  grid: 8px; margin: 24px
+layout:
+  logo: top-left, 32px safe area
+  qr: bottom-right, inside margin, no intersection with logo box
+unknown:
+  product image — ask, use placeholder
+  headline copy — draft, mark provisional
+output:
+  1080x1350 png + lint_report + spec_version
+```
+
+三处值得看。V2 的「别铺满」不是感受，是能算的配额：coral 只允许出现在主 CTA 和一个 callout。V3 的「大一点」落到 64，不是 72，因为同一份 Iteration Guide 规定强调时先动字号、再动字重；64 是阶梯里的下一档。V5 的「今天就要」没有让 agent 跳过检查，只把交付状态标成 draft，lint 照跑。
+
+生成后 lint 报了一条：二维码框与 logo 安全区相交 6 px。repair 只改 QR 坐标，不动版式。第二次通过，交付物带 spec_version 和两条 unknown 标注。
+
+{{< fig "diagrams/05-voice-pipeline.svg" "五段口播先归并成 brief 槽位，按节注入后生成；lint 失败后 repair 只改一处，缺口回到追问。" >}}
+
+同一段话，没有契约层会怎样？「高级」大概率变成深色渐变加金色衬线，「主色别铺满」仍会有近一半画面是 coral，「大一点」直接加粗到 72。三种做法都能出图，也都无法解释为什么。
+
+{{< fig "diagrams/06-same-words.svg" "同一句「高级一点」，没有契约层时落到通用审美，有契约层时落到可检查的品牌规则。" >}}
+
+这段演示里，技能影响五个位置：
+
+1. **意图归并。** 五段合成一个 brief，指代和省略能对上。
+2. **槽位默认值。** 用户没说的，用品牌规则补，不靠模型猜。
+3. **注入范围。** 整份 30 KB，只注入这次要用的约 1.2k token。
+4. **生成后判定。** lint 给规则、期望、实际，决定修复还是交付。
+5. **缺口动作。** 问一句、留占位、标 draft，都有固定出口。
+
+它不改模型权重，也不改用户原话；它让同一句话在链路里有可查的落点：对应哪条规则、哪次 lint、哪个版本。
+
+## 5. 134 份 spec 的第二个用途：评测集
 
 仓库的本意是让人抄风格。对做 agent 的人，它更值钱的地方是一批冻结输入：134 个品牌规格，可以配同一组 brief 反复跑。
 
@@ -131,7 +188,7 @@ deliver(art, report, spec.version)
 
 最后把 `spec_id`、`spec_version`、`lint_report`、`rubric`、人工编辑 diff 一起写进 trace。线上出 bad case 时，才能分清是 spec 缺一条，还是模型没遵守。前者改文档，后者改上下文注入或修复回路，修法完全不同。
 
-## 5. 五处不能照搬
+## 6. 五处不能照搬
 
 1. **营销面不等于交付面。** 这 134 份抽的是官网营销页，源站有 hover、滚动动画、响应式断点；文档只记静态规则，断点也只在 53 份里补齐。海报和印刷品要出血、CMYK、300 dpi、字号下限、文字安全区，这些字段一份都没有。照搬会得到网页好看、印出来裁掉半行字。
 
@@ -143,7 +200,7 @@ deliver(art, report, spec.version)
 
 5. **学结构不等于复制品牌身份。** 抽色值、字号、间距是分析；把别人的 logo、字体、整套视觉资产用进商用交付是另一件事。仓库的 MIT 只覆盖文本，不覆盖品牌。做「像某个品牌」的模板时，这条边界要写进产品文案。
 
-## 6. 这周先做哪一步
+## 7. 这周先做哪一步
 
 三步，按验证成本排。
 

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="五段口播归并成 brief 槽位，按节注入 prompt，再生成与校验">
+  <defs>
+    <marker id="f5-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#8a8f9e"/>
+    </marker>
+    <style>
+      .f5-sans{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+      .f5-mono{font-family:"SF Mono",Menlo,Consolas,monospace}
+      .f5-ink{fill:#2d3142}
+      .f5-muted{fill:#5a6580}
+      .f5-soft{fill:#8a8f9e}
+      .f5-accent{fill:#bf4520}
+      .f5-line{stroke:#d8d2c4;stroke-width:1;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="440" fill="#fbfaf7"/>
+  <text class="f5-sans f5-muted" x="40" y="46" font-size="9.5" letter-spacing="2.4">VOICE → PROMPT</text>
+  <text class="f5-sans f5-ink" x="40" y="76" font-size="24" font-weight="700">五段口播，一次注入</text>
+  <text class="f5-sans f5-muted" x="40" y="100" font-size="11.5">原话保留，契约层决定每句变成什么</text>
+
+  <!-- V cards -->
+  <g class="f5-sans">
+    <rect x="40" y="124" width="212" height="48" rx="5" fill="#ffffff" stroke="#e5e0d5"/>
+    <text class="f5-mono f5-soft" x="54" y="145" font-size="9.5">V1</text>
+    <text class="f5-ink" x="78" y="144" font-size="10.5" font-weight="600">新品海报，别太吵</text>
+    <text class="f5-muted" x="78" y="160" font-size="9">任务 + 语气</text>
+
+    <rect x="40" y="179" width="212" height="48" rx="5" fill="#ffffff" stroke="#e5e0d5"/>
+    <text class="f5-mono f5-soft" x="54" y="200" font-size="9.5">V2</text>
+    <text class="f5-ink" x="78" y="199" font-size="10.5" font-weight="600">主色别铺满</text>
+    <text class="f5-muted" x="78" y="215" font-size="9">配额</text>
+
+    <rect x="40" y="234" width="212" height="48" rx="5" fill="#fff8f3" stroke="#bf4520"/>
+    <text class="f5-mono f5-accent" x="54" y="255" font-size="9.5">V3</text>
+    <text class="f5-ink" x="78" y="254" font-size="10.5" font-weight="600">标题大一点，别加粗</text>
+    <text class="f5-muted" x="78" y="270" font-size="9">字阶 + 字重</text>
+
+    <rect x="40" y="289" width="212" height="48" rx="5" fill="#ffffff" stroke="#e5e0d5"/>
+    <text class="f5-mono f5-soft" x="54" y="310" font-size="9.5">V4</text>
+    <text class="f5-ink" x="78" y="309" font-size="10.5" font-weight="600">二维码别压 logo</text>
+    <text class="f5-muted" x="78" y="325" font-size="9">版式槽位</text>
+
+    <rect x="40" y="344" width="212" height="48" rx="5" fill="#ffffff" stroke="#e5e0d5"/>
+    <text class="f5-mono f5-soft" x="54" y="365" font-size="9.5">V5</text>
+    <text class="f5-ink" x="78" y="364" font-size="10.5" font-weight="600">今天就要</text>
+    <text class="f5-muted" x="78" y="380" font-size="9">draft</text>
+  </g>
+
+  <path d="M252 148 H258 V368 H252" stroke="#c9c3b5" stroke-width="1" fill="none"/>
+  <path d="M258 258 H294" stroke="#8a8f9e" stroke-width="1.2" fill="none" marker-end="url(#f5-arrow)"/>
+  <text class="f5-sans f5-soft" x="274" y="250" font-size="9" text-anchor="middle">归并</text>
+
+  <!-- brief -->
+  <rect x="300" y="124" width="200" height="268" rx="8" fill="#ffffff" stroke="#ded8cb"/>
+  <text class="f5-mono f5-accent" x="316" y="146" font-size="10">brief</text>
+  <text class="f5-mono f5-soft" x="484" y="146" font-size="9" text-anchor="end">9 槽位</text>
+  <path d="M316 156 H484" stroke="#e9e3d7"/>
+  <g class="f5-sans">
+    <text class="f5-mono f5-soft" x="316" y="178" font-size="8.5">task</text>
+    <text class="f5-ink" x="316" y="192" font-size="10">1080×1350</text>
+
+    <text class="f5-mono f5-soft" x="316" y="220" font-size="8.5">tone</text>
+    <text class="f5-ink" x="316" y="234" font-size="10">cream · serif 400</text>
+
+    <text class="f5-mono f5-soft" x="316" y="262" font-size="8.5">locked</text>
+    <text class="f5-ink" x="316" y="276" font-size="10">coral 配额</text>
+
+    <text class="f5-mono f5-soft" x="316" y="304" font-size="8.5">layout</text>
+    <text class="f5-ink" x="316" y="318" font-size="10">QR + logo 安全区</text>
+
+    <text class="f5-mono f5-soft" x="316" y="346" font-size="8.5">unknown</text>
+    <text class="f5-ink" x="316" y="360" font-size="10">产品图 / 文案</text>
+  </g>
+
+  <path d="M502 258 H528" stroke="#8a8f9e" stroke-width="1.2" fill="none" marker-end="url(#f5-arrow)"/>
+  <text class="f5-sans f5-soft" x="515" y="250" font-size="9" text-anchor="middle">注入</text>
+
+  <!-- prompt -->
+  <rect x="532" y="124" width="212" height="268" rx="8" fill="#ffffff" stroke="#ded8cb"/>
+  <text class="f5-mono f5-accent" x="548" y="146" font-size="10">prompt</text>
+  <text class="f5-mono f5-soft" x="728" y="146" font-size="9" text-anchor="end">1.2K token</text>
+
+  <rect x="544" y="160" width="188" height="94" rx="5" fill="#f3efe6"/>
+  <text class="f5-mono f5-muted" x="556" y="176" font-size="8.5">locked · 6</text>
+  <g class="f5-sans f5-ink" font-size="9.5">
+    <text x="556" y="194">canvas / accent</text>
+    <text x="556" y="210">display 64 / 400</text>
+    <text x="556" y="226">body / grid</text>
+  </g>
+
+  <rect x="544" y="262" width="188" height="50" rx="5" fill="#f7f3ea"/>
+  <text class="f5-mono f5-muted" x="556" y="278" font-size="8.5">layout · 2</text>
+  <text class="f5-sans f5-ink" x="556" y="294" font-size="9.5">logo 32 · QR 内缩</text>
+
+  <rect x="544" y="320" width="188" height="52" rx="5" fill="#ffffff" stroke="#b9b3a5" stroke-dasharray="3 3"/>
+  <text class="f5-mono f5-muted" x="556" y="336" font-size="8.5">unknown · 2</text>
+  <text class="f5-sans f5-ink" x="556" y="352" font-size="9.5">产品图 / 文案</text>
+
+  <path d="M746 190 H776" stroke="#8a8f9e" stroke-width="1.2" fill="none" marker-end="url(#f5-arrow)"/>
+  <text class="f5-sans f5-soft" x="761" y="182" font-size="9" text-anchor="middle">生成</text>
+
+  <path d="M746 356 H764 V370 H776" stroke="#8a8f9e" stroke-width="1" stroke-dasharray="3 3" fill="none" marker-end="url(#f5-arrow)"/>
+  <text class="f5-sans f5-soft" x="752" y="344" font-size="9">缺口</text>
+
+  <!-- output -->
+  <rect x="780" y="150" width="156" height="76" rx="5" fill="#ffffff" stroke="#ded8cb"/>
+  <text class="f5-mono f5-ink" x="794" y="172" font-size="10.5">render</text>
+  <text class="f5-sans f5-muted" x="794" y="190" font-size="9.5">1080×1350</text>
+  <text class="f5-sans f5-accent" x="794" y="208" font-size="9">draft</text>
+
+  <path d="M858 226 V236" stroke="#8a8f9e" stroke-width="1.2" fill="none" marker-end="url(#f5-arrow)"/>
+
+  <rect x="780" y="238" width="156" height="94" rx="5" fill="#ffffff" stroke="#ded8cb"/>
+  <text class="f5-mono f5-ink" x="794" y="260" font-size="10.5">lint</text>
+  <text class="f5-sans f5-muted" x="794" y="278" font-size="9.5">6 条 · 1 条失败</text>
+  <text class="f5-sans f5-muted" x="794" y="294" font-size="9">QR × logo 6px</text>
+  <text class="f5-sans f5-accent" x="794" y="314" font-size="9">repair 1 次</text>
+
+  <rect x="780" y="348" width="156" height="44" rx="5" fill="#ffffff" stroke="#b9b3a5" stroke-dasharray="3 3"/>
+  <text class="f5-sans f5-ink" x="794" y="366" font-size="9.5">缺产品图</text>
+  <text class="f5-sans f5-muted" x="794" y="381" font-size="9">问一句 / 占位</text>
+
+  <text class="f5-sans f5-muted" x="40" y="420" font-size="9.5">契约层不改原话；它决定每句话落到哪个槽位、哪条规则、哪次检查。</text>
+</svg>

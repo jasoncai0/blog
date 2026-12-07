@@ -387,13 +387,13 @@
   "table": 14
  },
  "design-md-agent-contract": {
-  "figure": 4,
+  "figure": 6,
   "h1": 1,
-  "h2": 6,
+  "h2": 7,
   "h3": 4,
   "hr": 0,
-  "pre": 2,
-  "table": 0
+  "pre": 3,
+  "table": 1
  },
  "diffusion-reference-image-generation": {
   "figure": 3,

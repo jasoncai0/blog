@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="同一句高级一点在没有契约层和有契约层时的两种落点">
+  <defs>
+    <marker id="f6-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#8a8f9e"/>
+    </marker>
+    <style>
+      .f6-sans{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+      .f6-mono{font-family:"SF Mono",Menlo,Consolas,monospace}
+      .f6-ink{fill:#2d3142}
+      .f6-muted{fill:#5a6580}
+      .f6-soft{fill:#8a8f9e}
+      .f6-accent{fill:#bf4520}
+    </style>
+  </defs>
+  <rect width="900" height="380" fill="#fbfaf7"/>
+  <text class="f6-sans f6-muted" x="40" y="44" font-size="9.5" letter-spacing="2.4">PROMPT DELTA</text>
+  <text class="f6-sans f6-ink" x="40" y="74" font-size="24" font-weight="700">同一句「高级一点」</text>
+  <text class="f6-sans f6-muted" x="40" y="98" font-size="11.5">左边只有原话，右边多了一层契约</text>
+
+  <!-- left -->
+  <rect x="40" y="120" width="380" height="200" rx="8" fill="#ffffff" stroke="#e3ded2"/>
+  <text class="f6-sans f6-muted" x="60" y="148" font-size="11" font-weight="600">只有原话</text>
+  <text class="f6-mono f6-soft" x="400" y="148" font-size="8.5" text-anchor="end">generic</text>
+  <path d="M60 158 H400" stroke="#ece6da"/>
+
+  <circle cx="62" cy="182" r="3" fill="#b9b3a5"/>
+  <text class="f6-sans f6-ink" x="76" y="186" font-size="10.5">深色渐变 + 金色衬线</text>
+  <circle cx="62" cy="218" r="3" fill="#b9b3a5"/>
+  <text class="f6-sans f6-ink" x="76" y="222" font-size="10.5">coral 铺到近一半画面</text>
+  <circle cx="62" cy="254" r="3" fill="#b9b3a5"/>
+  <text class="f6-sans f6-ink" x="76" y="258" font-size="10.5">标题 72 / 700</text>
+
+  <text class="f6-sans f6-soft" x="60" y="300" font-size="9.5">能出图，说不出依据</text>
+
+  <path d="M424 220 H474" stroke="#8a8f9e" stroke-width="1.2" fill="none" marker-end="url(#f6-arrow)"/>
+
+  <!-- right -->
+  <rect x="480" y="120" width="380" height="200" rx="8" fill="#ffffff" stroke="#d9c2b2"/>
+  <rect x="480" y="120" width="380" height="4" rx="2" fill="#bf4520"/>
+  <text class="f6-sans f6-accent" x="500" y="148" font-size="11" font-weight="600">原话 + 契约层</text>
+  <text class="f6-mono f6-soft" x="840" y="148" font-size="8.5" text-anchor="end">brand.md</text>
+  <path d="M500 158 H840" stroke="#ece6da"/>
+
+  <circle cx="502" cy="182" r="3" fill="#bf4520"/>
+  <text class="f6-sans f6-ink" x="516" y="182" font-size="10.5">cream #faf9f5 · Copernicus 400</text>
+  <text class="f6-mono f6-soft" x="516" y="196" font-size="8">DO / DON'T</text>
+
+  <circle cx="502" cy="222" r="3" fill="#bf4520"/>
+  <text class="f6-sans f6-ink" x="516" y="222" font-size="10.5">coral 仅 CTA + 1 个 callout</text>
+  <text class="f6-mono f6-soft" x="516" y="236" font-size="8">配额</text>
+
+  <circle cx="502" cy="262" r="3" fill="#bf4520"/>
+  <text class="f6-sans f6-ink" x="516" y="262" font-size="10.5">display 64 · weight 400</text>
+  <text class="f6-mono f6-soft" x="516" y="276" font-size="8">ITERATION GUIDE</text>
+
+  <text class="f6-sans f6-accent" x="500" y="304" font-size="9.5">每个选择有出处：规则、lint、版本</text>
+
+  <text class="f6-sans f6-muted" x="40" y="352" font-size="9.5">两种结果都能看；差别在右边每一步都能回指一条规则。</text>
+</svg>
