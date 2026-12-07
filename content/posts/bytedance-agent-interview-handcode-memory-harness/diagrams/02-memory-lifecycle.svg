@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520">
+  <defs>
+    <marker id="g2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="g2-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#be123c"/>
+    </marker>
+    <style>
+      .g2-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .g2-bg { fill: #fcfcfb; stroke: #e4e4df; stroke-width: 1.2; }
+      .g2-title { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .g2-step { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .g2-gate { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .g2-del { fill: #fff1f2; stroke: #be123c; stroke-width: 1.5; }
+      .g2-t { font-size: 13px; font-weight: 700; fill: #134e4a; text-anchor: middle; }
+      .g2-s { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .g2-edge { fill: none; stroke: #334155; stroke-width: 1.5; marker-end: url(#g2-arr); }
+      .g2-edge-r { fill: none; stroke: #be123c; stroke-width: 1.4; stroke-dasharray: 4 3; marker-end: url(#g2-arr-r); }
+      .g2-lbl { font-size: 12.5px; font-weight: 700; fill: #334155; }
+      .g2-mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #0f172a; }
+      .g2-edge-old { stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 5 3; }
+      .g2-edge-new { stroke: #0f766e; stroke-width: 2.4; }
+      .g2-node { fill: #ffffff; stroke: #334155; stroke-width: 1.3; }
+    </style>
+  </defs>
+  <g class="g2-root">
+    <rect x="2" y="2" width="1076" height="516" rx="10" class="g2-bg"/>
+    <text x="28" y="34" class="g2-title">长期记忆生命周期：写入门控 → 幂等 Upsert → 时序失效 → 删除权级联</text>
+
+    <!-- write pipeline row -->
+    <text x="28" y="66" class="g2-lbl">写入链路（会话结束后异步执行）</text>
+    <rect x="28" y="80" width="180" height="70" rx="6" class="g2-gate"/>
+    <text x="118" y="106" class="g2-t">1. 写入门控</text>
+    <text x="118" y="126" class="g2-s">只放行断言句与稳定偏好</text>
+    <text x="118" y="142" class="g2-s">反问 / 闲聊 / 临时指令丢弃</text>
+    <path d="M 208 115 L 238 115" class="g2-edge"/>
+
+    <rect x="238" y="80" width="180" height="70" rx="6" class="g2-step"/>
+    <text x="328" y="106" class="g2-t">2. 结构化抽取</text>
+    <text x="328" y="126" class="g2-s">(主体, 谓词, 值, 来源会话)</text>
+    <text x="328" y="142" class="g2-s">附置信度与证据片段</text>
+    <path d="M 418 115 L 448 115" class="g2-edge"/>
+
+    <rect x="448" y="80" width="200" height="70" rx="6" class="g2-step"/>
+    <text x="548" y="106" class="g2-t">3. 幂等 Upsert</text>
+    <text x="548" y="126" class="g2-s">键 = hash(user, 主体, 谓词)</text>
+    <text x="548" y="142" class="g2-s">重试不会产生重复条目</text>
+    <path d="M 648 115 L 678 115" class="g2-edge"/>
+
+    <rect x="678" y="80" width="180" height="70" rx="6" class="g2-step"/>
+    <text x="768" y="106" class="g2-t">4. 冲突 → 旧边失效</text>
+    <text x="768" y="126" class="g2-s">写 valid_to，不物理删除</text>
+    <text x="768" y="142" class="g2-s">保留历史可追溯</text>
+    <path d="M 858 115 L 888 115" class="g2-edge"/>
+
+    <rect x="888" y="80" width="164" height="70" rx="6" class="g2-step"/>
+    <text x="970" y="106" class="g2-t">5. 衰减归档</text>
+    <text x="970" y="126" class="g2-s">90 天未命中降权</text>
+    <text x="970" y="142" class="g2-s">移入冷存储</text>
+
+    <!-- temporal graph example -->
+    <line x1="28" y1="172" x2="1052" y2="172" stroke="#e4e4df" stroke-width="1"/>
+    <text x="28" y="200" class="g2-lbl">时序图记忆示例：用户主力语言从 Python 换成 Go</text>
+    <rect x="60" y="228" width="120" height="44" rx="22" class="g2-node"/>
+    <text x="120" y="255" class="g2-t" style="fill:#0f172a;">用户 u42</text>
+
+    <rect x="460" y="212" width="130" height="40" rx="20" class="g2-node"/>
+    <text x="525" y="237" class="g2-t" style="fill:#64748b;">Python</text>
+    <rect x="460" y="270" width="130" height="40" rx="20" class="g2-node" style="stroke:#0f766e;"/>
+    <text x="525" y="295" class="g2-t">Go</text>
+
+    <line x1="180" y1="243" x2="460" y2="232" class="g2-edge-old"/>
+    <text x="300" y="226" class="g2-mono" style="fill:#64748b;">主力语言 [2025-03, 2026-06)</text>
+    <line x1="180" y1="257" x2="460" y2="290" class="g2-edge-new"/>
+    <text x="300" y="296" class="g2-mono" style="fill:#0f766e;">主力语言 [2026-06, ∞)</text>
+
+    <text x="630" y="228" class="g2-s" style="text-anchor:start;">默认检索只取 valid_to 为空的边；</text>
+    <text x="630" y="248" class="g2-s" style="text-anchor:start;">用户问「我以前用什么」时才查历史边。</text>
+    <text x="630" y="276" class="g2-s" style="text-anchor:start;">向量库只存「可召回的描述」，图存「当前为真的关系」，</text>
+    <text x="630" y="296" class="g2-s" style="text-anchor:start;">二者用同一个 memory_id 关联。</text>
+
+    <!-- deletion cascade -->
+    <line x1="28" y1="330" x2="1052" y2="330" stroke="#e4e4df" stroke-width="1"/>
+    <text x="28" y="358" class="g2-lbl">删除权级联：先落删除账本，再异步清理所有副本</text>
+
+    <rect x="28" y="376" width="196" height="118" rx="6" class="g2-del"/>
+    <text x="126" y="402" class="g2-t" style="fill:#881337;">删除账本（同步）</text>
+    <text x="126" y="424" class="g2-s">写 tombstone(memory_id)</text>
+    <text x="126" y="444" class="g2-s">检索层立刻按账本过滤</text>
+    <text x="126" y="464" class="g2-s">用户侧即时生效</text>
+    <text x="126" y="484" class="g2-s">清理任务失败可重放</text>
+
+    <path d="M 224 400 L 268 400" class="g2-edge-r"/>
+    <path d="M 224 435 L 268 435" class="g2-edge-r"/>
+    <path d="M 224 470 L 268 470" class="g2-edge-r"/>
+
+    <rect x="268" y="378" width="250" height="40" rx="5" class="g2-step" style="stroke:#be123c;"/>
+    <text x="393" y="403" class="g2-s" style="fill:#0f172a;">主库行 + 向量条目 + 图边（按 memory_id）</text>
+    <rect x="268" y="415" width="250" height="40" rx="5" class="g2-step" style="stroke:#be123c;"/>
+    <text x="393" y="440" class="g2-s" style="fill:#0f172a;">缓存 + 画像标签 + 语义缓存条目</text>
+    <rect x="268" y="452" width="250" height="40" rx="5" class="g2-step" style="stroke:#be123c;"/>
+    <text x="393" y="477" class="g2-s" style="fill:#0f172a;">派生摘要：按血缘找到并重新生成</text>
+
+    <rect x="548" y="378" width="504" height="114" rx="6" class="g2-gate" style="stroke:#be123c;fill:#fff7f7;"/>
+    <text x="564" y="402" class="g2-lbl" style="fill:#881337;">两个容易漏掉的副本</text>
+    <text x="564" y="426" class="g2-s" style="text-anchor:start;">1. 派生数据：滚动摘要、用户画像里已经写进了这条事实，删原始条目不够，</text>
+    <text x="580" y="445" class="g2-s" style="text-anchor:start;">需要记录 memory_id → 派生产物 的血缘并重算。</text>
+    <text x="564" y="469" class="g2-s" style="text-anchor:start;">2. 冷备份：逐条改备份不现实，按用户独立密钥加密，删除时销毁密钥（crypto-shredding），</text>
+    <text x="580" y="488" class="g2-s" style="text-anchor:start;">备份里的密文随之不可读。</text>
+  </g>
+</svg>

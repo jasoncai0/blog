@@ -198,12 +198,21 @@
   "table": 5
  },
  "bytedance-agent-engineering-interview-deep-dive": {
-  "figure": 3,
+  "figure": 4,
   "h1": 1,
-  "h2": 8,
-  "h3": 0,
+  "h2": 13,
+  "h3": 16,
   "hr": 0,
   "pre": 2,
+  "table": 3
+ },
+ "bytedance-agent-interview-handcode-memory-harness": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 7,
+  "h3": 0,
+  "hr": 0,
+  "pre": 3,
   "table": 1
  },
  "bytedance-openviking-llm-wiki": {
@@ -376,6 +385,15 @@
   "hr": 0,
   "pre": 0,
   "table": 14
+ },
+ "design-md-agent-contract": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 6,
+  "h3": 4,
+  "hr": 0,
+  "pre": 2,
+  "table": 0
  },
  "diffusion-reference-image-generation": {
   "figure": 3,
@@ -1057,6 +1075,15 @@
   "h1": 1,
   "h2": 7,
   "h3": 4,
+  "hr": 0,
+  "pre": 0,
+  "table": 2
+ },
+ "github-trending-2026-w50": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 7,
+  "h3": 6,
   "hr": 0,
   "pre": 0,
   "table": 2
