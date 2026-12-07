@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 700" role="img" aria-label="Orca 分层进程拓扑与隔离边界架构图">
+  <defs>
+    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#3B5BDB"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0B7285"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f1-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .f1-subtitle { font-size: 12px; fill: #475569; }
+    .f1-zone-title { font-size: 13px; font-weight: 700; fill: #1E293B; }
+    .f1-zone-sub { font-size: 11px; fill: #64748B; }
+    .f1-box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .f1-box-desc { font-size: 11px; fill: #475569; }
+    .f1-badge { font-size: 10.5px; font-weight: 600; }
+    .f1-edge { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    .f1-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; }
+  </style>
+
+  <g class="f1-svg">
+    <!-- Clean light canvas -->
+    <rect x="0" y="0" width="1160" height="700" rx="10" fill="#FFFFFF"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f1-title">Orca 进程拓扑与五大隔离边界</text>
+    <text x="28" y="54" class="f1-subtitle">桌面壳只负责呈现与窗口交互，运行时、PTY、重型 IO 与跨端中继按故障域和权限逐层剥离</text>
+
+    <!-- Legend (top right) -->
+    <rect x="690" y="20" width="442" height="36" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <line x1="706" y1="38" x2="732" y2="38" stroke="#3B5BDB" stroke-width="2"/>
+    <text x="738" y="42" class="f1-box-desc">统一 RPC / IPC</text>
+    <line x1="836" y1="38" x2="862" y2="38" stroke="#0B7285" stroke-width="2"/>
+    <text x="868" y="42" class="f1-box-desc">二进制帧 / PTY</text>
+    <line x1="964" y1="38" x2="990" y2="38" stroke="#B45309" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="996" y="42" class="f1-box-desc">E2EE 加密隧道</text>
+
+    <!-- LEFT MAIN CONTAINER: Local or Remote Host -->
+    <rect x="24" y="72" width="750" height="604" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="40" y="96" class="f1-zone-title">宿主机边界（本地 Mac / Windows / Linux，或远端无头服务器）</text>
+    <text x="444" y="96" class="f1-zone-sub">桌面模式含层 1；orcad 无头模式直接从层 2 起步</text>
+
+    <!-- Layer 1: Electron Shell -->
+    <rect x="40" y="110" width="718" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect x="40" y="110" width="8" height="106" rx="3" fill="#475569"/>
+    <text x="60" y="132" class="f1-box-title">层 1 · Electron 桌面呈现壳（仅桌面端存在）</text>
+    <text x="336" y="132" class="f1-zone-sub">src/main/index.ts + src/renderer/</text>
+
+    <rect x="60" y="146" width="162" height="56" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="72" y="166" class="f1-box-title">Renderer UI</text>
+    <text x="72" y="184" class="f1-box-desc">分屏 / Diff / Chat / 终端</text>
+
+    <rect x="234" y="146" width="170" height="56" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="246" y="166" class="f1-box-title">插件隔离 Guest</text>
+    <text x="246" y="184" class="f1-box-desc">&lt;webview&gt; 独立分区 + 禁网</text>
+
+    <rect x="416" y="146" width="160" height="56" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="428" y="166" class="f1-box-title">内嵌浏览器 / CDP</text>
+    <text x="428" y="184" class="f1-box-desc">Design Mode + Agent 操控</text>
+
+    <rect x="588" y="146" width="156" height="56" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="600" y="166" class="f1-box-title">BackendSupervisor</text>
+    <text x="600" y="184" class="f1-box-desc">按需拉起 utilityProcess</text>
+
+    <!-- Boundary Line: Zero-Electron Ratchet -->
+    <line x1="40" y1="234" x2="758" y2="234" stroke="#3B5BDB" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <rect x="218" y="223" width="372" height="22" rx="11" fill="#EDF2FF" stroke="#3B5BDB"/>
+    <text x="404" y="238" text-anchor="middle" class="f1-badge" fill="#3B5BDB">CI 零 Electron 依赖红线（check-runtime-electron-ratchet）</text>
+
+    <!-- Layer 2: Plain Node 24 Runtime (orcad) + Off-main Workers -->
+    <rect x="40" y="254" width="510" height="174" rx="8" fill="#EDF2FF" stroke="#3B5BDB" stroke-width="1.4"/>
+    <text x="56" y="276" class="f1-box-title" fill="#1E3A8A">层 2 · 无头运行时核心（orcad · Plain Node 24）</text>
+    <text x="366" y="276" class="f1-mono" fill="#3B5BDB">src/main/orcad + runtime/</text>
+
+    <rect x="56" y="288" width="234" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="68" y="308" class="f1-box-title">OrcaRuntimeRpcServer</text>
+    <text x="68" y="326" class="f1-box-desc">Unix Socket / Named Pipe / WS</text>
+    <text x="68" y="340" class="f1-box-desc">统一服务 CLI · 桌面 · Web · Mobile</text>
+
+    <rect x="302" y="288" width="234" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="314" y="308" class="f1-box-title">Agent 会话与观测层</text>
+    <text x="314" y="326" class="f1-box-desc">ACP 方言 · Native Chat Journal</text>
+    <text x="314" y="340" class="f1-box-desc">Loopback Hook Server + OSC 7501</text>
+
+    <rect x="56" y="356" width="234" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="68" y="376" class="f1-box-title">Worktree 与执行宿主注册表</text>
+    <text x="68" y="394" class="f1-box-desc">Git Worktree / Folder / SSH / WSL / VM</text>
+    <text x="68" y="408" class="f1-box-desc">Layout Owner 多端布局权威裁决</text>
+
+    <rect x="302" y="356" width="234" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="314" y="376" class="f1-box-title">Orchestration &amp; Bots 引擎</text>
+    <text x="314" y="394" class="f1-box-desc">DAG Coordinator · Mailbox · Gate</text>
+    <text x="314" y="408" class="f1-box-desc">BotController (SOUL.md / MEMORY.md)</text>
+
+    <!-- Off-Main Worker Pool (Right side inside Host) -->
+    <rect x="576" y="254" width="182" height="174" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="588" y="276" class="f1-box-title">35+ 离主线程 Worker</text>
+    <text x="588" y="294" class="f1-box-desc">隔离 V8 堆与同步 IO 阻塞</text>
+    <text x="588" y="318" class="f1-mono" fill="#334155">• bots / journal SQLite</text>
+    <text x="588" y="336" class="f1-mono" fill="#334155">• orchestration reader</text>
+    <text x="588" y="354" class="f1-mono" fill="#334155">• ai-vault search/scan</text>
+    <text x="588" y="372" class="f1-mono" fill="#334155">• sucrase TSX 转译</text>
+    <text x="588" y="390" class="f1-mono" fill="#334155">• @parcel/watcher 进程</text>
+    <text x="588" y="408" class="f1-mono" fill="#334155">• hang-watchdog 监控</text>
+
+    <!-- Layer 3: Native Rust / OS Layer -->
+    <rect x="40" y="454" width="718" height="92" rx="8" fill="#E3FAFC" stroke="#0B7285" stroke-width="1.4"/>
+    <text x="56" y="476" class="f1-box-title" fill="#0B7285">层 3 · 原生系统宿主层（Rust / Swift，独立于 Node 崩溃域）</text>
+    <text x="486" y="476" class="f1-mono" fill="#0B7285">native/*</text>
+
+    <rect x="56" y="488" width="228" height="46" rx="6" fill="#FFFFFF" stroke="#66D9E8"/>
+    <text x="68" y="507" class="f1-box-title">orca-terminal-host (Rust)</text>
+    <text x="68" y="524" class="f1-box-desc">PTY Master + 4 MiB 断连缓冲</text>
+
+    <rect x="296" y="488" width="220" height="46" rx="6" fill="#FFFFFF" stroke="#66D9E8"/>
+    <text x="308" y="507" class="f1-box-title">orca-sidecar (Rust)</text>
+    <text x="308" y="524" class="f1-box-desc">kqueue / inotify / Win 文件监听</text>
+
+    <rect x="528" y="488" width="216" height="46" rx="6" fill="#FFFFFF" stroke="#66D9E8"/>
+    <text x="540" y="507" class="f1-box-title">OS 原生辅助进程</text>
+    <text x="540" y="524" class="f1-box-desc">computer-use (Swift/AX) · 剪贴板</text>
+
+    <!-- Layer 4: Workloads -->
+    <rect x="40" y="568" width="718" height="92" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="56" y="590" class="f1-box-title">层 4 · 被托管的外部 Agent 与隔离工作区（30+ CLI）</text>
+    <text x="424" y="590" class="f1-zone-sub">以普通进程或协议子进程运行，经 orca CLI 反向驱动宿主</text>
+
+    <rect x="56" y="602" width="160" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="68" y="621" class="f1-box-title">Claude / Codex</text>
+    <text x="68" y="638" class="f1-box-desc">PTY + Hook / ACP</text>
+
+    <rect x="228" y="602" width="164" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="240" y="621" class="f1-box-title">OpenCode / Grok 等</text>
+    <text x="240" y="638" class="f1-box-desc">JSONL-RPC / 插件</text>
+
+    <rect x="404" y="602" width="164" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="416" y="621" class="f1-box-title">orca CLI 工具</text>
+    <text x="416" y="638" class="f1-box-desc">建 worktree / 派发任务</text>
+
+    <rect x="580" y="602" width="164" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="592" y="621" class="f1-box-title">远程执行目标</text>
+    <text x="592" y="638" class="f1-box-desc">SSH / WSL Guest / 云 VM</text>
+
+    <!-- RIGHT CONTAINER: Cloud Relay & Remote Surfaces -->
+    <rect x="836" y="72" width="300" height="604" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="852" y="96" class="f1-zone-title" fill="#92400E">层 5 · 云中继与远端接入面</text>
+    <text x="852" y="114" class="f1-zone-sub">cloud/ + mobile/ · 端到端加密零明文穿透</text>
+
+    <!-- Cloud Relay Edge -->
+    <rect x="852" y="130" width="268" height="224" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="864" y="152" class="f1-box-title" fill="#B45309">Cloudflare Workers + Durable Objects</text>
+
+    <rect x="864" y="164" width="244" height="48" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="874" y="183" class="f1-box-title">HostRelay DO（控制面）</text>
+    <text x="874" y="200" class="f1-box-desc">每主机 1 实例 · 休眠 WS · 凭证验签</text>
+
+    <rect x="864" y="220" width="244" height="48" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="874" y="239" class="f1-box-title">SpliceRelay DO Pool（数据面）</text>
+    <text x="874" y="256" class="f1-box-desc">按槽位复用 · 盲转密文 · 隔离慢客户端</text>
+
+    <rect x="864" y="276" width="244" height="64" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="874" y="295" class="f1-box-title">connector-wake &amp; push</text>
+    <text x="874" y="312" class="f1-box-desc">Webhook 毫秒唤醒宿主机（免轮询）</text>
+    <text x="874" y="328" class="f1-box-desc">APNs / FCM 推送 Needs-You 提醒</text>
+
+    <!-- Remote Clients & Triggers -->
+    <rect x="852" y="388" width="268" height="272" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="864" y="410" class="f1-box-title">多端交互与外部事件源</text>
+
+    <rect x="864" y="424" width="244" height="66" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="874" y="444" class="f1-box-title">Orca Mobile App (iOS / Android)</text>
+    <text x="874" y="461" class="f1-box-desc">Expo / Hermes + rpc-foundation</text>
+    <text x="874" y="477" class="f1-box-desc">E2EE v2 密钥派生 · 多主机切换</text>
+
+    <rect x="864" y="502" width="244" height="58" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="874" y="522" class="f1-box-title">Web 客户端 / 配对桌面</text>
+    <text x="874" y="539" class="f1-box-desc">共用同套 RPC 契约直连或经 Relay</text>
+
+    <rect x="864" y="572" width="244" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="874" y="592" class="f1-box-title">外部 Bot 入口</text>
+    <text x="874" y="609" class="f1-box-desc">Slack · Linear · GitHub PR/Checks</text>
+    <text x="874" y="626" class="f1-box-desc">Webhook 经 connector-wake 触发宿主机</text>
+
+    <!-- Connectors & Arrows -->
+    <!-- Layer 1 <-> Layer 2 -->
+    <line x1="172" y1="216" x2="172" y2="252" stroke="#3B5BDB" stroke-width="2" marker-start="url(#f1-arr-indigo)" marker-end="url(#f1-arr-indigo)"/>
+    <!-- Layer 2 <-> Workers -->
+    <line x1="552" y1="340" x2="574" y2="340" stroke="#64748B" stroke-width="1.8" marker-start="url(#f1-arr-dark)" marker-end="url(#f1-arr-dark)"/>
+    <!-- Layer 2 <-> Layer 3 -->
+    <line x1="172" y1="428" x2="172" y2="452" stroke="#0B7285" stroke-width="2" marker-start="url(#f1-arr-teal)" marker-end="url(#f1-arr-teal)"/>
+    <line x1="408" y1="428" x2="408" y2="452" stroke="#0B7285" stroke-width="2" marker-start="url(#f1-arr-teal)" marker-end="url(#f1-arr-teal)"/>
+    <!-- Layer 3 <-> Layer 4 -->
+    <line x1="172" y1="546" x2="172" y2="566" stroke="#0B7285" stroke-width="2" marker-start="url(#f1-arr-teal)" marker-end="url(#f1-arr-teal)"/>
+    <line x1="486" y1="546" x2="486" y2="566" stroke="#3B5BDB" stroke-width="1.8" stroke-dasharray="4,2" marker-start="url(#f1-arr-indigo)" marker-end="url(#f1-arr-indigo)"/>
+
+    <!-- Layer 2 <-> Cloud Relay (E2EE Tunnel) -->
+    <path d="M 776 300 L 834 300" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="5,3" marker-start="url(#f1-arr-amber)" marker-end="url(#f1-arr-amber)"/>
+    <rect x="777" y="268" width="56" height="22" rx="4" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="805" y="283" text-anchor="middle" class="f1-badge" fill="#B45309">WS+E2EE</text>
+
+    <!-- Cloud Relay <-> Remote Clients -->
+    <line x1="986" y1="354" x2="986" y2="386" stroke="#B45309" stroke-width="2.2" stroke-dasharray="5,3" marker-start="url(#f1-arr-amber)" marker-end="url(#f1-arr-amber)"/>
+  </g>
+</svg>

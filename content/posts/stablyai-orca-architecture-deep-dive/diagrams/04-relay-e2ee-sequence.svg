@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 708" role="img" aria-label="Orca 云中继控制面数据面分离与 E2EE v2 握手时序图">
+  <defs>
+    <marker id="f4-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0C6E6E"/>
+    </marker>
+    <marker id="f4-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="f4-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#9A5B00"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f4-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f4-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .f4-sub { font-size: 12px; fill: #475569; }
+    .f4-actor { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .f4-actor-sub { font-size: 10.5px; fill: #64748B; }
+    .f4-msg { font-size: 11.5px; font-weight: 600; fill: #1E293B; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+    .f4-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+    .f4-badge { font-size: 10.5px; font-weight: 700; }
+  </style>
+
+  <g class="f4-svg">
+    <rect x="0" y="0" width="1160" height="708" rx="10" fill="#FFFFFF"/>
+
+    <!-- Title -->
+    <text x="28" y="34" class="f4-title">Cloud Relay 控制面/数据面分离与 E2EE v2 零明文握手</text>
+    <text x="28" y="54" class="f4-sub">cloud/apps/relay-edge/ + src/shared/remote-runtime/e2ee/ · 云端只见路由元数据与密文帧，慢手机故障隔离在单槽位内</text>
+
+    <!-- Shaded Untrusted Cloud Zone (columns 2, 3, 4: x = 236..920) -->
+    <rect x="236" y="84" width="684" height="600" rx="10" fill="#FFFDF2" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="6,4"/>
+    <rect x="444" y="74" width="268" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="578" y="88" text-anchor="middle" class="f4-badge" fill="#92400E">不可信云中继边界（无密钥 · 零明文可见）</text>
+
+    <!-- 5 Actors: x = 118, 344, 578, 808, 1040 -->
+    <rect x="24" y="104" width="188" height="50" rx="7" fill="#E6FCF5" stroke="#0C6E6E" stroke-width="1.6"/>
+    <text x="118" y="126" text-anchor="middle" class="f4-actor" fill="#084C4C">Mobile / Web</text>
+    <text x="118" y="144" text-anchor="middle" class="f4-actor-sub">E2EE 发起方 (Hermes/JS)</text>
+
+    <rect x="254" y="104" width="180" height="50" rx="7" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1.4"/>
+    <text x="344" y="126" text-anchor="middle" class="f4-actor" fill="#92400E">Relay Edge Worker</text>
+    <text x="344" y="144" text-anchor="middle" class="f4-actor-sub">无状态鉴权与路由</text>
+
+    <rect x="484" y="104" width="188" height="50" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="578" y="126" text-anchor="middle" class="f4-actor" fill="#1E3A8A">HostRelay DO</text>
+    <text x="578" y="144" text-anchor="middle" class="f4-actor-sub">控制面 · 每主机 1 对象</text>
+
+    <rect x="712" y="104" width="192" height="50" rx="7" fill="#FFF7ED" stroke="#9A5B00" stroke-width="1.5"/>
+    <text x="808" y="126" text-anchor="middle" class="f4-actor" fill="#92400E">SpliceRelay DO</text>
+    <text x="808" y="144" text-anchor="middle" class="f4-actor-sub">数据面 · 槽位复用池</text>
+
+    <rect x="944" y="104" width="192" height="50" rx="7" fill="#E6FCF5" stroke="#0C6E6E" stroke-width="1.6"/>
+    <text x="1040" y="126" text-anchor="middle" class="f4-actor" fill="#084C4C">Desktop / orcad</text>
+    <text x="1040" y="144" text-anchor="middle" class="f4-actor-sub">E2EE 响应方 (宿主机)</text>
+
+    <!-- Lifelines -->
+    <line x1="118" y1="154" x2="118" y2="668" stroke="#5EEAD4" stroke-width="1.8"/>
+    <line x1="344" y1="154" x2="344" y2="668" stroke="#FCD34D" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="578" y1="154" x2="578" y2="668" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="808" y1="154" x2="808" y2="668" stroke="#FDBA74" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="1040" y1="154" x2="1040" y2="668" stroke="#5EEAD4" stroke-width="1.8"/>
+
+    <!-- Phase A: Persistent Control Socket -->
+    <line x1="1040" y1="192" x2="582" y2="192" stroke="#1D4ED8" stroke-width="2" marker-end="url(#f4-arr-blue)"/>
+    <text x="810" y="184" text-anchor="middle" class="f4-msg" fill="#1E3A8A">① 常驻控制面 WebSocket（Hibernation API · generation + resume secret）</text>
+
+    <!-- Phase B: Phone Connect with Early Auth + E2EE Hello -->
+    <line x1="118" y1="240" x2="340" y2="240" stroke="#0C6E6E" stroke-width="2" marker-end="url(#f4-arr-teal)"/>
+    <text x="228" y="232" text-anchor="middle" class="f4-msg">② WS Upgrade + 凭证头</text>
+    <text x="228" y="258" text-anchor="middle" class="f4-mono" fill="#0C6E6E">e2ee_hello(pubKey,nonce)</text>
+
+    <!-- Edge routes to SpliceRelay slot -->
+    <line x1="344" y1="286" x2="804" y2="286" stroke="#9A5B00" stroke-width="1.8" marker-end="url(#f4-arr-amber)"/>
+    <text x="574" y="278" text-anchor="middle" class="f4-msg" fill="#92400E">③ 按 &lt;relayHostId&gt;.&lt;slot&gt; 路由到复用槽位，立即返回 101 省一次 RTT</text>
+
+    <!-- Phase C: Async Credential Auth & Desktop Dial Data Socket -->
+    <line x1="808" y1="330" x2="582" y2="330" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f4-arr-blue)"/>
+    <text x="695" y="322" text-anchor="middle" class="f4-msg" fill="#1E3A8A">④ 异步校验手机凭证 (30s)</text>
+
+    <line x1="578" y1="372" x2="1036" y2="372" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f4-arr-blue)"/>
+    <text x="808" y="364" text-anchor="middle" class="f4-msg" fill="#1E3A8A">⑤ 控制面下发连接票据 + 槽位号 + 转发早到 e2ee_hello</text>
+
+    <line x1="1040" y1="416" x2="812" y2="416" stroke="#0C6E6E" stroke-width="2" marker-end="url(#f4-arr-teal)"/>
+    <text x="926" y="408" text-anchor="middle" class="f4-msg" fill="#084C4C">⑥ 拨号数据面 WS，头捎带 e2ee_ready</text>
+
+    <line x1="808" y1="454" x2="122" y2="454" stroke="#0C6E6E" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#f4-arr-teal)"/>
+    <text x="464" y="446" text-anchor="middle" class="f4-msg" fill="#084C4C">⑦ SpliceRelay 转发 e2ee_ready（desktopPubKey, desktopNonce, 选定加密套件）</text>
+
+    <!-- Phase D: Independent Key Derivation Boxes at both trusted endpoints -->
+    <rect x="26" y="474" width="184" height="96" rx="7" fill="#E6FCF5" stroke="#0C6E6E" stroke-width="1.5"/>
+    <text x="118" y="494" text-anchor="middle" class="f4-badge" fill="#084C4C">⑧ 客户端本地派生密钥</text>
+    <text x="118" y="513" text-anchor="middle" class="f4-mono" fill="#0F172A">HKDF-SHA256(96B)</text>
+    <text x="118" y="530" text-anchor="middle" class="f4-actor-sub">绑定完整 Transcript 哈希</text>
+    <text x="118" y="547" text-anchor="middle" class="f4-actor-sub">生成双向 32B 密钥 + sessionId</text>
+    <text x="118" y="562" text-anchor="middle" class="f4-actor-sub">锁存主机公钥防 v2 降级</text>
+
+    <rect x="948" y="474" width="184" height="96" rx="7" fill="#E6FCF5" stroke="#0C6E6E" stroke-width="1.5"/>
+    <text x="1040" y="494" text-anchor="middle" class="f4-badge" fill="#084C4C">⑧ 宿主机本地派生密钥</text>
+    <text x="1040" y="513" text-anchor="middle" class="f4-mono" fill="#0F172A">HKDF-SHA256(96B)</text>
+    <text x="1040" y="530" text-anchor="middle" class="f4-actor-sub">验证 context.relayHostId 一致</text>
+    <text x="1040" y="547" text-anchor="middle" class="f4-actor-sub">mobileToDesktopKey (32B)</text>
+    <text x="1040" y="562" text-anchor="middle" class="f4-actor-sub">desktopToMobileKey (32B)</text>
+
+    <!-- Phase E: Encrypted Bidirectional Data Tunnel -->
+    <rect x="118" y="592" width="922" height="58" rx="8" fill="#E6FCF5" stroke="#0C6E6E" stroke-width="2"/>
+    <text x="579" y="616" text-anchor="middle" class="f4-msg" fill="#084C4C">⑨ 双向端到端加密 RPC 与二进制终端流（xsalsa20-poly1305 / aes-256-gcm）</text>
+    <text x="579" y="636" text-anchor="middle" class="f4-actor-sub">SpliceRelay 仅按字节限流盲转；单个客户端洪泛最多重置本槽位，HostRelay 控制面不受影响</text>
+  </g>
+</svg>

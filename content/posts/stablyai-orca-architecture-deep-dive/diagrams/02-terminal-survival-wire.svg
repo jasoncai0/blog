@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-label="orca-terminal-host 二进制帧剖面与断连保活状态流转图">
+  <defs>
+    <marker id="f2-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1B6B4F"/>
+    </marker>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2B5B84"/>
+    </marker>
+    <marker id="f2-arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f2-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .f2-sub { font-size: 12px; fill: #475569; }
+    .f2-sec { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+    .f2-lbl { font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .f2-desc { font-size: 11px; fill: #475569; }
+    .f2-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+    .f2-byte { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #64748B; }
+  </style>
+
+  <g class="f2-svg">
+    <rect x="0" y="0" width="1120" height="620" rx="10" fill="#FFFFFF"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f2-title">Rust 终端宿主（orca-terminal-host）：二进制帧结构与断连保活路径</text>
+    <text x="28" y="54" class="f2-sub">源码位置：native/orca-terminal-host/src/wire.rs &amp; server.rs · 控制面 JSON 与高频 PTY 字节流同链路分帧</text>
+
+    <!-- PART 1: Binary Wire Protocol Slice -->
+    <rect x="24" y="72" width="1072" height="214" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="42" y="96" class="f2-sec">A · 长度前缀二进制帧格式（单帧上限 MAX_FRAME_PAYLOAD_BYTES = 16 MiB）</text>
+
+    <!-- Byte offsets row -->
+    <text x="42" y="122" class="f2-byte">Byte 0</text>
+    <text x="218" y="122" class="f2-byte">Byte 4</text>
+    <text x="352" y="122" class="f2-byte">Byte 5</text>
+    <text x="530" y="122" class="f2-byte">Byte 9</text>
+    <text x="720" y="122" class="f2-byte">Byte 13</text>
+    <text x="1032" y="122" class="f2-byte">Byte 13+N</text>
+
+    <!-- Packet Slice Boxes -->
+    <rect x="42" y="130" width="176" height="58" rx="4" fill="#EBF5FF" stroke="#2B5B84" stroke-width="1.5"/>
+    <text x="130" y="154" text-anchor="middle" class="f2-mono" font-weight="700" fill="#1E3A5F">payload_len</text>
+    <text x="130" y="174" text-anchor="middle" class="f2-desc">u32 Big-Endian (4B)</text>
+
+    <rect x="218" y="130" width="134" height="58" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+    <text x="285" y="154" text-anchor="middle" class="f2-mono" font-weight="700" fill="#92400E">kind (1B)</text>
+    <text x="285" y="174" text-anchor="middle" class="f2-desc">0x01~03 / 0x81~82</text>
+
+    <rect x="352" y="130" width="178" height="58" rx="4" fill="#EBFBEE" stroke="#1B6B4F" stroke-width="1.5"/>
+    <text x="441" y="154" text-anchor="middle" class="f2-mono" font-weight="700" fill="#14532D">pty_id (4B)</text>
+    <text x="441" y="174" text-anchor="middle" class="f2-desc">u32 BE · 逻辑会话号</text>
+
+    <rect x="530" y="130" width="190" height="58" rx="4" fill="#EBFBEE" stroke="#1B6B4F" stroke-width="1.5"/>
+    <text x="625" y="154" text-anchor="middle" class="f2-mono" font-weight="700" fill="#14532D">fg_pgid (4B)</text>
+    <text x="625" y="174" text-anchor="middle" class="f2-desc">i32 BE · 随帧捎带前台进程组</text>
+
+    <rect x="720" y="130" width="356" height="58" rx="4" fill="#FFFFFF" stroke="#1B6B4F" stroke-width="1.5"/>
+    <text x="898" y="154" text-anchor="middle" class="f2-mono" font-weight="700" fill="#0F172A">raw PTY bytes (N 字节)</text>
+    <text x="898" y="174" text-anchor="middle" class="f2-desc">零 JSON 转义、零 Base64 膨胀；含 OSC 7501 状态序列</text>
+
+    <!-- Brace note under payload -->
+    <path d="M 356 196 L 356 204 L 1072 204 L 1072 196" fill="none" stroke="#1B6B4F" stroke-width="1.2"/>
+    <text x="714" y="220" text-anchor="middle" class="f2-desc" fill="#1B6B4F">上图展开为 EVT_DATA (0x82) 载荷结构；CMD_JSON (0x01) / EVT_JSON (0x81) 在 Byte 5 起直接放 UTF-8 JSON</text>
+
+    <!-- Kind pills row -->
+    <rect x="42" y="236" width="186" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="52" y="256" class="f2-mono" fill="#1E3A5F">0x01 CMD_JSON</text>
+    <text x="148" y="256" class="f2-desc">建连/resize</text>
+
+    <rect x="238" y="236" width="206" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="248" y="256" class="f2-mono" fill="#1E3A5F">0x02 CMD_WRITE</text>
+    <text x="354" y="256" class="f2-desc">原始按键写入</text>
+
+    <rect x="454" y="236" width="256" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="464" y="256" class="f2-mono" fill="#92400E">0x03 CMD_FENCED_WRITE</text>
+    <text x="626" y="256" class="f2-desc">带代次防串写</text>
+
+    <rect x="720" y="236" width="166" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="730" y="256" class="f2-mono" fill="#14532D">0x81 EVT_JSON</text>
+    <text x="826" y="256" class="f2-desc">退出/应答</text>
+
+    <rect x="896" y="236" width="180" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="906" y="256" class="f2-mono" fill="#14532D">0x82 EVT_DATA</text>
+    <text x="1004" y="256" class="f2-desc">高频输出流</text>
+
+    <!-- PART 2: Reconnect & Controller Handover Flow -->
+    <rect x="24" y="304" width="1072" height="292" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="42" y="328" class="f2-sec">B · Daemon 升级 / 崩溃交接时的 PTY 保活机制（OutboundHub）</text>
+
+    <!-- Left: PTY Master -->
+    <rect x="42" y="366" width="214" height="176" rx="8" fill="#EBFBEE" stroke="#1B6B4F" stroke-width="1.5"/>
+    <text x="58" y="392" class="f2-lbl" fill="#14532D">宿主机活跃 PTY</text>
+    <text x="58" y="410" class="f2-mono" fill="#1B6B4F">unix_pty / windows_conpty</text>
+    <line x1="58" y1="422" x2="240" y2="422" stroke="#A7F3D0"/>
+    <text x="58" y="444" class="f2-desc">• Shell 与 CLI Agent 进程</text>
+    <text x="58" y="464" class="f2-desc">  直接挂在 Rust 宿主下</text>
+    <text x="58" y="488" class="f2-desc">• Electron 或 orcad 重启</text>
+    <text x="58" y="508" class="f2-desc">  不会触发 SIGHUP 杀进程</text>
+
+    <!-- Middle Top: Normal Attached Path -->
+    <rect x="318" y="352" width="388" height="84" rx="8" fill="#EBF5FF" stroke="#2B5B84" stroke-width="1.4"/>
+    <text x="334" y="376" class="f2-lbl" fill="#1E3A5F">稳态路径：ActiveController (epoch = N)</text>
+    <text x="334" y="396" class="f2-desc">直连 BufWriter 刷新 EVT_DATA / EVT_JSON 到当前 Daemon</text>
+    <text x="334" y="416" class="f2-desc">仅单控制者持有写权；新控制者接管时旧 epoch 立即 cancel</text>
+
+    <!-- Middle Bottom: Detached / Handover Buffer Path -->
+    <rect x="318" y="458" width="388" height="118" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="334" y="482" class="f2-lbl" fill="#92400E">断连 / 交接窗口（active = None）</text>
+    <text x="334" y="504" class="f2-desc">1. SessionReconnectBuffer：每 PTY 缓存最新 4 MiB 数据帧</text>
+    <text x="334" y="524" class="f2-desc">   超限时仅淘汰最旧 Data 帧，累计 dropped_bytes，永不丢 Event</text>
+    <text x="334" y="544" class="f2-desc">2. exited_unacked：已退出会话保留 300s 退出码与信号摘要</text>
+    <text x="334" y="564" class="f2-desc">   防止 Daemon 重启瞬间漏收子进程退出事件</text>
+
+    <!-- Right: New Controller -->
+    <rect x="772" y="366" width="304" height="176" rx="8" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.5"/>
+    <text x="788" y="392" class="f2-lbl" fill="#1E3A5F">新 Daemon 接管（epoch = N + 1）</text>
+    <text x="788" y="410" class="f2-mono" fill="#2B5B84">ControllerRegistration</text>
+    <line x1="788" y1="422" x2="1060" y2="422" stroke="#CBD5E1"/>
+    <text x="788" y="446" class="f2-desc">① 发送 hello + claim_controller</text>
+    <text x="788" y="468" class="f2-desc">② 接收全量 sessions_snapshot 与</text>
+    <text x="802" y="486" class="f2-desc">exited_unacked 退出清单</text>
+    <text x="788" y="510" class="f2-desc">③ 顺序回放 pending 缓冲帧后切回直通</text>
+
+    <!-- Flow Arrows -->
+    <!-- PTY -> Normal -->
+    <path d="M 256 410 L 288 410 L 288 394 L 314 394" fill="none" stroke="#2B5B84" stroke-width="2" marker-end="url(#f2-arr-blue)"/>
+    <!-- PTY -> Detached -->
+    <path d="M 256 490 L 288 490 L 288 516 L 314 516" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#f2-arr-orange)"/>
+    <!-- Normal -> Right -->
+    <path d="M 706 394 L 768 394" fill="none" stroke="#2B5B84" stroke-width="2" marker-end="url(#f2-arr-blue)"/>
+    <!-- Detached -> Right -->
+    <path d="M 706 516 L 768 516" fill="none" stroke="#1B6B4F" stroke-width="2.2" marker-end="url(#f2-arr-green)"/>
+    <text x="737" y="506" text-anchor="middle" class="f2-desc" font-weight="700" fill="#1B6B4F">回放</text>
+  </g>
+</svg>

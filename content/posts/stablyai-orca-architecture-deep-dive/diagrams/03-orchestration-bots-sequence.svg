@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 680" role="img" aria-label="Orca 多 Agent 编排与 Decision Gate 跨角色时序图">
+  <defs>
+    <marker id="f3-arr-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="f3-arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4C3D99"/>
+    </marker>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0E6BA8"/>
+    </marker>
+    <marker id="f3-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#C92A2A"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f3-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f3-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    .f3-sub { font-size: 12px; fill: #475569; }
+    .f3-actor { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .f3-actor-sub { font-size: 10.5px; fill: #64748B; }
+    .f3-msg { font-size: 11.5px; font-weight: 600; fill: #1E293B; paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+    .f3-note { font-size: 10.5px; fill: #475569; }
+    .f3-step-num { font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+
+  <g class="f3-svg">
+    <rect x="0" y="0" width="1140" height="680" rx="10" fill="#FFFFFF"/>
+
+    <!-- Header -->
+    <text x="28" y="34" class="f3-title">多 Agent 编排与人工 Gate 闭环时序（SQLite 权威状态 + 邮箱投递）</text>
+    <text x="28" y="54" class="f3-sub">实线为同步写库 / CLI 调度，虚线为异步邮箱消息与唤醒事件 · 对应 src/main/runtime/orchestration/</text>
+
+    <!-- Actor Headers (5 lifelines: x = 115, 345, 575, 815, 1025) -->
+    <rect x="28" y="74" width="174" height="50" rx="7" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+    <text x="115" y="96" text-anchor="middle" class="f3-actor">触发源</text>
+    <text x="115" y="114" text-anchor="middle" class="f3-actor-sub">用户 / Bot / Webhook</text>
+
+    <rect x="254" y="74" width="182" height="50" rx="7" fill="#F3F0FF" stroke="#4C3D99" stroke-width="1.5"/>
+    <text x="345" y="96" text-anchor="middle" class="f3-actor" fill="#3B2F7D">Coordinator</text>
+    <text x="345" y="114" text-anchor="middle" class="f3-actor-sub">编排主循环 (2s tick)</text>
+
+    <rect x="484" y="74" width="182" height="50" rx="7" fill="#F3F0FF" stroke="#4C3D99" stroke-width="1.5"/>
+    <text x="575" y="96" text-anchor="middle" class="f3-actor" fill="#3B2F7D">SQLite DB (v55)</text>
+    <text x="575" y="114" text-anchor="middle" class="f3-actor-sub">runs / tasks / messages</text>
+
+    <rect x="720" y="74" width="190" height="50" rx="7" fill="#E7F5FF" stroke="#0E6BA8" stroke-width="1.5"/>
+    <text x="815" y="96" text-anchor="middle" class="f3-actor" fill="#0A4E7A">Worker Agent</text>
+    <text x="815" y="114" text-anchor="middle" class="f3-actor-sub">独立 Worktree + PTY</text>
+
+    <rect x="942" y="74" width="170" height="50" rx="7" fill="#FFF5F5" stroke="#C92A2A" stroke-width="1.5"/>
+    <text x="1027" y="96" text-anchor="middle" class="f3-actor" fill="#991B1B">人工审批</text>
+    <text x="1027" y="114" text-anchor="middle" class="f3-actor-sub">Needs You / Mobile</text>
+
+    <!-- Vertical Lifelines -->
+    <line x1="115" y1="124" x2="115" y2="646" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="345" y1="124" x2="345" y2="646" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="575" y1="124" x2="575" y2="646" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="815" y1="124" x2="815" y2="646" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="1027" y1="124" x2="1027" y2="646" stroke="#FCA5A5" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+    <!-- Loop band around Steps 3-9 -->
+    <rect x="218" y="232" width="896" height="332" rx="8" fill="#F8FAFC" fill-opacity="0.55" stroke="#94A3B8" stroke-dasharray="4,4"/>
+    <rect x="218" y="232" width="198" height="22" rx="4" fill="#E2E8F0"/>
+    <text x="228" y="247" class="f3-note" font-weight="700" fill="#1E293B">Loop：tick() 周期收敛 (maxConcurrent=4)</text>
+
+    <!-- Step 1: Trigger -> Coordinator -->
+    <circle cx="136" cy="156" r="10" fill="#1E293B"/>
+    <text x="136" y="160" text-anchor="middle" class="f3-step-num">1</text>
+    <line x1="115" y1="168" x2="341" y2="168" stroke="#1E293B" stroke-width="1.8" marker-end="url(#f3-arr-solid)"/>
+    <text x="154" y="160" class="f3-msg">下发任务 Spec / 触发 Bot Run</text>
+
+    <!-- Step 2: Coordinator -> DB -->
+    <circle cx="366" cy="196" r="10" fill="#4C3D99"/>
+    <text x="366" y="200" text-anchor="middle" class="f3-step-num">2</text>
+    <line x1="345" y1="208" x2="571" y2="208" stroke="#4C3D99" stroke-width="1.8" marker-end="url(#f3-arr-violet)"/>
+    <text x="384" y="200" class="f3-msg">创建 runs + 拆解 tasks DAG 依赖</text>
+
+    <!-- Step 3: Coordinator -> DB (query ready) -->
+    <circle cx="366" cy="272" r="10" fill="#4C3D99"/>
+    <text x="366" y="276" text-anchor="middle" class="f3-step-num">3</text>
+    <line x1="345" y1="284" x2="571" y2="284" stroke="#4C3D99" stroke-width="1.8" marker-end="url(#f3-arr-violet)"/>
+    <text x="384" y="276" class="f3-msg">扫描 ready 任务与可用 Worker 槽位</text>
+
+    <!-- Step 4: Coordinator -> Worker -->
+    <circle cx="366" cy="316" r="10" fill="#0E6BA8"/>
+    <text x="366" y="320" text-anchor="middle" class="f3-step-num">4</text>
+    <line x1="345" y1="328" x2="811" y2="328" stroke="#0E6BA8" stroke-width="1.8" marker-end="url(#f3-arr-blue)"/>
+    <text x="384" y="320" class="f3-msg">拉起独立 Worktree + Agent，写 worker-dispatch 与初始 prompt</text>
+
+    <!-- Step 5: Worker -> DB (decision_gate / question) -->
+    <circle cx="596" cy="364" r="10" fill="#C92A2A"/>
+    <text x="596" y="368" text-anchor="middle" class="f3-step-num">5</text>
+    <line x1="815" y1="376" x2="579" y2="376" stroke="#C92A2A" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f3-arr-red)"/>
+    <text x="614" y="368" class="f3-msg" fill="#991B1B">遇分叉：发 decision_gate / question</text>
+
+    <!-- Step 6: DB -> Coordinator -> Human Gate -->
+    <circle cx="596" cy="412" r="10" fill="#C92A2A"/>
+    <text x="596" y="416" text-anchor="middle" class="f3-step-num">6</text>
+    <line x1="575" y1="424" x2="349" y2="424" stroke="#4C3D99" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#f3-arr-violet)"/>
+    <line x1="345" y1="424" x2="1023" y2="424" stroke="#C92A2A" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f3-arr-red)"/>
+    <text x="614" y="416" class="f3-msg" fill="#991B1B">挂起任务为 blocked，推送至 Needs You / 手机端</text>
+
+    <!-- Step 7: Human -> DB (approve) -->
+    <circle cx="596" cy="460" r="10" fill="#1E293B"/>
+    <text x="596" y="464" text-anchor="middle" class="f3-step-num">7</text>
+    <line x1="1027" y1="472" x2="579" y2="472" stroke="#1E293B" stroke-width="1.8" marker-end="url(#f3-arr-solid)"/>
+    <text x="614" y="464" class="f3-msg">人工裁决落库（deliveries 置 acknowledged + 递增 generation）</text>
+
+    <!-- Step 8: DB -> Worker (mailbox resume) -->
+    <circle cx="596" cy="502" r="10" fill="#0E6BA8"/>
+    <text x="596" y="506" text-anchor="middle" class="f3-step-num">8</text>
+    <line x1="575" y1="514" x2="811" y2="514" stroke="#0E6BA8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f3-arr-blue)"/>
+    <text x="614" y="506" class="f3-msg" fill="#0A4E7A">Mailbox 投递回复，恢复执行</text>
+
+    <!-- Step 9: Worker -> DB (worker_done / merge_ready) -->
+    <circle cx="596" cy="538" r="10" fill="#0E6BA8"/>
+    <text x="596" y="542" text-anchor="middle" class="f3-step-num">9</text>
+    <line x1="815" y1="550" x2="579" y2="550" stroke="#0E6BA8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f3-arr-blue)"/>
+    <text x="614" y="542" class="f3-msg" fill="#0A4E7A">写回 worker_done / merge_ready</text>
+
+    <!-- Step 10: Convergence & Finalize -->
+    <circle cx="366" cy="592" r="10" fill="#4C3D99"/>
+    <text x="366" y="596" text-anchor="middle" class="f3-step-num">10</text>
+    <line x1="345" y1="604" x2="571" y2="604" stroke="#4C3D99" stroke-width="1.8" marker-end="url(#f3-arr-violet)"/>
+    <text x="384" y="596" class="f3-msg">收敛判定：pending/ready/dispatched/blocked 全为 0 → 更新 run 终态</text>
+
+    <!-- Step 11: Return to Trigger -->
+    <line x1="345" y1="632" x2="119" y2="632" stroke="#1E293B" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#f3-arr-solid)"/>
+    <text x="230" y="624" text-anchor="middle" class="f3-msg">返回汇总结果 / 更新 PR 与 Bot MEMORY.md</text>
+  </g>
+</svg>
