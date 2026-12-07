@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" role="img" aria-labelledby="f3-title f3-desc">
+  <title id="f3-title">设计任务的生成、校验与回写闭环</title>
+  <desc id="f3-desc">读 spec、规划、生成、lint、交付依次执行；lint 失败进修复，最多两轮；命中缺口去换替代或提问；人改完的 diff 回写 spec，版本号进入 trace。</desc>
+  <style>
+    .f3-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .f3-mono { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .f3-kicker { font-size: 11px; letter-spacing: 1.6px; fill: #8a8375; }
+    .f3-title { font-size: 24px; font-weight: 700; fill: #2d3142; }
+    .f3-sub { font-size: 13px; fill: #5a6580; }
+    .f3-idx { font-size: 9px; fill: #a39b8c; }
+    .f3-node { font-size: 14px; font-weight: 700; fill: #2d3142; }
+    .f3-node-sub { font-size: 10px; fill: #6c6a64; }
+    .f3-edge { font-size: 10px; fill: #8a8375; }
+  </style>
+
+  <defs>
+    <marker id="f3-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8a8375"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="560" fill="#fbfaf7"/>
+
+  <text class="f3-sans f3-kicker" x="51" y="44">GENERATION LOOP</text>
+  <text class="f3-sans f3-title" x="51" y="74">生成、校验、回写</text>
+  <text class="f3-sans f3-sub" x="51" y="98">lint 的返回值决定修复粒度，人改的 diff 决定下一版 spec</text>
+
+  <!-- edges drawn first -->
+  <path d="M201 182 H229" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M383 182 H411" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M565 182 H593" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M747 182 H775" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M672 214 V296" stroke="#bf4520" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M597 328 H490 V218" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M126 214 V296" stroke="#b9b0a0" stroke-width="1.2" stroke-dasharray="4 4" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M854 214 V296" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+  <path d="M854 356 V410 H40 V182 H47" stroke="#8a8375" stroke-width="1.2" fill="none" marker-end="url(#f3-arrow)"/>
+
+  <text class="f3-sans f3-edge" x="761" y="172" text-anchor="middle">pass</text>
+  <text class="f3-sans f3-edge" x="680" y="252">fail</text>
+  <text class="f3-sans f3-edge" x="134" y="252">命中缺口</text>
+  <text class="f3-sans f3-edge" x="862" y="252">人改</text>
+  <text class="f3-sans f3-edge" x="528" y="320">≤2 轮</text>
+  <text class="f3-sans f3-edge" x="430" y="400" text-anchor="middle">spec 版本 +1，下一次任务从这里开始</text>
+
+  <!-- top row -->
+  <rect x="51" y="150" width="150" height="64" rx="6" fill="#ffffff" stroke="#d8d1c2"/>
+  <text class="f3-mono f3-idx" x="63" y="168">01</text>
+  <text class="f3-sans f3-node" x="63" y="187">读 spec</text>
+  <text class="f3-sans f3-node-sub" x="63" y="203">按节注入</text>
+
+  <rect x="233" y="150" width="150" height="64" rx="6" fill="#ffffff" stroke="#d8d1c2"/>
+  <text class="f3-mono f3-idx" x="245" y="168">02</text>
+  <text class="f3-sans f3-node" x="245" y="187">规划</text>
+  <text class="f3-sans f3-node-sub" x="245" y="203">版式与 op</text>
+
+  <rect x="415" y="150" width="150" height="64" rx="6" fill="#ffffff" stroke="#d8d1c2"/>
+  <text class="f3-mono f3-idx" x="427" y="168">03</text>
+  <text class="f3-sans f3-node" x="427" y="187">生成</text>
+  <text class="f3-mono f3-node-sub" x="427" y="203">render(plan)</text>
+
+  <rect x="597" y="150" width="150" height="64" rx="6" fill="#fdf3ec" stroke="#bf4520"/>
+  <text class="f3-mono f3-idx" x="609" y="168">04</text>
+  <text class="f3-sans f3-node" x="609" y="187">lint</text>
+  <text class="f3-sans f3-node-sub" x="609" y="203">期望 / 实际</text>
+
+  <rect x="779" y="150" width="150" height="64" rx="6" fill="#ffffff" stroke="#d8d1c2"/>
+  <text class="f3-mono f3-idx" x="791" y="168">05</text>
+  <text class="f3-sans f3-node" x="791" y="187">交付</text>
+  <text class="f3-sans f3-node-sub" x="791" y="203">版本 + 报告</text>
+
+  <!-- second row -->
+  <rect x="51" y="300" width="150" height="56" rx="6" fill="#fbfaf7" stroke="#b9b0a0" stroke-dasharray="4 4"/>
+  <text class="f3-sans f3-node" x="63" y="324" font-size="13">Known Gaps</text>
+  <text class="f3-sans f3-node-sub" x="63" y="342">换替代 / 留占位 / 先问</text>
+
+  <rect x="597" y="300" width="150" height="56" rx="6" fill="#f4efe4" stroke="#d8d1c2"/>
+  <text class="f3-sans f3-node" x="609" y="324" font-size="13">修复</text>
+  <text class="f3-sans f3-node-sub" x="609" y="342">只改报告指出的那处</text>
+
+  <rect x="779" y="300" width="150" height="56" rx="6" fill="#f4efe4" stroke="#d8d1c2"/>
+  <text class="f3-sans f3-node" x="791" y="324" font-size="13">回写 spec</text>
+  <text class="f3-sans f3-node-sub" x="791" y="342">人改 diff → 版本 +1</text>
+
+  <!-- trace ledger -->
+  <rect x="51" y="462" width="878" height="42" rx="4" fill="#f1ece1"/>
+  <text class="f3-mono" x="68" y="488" font-size="11" fill="#5a6580">trace　spec_id · spec_version · lint_report · rubric · edit_diff</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="f4-title f4-desc">
+  <title id="f4-title">遵守度与区分度的四象限</title>
+  <desc id="f4-desc">纵轴是遵守度，横轴是区分度。左上模板化，右上合格，左下跑偏，右下随机。</desc>
+  <style>
+    .f4-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .f4-kicker { font-size: 11px; letter-spacing: 1.6px; fill: #8a8375; }
+    .f4-title { font-size: 24px; font-weight: 700; fill: #2d3142; }
+    .f4-sub { font-size: 13px; fill: #5a6580; }
+    .f4-q { font-size: 17px; font-weight: 700; }
+    .f4-qd { font-size: 11.5px; fill: #6c6a64; }
+    .f4-axis { font-size: 12px; fill: #5a6580; }
+  </style>
+
+  <defs>
+    <marker id="f4-arrow" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 Z" fill="#8a8375"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="470" fill="#fbfaf7"/>
+
+  <text class="f4-sans f4-kicker" x="56" y="40">EVALUATION</text>
+  <text class="f4-sans f4-title" x="56" y="68">两个轴，四种病</text>
+  <text class="f4-sans f4-sub" x="56" y="92">纵轴看守不守规则，横轴看像不像这个品牌</text>
+
+  <!-- plot -->
+  <rect x="160" y="110" width="600" height="290" fill="#ffffff" stroke="#e2dbcd" stroke-width="1"/>
+  <rect x="460" y="110" width="300" height="145" fill="#fdf4ee"/>
+  <line x1="460" y1="110" x2="460" y2="400" stroke="#d8d1c2" stroke-width="1" stroke-dasharray="4 5"/>
+  <line x1="160" y1="255" x2="760" y2="255" stroke="#d8d1c2" stroke-width="1" stroke-dasharray="4 5"/>
+
+  <!-- axes -->
+  <line x1="160" y1="400" x2="770" y2="400" stroke="#8a8375" stroke-width="1.2" marker-end="url(#f4-arrow)"/>
+  <line x1="160" y1="400" x2="160" y2="100" stroke="#8a8375" stroke-width="1.2" marker-end="url(#f4-arrow)"/>
+  <text class="f4-sans f4-axis" x="770" y="426" text-anchor="end">区分度</text>
+  <text class="f4-sans f4-axis" x="136" y="238" text-anchor="middle">遵</text>
+  <text class="f4-sans f4-axis" x="136" y="256" text-anchor="middle">守</text>
+  <text class="f4-sans f4-axis" x="136" y="274" text-anchor="middle">度</text>
+
+  <!-- quadrant labels -->
+  <text class="f4-sans f4-q" x="180" y="142" fill="#4f5d75">模板化</text>
+  <text class="f4-sans f4-qd" x="180" y="164">所有品牌长一个样</text>
+  <text class="f4-sans f4-qd" x="180" y="180">spec 没进生成链路</text>
+
+  <text class="f4-sans f4-q" x="740" y="142" text-anchor="end" fill="#bf4520">合格</text>
+  <text class="f4-sans f4-qd" x="740" y="164" text-anchor="end">认得出品牌</text>
+  <text class="f4-sans f4-qd" x="740" y="180" text-anchor="end">规则也没破</text>
+
+  <text class="f4-sans f4-q" x="180" y="296" fill="#4f5d75">跑偏</text>
+  <text class="f4-sans f4-qd" x="180" y="318">既不像也不守</text>
+
+  <text class="f4-sans f4-q" x="740" y="296" text-anchor="end" fill="#8a8375">随机</text>
+  <text class="f4-sans f4-qd" x="740" y="318" text-anchor="end">风格靠模型自由发挥</text>
+
+  <!-- dots: 模板化 -->
+  <circle cx="300" cy="205" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="330" cy="220" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="280" cy="232" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="350" cy="198" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="310" cy="242" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="265" cy="210" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="340" cy="238" r="5" fill="#4f5d75" opacity="0.75"/>
+  <circle cx="290" cy="198" r="5" fill="#4f5d75" opacity="0.75"/>
+
+  <!-- dots: 合格 -->
+  <circle cx="560" cy="190" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="600" cy="210" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="640" cy="195" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="680" cy="220" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="720" cy="200" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="580" cy="235" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="620" cy="245" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="660" cy="180" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="700" cy="240" r="5" fill="#bf4520" opacity="0.85"/>
+  <circle cx="545" cy="225" r="5" fill="#bf4520" opacity="0.85"/>
+
+  <!-- dots: 随机 -->
+  <circle cx="560" cy="350" r="5" fill="#8a8375" opacity="0.7"/>
+  <circle cx="620" cy="370" r="5" fill="#8a8375" opacity="0.7"/>
+  <circle cx="680" cy="340" r="5" fill="#8a8375" opacity="0.7"/>
+  <circle cx="720" cy="378" r="5" fill="#8a8375" opacity="0.7"/>
+
+  <!-- dots: 跑偏 -->
+  <circle cx="250" cy="345" r="5" fill="#8a8375" opacity="0.7"/>
+  <circle cx="320" cy="372" r="5" fill="#8a8375" opacity="0.7"/>
+  <circle cx="220" cy="370" r="5" fill="#8a8375" opacity="0.7"/>
+</svg>

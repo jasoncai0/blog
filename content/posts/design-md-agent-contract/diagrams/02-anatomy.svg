@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="f2-title f2-desc">
+  <title id="f2-title">一份 DESIGN.md 的四层结构</title>
+  <desc id="f2-desc">文档由 YAML 值层、散文判断层、token 绑定层和 Known Gaps 缺口层组成，分别对应可校验、可解释、可绑定、可降级。</desc>
+  <style>
+    .f2-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .f2-mono { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .f2-serif { font-family: Georgia, "Times New Roman", serif; }
+    .f2-kicker { font-size: 11px; letter-spacing: 1.6px; fill: #8a8375; }
+    .f2-title { font-size: 24px; font-weight: 700; fill: #2d3142; }
+    .f2-sub { font-size: 13px; fill: #5a6580; }
+    .f2-tag { font-size: 9.5px; letter-spacing: 1px; fill: #8a8375; }
+    .f2-sample { font-size: 11px; fill: #3d3d3a; }
+    .f2-right-t { font-size: 14px; font-weight: 700; fill: #2d3142; }
+    .f2-right-d { font-size: 11.5px; fill: #5a6580; }
+  </style>
+
+  <rect width="960" height="520" fill="#fbfaf7"/>
+
+  <text class="f2-sans f2-kicker" x="56" y="44">DOCUMENT ANATOMY</text>
+  <text class="f2-sans f2-title" x="56" y="74">一份 DESIGN.md 的四层</text>
+  <text class="f2-sans f2-sub" x="56" y="98">左边是一份文档的截面，右边是每层对 agent 的作用</text>
+
+  <!-- paper -->
+  <rect x="60" y="144" width="500" height="340" rx="8" fill="#ece5d8"/>
+  <rect x="56" y="140" width="500" height="340" rx="8" fill="#ffffff" stroke="#ddd6c8" stroke-width="1"/>
+
+  <!-- band 1 -->
+  <rect x="68" y="156" width="476" height="72" rx="3" fill="#f7f1e6"/>
+  <text class="f2-mono f2-tag" x="82" y="177">01 · YAML</text>
+  <text class="f2-sans f2-sample" x="82" y="200" font-size="12" font-weight="600">值层</text>
+  <text class="f2-mono f2-sample" x="82" y="219">colors.primary: "#cc785c"　rounded.md: 8px</text>
+
+  <!-- band 2 -->
+  <rect x="68" y="236" width="476" height="72" rx="3" fill="#fbfaf7" stroke="#eee7da" stroke-width="1"/>
+  <text class="f2-mono f2-tag" x="82" y="257">02 · PROSE</text>
+  <text class="f2-sans f2-sample" x="82" y="280" font-size="12" font-weight="600">判断层</text>
+  <text class="f2-serif" x="82" y="299" font-size="11.5" font-style="italic" fill="#3d3d3a">Don't bold serif display weight. 700 reads as bombastic.</text>
+
+  <!-- band 3 -->
+  <rect x="68" y="316" width="476" height="72" rx="3" fill="#f7f1e6"/>
+  <text class="f2-mono f2-tag" x="82" y="337">03 · TOKEN REF</text>
+  <text class="f2-sans f2-sample" x="82" y="360" font-size="12" font-weight="600">绑定层</text>
+  <text class="f2-mono f2-sample" x="82" y="379">button-primary → {colors.primary} → #cc785c</text>
+
+  <!-- band 4 -->
+  <rect x="68" y="396" width="476" height="72" rx="3" fill="#fbfaf7" stroke="#c9c1b2" stroke-width="1" stroke-dasharray="4 4"/>
+  <text class="f2-mono f2-tag" x="82" y="417">04 · KNOWN GAPS</text>
+  <text class="f2-sans f2-sample" x="82" y="440" font-size="12" font-weight="600">缺口层</text>
+  <text class="f2-mono f2-sample" x="82" y="459">licensed font → Tiempos / Inter　logo 未 token 化</text>
+
+  <!-- connectors -->
+  <line x1="556" y1="192" x2="592" y2="192" stroke="#c9c1b2" stroke-width="1"/>
+  <circle cx="556" cy="192" r="2.5" fill="#bf4520"/>
+  <line x1="556" y1="272" x2="592" y2="272" stroke="#c9c1b2" stroke-width="1"/>
+  <circle cx="556" cy="272" r="2.5" fill="#4f5d75"/>
+  <line x1="556" y1="352" x2="592" y2="352" stroke="#c9c1b2" stroke-width="1"/>
+  <circle cx="556" cy="352" r="2.5" fill="#bf4520"/>
+  <line x1="556" y1="432" x2="592" y2="432" stroke="#c9c1b2" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="556" cy="432" r="2.5" fill="#8a8375"/>
+
+  <!-- right annotations -->
+  <text class="f2-sans f2-right-t" x="610" y="188">可校验</text>
+  <text class="f2-sans f2-right-d" x="610" y="208">色值、字号、圆角有确定值</text>
+  <text class="f2-sans f2-right-d" x="610" y="224">能直接写成断言</text>
+
+  <text class="f2-sans f2-right-t" x="610" y="268">可解释</text>
+  <text class="f2-sans f2-right-d" x="610" y="288">规则带理由和配额</text>
+  <text class="f2-sans f2-right-d" x="610" y="304">模型知道什么时候别用</text>
+
+  <text class="f2-sans f2-right-t" x="610" y="348">可绑定</text>
+  <text class="f2-sans f2-right-d" x="610" y="368">改一处 token</text>
+  <text class="f2-sans f2-right-d" x="610" y="384">组件与正文同时生效</text>
+
+  <text class="f2-sans f2-right-t" x="610" y="428">可降级</text>
+  <text class="f2-sans f2-right-d" x="610" y="448">缺字体、缺素材时</text>
+  <text class="f2-sans f2-right-d" x="610" y="464">知道换什么、问什么</text>
+</svg>

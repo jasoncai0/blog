@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="f1-title f1-desc">
+  <title id="f1-title">134 份 DESIGN.md 的构成</title>
+  <desc id="f1-desc">124 份为 YAML 加七节正文的第二代格式，10 份沿用九节格式；响应式、迭代指南、已知缺口三节覆盖率依次下降。</desc>
+  <style>
+    .f1-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .f1-mono { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+    .f1-kicker { font-size: 11px; letter-spacing: 1.6px; fill: #8a8375; }
+    .f1-title { font-size: 24px; font-weight: 700; fill: #2d3142; }
+    .f1-sub { font-size: 13px; fill: #5a6580; }
+    .f1-label { font-size: 13px; fill: #2d3142; }
+    .f1-count { font-size: 12px; fill: #5a6580; }
+    .f1-axis { font-size: 10px; fill: #8a8375; }
+  </style>
+
+  <rect width="960" height="430" fill="#fbfaf7"/>
+
+  <text class="f1-sans f1-kicker" x="56" y="44">AWESOME-DESIGN-MD · 2026-12-07 MAIN</text>
+  <text class="f1-sans f1-title" x="56" y="74">134 份文件，两代格式</text>
+  <text class="f1-sans f1-sub" x="56" y="98">单份中位 30 KB / 595 行，合计 3.9 MB 文本</text>
+
+  <rect x="690" y="52" width="214" height="34" rx="4" fill="#f1ece1"/>
+  <rect x="690" y="94" width="214" height="34" rx="4" fill="#f5f0e8"/>
+  <rect x="702" y="64" width="8" height="8" rx="1.5" fill="#2d3142"/>
+  <text class="f1-sans" x="718" y="74" font-size="12" fill="#2d3142">124 份　YAML + 七节</text>
+  <rect x="702" y="106" width="8" height="8" rx="1.5" fill="#b9b0a0"/>
+  <text class="f1-sans" x="718" y="116" font-size="12" fill="#5a6580">10 份　Stitch 九节</text>
+
+  <!-- grid -->
+  <line x1="270" y1="146" x2="270" y2="384" stroke="#e6e0d4" stroke-width="1"/>
+  <line x1="464" y1="146" x2="464" y2="384" stroke="#e6e0d4" stroke-width="1" stroke-dasharray="3 5"/>
+  <line x1="658" y1="146" x2="658" y2="384" stroke="#e6e0d4" stroke-width="1" stroke-dasharray="3 5"/>
+  <line x1="790" y1="146" x2="790" y2="384" stroke="#e6e0d4" stroke-width="1" stroke-dasharray="3 5"/>
+
+  <!-- rows -->
+  <text class="f1-sans f1-label" x="56" y="171">YAML 头</text>
+  <rect x="270" y="158" width="481.2" height="18" rx="3" fill="#2d3142"/>
+  <text class="f1-mono f1-count" x="761" y="171">124</text>
+
+  <text class="f1-sans f1-label" x="56" y="209">七节正文</text>
+  <rect x="270" y="196" width="481.2" height="18" rx="3" fill="#2d3142"/>
+  <text class="f1-mono f1-count" x="761" y="209">124</text>
+
+  <text class="f1-sans f1-label" x="56" y="247">Do's / Don'ts</text>
+  <rect x="270" y="234" width="477.3" height="18" rx="3" fill="#4f5d75"/>
+  <text class="f1-mono f1-count" x="757" y="247">123</text>
+
+  <text class="f1-sans f1-label" x="56" y="285">Responsive</text>
+  <rect x="270" y="272" width="205.7" height="18" rx="3" fill="#cfc7b8"/>
+  <text class="f1-mono f1-count" x="486" y="285">53</text>
+
+  <text class="f1-sans f1-label" x="56" y="323">Iteration Guide</text>
+  <rect x="270" y="310" width="201.9" height="18" rx="3" fill="#cfc7b8"/>
+  <text class="f1-mono f1-count" x="482" y="323">52</text>
+
+  <text class="f1-sans f1-label" x="56" y="361">Known Gaps</text>
+  <rect x="270" y="348" width="170.8" height="18" rx="3" fill="#cfc7b8"/>
+  <text class="f1-mono f1-count" x="451" y="361">44</text>
+
+  <!-- axis -->
+  <line x1="270" y1="384" x2="790" y2="384" stroke="#ddd6c8" stroke-width="1"/>
+  <text class="f1-mono f1-axis" x="270" y="401" text-anchor="middle">0</text>
+  <text class="f1-mono f1-axis" x="464" y="401" text-anchor="middle">50</text>
+  <text class="f1-mono f1-axis" x="658" y="401" text-anchor="middle">100</text>
+  <text class="f1-mono f1-axis" x="790" y="401" text-anchor="middle">134 份</text>
+
+  <text class="f1-sans" x="56" y="416" font-size="11" fill="#8a8375">灰色三节是仓库后补的，覆盖率依次下降；另有 856 条 Don't 分布在 123 份文件里。</text>
+</svg>
