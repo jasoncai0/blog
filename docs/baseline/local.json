@@ -386,6 +386,15 @@
   "pre": 0,
   "table": 14
  },
+ "design-agent-visual-oss-and-v2-architecture": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 4
+ },
  "design-md-agent-contract": {
   "figure": 7,
   "h1": 1,

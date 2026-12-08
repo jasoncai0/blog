@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" role="img" aria-labelledby="f3-title f3-desc">
+  <title id="f3-title">自我调优设计 Agent 架构 v0.2：前置发牌、锚点改稿与三级短路评测回路</title>
+  <desc id="f3-desc">下方为一次设计请求经品牌契约、风格发牌、原子算子与确定性沙箱落入协同画布的链路；右侧自下而上经过零 Token 静态 Lint、时间轴帧探针与异源 VLM 裁判三级漏斗；上方经组件热区归因、分层回放与 5% 灰度写回声明式策略库。</desc>
+  <defs>
+    <marker id="f3-arr-fwd" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1e4d5c"/>
+    </marker>
+    <marker id="f3-arr-loop" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+    </marker>
+    <marker id="f3-arr-heal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#a14a28"/>
+    </marker>
+    <marker id="f3-arr-cfg" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2e6f53"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f3-bg { fill: #ffffff; stroke: #e5e7eb; stroke-width: 1; }
+    .f3-zone-tune { fill: #f7f9fb; stroke: #cbd5e1; stroke-width: 1.1; stroke-dasharray: 5 3; }
+    .f3-zone-funnel { fill: #fdfaf4; stroke: #d6bc8b; stroke-width: 1.4; }
+    .f3-zone-lbl { font-size: 11.5px; font-weight: 600; fill: #525860; }
+    .f3-box { fill: #ffffff; stroke: #1e4d5c; stroke-width: 1.4; }
+    .f3-box-new { fill: #eef6f8; stroke: #1e4d5c; stroke-width: 1.7; }
+    .f3-box-store { fill: #f5faf7; stroke: #2e6f53; stroke-width: 1.4; }
+    .f3-box-gov { fill: #ffffff; stroke: #475569; stroke-width: 1.3; }
+    .f3-stage { fill: #ffffff; stroke: #b88b3a; stroke-width: 1.3; }
+    .f3-title { font-size: 13px; font-weight: 600; fill: #182026; }
+    .f3-sub { font-size: 11px; fill: #525860; }
+    .f3-tag { font-size: 10px; font-weight: 600; fill: #1e4d5c; }
+    .f3-fwd { fill: none; stroke: #1e4d5c; stroke-width: 1.7; }
+    .f3-loop { fill: none; stroke: #475569; stroke-width: 1.4; }
+    .f3-heal { fill: none; stroke: #a14a28; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .f3-cfg { fill: none; stroke: #2e6f53; stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .f3-elbl { font-size: 10.5px; fill: #334155; }
+    .f3-elbl-hi { font-size: 10.5px; font-weight: 600; fill: #a14a28; }
+    .f3-elbl-cfg { font-size: 10.5px; font-weight: 600; fill: #255c44; }
+  </style>
+
+  <g class="f3-root">
+    <rect x="1" y="1" width="1158" height="578" rx="10" class="f3-bg"/>
+
+    <!-- Top Governance & Self-Tuning Zone -->
+    <rect x="196" y="24" width="684" height="120" rx="9" class="f3-zone-tune"/>
+    <text x="212" y="45" class="f3-zone-lbl">L6 治理与离线自动调优回流（仅改声明式白名单，每周期 ≤5 项，必带 diff）</text>
+
+    <rect x="212" y="60" width="144" height="68" rx="6" class="f3-box-store"/>
+    <text x="284" y="84" text-anchor="middle" class="f3-title">策略版本库</text>
+    <text x="284" y="102" text-anchor="middle" class="f3-sub">契约槽位 / 发牌温度</text>
+    <text x="284" y="118" text-anchor="middle" class="f3-sub">算子描述 / 探针阈值</text>
+
+    <rect x="388" y="60" width="144" height="68" rx="6" class="f3-box-gov"/>
+    <text x="460" y="84" text-anchor="middle" class="f3-title">分层回放 + 5% 灰度</text>
+    <text x="460" y="102" text-anchor="middle" class="f3-sub">Stage1/2 零成本初筛</text>
+    <text x="460" y="118" text-anchor="middle" class="f3-sub">24h 监控种子熵值</text>
+
+    <rect x="564" y="60" width="140" height="68" rx="6" class="f3-box-gov"/>
+    <text x="634" y="84" text-anchor="middle" class="f3-title">调优候选生成器</text>
+    <text x="634" y="102" text-anchor="middle" class="f3-sub">单参数 × 单方向</text>
+    <text x="634" y="118" text-anchor="middle" class="f3-sub">绑定归因证据单</text>
+
+    <rect x="736" y="60" width="128" height="68" rx="6" class="f3-box-gov"/>
+    <text x="800" y="84" text-anchor="middle" class="f3-title">热区归因库</text>
+    <text x="800" y="102" text-anchor="middle" class="f3-sub">七类失败判定</text>
+    <text x="800" y="118" text-anchor="middle" class="f3-sub">crdtNode 返工率</text>
+
+    <path d="M 736 94 L 710 94" class="f3-loop" marker-end="url(#f3-arr-loop)"/>
+    <path d="M 564 94 L 538 94" class="f3-loop" marker-end="url(#f3-arr-loop)"/>
+    <path d="M 388 94 L 362 94" class="f3-loop" marker-end="url(#f3-arr-loop)"/>
+
+    <!-- Middle Request Assembly Pipeline -->
+    <rect x="24" y="256" width="132" height="76" rx="7" class="f3-box"/>
+    <text x="90" y="282" text-anchor="middle" class="f3-title">用户与画布输入</text>
+    <text x="90" y="301" text-anchor="middle" class="f3-sub">新任务或时空锚点</text>
+    <text x="90" y="318" text-anchor="middle" class="f3-sub">(Node, t, BBox, 意图)</text>
+
+    <rect x="196" y="256" width="142" height="76" rx="7" class="f3-box-new"/>
+    <text x="267" y="278" text-anchor="middle" class="f3-tag">v0.2 · L1 上下文层</text>
+    <text x="267" y="297" text-anchor="middle" class="f3-title">Context + 品牌契约</text>
+    <text x="267" y="316" text-anchor="middle" class="f3-sub">前缀固定 DESIGN/FRAME</text>
+
+    <rect x="378" y="256" width="142" height="76" rx="7" class="f3-box-new"/>
+    <text x="449" y="278" text-anchor="middle" class="f3-tag">v0.2 · L4 编排层</text>
+    <text x="449" y="297" text-anchor="middle" class="f3-title">Agent Loop 编排</text>
+    <text x="449" y="316" text-anchor="middle" class="f3-sub">整稿规划 / 子树局部 Patch</text>
+
+    <rect x="560" y="256" width="144" height="76" rx="7" class="f3-box-new"/>
+    <text x="632" y="278" text-anchor="middle" class="f3-tag">v0.2 · L3 能力与路由</text>
+    <text x="632" y="297" text-anchor="middle" class="f3-title">原子算子 + Gateway</text>
+    <text x="632" y="316" text-anchor="middle" class="f3-sub">24 修稿算子 / 前缀缓存</text>
+
+    <rect x="744" y="256" width="136" height="76" rx="7" class="f3-box"/>
+    <text x="812" y="282" text-anchor="middle" class="f3-title">CRDT 画布与预览</text>
+    <text x="812" y="301" text-anchor="middle" class="f3-sub">无锁合并 / 毫秒首帧</text>
+    <text x="812" y="318" text-anchor="middle" class="f3-sub">产物回写血缘树</text>
+
+    <path d="M 156 294 L 190 294" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <path d="M 338 294 L 372 294" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <path d="M 520 294 L 554 294" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <path d="M 704 294 L 738 294" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+
+    <!-- Bottom Asset & Sandbox Stores -->
+    <rect x="196" y="420" width="154" height="82" rx="7" class="f3-box-store"/>
+    <text x="273" y="444" text-anchor="middle" class="f3-title">L2 资产树 + 发牌器</text>
+    <text x="273" y="464" text-anchor="middle" class="f3-sub">Style Seed 三轴防撞车</text>
+    <text x="273" y="482" text-anchor="middle" class="f3-sub">品牌 Token + 血缘追溯</text>
+
+    <rect x="382" y="420" width="144" height="82" rx="7" class="f3-box-store"/>
+    <text x="454" y="444" text-anchor="middle" class="f3-title">Memory 与偏好隔离</text>
+    <text x="454" y="464" text-anchor="middle" class="f3-sub">个人 preference 留本地</text>
+    <text x="454" y="482" text-anchor="middle" class="f3-sub">跨任务 verified 进规则</text>
+
+    <rect x="558" y="420" width="164" height="82" rx="7" class="f3-box-new"/>
+    <text x="640" y="444" text-anchor="middle" class="f3-title">确定性渲染与重软件 MCP</text>
+    <text x="640" y="464" text-anchor="middle" class="f3-sub">HyperFrames seek(t) 主轨</text>
+    <text x="640" y="482" text-anchor="middle" class="f3-sub">DCC 场景树+视口+补丁三接口</text>
+
+    <path d="M 267 420 L 267 338" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <text x="276" y="382" class="f3-elbl">发正样本底牌</text>
+    <path d="M 449 332 L 449 414" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <text x="458" y="382" class="f3-elbl">分层读写</text>
+    <path d="M 632 332 L 632 414" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <text x="641" y="382" class="f3-elbl">抽帧 / 调网关</text>
+
+    <!-- Orthogonal Point-to-edit feedback corridor strictly below y=502 -->
+    <path d="M 812 332 L 812 536 Q 812 544 804 544 L 98 544 Q 90 544 90 536 L 90 338" class="f3-loop" marker-end="url(#f3-arr-loop)"/>
+    <rect x="330" y="533" width="256" height="20" rx="4" fill="#ffffff"/>
+    <text x="458" y="547" text-anchor="middle" class="f3-elbl">用户点击帧画面 → Point-to-Edit 锚点局部修稿</text>
+
+    <!-- Right L5 3-Stage Funnel (Bottom-to-Top counter-clockwise flow = ZERO crossings!) -->
+    <rect x="916" y="24" width="220" height="478" rx="10" class="f3-zone-funnel"/>
+    <text x="1026" y="48" text-anchor="middle" class="f3-zone-lbl">L5 三级短路评测漏斗（自下而上）</text>
+
+    <!-- Top: Stage 3 VLM -->
+    <rect x="932" y="64" width="188" height="102" rx="7" class="f3-stage"/>
+    <text x="1026" y="88" text-anchor="middle" class="f3-title">Stage 3 · 异源 VLM 裁判</text>
+    <text x="1026" y="108" text-anchor="middle" class="f3-sub">仅前两关全过才调用</text>
+    <text x="1026" y="127" text-anchor="middle" class="f3-sub">评构图主次、情绪与叙事节奏</text>
+    <text x="1026" y="145" text-anchor="middle" class="f3-sub">省去 60%+ 线上与回放开销</text>
+
+    <!-- Middle: Stage 2 Frame Probe -->
+    <rect x="932" y="206" width="188" height="102" rx="7" class="f3-stage"/>
+    <text x="1026" y="230" text-anchor="middle" class="f3-title">Stage 2 · 时间轴帧探针</text>
+    <text x="1026" y="250" text-anchor="middle" class="f3-sub">0 LLM Token · 0.5–2s</text>
+    <text x="1026" y="269" text-anchor="middle" class="f3-sub">probe.py 帧间存活度连续性</text>
+    <text x="1026" y="287" text-anchor="middle" class="f3-sub">legible.py 10Hz 字高与挤压</text>
+
+    <!-- Bottom: Stage 1 Static Lint -->
+    <rect x="932" y="348" width="188" height="102" rx="7" class="f3-stage"/>
+    <text x="1026" y="372" text-anchor="middle" class="f3-title">Stage 1 · 静态规则探针</text>
+    <text x="1026" y="392" text-anchor="middle" class="f3-sub">0 Token · 耗时 &lt;50ms</text>
+    <text x="1026" y="411" text-anchor="middle" class="f3-sub">Impeccable 62 规则 + sloplint</text>
+    <text x="1026" y="429" text-anchor="middle" class="f3-sub">对比度 / 套娃卡片 / 品牌色偏</text>
+
+    <!-- Canvas (x=880, y=312) -> Stage 1 (x=932, y=398) -->
+    <path d="M 880 312 L 898 312 L 898 398 L 926 398" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <!-- Stage 1 -> Stage 2 -> Stage 3 -->
+    <path d="M 1026 348 L 1026 314" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <text x="1062" y="335" class="f3-elbl">通过</text>
+    <path d="M 1026 206 L 1026 172" class="f3-fwd" marker-end="url(#f3-arr-fwd)"/>
+    <text x="1062" y="193" class="f3-elbl">通过</text>
+
+    <!-- Stage 3 (y=94) -> Attribution DB (x=864, y=94) straight horizontal! -->
+    <path d="M 932 94 L 870 94" class="f3-loop" marker-end="url(#f3-arr-loop)"/>
+    <text x="901" y="84" text-anchor="middle" class="f3-elbl">打分入库</text>
+
+    <!-- Short-circuit Self-Heal from Stage 1 (y=366) & Stage 2 (y=226) -> corridor y=214 -> Agent Loop (x=449, y=256) -->
+    <path d="M 932 226 L 898 226 L 898 210 L 449 210 L 449 250" class="f3-heal" marker-end="url(#f3-arr-heal)"/>
+    <path d="M 932 366 L 908 366 L 908 226" class="f3-heal"/>
+    <rect x="642" y="199" width="246" height="20" rx="3" fill="#ffffff"/>
+    <text x="765" y="213" text-anchor="middle" class="f3-elbl-hi">Stage 1/2 违规直接携带定位打回局部自愈</text>
+
+    <!-- Policy DB -> L1 (x=250) & L3 (x=632 via y=166) -->
+    <path d="M 250 128 L 250 250" class="f3-cfg" marker-end="url(#f3-arr-cfg)"/>
+    <text x="242" y="192" text-anchor="end" class="f3-elbl-cfg">契约/预算生效</text>
+    <path d="M 318 128 L 318 168 L 632 168 L 632 250" class="f3-cfg" marker-end="url(#f3-arr-cfg)"/>
+    <text x="475" y="160" text-anchor="middle" class="f3-elbl-cfg">算子描述 / 发牌权重生效</text>
+  </g>
+</svg>
