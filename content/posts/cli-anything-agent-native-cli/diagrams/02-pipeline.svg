@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 790" role="img" aria-label="CLI-Anything 七阶段流水线与产物门禁图">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="f2-arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f2-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f2-phase { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .f2-desc { font-size: 11px; fill: #475569; }
+    .f2-art { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #1E293B; }
+    .f2-note { font-size: 10.5px; fill: #64748B; }
+    .f2-num { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    .f2-col { font-size: 11px; font-weight: 700; fill: #94A3B8; letter-spacing: 0.1em; }
+  </style>
+
+  <g class="f2-svg">
+    <text class="f2-col" x="112" y="70">工序</text>
+    <text class="f2-col" x="672" y="70">产物与门禁</text>
+
+    <line x1="80" y1="96" x2="80" y2="738" stroke="#334155" stroke-width="1.6" marker-end="url(#f2-arr-down)"/>
+
+    <!-- Phase 0 -->
+    <circle cx="80" cy="122" r="12" fill="#334155"/>
+    <text class="f2-num" x="80" y="126" text-anchor="middle">0</text>
+    <rect x="112" y="92" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="92" width="3" height="60" rx="1.5" fill="#CBD5E1"/>
+    <text class="f2-phase" x="132" y="117">取源码</text>
+    <text class="f2-desc" x="132" y="137">克隆仓库或校验本地路径，从目录名推导软件标识</text>
+    <line x1="634" y1="122" x2="662" y2="122" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="92" width="424" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text class="f2-art" x="692" y="117">本地源码路径</text>
+    <text class="f2-note" x="692" y="137">路径真实存在，且不是二进制发行包</text>
+
+    <!-- Phase 1 -->
+    <circle cx="80" cy="194" r="12" fill="#334155"/>
+    <text class="f2-num" x="80" y="198" text-anchor="middle">1</text>
+    <rect x="112" y="164" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="164" width="3" height="60" rx="1.5" fill="#CBD5E1"/>
+    <text class="f2-phase" x="132" y="189">代码库分析</text>
+    <text class="f2-desc" x="132" y="209">找后端引擎，把 GUI 上的动作映射到具体 API 与数据结构</text>
+    <line x1="634" y1="194" x2="662" y2="194" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="164" width="424" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text class="f2-art" x="692" y="189">&lt;SOFTWARE&gt;.md</text>
+    <text class="f2-note" x="692" y="209">能指出哪个函数是渲染 / 导出的真正入口</text>
+
+    <!-- Phase 2 -->
+    <circle cx="80" cy="266" r="12" fill="#334155"/>
+    <text class="f2-num" x="80" y="270" text-anchor="middle">2</text>
+    <rect x="112" y="236" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="236" width="3" height="60" rx="1.5" fill="#CBD5E1"/>
+    <text class="f2-phase" x="132" y="261">架构设计</text>
+    <text class="f2-desc" x="132" y="281">定命令组、状态模型、输出格式，先画命令树再写代码</text>
+    <line x1="634" y1="266" x2="662" y2="266" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="236" width="424" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text class="f2-art" x="692" y="261">命令清单</text>
+    <text class="f2-note" x="692" y="281">project / probe / mutation / export / session 五类齐全</text>
+
+    <!-- Phase 3 -->
+    <circle cx="80" cy="338" r="12" fill="#1E293B"/>
+    <text class="f2-num" x="80" y="342" text-anchor="middle">3</text>
+    <rect x="112" y="308" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="308" width="3" height="60" rx="1.5" fill="#B45309"/>
+    <text class="f2-phase" x="132" y="333">实现</text>
+    <text class="f2-desc" x="132" y="353">数据层 → 只读探针 → 变更命令 → 后端桥 → 导出 → 撤销</text>
+    <line x1="634" y1="338" x2="662" y2="338" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="308" width="424" height="60" rx="9" fill="#FFFBEB" stroke="#B45309"/>
+    <text class="f2-art" x="692" y="333">CLI + utils/&lt;sw&gt;_backend.py</text>
+    <text class="f2-note" x="692" y="353">门禁：真后端能被调起来，缺了就抛错而不是降级</text>
+
+    <!-- Phase 4 -->
+    <circle cx="80" cy="410" r="12" fill="#334155"/>
+    <text class="f2-num" x="80" y="414" text-anchor="middle">4</text>
+    <rect x="112" y="380" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="380" width="3" height="60" rx="1.5" fill="#CBD5E1"/>
+    <text class="f2-phase" x="132" y="405">测试计划</text>
+    <text class="f2-desc" x="132" y="425">先写清楚要测哪些真实工作流，此时一行测试代码都还没写</text>
+    <line x1="634" y1="410" x2="662" y2="410" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="380" width="424" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text class="f2-art" x="692" y="405">TEST.md（上半）</text>
+    <text class="f2-note" x="692" y="425">计划里有可复现的端到端场景，不是"覆盖所有模块"</text>
+
+    <!-- Phase 5 -->
+    <circle cx="80" cy="482" r="12" fill="#1E293B"/>
+    <text class="f2-num" x="80" y="486" text-anchor="middle">5</text>
+    <rect x="112" y="452" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="452" width="3" height="60" rx="1.5" fill="#B45309"/>
+    <text class="f2-phase" x="132" y="477">测试实现</text>
+    <text class="f2-desc" x="132" y="497">单元测试 + 真文件 E2E + 子进程调装好的可执行文件</text>
+    <line x1="634" y1="482" x2="662" y2="482" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="452" width="424" height="60" rx="9" fill="#FFFBEB" stroke="#B45309"/>
+    <text class="f2-art" x="692" y="477">test_core.py / test_full_e2e.py</text>
+    <text class="f2-note" x="692" y="497">门禁：后端缺失时 fail，不许 skip 混过 CI</text>
+
+    <!-- Phase 6 -->
+    <circle cx="80" cy="554" r="12" fill="#1E293B"/>
+    <text class="f2-num" x="80" y="558" text-anchor="middle">6</text>
+    <rect x="112" y="524" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="524" width="3" height="60" rx="1.5" fill="#B45309"/>
+    <text class="f2-phase" x="132" y="549">结果回填</text>
+    <text class="f2-desc" x="132" y="569">把 pytest 的完整输出追加回同一个 TEST.md，留证据</text>
+    <line x1="634" y1="554" x2="662" y2="554" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="524" width="424" height="60" rx="9" fill="#FFFBEB" stroke="#B45309"/>
+    <text class="f2-art" x="692" y="549">TEST.md（下半）</text>
+    <text class="f2-note" x="692" y="569">门禁：产物过 magic bytes / 抽帧 / RMS 检查</text>
+
+    <!-- Phase 6.5 -->
+    <circle cx="80" cy="626" r="15" fill="#0B7285"/>
+    <text class="f2-num" x="80" y="630" text-anchor="middle" font-size="9.5">6.5</text>
+    <rect x="112" y="596" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="596" width="3" height="60" rx="1.5" fill="#0B7285"/>
+    <text class="f2-phase" x="132" y="621">生成 SKILL.md</text>
+    <text class="f2-desc" x="132" y="641">从 Click 命令树反推参数与示例，让 agent 能自己发现命令</text>
+    <line x1="634" y1="626" x2="662" y2="626" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="596" width="424" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text class="f2-art" x="692" y="621">skills/cli-anything-&lt;sw&gt;/SKILL.md</text>
+    <text class="f2-note" x="692" y="641">文档里的参数与 --help 输出一致</text>
+
+    <!-- Phase 7 -->
+    <circle cx="80" cy="698" r="12" fill="#334155"/>
+    <text class="f2-num" x="80" y="702" text-anchor="middle">7</text>
+    <rect x="112" y="668" width="520" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="112" y="668" width="3" height="60" rx="1.5" fill="#CBD5E1"/>
+    <text class="f2-phase" x="132" y="693">打包发布</text>
+    <text class="f2-desc" x="132" y="713">setup.py 按 PEP 420 命名空间打包，装进同一个环境不冲突</text>
+    <line x1="634" y1="698" x2="662" y2="698" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f2-arr)"/>
+    <rect x="672" y="668" width="424" height="60" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text class="f2-art" x="692" y="693">cli-anything-&lt;sw&gt; 发布包</text>
+    <text class="f2-note" x="692" y="713">69 个子包共享 cli_anything/ 而不互相覆盖</text>
+
+    <rect x="112" y="748" width="12" height="12" rx="3" fill="#FFFBEB" stroke="#B45309"/>
+    <text class="f2-note" x="132" y="759">琥珀色 = 硬验收门禁，不通过就不算完成</text>
+    <text class="f2-note" x="560" y="759">6.5 是官方编号的插入阶段，不属于第 6 步</text>
+  </g>
+</svg>

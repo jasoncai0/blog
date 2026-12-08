@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" role="img" aria-label="渲染缺口与三条导出路径对比图">
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0B7285"/>
+    </marker>
+    <marker id="f3-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="f3-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BE123C"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f3-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f3-lane { font-size: 12.5px; font-weight: 700; }
+    .f3-title { font-size: 12px; font-weight: 700; fill: #0F172A; }
+    .f3-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1E293B; }
+    .f3-note { font-size: 10.5px; fill: #475569; }
+    .f3-badge { font-size: 9.5px; font-weight: 700; fill: #FFFFFF; }
+    .f3-foot { font-size: 11px; fill: #475569; }
+  </style>
+
+  <g class="f3-svg">
+    <!-- 输入 -->
+    <rect x="56" y="238" width="240" height="140" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+    <text class="f3-title" x="76" y="268">工程状态</text>
+    <text class="f3-mono" x="76" y="290">project.json / .mlt</text>
+    <text class="f3-note" x="76" y="314">存的是时间线、参数、</text>
+    <text class="f3-note" x="76" y="332">滤镜引用</text>
+    <text class="f3-note" x="76" y="358" fill="#BE123C">特效结果不在文件里</text>
+
+    <path d="M 296 308 L 306 308" stroke="#64748B" stroke-width="1.3"/>
+    <path d="M 306 139 L 306 487" stroke="#64748B" stroke-width="1.3"/>
+    <path d="M 306 139 L 334 139" stroke="#64748B" stroke-width="1.3" marker-end="url(#f3-arr)"/>
+    <path d="M 306 313 L 334 313" stroke="#64748B" stroke-width="1.3" marker-end="url(#f3-arr)"/>
+    <path d="M 306 487 L 334 487" stroke="#64748B" stroke-width="1.3" marker-end="url(#f3-arr)"/>
+
+    <!-- Lane 1 -->
+    <text class="f3-lane" x="340" y="72" fill="#0B7285">① 原生引擎渲染 · 首选</text>
+    <rect x="340" y="84" width="228" height="110" rx="10" fill="#F0FDFA" stroke="#0B7285"/>
+    <text class="f3-title" x="360" y="112">中间格式</text>
+    <text class="f3-mono" x="360" y="134">.mlt / .blend / .odf</text>
+    <text class="f3-note" x="360" y="158">特效、转场、调色</text>
+    <text class="f3-note" x="360" y="176">都写在中间格式里</text>
+
+    <path d="M 572 139 L 604 139" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f3-arr-teal)"/>
+    <rect x="608" y="84" width="228" height="110" rx="10" fill="#F0FDFA" stroke="#0B7285"/>
+    <text class="f3-title" x="628" y="112">真软件渲染</text>
+    <text class="f3-mono" x="628" y="134">melt project.mlt</text>
+    <text class="f3-mono" x="628" y="152">-consumer avformat</text>
+    <text class="f3-note" x="628" y="176">软件自己应用全部效果</text>
+
+    <path d="M 840 139 L 872 139" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f3-arr-teal)"/>
+    <rect x="876" y="84" width="228" height="110" rx="10" fill="#FFFFFF" stroke="#0B7285"/>
+    <text class="f3-title" x="896" y="112">产物</text>
+    <text class="f3-mono" x="896" y="134">MP4，效果完整</text>
+    <text class="f3-note" x="896" y="158">抽帧像素差在容差内</text>
+    <text class="f3-note" x="896" y="176">时长与音轨对齐</text>
+
+    <!-- Lane 2 -->
+    <text class="f3-lane" x="340" y="246" fill="#B45309">② 滤镜翻译 · 退路</text>
+    <rect x="340" y="258" width="228" height="110" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text class="f3-title" x="360" y="286">滤镜翻译</text>
+    <text class="f3-mono" x="360" y="308">MLT → -filter_complex</text>
+    <text class="f3-note" x="360" y="332">重复滤镜要合并</text>
+    <text class="f3-note" x="360" y="350">参数空间要换算</text>
+
+    <path d="M 572 313 L 604 313" stroke="#B45309" stroke-width="1.4" marker-end="url(#f3-arr-amber)"/>
+    <rect x="608" y="258" width="228" height="110" rx="10" fill="#FFFBEB" stroke="#B45309"/>
+    <text class="f3-title" x="628" y="286">ffmpeg</text>
+    <text class="f3-mono" x="628" y="308">-i a.mp4 -i b.mp4</text>
+    <text class="f3-note" x="628" y="332">交织流顺序显式声明</text>
+    <text class="f3-note" x="628" y="350">否则输出顺序错乱</text>
+
+    <path d="M 840 313 L 872 313" stroke="#B45309" stroke-width="1.4" marker-end="url(#f3-arr-amber)"/>
+    <rect x="876" y="258" width="228" height="110" rx="10" fill="#FFFFFF" stroke="#B45309"/>
+    <text class="f3-title" x="896" y="286">产物（部分降级）</text>
+    <text class="f3-mono" x="896" y="308">MP4，效果近似</text>
+    <text class="f3-note" x="896" y="332">映射不了的滤镜</text>
+    <text class="f3-note" x="896" y="350">必须显式报错，不许静默</text>
+
+    <!-- Lane 3 -->
+    <text class="f3-lane" x="340" y="420" fill="#BE123C">③ 朴素导出 · 会静默失败的写法</text>
+    <rect x="340" y="432" width="228" height="110" rx="10" fill="#FFF1F2" stroke="#BE123C" stroke-dasharray="7 5"/>
+    <text class="f3-title" x="360" y="460">只读工程字段</text>
+    <text class="f3-mono" x="360" y="482">project.json</text>
+    <text class="f3-note" x="360" y="506">读得到时间线</text>
+    <text class="f3-note" x="360" y="524">读不到渲染结果</text>
+
+    <path d="M 572 487 L 604 487" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#f3-arr-rose)"/>
+    <rect x="608" y="432" width="228" height="110" rx="10" fill="#FFF1F2" stroke="#BE123C" stroke-dasharray="7 5"/>
+    <text class="f3-title" x="628" y="460">直接写容器</text>
+    <text class="f3-mono" x="628" y="482">-c copy</text>
+    <text class="f3-note" x="628" y="506">不经过任何渲染引擎</text>
+    <text class="f3-note" x="628" y="524">滤镜链根本没被读取</text>
+
+    <path d="M 840 487 L 872 487" stroke="#BE123C" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#f3-arr-rose)"/>
+    <rect x="876" y="432" width="228" height="110" rx="10" fill="#FFF1F2" stroke="#BE123C" stroke-dasharray="7 5"/>
+    <text class="f3-title" x="896" y="460">MP4，特效丢失</text>
+    <text class="f3-mono" x="896" y="482">退出码 0</text>
+    <text class="f3-note" x="896" y="506">文件能播，内容不对</text>
+    <rect x="896" y="516" width="78" height="18" rx="9" fill="#BE123C"/>
+    <text class="f3-badge" x="935" y="529" text-anchor="middle">静默失败</text>
+
+    <line x1="56" y1="566" x2="1104" y2="566" stroke="#E2E8F0" stroke-width="1"/>
+    <text class="f3-foot" x="56" y="590">优先级 ① → ② → ③。只有 ③ 会成功退出，所以 E2E 测试必须抽帧算像素差，不能只看退出码和文件大小。</text>
+  </g>
+</svg>

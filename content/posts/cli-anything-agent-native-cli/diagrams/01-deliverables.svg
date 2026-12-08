@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 700" role="img" aria-label="CLI-Anything 交付物与运行时链路图">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#3B5BDB"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0B7285"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f1-svg { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f1-band-label { font-size: 12px; font-weight: 700; fill: #475569; letter-spacing: 0.08em; }
+    .f1-band-note { font-size: 11px; fill: #64748B; }
+    .f1-box-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    .f1-box-desc { font-size: 11px; fill: #475569; }
+    .f1-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #1E293B; }
+    .f1-tag { font-size: 10px; font-weight: 600; fill: #64748B; }
+    .f1-edge { font-size: 10.5px; font-weight: 600; fill: #334155; }
+  </style>
+
+  <g class="f1-svg">
+    <!-- 生成期 -->
+    <rect x="40" y="44" width="1080" height="236" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text class="f1-band-label" x="64" y="74">生成期 · 一次性</text>
+    <text class="f1-band-note" x="196" y="74">一条斜杠命令跑完九道工序，产物是普通 Python 包</text>
+
+    <rect x="64" y="96" width="232" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="64" y="96" width="4" height="156" rx="2" fill="#3B5BDB"/>
+    <text class="f1-box-title" x="84" y="124">① 生成器</text>
+    <text class="f1-mono" x="84" y="144">cli-anything-plugin</text>
+    <text class="f1-box-desc" x="84" y="168">HARNESS.md 747 行</text>
+    <text class="f1-box-desc" x="84" y="188">4 条斜杠命令</text>
+    <text class="f1-box-desc" x="84" y="208">8 篇 guides</text>
+    <text class="f1-tag" x="84" y="236">宿主：Claude Code / Codex / Cursor</text>
+
+    <line x1="300" y1="174" x2="326" y2="174" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="332" y="96" width="232" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="332" y="96" width="4" height="156" rx="2" fill="#3B5BDB"/>
+    <text class="f1-box-title" x="352" y="124">② harness 源码</text>
+    <text class="f1-mono" x="352" y="144">cli_anything/&lt;sw&gt;/</text>
+    <text class="f1-box-desc" x="352" y="168">69 个软件目录</text>
+    <text class="f1-box-desc" x="352" y="188">1,267 个 .py</text>
+    <text class="f1-box-desc" x="352" y="208">310,796 行</text>
+    <text class="f1-tag" x="352" y="236">core / utils / tests 三层</text>
+
+    <line x1="568" y1="174" x2="594" y2="174" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="600" y="96" width="232" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="600" y="96" width="4" height="156" rx="2" fill="#0B7285"/>
+    <text class="f1-box-title" x="620" y="124">③ 可执行文件</text>
+    <text class="f1-mono" x="620" y="144">cli-anything-&lt;sw&gt;</text>
+    <text class="f1-box-desc" x="620" y="168">pip install -e .</text>
+    <text class="f1-box-desc" x="620" y="188">Click 命令树</text>
+    <text class="f1-box-desc" x="620" y="208">无参进 REPL</text>
+    <text class="f1-tag" x="620" y="236">PEP 420 命名空间，69 个共存</text>
+
+    <line x1="836" y1="174" x2="862" y2="174" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="868" y="96" width="232" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="868" y="96" width="4" height="156" rx="2" fill="#0B7285"/>
+    <text class="f1-box-title" x="888" y="124">④ registry</text>
+    <text class="f1-mono" x="888" y="144">cli-hub list</text>
+    <text class="f1-box-desc" x="888" y="168">103 条条目</text>
+    <text class="f1-box-desc" x="888" y="188">79 harness / 24 public</text>
+    <text class="f1-box-desc" x="888" y="208">35 个分类</text>
+    <text class="f1-tag" x="888" y="236">pip / npm / uv / bundled</text>
+
+    <text class="f1-band-note" x="580" y="306" text-anchor="middle">安装后，可执行文件进入 PATH，生成器退出舞台</text>
+
+    <!-- 运行期 -->
+    <rect x="40" y="324" width="1080" height="336" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text class="f1-band-label" x="64" y="354">运行期 · 每条命令</text>
+    <text class="f1-band-note" x="208" y="354">agent 只认得命令、JSON 和产物，不认得源码</text>
+
+    <rect x="64" y="376" width="190" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text class="f1-box-title" x="84" y="404">Agent</text>
+    <text class="f1-box-desc" x="84" y="428">Claude Code</text>
+    <text class="f1-box-desc" x="84" y="446">Codex / DSH</text>
+    <text class="f1-box-desc" x="84" y="464">OpenCode …</text>
+    <text class="f1-tag" x="84" y="496">读 --json 决定下一步</text>
+    <text class="f1-tag" x="84" y="516">读退出码判断成败</text>
+
+    <line x1="258" y1="461" x2="277" y2="461" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="281" y="376" width="222" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="281" y="376" width="4" height="170" rx="2" fill="#0B7285"/>
+    <text class="f1-box-title" x="301" y="404">cli-anything-&lt;sw&gt;</text>
+    <text class="f1-box-desc" x="301" y="428">probe · mutation · export</text>
+    <text class="f1-box-desc" x="301" y="446">session · undo（50 步）</text>
+    <text class="f1-box-desc" x="301" y="464">每条命令 --json</text>
+    <text class="f1-tag" x="301" y="496">写工程 JSON 需持文件锁</text>
+    <text class="f1-tag" x="301" y="516">ctx.obj 贯穿一次会话</text>
+
+    <line x1="507" y1="461" x2="526" y2="461" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="530" y="376" width="196" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="530" y="376" width="4" height="170" rx="2" fill="#3B5BDB"/>
+    <text class="f1-box-title" x="550" y="404">中间格式</text>
+    <text class="f1-mono" x="550" y="426">.mlt</text>
+    <text class="f1-mono" x="550" y="444">.odf / .bpy</text>
+    <text class="f1-mono" x="550" y="462">.svg / .mlt</text>
+    <text class="f1-tag" x="550" y="496">只描述参数与结构</text>
+    <text class="f1-tag" x="550" y="516">不在这里画一个像素</text>
+
+    <line x1="730" y1="461" x2="749" y2="461" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="753" y="376" width="182" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="753" y="376" width="4" height="170" rx="2" fill="#3B5BDB"/>
+    <text class="f1-box-title" x="773" y="404">真软件</text>
+    <text class="f1-mono" x="773" y="426">blender --background</text>
+    <text class="f1-mono" x="773" y="444">libreoffice --headless</text>
+    <text class="f1-mono" x="773" y="462">melt / gimp -i -b</text>
+    <text class="f1-tag" x="773" y="496">找不到就 RuntimeError</text>
+    <text class="f1-tag" x="773" y="516">附 apt / brew 提示</text>
+
+    <line x1="939" y1="461" x2="958" y2="461" stroke="#334155" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+    <rect x="962" y="376" width="134" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="962" y="376" width="4" height="170" rx="2" fill="#B45309"/>
+    <text class="f1-box-title" x="982" y="404">产物</text>
+    <text class="f1-tag" x="982" y="428">PDF · PNG</text>
+    <text class="f1-tag" x="982" y="446">MP4 · DOCX</text>
+    <text class="f1-tag" x="982" y="464">路径打到 stdout</text>
+    <text class="f1-tag" x="982" y="496">magic bytes</text>
+    <text class="f1-tag" x="982" y="516">抽帧 / RMS / 时长</text>
+
+    <path d="M 1029 550 L 1029 604 L 159 604 L 159 552" fill="none" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f1-arr-teal)"/>
+    <text class="f1-edge" x="594" y="624" text-anchor="middle" fill="#0B7285">产物回读：格式校验通过才算成功，退出码 0 不算</text>
+  </g>
+</svg>
