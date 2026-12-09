@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-label="Orca 四个角色的分层与数据流">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0B7285"/>
+    </marker>
+    <style>
+      .f1-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f1-title { font-size: 15px; font-weight: 600; fill: #1e293b; }
+      .f1-sub { font-size: 12px; fill: #64748b; }
+      .f1-chip { font-size: 13px; fill: #1e293b; }
+      .f1-edge { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="660" fill="#fcfcfb"/>
+
+  <rect x="510" y="28" width="180" height="44" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="600" y="55" text-anchor="middle" class="f1-t f1-title">你（人）</text>
+  <line x1="600" y1="72" x2="600" y2="94" stroke="#475569" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+
+  <rect x="80" y="96" width="1040" height="92" rx="12" fill="#eef2ff" stroke="#3B5BDB"/>
+  <text x="100" y="126" class="f1-t f1-title">Orca 桌面 App</text>
+  <text x="100" y="146" class="f1-t f1-sub">呈现层</text>
+  <rect x="360" y="120" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="445" y="144" text-anchor="middle" class="f1-t f1-chip">聊天面板</text>
+  <rect x="530" y="120" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="615" y="144" text-anchor="middle" class="f1-t f1-chip">工作区卡片</text>
+  <rect x="700" y="120" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="785" y="144" text-anchor="middle" class="f1-t f1-chip">终端标签</text>
+  <rect x="870" y="120" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="955" y="144" text-anchor="middle" class="f1-t f1-chip">浏览器标签</text>
+
+  <line x1="600" y1="188" x2="600" y2="212" stroke="#475569" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+  <text x="612" y="205" class="f1-t f1-edge">本地 socket</text>
+
+  <rect x="80" y="214" width="1040" height="92" rx="12" fill="#eef2ff" stroke="#3B5BDB" stroke-dasharray="6 4"/>
+  <text x="100" y="244" class="f1-t f1-title">Orca 运行时</text>
+  <text x="100" y="264" class="f1-t f1-sub">无头服务 · 状态写 SQLite</text>
+  <rect x="360" y="238" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="445" y="262" text-anchor="middle" class="f1-t f1-chip">workspace 元数据</text>
+  <rect x="530" y="238" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="615" y="262" text-anchor="middle" class="f1-t f1-chip">agent 会话表</text>
+  <rect x="700" y="238" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="785" y="262" text-anchor="middle" class="f1-t f1-chip">终端登记</text>
+  <rect x="870" y="238" width="170" height="38" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="955" y="262" text-anchor="middle" class="f1-t f1-chip">端口扫描</text>
+
+  <line x1="600" y1="306" x2="600" y2="330" stroke="#475569" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+  <text x="612" y="323" class="f1-t f1-edge">每个 chat 起一份，ACP over stdio</text>
+
+  <rect x="80" y="332" width="1040" height="120" rx="12" fill="#e6fcf5" stroke="#0B7285"/>
+  <text x="100" y="362" class="f1-t f1-title">Agent 进程</text>
+  <text x="100" y="382" class="f1-t f1-sub">真正跑模型、调工具、改文件</text>
+  <rect x="360" y="352" width="330" height="82" rx="8" fill="#ffffff" stroke="#99e9cc"/>
+  <text x="378" y="378" class="f1-t f1-chip">chat agent：dsh --profile acp</text>
+  <text x="378" y="400" class="f1-t f1-sub">orcaSessionId 固定，可反复读</text>
+  <text x="378" y="420" class="f1-t f1-sub">工具调用、文件读写都在这层</text>
+  <rect x="710" y="352" width="340" height="82" rx="8" fill="#ffffff" stroke="#99e9cc"/>
+  <text x="728" y="378" class="f1-t f1-chip">terminal agent / shell：PTY</text>
+  <text x="728" y="400" class="f1-t f1-sub">terminal handle 绑进程，换进程换 handle</text>
+  <text x="728" y="420" class="f1-t f1-sub">TUI、REPL、长命令在终端里跑</text>
+
+  <line x1="525" y1="452" x2="525" y2="498" stroke="#475569" stroke-width="1.4" marker-end="url(#f1-arr)"/>
+  <text x="537" y="480" class="f1-t f1-edge">读写</text>
+  <line x1="880" y1="452" x2="880" y2="498" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f1-arr-teal)"/>
+  <text x="892" y="480" class="f1-t f1-edge">启动时读入</text>
+
+  <rect x="360" y="500" width="330" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="380" y="528" class="f1-t f1-title">仓库 checkout</text>
+  <text x="380" y="552" class="f1-t f1-sub">分支、git worktree</text>
+  <text x="380" y="574" class="f1-t f1-sub">文件改动只有 agent 动过才算</text>
+  <text x="380" y="596" class="f1-t f1-sub">卡片状态不写进这里</text>
+
+  <rect x="710" y="500" width="340" height="112" rx="10" fill="#fff8ed" stroke="#e0b070"/>
+  <text x="730" y="528" class="f1-t f1-title">共享层：~/.dsh</text>
+  <text x="730" y="552" class="f1-t f1-sub">AGENTS.md · skills · MCP</text>
+  <text x="730" y="574" class="f1-t f1-sub">凭据 · 会话流水</text>
+  <text x="730" y="596" class="f1-t f1-sub">Orca 和直接跑 DSH 读同一份</text>
+</svg>
