@@ -7,7 +7,7 @@ tags:
   - meta
 ---
 
-Orca 把 agent 和它干活的地方绑成一张卡片：一个 workspace 对应一份 checkout，外加它的终端、浏览器标签和状态。日常操作就三件事，开 workspace、在里面起 agent、按卡片推进状态。下面所有命令都按本机 Orca 1.4.294 跑过，内部怎么分层、PTY 怎么保活，看《Orca（stablyai/orca）架构与实现原理拆解》，这里只讲怎么用。
+Orca 把 agent 和它干活的地方绑成一张卡片：一个 workspace 对应一份 checkout，外加它的终端、浏览器标签和状态。日常操作就三件事，开 workspace、在里面起 agent、按卡片推进状态。下面所有命令都按本机 Orca 1.4.294 跑过，内部怎么分层、PTY 怎么保活，看[《Orca（stablyai/orca）架构与实现原理拆解》](/posts/stablyai-orca-architecture-deep-dive.html)，这里只讲怎么用。
 
 本机现在的状态可以作为参照：3 个 workspace（`~`、`default-workspace`、`cichlid`）、2 个已安装 agent（`dsh` 是默认，另一个是 `antigravity`）、2 个可选的 DSH 模型。
 
@@ -40,6 +40,8 @@ Orca 把 agent 和它干活的地方绑成一张卡片：一个 workspace 对应
 
 第 3 步的 `--no-parent` 只管 Orca 里的父子关系，不决定 git 从哪个基线开分支。独立任务省略 `--base-branch`，让它用仓库默认基线；只有用户明确说要「基于当前分支」时才传。
 
+{{< fig "diagrams/02-new-agent-wireframe.svg" "agent 挂在选中的工作区卡片下面，由 + 进入，Chat 或 CLI 决定它开成聊天还是终端" >}}
+
 ## 三、Chat 还是 Terminal
 
 两种 agent 走同一个启动入口，区别在呈现和可编程性。
@@ -70,7 +72,7 @@ orca worktree set --worktree active --unread --json
 
 状态只有四个值：`todo`、`in-progress`、`in-review`、`completed`。在四个节点各更新一次，复现成功、改完、验证通过、交接，中间的细节留给聊天记录；卡住就留在 in-progress，把原因写进备注。
 
-{{< fig "diagrams/02-workspace-card-state.svg" "工作区卡片在四个状态之间推进，结束时选择休眠保留现场或关闭回收进程" >}}
+{{< fig "diagrams/03-workspace-card-state.svg" "工作区卡片在四个状态之间推进，结束时选择休眠保留现场或关闭回收进程" >}}
 
 休眠和关闭是两件事。休眠保留终端、标签和 agent 恢复记录，下次打开还能接上；关闭会停掉该 workspace 的所有终端进程，并删掉标签和恢复记录。手上有没跑完的 agent 时，选休眠。
 
@@ -94,6 +96,8 @@ orca terminal send --terminal <handle> --text "npm test" --enter --wait-submit 5
 
 长输出用 cursor 翻页，`limited` 为真时沿着 `nextCursor` 读到 `latestCursor`。`accepted: true` 只证明输入被接收，想确认真的开始跑了，看回执里的 `turn_started`。
 
+{{< fig "diagrams/04-terminal-wireframe.svg" "一个终端标签对应一个进程，画面会被重绘覆盖，读当前状态用 --screen，等空闲用 wait 的条件" >}}
+
 ## 六、让 agent 之间说话
 
 统一入口是 `orca orchestration send`。有四种 `--type` 决定对方怎么处理，不写 type 时按 status 处理，只做单向通知。
@@ -116,6 +120,8 @@ orca terminal send --terminal <handle> --text "npm test" --enter --wait-submit 5
 几个有用参数：`--scope conversation` 只搜人和 agent 的对话、跳过工具输出；`--agent dsh` 限定 agent；`--since 2026-12-01T00:00:00Z` 限时间；`--path /abs/worktree` 限工作区。每条命中带一个 `resumeCommand`，能直接回到那条会话。
 
 搜索只在开了索引的那台机器上有效，跨机器搜不到。`phase` 是 `indexing` 时结果可能不全，`--fresh` 会等最多 5 秒。
+
+{{< fig "diagrams/05-search-wireframe.svg" "搜索按原句命中会话，每条结果带 resumeCommand，可以直接回到产生它的那条会话" >}}
 
 ## 八、内置浏览器
 

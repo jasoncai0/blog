@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-label="终端面板线框示意：标签、当前画面与输入区">
+  <defs>
+    <style>
+      .f4-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f4-label { font-size: 12px; fill: #334155; }
+      .f4-badge { font-size: 11px; font-weight: 700; fill: #0B7285; }
+      .f4-legend { font-size: 12px; fill: #475569; }
+      .f4-dark { font-size: 12px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="600" fill="#fcfcfb"/>
+
+  <rect x="50" y="40" width="1000" height="520" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="50" y="40" width="1000" height="32" rx="14" fill="#f8fafc"/>
+  <path d="M 50 72 H 1050" stroke="#e2e8f0"/>
+  <circle cx="72" cy="56" r="5" fill="#cbd5e1"/>
+  <circle cx="90" cy="56" r="5" fill="#cbd5e1"/>
+  <circle cx="108" cy="56" r="5" fill="#cbd5e1"/>
+
+  <rect x="50" y="72" width="240" height="488" fill="#f8fafc"/>
+  <path d="M 290 72 V 560" stroke="#e2e8f0"/>
+  <text x="70" y="102" class="f4-t" font-size="13" font-weight="600" fill="#334155">Orca</text>
+
+  <rect x="66" y="120" width="208" height="54" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="82" y="138" width="104" height="9" rx="4" fill="#e2e8f0"/>
+  <rect x="82" y="156" width="62" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="66" y="186" width="208" height="54" rx="8" fill="#eef2ff" stroke="#3B5BDB"/>
+  <rect x="82" y="204" width="92" height="9" rx="4" fill="#c7d2fe"/>
+  <rect x="82" y="222" width="54" height="6" rx="3" fill="#c7d2fe"/>
+  <rect x="66" y="252" width="208" height="54" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="82" y="270" width="110" height="9" rx="4" fill="#e2e8f0"/>
+  <rect x="82" y="288" width="48" height="6" rx="3" fill="#e2e8f0"/>
+
+  <rect x="290" y="72" width="760" height="36" fill="#f8fafc"/>
+  <rect x="306" y="80" width="96" height="20" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="318" y="88" width="52" height="5" rx="2.5" fill="#cbd5e1"/>
+  <rect x="410" y="78" width="120" height="24" rx="6" fill="#ffffff" stroke="#0B7285"/>
+  <rect x="424" y="87" width="56" height="5" rx="2.5" fill="#0B7285"/>
+  <circle cx="546" cy="78" r="10" fill="#ffffff" stroke="#0B7285" stroke-width="2"/>
+  <text x="546" y="82" text-anchor="middle" class="f4-t f4-badge">1</text>
+
+  <rect x="306" y="120" width="724" height="392" rx="10" fill="#0f172a"/>
+  <text x="330" y="164" class="f4-t" font-size="12" fill="#7dd3fc">$</text>
+  <rect x="348" y="156" width="220" height="8" rx="4" fill="#1d4ed8"/>
+  <rect x="330" y="188" width="400" height="8" rx="4" fill="#334155"/>
+  <rect x="330" y="210" width="360" height="8" rx="4" fill="#334155"/>
+  <rect x="330" y="232" width="300" height="8" rx="4" fill="#334155"/>
+
+  <rect x="318" y="266" width="700" height="30" rx="6" fill="#1e293b" stroke="#0B7285" stroke-dasharray="5 4"/>
+  <text x="336" y="285" class="f4-t f4-dark">当前画面（重绘后整块换掉）</text>
+  <circle cx="1000" cy="266" r="10" fill="#ffffff" stroke="#0B7285" stroke-width="2"/>
+  <text x="1000" y="270" text-anchor="middle" class="f4-t f4-badge">2</text>
+
+  <rect x="330" y="320" width="340" height="8" rx="4" fill="#334155"/>
+  <rect x="330" y="342" width="180" height="8" rx="4" fill="#334155"/>
+  <rect x="330" y="380" width="24" height="8" rx="4" fill="#7dd3fc"/>
+  <rect x="364" y="380" width="260" height="8" rx="4" fill="#334155"/>
+  <rect x="330" y="464" width="670" height="30" rx="6" fill="#111827" stroke="#334155"/>
+  <rect x="348" y="474" width="12" height="10" rx="2" fill="#475569"/>
+
+  <text x="550" y="588" text-anchor="middle" class="f4-t f4-legend">① 一个标签就是一个终端进程　② 重绘类输出用 --screen 读画面，等空闲用 wait --for tui-idle</text>
+</svg>
