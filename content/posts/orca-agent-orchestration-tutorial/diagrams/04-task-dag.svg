@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="四任务 DAG：两个并行任务汇入集成任务，验收前有决策门">
+  <defs>
+    <marker id="f4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f4-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .f4-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f4-title { font-size: 15px; font-weight: 600; fill: #1e293b; }
+      .f4-sub { font-size: 12px; fill: #64748b; }
+      .f4-chip { font-size: 11px; font-weight: 600; }
+      .f4-edge { font-size: 11px; fill: #475569; }
+      .f4-par { font-size: 11px; letter-spacing: 2px; fill: #94a3b8; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="640" fill="#fcfcfb"/>
+
+  <text x="70" y="34" class="f4-t f4-par">并行批</text>
+  <line x1="70" y1="54" x2="930" y2="54" stroke="#cbd5e1" stroke-dasharray="4 6"/>
+
+  <rect x="70" y="86" width="280" height="124" rx="10" fill="#eef2ff" stroke="#3B5BDB"/>
+  <text x="92" y="116" class="f4-t f4-title">T1 changelog 分组</text>
+  <text x="92" y="140" class="f4-t f4-sub">src/changelog.mjs</text>
+  <text x="92" y="160" class="f4-t f4-sub">test/changelog.test.mjs</text>
+  <rect x="92" y="174" width="92" height="24" rx="12" fill="#dbe4ff"/>
+  <text x="138" y="190" text-anchor="middle" class="f4-t f4-chip" fill="#3B5BDB">ready</text>
+  <text x="196" y="190" class="f4-t f4-edge">无依赖</text>
+
+  <rect x="650" y="86" width="280" height="124" rx="10" fill="#eef2ff" stroke="#3B5BDB"/>
+  <text x="672" y="116" class="f4-t f4-title">T2 semver 版本推断</text>
+  <text x="672" y="140" class="f4-t f4-sub">src/semver.mjs</text>
+  <text x="672" y="160" class="f4-t f4-sub">test/semver.test.mjs</text>
+  <rect x="672" y="174" width="92" height="24" rx="12" fill="#dbe4ff"/>
+  <text x="718" y="190" text-anchor="middle" class="f4-t f4-chip" fill="#3B5BDB">ready</text>
+  <text x="776" y="190" class="f4-t f4-edge">无依赖</text>
+
+  <line x1="210" y1="210" x2="210" y2="244" stroke="#475569" stroke-width="1.4"/>
+  <line x1="790" y1="210" x2="790" y2="244" stroke="#475569" stroke-width="1.4"/>
+  <line x1="210" y1="244" x2="500" y2="244" stroke="#475569" stroke-width="1.4"/>
+  <line x1="790" y1="244" x2="500" y2="244" stroke="#475569" stroke-width="1.4"/>
+  <line x1="500" y1="244" x2="500" y2="278" stroke="#475569" stroke-width="1.4" marker-end="url(#f4-arrow)"/>
+  <text x="512" y="268" class="f4-t f4-edge">deps 全部 completed</text>
+
+  <rect x="360" y="280" width="280" height="120" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="382" y="310" class="f4-t f4-title">T3 CLI 与集成测试</text>
+  <text x="382" y="334" class="f4-t f4-sub">src/cli.mjs</text>
+  <text x="382" y="354" class="f4-t f4-sub">test/integration.test.mjs</text>
+  <rect x="382" y="368" width="92" height="24" rx="12" fill="#f1f5f9"/>
+  <text x="428" y="384" text-anchor="middle" class="f4-t f4-chip" fill="#64748b">pending</text>
+  <text x="486" y="384" class="f4-t f4-edge">等 T1 + T2</text>
+
+  <line x1="500" y1="400" x2="500" y2="416" stroke="#475569" stroke-width="1.4" marker-end="url(#f4-arrow)"/>
+
+  <polygon points="500,420 530,450 500,480 470,450" fill="#fff8ed" stroke="#b45309"/>
+  <text x="500" y="454" text-anchor="middle" class="f4-t f4-chip" fill="#b45309">gate</text>
+  <text x="548" y="440" class="f4-t f4-edge">验收通过后是否发布？</text>
+  <text x="548" y="458" class="f4-t f4-edge">未决议时 T4 停在 blocked</text>
+
+  <line x1="500" y1="480" x2="500" y2="512" stroke="#b45309" stroke-width="1.4" marker-end="url(#f4-arrow-amber)"/>
+  <text x="512" y="502" class="f4-t f4-edge">gate-resolve</text>
+
+  <rect x="360" y="514" width="280" height="92" rx="10" fill="#fff8ed" stroke="#e0b070"/>
+  <text x="382" y="544" class="f4-t f4-title">T4 独立验收</text>
+  <text x="382" y="566" class="f4-t f4-sub">orchestration/REPORT.md</text>
+  <rect x="382" y="574" width="92" height="24" rx="12" fill="#fef3c7"/>
+  <text x="428" y="590" text-anchor="middle" class="f4-t f4-chip" fill="#b45309">blocked</text>
+  <text x="486" y="590" class="f4-t f4-edge">只读 src/test</text>
+
+  <rect x="40" y="560" width="230" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="56" y="580" class="f4-t f4-edge">蓝：可立即启动</text>
+  <text x="56" y="600" class="f4-t f4-edge">灰：依赖未满足　橙：gate 挡住</text>
+</svg>

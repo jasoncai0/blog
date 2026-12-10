@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" role="img" aria-label="一次 Orca 编排任务的交互时序">
+  <defs>
+    <marker id="f3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f3-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0B7285"/>
+    </marker>
+    <style>
+      .f3-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f3-head { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .f3-msg { font-size: 12px; fill: #334155; }
+      .f3-num { font-size: 11px; font-weight: 600; fill: #ffffff; }
+      .f3-note { font-size: 11px; fill: #64748b; }
+      .f3-phase { font-size: 11px; letter-spacing: 2px; fill: #94a3b8; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="920" fill="#fcfcfb"/>
+
+  <text x="40" y="28" class="f3-t f3-phase">准备</text>
+  <text x="40" y="370" class="f3-t f3-phase">执行</text>
+  <text x="40" y="744" class="f3-t f3-phase">收尾</text>
+
+  <rect x="60" y="44" width="120" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="120" y="68" text-anchor="middle" class="f3-t f3-head">你</text>
+  <rect x="270" y="44" width="150" height="38" rx="8" fill="#eef2ff" stroke="#3B5BDB"/>
+  <text x="345" y="68" text-anchor="middle" class="f3-t f3-head">Coordinator</text>
+  <rect x="540" y="44" width="150" height="38" rx="8" fill="#f0fdfa" stroke="#0B7285"/>
+  <text x="615" y="68" text-anchor="middle" class="f3-t f3-head">Orca Runtime</text>
+  <rect x="800" y="44" width="140" height="38" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="870" y="68" text-anchor="middle" class="f3-t f3-head">Worker T1</text>
+  <rect x="1010" y="44" width="140" height="38" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="1080" y="68" text-anchor="middle" class="f3-t f3-head">Worker T2</text>
+
+  <line x1="120" y1="82" x2="120" y2="850" stroke="#e2e8f0"/>
+  <line x1="345" y1="82" x2="345" y2="850" stroke="#c7d2fe"/>
+  <line x1="615" y1="82" x2="615" y2="850" stroke="#99e9cc"/>
+  <line x1="870" y1="82" x2="870" y2="850" stroke="#e2e8f0"/>
+  <line x1="1080" y1="82" x2="1080" y2="850" stroke="#e2e8f0"/>
+
+  <text x="800" y="118" class="f3-t f3-note">T1 / T2 并行执行，互不可见</text>
+
+  <circle cx="345" cy="122" r="10" fill="#3B5BDB"/>
+  <text x="345" y="126" text-anchor="middle" class="f3-t f3-num">1</text>
+  <line x1="120" y1="112" x2="335" y2="112" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="132" y="106" class="f3-t f3-msg">目标 + 约束</text>
+
+  <line x1="345" y1="152" x2="605" y2="152" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="360" y="146" class="f3-t f3-msg">run-create --objective</text>
+  <line x1="615" y1="178" x2="355" y2="178" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="390" y="172" class="f3-t f3-msg">runId</text>
+
+  <line x1="345" y1="208" x2="605" y2="208" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="360" y="202" class="f3-t f3-msg">task-create ×4，--deps</text>
+  <line x1="615" y1="234" x2="355" y2="234" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="360" y="228" class="f3-t f3-msg">T1/T2 ready；T3/T4 pending</text>
+
+  <circle cx="615" cy="286" r="10" fill="#0B7285"/>
+  <text x="615" y="290" text-anchor="middle" class="f3-t f3-num">2</text>
+  <line x1="345" y1="276" x2="605" y2="276" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="355" y="270" class="f3-t f3-msg">worker-start T1 / T2</text>
+  <line x1="615" y1="316" x2="860" y2="316" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="638" y="310" class="f3-t f3-msg">brief：task / dispatch / coordinator id</text>
+  <line x1="615" y1="344" x2="1070" y2="344" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="638" y="338" class="f3-t f3-msg">brief</text>
+
+  <line x1="860" y1="430" x2="625" y2="430" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="650" y="424" class="f3-t f3-msg">worker_done T1（task_id + dispatch_id）</text>
+  <line x1="615" y1="466" x2="355" y2="466" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="372" y="460" class="f3-t f3-msg">唤醒 + 报告</text>
+
+  <line x1="1070" y1="510" x2="625" y2="510" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="650" y="504" class="f3-t f3-msg">worker_done T2</text>
+  <line x1="615" y1="546" x2="355" y2="546" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="372" y="540" class="f3-t f3-msg">唤醒 + 报告</text>
+
+  <circle cx="345" cy="592" r="10" fill="#3B5BDB"/>
+  <text x="345" y="596" text-anchor="middle" class="f3-t f3-num">3</text>
+  <line x1="345" y1="582" x2="605" y2="582" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="355" y="576" class="f3-t f3-msg">task-list --ready</text>
+  <line x1="615" y1="608" x2="355" y2="608" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="390" y="602" class="f3-t f3-msg">T3 ready</text>
+
+  <line x1="345" y1="638" x2="605" y2="638" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="355" y="632" class="f3-t f3-msg">gate-create T4</text>
+  <line x1="615" y1="664" x2="355" y2="664" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="390" y="658" class="f3-t f3-msg">T4 blocked</text>
+
+  <circle cx="345" cy="676" r="10" fill="#3B5BDB"/>
+  <text x="345" y="680" text-anchor="middle" class="f3-t f3-num">4</text>
+  <text x="362" y="684" class="f3-t f3-msg">worker-start T3</text>
+  <text x="362" y="702" class="f3-t f3-msg">gate-resolve → worker-start T4</text>
+  <line x1="345" y1="720" x2="605" y2="720" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <line x1="615" y1="748" x2="860" y2="748" stroke="#334155" stroke-width="1.4" marker-end="url(#f3-arrow)"/>
+  <text x="650" y="742" class="f3-t f3-msg">brief（同一 worktree）</text>
+
+  <line x1="860" y1="800" x2="625" y2="800" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="650" y="794" class="f3-t f3-msg">worker_done T4</text>
+  <line x1="615" y1="832" x2="355" y2="832" stroke="#0B7285" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f3-arrow-teal)"/>
+  <text x="372" y="826" class="f3-t f3-msg">唤醒 + 验收报告</text>
+
+  <text x="60" y="880" class="f3-t f3-note">实线 = 调用或投递；虚线 = 返回或异步唤醒。</text>
+  <text x="60" y="900" class="f3-t f3-note">Coordinator 每次被唤醒后只做一件事：看 ready 列表，起下一批。</text>
+</svg>
