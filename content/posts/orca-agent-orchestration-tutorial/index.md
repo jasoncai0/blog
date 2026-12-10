@@ -1,11 +1,12 @@
 ---
 title: "用 Orca 编排 Agent 任务：Run、Task DAG 与 worker 全流程"
 date: 2026-12-10T18:25:00+08:00
-summary: "按 Orca 1.4.304 实测：从建 Run、拆 Task DAG、并行拉起两个 worker，到依赖 join、决策门与验收，附命令、时序、状态机与本次演示的真实记录。"
+summary: "按 Orca 1.4.304 实测：从建 Run、拆 Task DAG、并行拉起两个 worker，到依赖 join、决策门与验收，并拆解 tasks/dispatch/mailbox 的源码实现与状态落点。"
 tags:
   - multi-agent
   - harness
   - planning
+  - architecture
 ---
 
 编排一个 Agent 任务只需要五类对象：Run 是命名空间，Task 是带依赖的工作项，Dispatch 是一次 worker 启动，Message 是邮箱，Gate 是人工决策点。Orca 把这五类对象记在本地 SQLite 里，协调者（coordinator）用 `orca orchestration` 改账本，worker 用同一套 CLI 汇报。整套流程七步。下面这次实跑用了 4 个任务、2 个并行 worker，从建 Run 到验收报告落盘 9 分 04 秒，其中约 4 分钟花在两次 worker 故障与重试上。
@@ -148,9 +149,9 @@ worker 报 `succeeded` 只代表它认为自己干完了，不代表代码对。
 
 ## 三、背后原理
 
-### 没有调度器，协调者就是调度器
+### 默认没有调度器，另有一个可选的 Coordinator
 
-Orca 运行时不会自动把 ready 的任务派出去。它只做三件事：持久化状态、投递消息、在状态变化时唤醒相关会话。真正的调度循环在协调者的上下文里：
+默认的 `worker-start` 路径里，Orca 运行时只做三件事：持久化状态、投递消息、在状态变化时唤醒相关会话。它不会自己挑 ready 的 Task 派出去，调度循环在协调者的上下文里：
 
 ```text
 loop:
@@ -161,6 +162,8 @@ loop:
 ```
 
 这个设计的好处是调度策略可以随任务变：这次是「两个并行 + 一个 join + 一个验收」，下次可以是「先调研再实现」「按文件分组并行」。坏处是协调者必须一直活着；它退出后任务不会自己继续跑，只能等下一次 `run-use` 恢复。
+
+Orca 源码里另有一个可选的 Coordinator runner（`orchestration.run`，`src/main/runtime/orchestration/coordinator/coordinator.ts`）。Task 预建好后，它每 2 秒扫一次 ready，最多并发 4 个自动派发，处理 `worker_done`、escalation 和 gate，然后检查 DAG 是否收敛。两条路径共用同一套 `tasks`、`dispatch_contexts`、`messages`，区别只是谁在循环。它同样不拆任务：`decompose()` 目前是占位，Task 必须预建。
 
 ### 就绪是一个纯函数
 
@@ -282,3 +285,139 @@ store DEEPSEEK_API_KEY through the credentials service ...
 3. **把 `worker_done failed` 当成业务失败。** 它只表示 worker 没法完成这次工作。测试发现 bug、评审不通过但报告写完了，都是 `succeeded`，问题写进 body。
 4. **轮询或读终端等结果。** 结果会以邮件唤醒你，`worker-read` 也能读历史输出。自己写 `while` 循环既费 token，又会和投递机制打架。
 5. **忘了 `--worktree`。** worker 会落在协调者的 workspace，改的文件可能根本不是你要的那份 checkout。每次启动都显式传绝对路径，别依赖默认值。
+
+## 八、源码解析：从 task-create 到 worker_done
+
+源码按 Orca `v1.4.304`（tag `v1.4.304`，commit `4bc25c26`）核对，编排 schema 版本 `55`。根目录是 `src/main/runtime/orchestration/`，下面只挑和 DAG、派发、汇报直接相关的路径。
+
+{{< fig "diagrams/05-source-call-path.svg" "两种协调入口共用 tasks、dispatch_contexts 与 mailbox；内置 Coordinator 只是把建任务、派发、收报告放进每 2 秒的轮询" >}}
+
+### 8.1 `decompose()` 是占位，DAG 必须预建
+
+`coordinator.ts` 的 `decompose()` 不是自然语言拆解器，它只数一遍任务：
+
+```ts
+// src/main/runtime/orchestration/coordinator/coordinator.ts:150
+// Tasks must be pre-created until decomposition is implemented.
+private async decompose(): Promise<void> {
+  const total = totalTaskCount(this.db.countTasksByStatus())
+  if (total === 0) {
+    throw new Error(
+      'No tasks found. Create tasks with orchestration.taskCreate before running the coordinator.'
+    )
+  }
+}
+```
+
+这行注释和报错说明：Orca 内置的 Coordinator 不负责规划。Task 为 0 时它直接拒绝启动。所谓「告诉它流程就自动生成 DAG」，实际是协调者 agent 读你的描述后调用 `orchestration.taskCreate`，把 Task 写进表，再启动这个 Coordinator 或手动 `worker-start`。规划在 agent 的上下文里，不在这个类里。
+
+### 8.2 初始状态由一条 SQL 决定
+
+`createTask()` 不先写 `pending` 再异步改状态，它在 INSERT 里直接算：
+
+```sql
+-- src/main/runtime/orchestration/db/tasks/task-store.ts:64
+CASE WHEN EXISTS (
+  SELECT 1 FROM json_each(?) requested
+  LEFT JOIN tasks dependency ON dependency.id = requested.value
+  WHERE dependency.id IS NULL
+     OR dependency.run_id <> ?
+     OR dependency.status <> 'completed'
+) THEN 'pending' ELSE 'ready' END
+```
+
+三种情况会落到 `pending`：依赖 ID 不存在、依赖不在同一个 Run、依赖还没 `completed`。否则一步到位 `ready`。`deps` 是 `tasks` 表里的 JSON 数组，用 SQLite 的 `json_each` 展开；插入前 JS 还会再校验每个依赖属于同一个 Run。
+
+### 8.3 完成一个任务，在同一事务里推进下游
+
+`updateTaskStatus()` 在把任务标成 `completed` 后调用 `promoteReadyTasks()`，后者只扫 `pending` 任务，找出 deps 里包含刚完成任务的候选：
+
+```ts
+// src/main/runtime/orchestration/db/tasks/task-store.ts:221
+if (!deps.includes(completedTaskId)) continue
+const allDepsCompleted = deps.every((depId) => this.getTask(depId)?.status === 'completed')
+if (allDepsCompleted) {
+  transitionLifecycleWithDb(this.db, {
+    entity: 'task', id: task.id, from: 'pending', to: 'ready'
+  })
+}
+```
+
+关键是它在完成事务内部执行，所以「任务完成」和「下游变 ready」要么一起提交，要么一起回滚。不会出现任务已完成、下游还停在 pending 的中间态。这也解释了为什么不需要一个定时扫描 DAG 的调度器：依赖推进是完成事件的副作用。
+
+### 8.4 dispatch 把 Task 变成一次终端输入
+
+`dispatchTaskToWorker()` 先做 stale-base 检查，再写 dispatch 上下文、拼 preamble、发给目标终端：
+
+```ts
+// src/main/runtime/orchestration/coordinator/dispatch/coordinator-task-dispatch.ts:94
+const dispatch = db.createDispatchContext({
+  taskId: task.id,
+  assigneeHandle: targetHandle,
+  creator: { kind: 'system' },
+  maxDepth: params.nestedWorkerMaxDepth
+})
+const preamble = buildDispatchPreamble({
+  taskId: task.id, dispatchId: dispatch.id, taskSpec: strippedSpec,
+  coordinatorHandle: params.coordinatorHandle, workerHandle: targetHandle
+})
+await sendAgentTurn({
+  kind: 'terminal', runtime, handle: targetHandle,
+  turn: { purpose: 'dispatch-preamble', body: preamble, operationId: dispatch.id }
+})
+```
+
+`dispatch.id` 同时是消息的 `operationId`，worker 的 `worker_done` 必须带它回来。注释写得很直白：Dispatch ID 用来在同一个 Task 的多次重试之间隔离完成权限。Task ID 不够，因为重试会换 Dispatch。
+
+### 8.5 `worker_done` 至少要过三道校验
+
+```ts
+// src/main/runtime/orchestration/workers/lifecycle/lifecycle-reconciliation.ts:240
+if (dispatch.task_id !== taskId) reject('task_dispatch_mismatch')
+if (!hasLifecycleAuthority(dispatch, msg)) reject('sender_not_assignee')
+const settlement = db.settleWorkerReport({
+  taskId, dispatchId, outcome, result, observation: workerReportObservation(msg)
+})
+```
+
+第一道确认 Dispatch 确实属于这个 Task；第二道确认发送者是当初派发的 pane 或 handle，别的 worker 不能替它交卷；第三道才把报告写进 `tasks.result` 和 `worker_dispatches`。`result` 不是纯文本，是一段带 `provenance: 'worker_report'`、`outcome`、`filesModified`、`completedAt` 的 JSON，后面查账能分清这是 worker 报的还是人改的。
+
+### 8.6 普通失败回 ready，连续 3 次才熔断
+
+```ts
+// src/main/runtime/orchestration/db/dispatch-context/dispatch-completion.ts:151
+const nextStatus =
+  before.failure_count + 1 >= DISPATCH_CIRCUIT_BREAK_FAILURES ? 'circuit_broken' : 'failed'
+// ...
+const taskStatus: TaskStatus = ctx.status === 'circuit_broken' ? 'failed' : 'ready'
+```
+
+`DISPATCH_CIRCUIT_BREAK_FAILURES` 的值是 3。前两次失败把 Dispatch 记 `failed`、Task 拉回 `ready`，下次 tick 还能重试；第三次记 `circuit_broken`，Task 变 `failed`，避免无限重试烧 token。这解释了实跑里两个 dsh worker 失败后任务为什么直接回到 `ready`，而不是卡在 `dispatched`。
+
+### 8.7 收敛判定：有活跃任务就不算完
+
+```ts
+// src/main/runtime/orchestration/coordinator/coordinator-dag-convergence.ts
+const active = counts.ready + counts.dispatched + counts.pending
+if (active === 0 && counts.blocked === 0) return 'all-done'
+if (active === 0 && counts.blocked > 0) {
+  onLog(`Stuck: ${counts.blocked} tasks blocked with no active tasks. Resolve decision gates to continue.`)
+}
+```
+
+只要还有 `pending`、`ready`、`dispatched` 就不收敛；全停但只剩 `blocked` 会明确打「Stuck」日志，提示去解 gate。Coordinator 收尾时再看一遍计数：任何未完成状态都会把整次 Run 标成 `failed`，不会把半成品静默标成功。
+
+### 8.8 源码地图
+
+| 文件 | 职责 |
+|---|---|
+| `coordinator/coordinator.ts` | 内置 Coordinator：2 秒 tick、并发 4、收报告、收敛 |
+| `coordinator/dispatch/coordinator-task-dispatch.ts` | stale-base 检查、写 dispatch 上下文、发 preamble |
+| `db/tasks/task-store.ts` | 建 Task 的初始状态 SQL、完成后的下游推进 |
+| `db/lifecycle-transition.ts` | 三套状态机的合法边：Task、Dispatch、Worker |
+| `workers/lifecycle/lifecycle-reconciliation.ts` | `worker_done` 的 task/dispatch/发送者校验与结算 |
+| `db/dispatch-context/dispatch-completion.ts` | 失败计数、3 次熔断、Task 回 ready/failed |
+| `db/messages/role-mailbox-delivery.ts` | 取信批次、`deliveries` 回执、`consumer_generation` 隔离 |
+| `db/schema/create-graph-tables-sql.ts` | `tasks`、`dispatch_contexts` 等表定义，schema v55 |
+
+这套实现的关键取舍是：状态全部落在 SQLite，函数只做「读当前状态 → 校验 → 写下一状态」，没有内存里的调度队列。进程重启后，Coordinator 重新 tick 就能接着跑；worker 重试也不会误用上一次的完成权限。

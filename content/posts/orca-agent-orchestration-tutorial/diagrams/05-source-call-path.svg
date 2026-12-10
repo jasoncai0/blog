@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" role="img" aria-label="Orca 编排源码调用链与两种协调入口">
+  <defs>
+    <marker id="f5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f5-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0B7285"/>
+    </marker>
+    <style>
+      .f5-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f5-title { font-size: 14px; font-weight: 600; fill: #1e293b; }
+      .f5-sub { font-size: 12px; fill: #475569; }
+      .f5-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #64748b; }
+      .f5-banner { font-size: 12px; fill: #334155; }
+      .f5-note { font-size: 11px; fill: #64748b; }
+      .f5-rail { font-size: 10px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="820" fill="#fcfcfb"/>
+
+  <rect x="40" y="24" width="1020" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="60" y="46" class="f5-t f5-banner">两种入口共用同一套表：① 建 Task 写 tasks；③ 派发写 dispatch_contexts；⑤ 收报告写 worker_dispatches + tasks.result。</text>
+  <text x="60" y="63" class="f5-t f5-note">模式 A 由 agent 手动执行 ①③⑤；模式 B 由内置 Coordinator 把 ②～⑥ 放进每 2 秒的轮询。</text>
+
+  <rect x="80" y="100" width="420" height="70" rx="9" fill="#fff8ed" stroke="#e0b070"/>
+  <text x="100" y="126" class="f5-t f5-title">① task-create</text>
+  <text x="100" y="148" class="f5-t f5-sub">写 tasks：deps 未完成则 pending，否则 ready</text>
+
+  <rect x="80" y="210" width="420" height="70" rx="9" fill="#eef2ff" stroke="#3B5BDB"/>
+  <text x="100" y="236" class="f5-t f5-title">② Coordinator.tick()</text>
+  <text x="100" y="258" class="f5-t f5-sub">每 2s 扫 ready；最多 4 个并发</text>
+
+  <rect x="80" y="320" width="420" height="70" rx="9" fill="#eef2ff" stroke="#3B5BDB"/>
+  <text x="100" y="346" class="f5-t f5-title">③ dispatchTaskToWorker()</text>
+  <text x="100" y="368" class="f5-t f5-sub">建 dispatch_contexts，注入 preamble</text>
+
+  <rect x="80" y="430" width="420" height="70" rx="9" fill="#f0fdfa" stroke="#0B7285"/>
+  <text x="100" y="456" class="f5-t f5-title">④ worker agent</text>
+  <text x="100" y="478" class="f5-t f5-sub">独立上下文里执行 spec，改 worktree</text>
+
+  <rect x="80" y="540" width="420" height="70" rx="9" fill="#f0fdfa" stroke="#0B7285"/>
+  <text x="100" y="566" class="f5-t f5-title">⑤ worker_done</text>
+  <text x="100" y="588" class="f5-t f5-sub">task_id + dispatch_id + outcome</text>
+
+  <rect x="80" y="650" width="420" height="70" rx="9" fill="#fff8ed" stroke="#e0b070"/>
+  <text x="100" y="676" class="f5-t f5-title">⑥ settle + promote</text>
+  <text x="100" y="698" class="f5-t f5-sub">完成任务；下游 pending → ready</text>
+
+  <line x1="290" y1="170" x2="290" y2="202" stroke="#475569" stroke-width="1.4" marker-end="url(#f5-arrow)"/>
+  <line x1="290" y1="280" x2="290" y2="312" stroke="#475569" stroke-width="1.4" marker-end="url(#f5-arrow)"/>
+  <line x1="290" y1="390" x2="290" y2="422" stroke="#475569" stroke-width="1.4" marker-end="url(#f5-arrow)"/>
+  <line x1="290" y1="500" x2="290" y2="532" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f5-arrow-teal)"/>
+  <line x1="290" y1="610" x2="290" y2="642" stroke="#0B7285" stroke-width="1.4" marker-end="url(#f5-arrow-teal)"/>
+
+  <text x="540" y="126" class="f5-t f5-code">db/tasks/task-store.ts:62</text>
+  <text x="540" y="146" class="f5-t f5-note">SQL 的 CASE + json_each(deps) 直接算初始状态</text>
+
+  <text x="540" y="236" class="f5-t f5-code">coordinator/coordinator.ts:163</text>
+  <text x="540" y="256" class="f5-t f5-note">processMessages → gates → dispatch → convergence</text>
+
+  <text x="540" y="346" class="f5-t f5-code">coordinator/dispatch/coordinator-task-dispatch.ts:94</text>
+  <text x="540" y="366" class="f5-t f5-note">stale-base 拦截；preamble 带 coordinator/task/dispatch id</text>
+
+  <text x="540" y="456" class="f5-t f5-code">workers/launch/worker-dispatch-preamble.ts:125</text>
+  <text x="540" y="476" class="f5-t f5-note">brief 明确「协调者看不到这个会话」与三条命令</text>
+
+  <text x="540" y="566" class="f5-t f5-code">workers/lifecycle/lifecycle-reconciliation.ts:240</text>
+  <text x="540" y="586" class="f5-t f5-note">校验 dispatch.task_id、发送者 pane/handle 后结算</text>
+
+  <text x="540" y="676" class="f5-t f5-code">db/tasks/task-store.ts:214</text>
+  <text x="540" y="696" class="f5-t f5-note">promoteReadyTasks 在完成事务里推进下游</text>
+
+  <path d="M 80 685 L 42 685 L 42 245 L 72 245" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f5-arrow)"/>
+  <text x="30" y="465" class="f5-t f5-rail" transform="rotate(-90 30 465)">下一次 tick</text>
+
+  <text x="540" y="740" class="f5-t f5-note">模式 A 不跑 ②：agent 自己决定下一批，直接对 ready 的 Task 调 worker-start。</text>
+  <text x="540" y="760" class="f5-t f5-note">模式 B 的 decompose() 目前是占位：Task 必须预建，源码会直接报错。</text>
+  <text x="540" y="780" class="f5-t f5-note">两条路径的 Task/Dispatch/Message 落点完全相同，所以可以中途切换。</text>
+</svg>
