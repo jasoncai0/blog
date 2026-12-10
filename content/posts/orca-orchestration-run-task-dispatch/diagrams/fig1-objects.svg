@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" role="img" aria-labelledby="f1-title f1-desc">
+  <title id="f1-title">Orca 编排的四层对象与邮件回流</title>
+  <desc id="f1-desc">协调者创建 Run 与 Task DAG，Task 派发为 Dispatch，Dispatch 在独立 worktree 中运行 worker，worker_done 邮件回到收件箱并唤醒协调者。</desc>
+  <defs>
+    <marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arrow-mail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .f1-bg { fill: #fbfcfe; }
+      .f1-band { fill: #ffffff; stroke: #dbe3ee; stroke-width: 1.2; }
+      .f1-coord { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f1-chip { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .f1-node { stroke-width: 1.4; }
+      .f1-t1 { fill: #eff6ff; stroke: #2563eb; }
+      .f1-t2 { fill: #eff6ff; stroke: #2563eb; }
+      .f1-t3 { fill: #fffbeb; stroke: #b45309; }
+      .f1-t4 { fill: #ecfdf5; stroke: #047857; }
+      .f1-h { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .f1-t { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .f1-s { font: 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #64748b; }
+      .f1-label { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #64748b; letter-spacing: .04em; }
+      .f1-flow { fill: none; stroke: #475569; stroke-width: 1.4; }
+      .f1-mail { fill: none; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .f1-dot-done { fill: #059669; }
+      .f1-dot-run { fill: #d97706; }
+      .f1-dot-ready { fill: #2563eb; }
+      .f1-card { fill: #ffffff; stroke: #dbe3ee; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="f1-bg" x="0" y="0" width="1160" height="660"/>
+
+  <!-- 协调者 -->
+  <text class="f1-label" x="80" y="42">协调者</text>
+  <rect class="f1-coord" x="80" y="54" width="940" height="84" rx="14"/>
+  <text class="f1-h" x="104" y="84">你的会话 / 主 Agent</text>
+  <text class="f1-s" x="104" y="106">只做拆解、派发、合并、验收，不写业务代码</text>
+  <rect class="f1-chip" x="540" y="72" width="100" height="30" rx="15"/>
+  <text class="f1-s" x="590" y="91" text-anchor="middle">run-create</text>
+  <rect class="f1-chip" x="650" y="72" width="106" height="30" rx="15"/>
+  <text class="f1-s" x="703" y="91" text-anchor="middle">task-create</text>
+  <rect class="f1-chip" x="766" y="72" width="112" height="30" rx="15"/>
+  <text class="f1-s" x="822" y="91" text-anchor="middle">worker-start</text>
+  <rect class="f1-chip" x="888" y="72" width="100" height="30" rx="15"/>
+  <text class="f1-s" x="938" y="91" text-anchor="middle">git merge</text>
+
+  <!-- Run -->
+  <text class="f1-label" x="80" y="174">RUN：命名空间 + 收件箱，本身不调度</text>
+  <rect class="f1-band" x="80" y="186" width="940" height="252" rx="14"/>
+
+  <rect class="f1-card" x="782" y="202" width="214" height="52" rx="9"/>
+  <text class="f1-t" x="796" y="223">收件箱</text>
+  <text class="f1-s" x="796" y="242">worker_done / 提问 / 阻塞</text>
+
+  <!-- T1 -->
+  <rect class="f1-node f1-t1" x="116" y="250" width="196" height="64" rx="10"/>
+  <circle class="f1-dot-done" cx="298" cy="264" r="4.5"/>
+  <text class="f1-t" x="132" y="277">T1 changelog</text>
+  <text class="f1-s" x="132" y="297">src/changelog.mjs</text>
+
+  <!-- T2 -->
+  <rect class="f1-node f1-t2" x="116" y="344" width="196" height="64" rx="10"/>
+  <circle class="f1-dot-done" cx="298" cy="358" r="4.5"/>
+  <text class="f1-t" x="132" y="371">T2 semver</text>
+  <text class="f1-s" x="132" y="391">src/semver.mjs</text>
+
+  <!-- T3 -->
+  <rect class="f1-node f1-t3" x="430" y="297" width="196" height="64" rx="10"/>
+  <circle class="f1-dot-done" cx="612" cy="311" r="4.5"/>
+  <text class="f1-t" x="446" y="324">T3 CLI 集成</text>
+  <text class="f1-s" x="446" y="344">依赖 T1 + T2</text>
+
+  <!-- T4 -->
+  <rect class="f1-node f1-t4" x="716" y="297" width="196" height="64" rx="10"/>
+  <circle class="f1-dot-done" cx="898" cy="311" r="4.5"/>
+  <text class="f1-t" x="732" y="324">T4 独立验收</text>
+  <text class="f1-s" x="732" y="344">只写 REPORT.md</text>
+
+  <path class="f1-flow" d="M312 282 C366 282 376 323 424 323" marker-end="url(#f1-arrow)"/>
+  <path class="f1-flow" d="M312 376 C366 376 376 337 424 337" marker-end="url(#f1-arrow)"/>
+  <path class="f1-flow" d="M626 329 L710 329" marker-end="url(#f1-arrow)"/>
+
+  <!-- Dispatch -->
+  <text class="f1-label" x="80" y="480">DISPATCH：一次执行，可失败、可重试</text>
+  <rect class="f1-band" x="80" y="492" width="940" height="96" rx="14"/>
+
+  <rect class="f1-card" x="96" y="510" width="216" height="62" rx="9"/>
+  <circle class="f1-dot-done" cx="296" cy="524" r="4"/>
+  <text class="f1-t" x="110" y="531">ctx_c8be5aeb · T1</text>
+  <text class="f1-s" x="110" y="553">dsh · t1-changelog</text>
+
+  <rect class="f1-card" x="324" y="510" width="216" height="62" rx="9"/>
+  <circle class="f1-dot-done" cx="524" cy="524" r="4"/>
+  <text class="f1-t" x="338" y="531">ctx_34c553b3 · T2</text>
+  <text class="f1-s" x="338" y="553">dsh · t2-semver</text>
+
+  <rect class="f1-card" x="552" y="510" width="216" height="62" rx="9"/>
+  <circle class="f1-dot-done" cx="752" cy="524" r="4"/>
+  <text class="f1-t" x="566" y="531">ctx_03e65df8 · T3</text>
+  <text class="f1-s" x="566" y="553">dsh · t3-cli</text>
+
+  <rect class="f1-card" x="780" y="510" width="216" height="62" rx="9"/>
+  <circle class="f1-dot-done" cx="980" cy="524" r="4"/>
+  <text class="f1-t" x="794" y="531">ctx_fd6d8b92 · T4</text>
+  <text class="f1-s" x="794" y="553">dsh · t4-acceptance</text>
+
+  <!-- 邮件回流 -->
+  <path class="f1-mail" d="M1022 541 L1096 541 L1096 96 L1026 96" marker-end="url(#f1-arrow-mail)"/>
+  <text class="f1-s" x="1112" y="322" text-anchor="middle" transform="rotate(-90 1112 322)" fill="#b45309">worker_done 邮件 → 唤醒</text>
+
+  <!-- 图例 -->
+  <circle class="f1-dot-ready" cx="96" cy="622" r="4.5"/>
+  <text class="f1-s" x="108" y="626">ready</text>
+  <circle class="f1-dot-run" cx="170" cy="622" r="4.5"/>
+  <text class="f1-s" x="182" y="626">dispatched</text>
+  <circle class="f1-dot-done" cx="272" cy="622" r="4.5"/>
+  <text class="f1-s" x="284" y="626">completed</text>
+  <text class="f1-s" x="380" y="626">Task 是规格，Dispatch 是执行；同一个 Task 重试会产生新的 Dispatch。</text>
+</svg>

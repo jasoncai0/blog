@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 620" width="1020" height="620" role="img" aria-labelledby="f3-title f3-desc">
+  <title id="f3-title">Task 与 Dispatch 的状态流转</title>
+  <desc id="f3-desc">Task 从 pending 到 ready、dispatched、completed；Dispatch 从 ready 到 working，再到 done 或 failed/stopped。Dispatch 失败不会自动改变 Task 状态，重试会产生新的 Dispatch。</desc>
+  <defs>
+    <marker id="f3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="f3-arrow-retry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .f3-bg { fill: #fbfcfe; }
+      .f3-node { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; }
+      .f3-task { fill: #eff6ff; stroke: #2563eb; }
+      .f3-done { fill: #ecfdf5; stroke: #047857; }
+      .f3-fail { fill: #fef2f2; stroke: #b91c1c; }
+      .f3-note { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; }
+      .f3-h { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .f3-t { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .f3-s { font: 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .f3-label { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #64748b; letter-spacing: .04em; }
+      .f3-flow { fill: none; stroke: #334155; stroke-width: 1.4; }
+      .f3-retry { fill: none; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .f3-anno { paint-order: stroke; stroke: #fbfcfe; stroke-width: 3px; font: 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect class="f3-bg" x="0" y="0" width="1020" height="620"/>
+
+  <!-- Task 行 -->
+  <text class="f3-label" x="60" y="62">TASK：规格与依赖，一个 Task 可以被多次执行</text>
+
+  <rect class="f3-node" x="60" y="90" width="170" height="60" rx="10"/>
+  <text class="f3-t" x="145" y="118" text-anchor="middle">pending</text>
+  <text class="f3-s" x="145" y="136" text-anchor="middle">依赖未满足</text>
+
+  <rect class="f3-node f3-task" x="290" y="90" width="170" height="60" rx="10"/>
+  <text class="f3-t" x="375" y="118" text-anchor="middle">ready</text>
+  <text class="f3-s" x="375" y="136" text-anchor="middle">可以派发</text>
+
+  <rect class="f3-node f3-task" x="520" y="90" width="170" height="60" rx="10"/>
+  <text class="f3-t" x="605" y="118" text-anchor="middle">dispatched</text>
+  <text class="f3-s" x="605" y="136" text-anchor="middle">有 worker 在跑</text>
+
+  <rect class="f3-node f3-done" x="760" y="90" width="170" height="60" rx="10"/>
+  <text class="f3-t" x="845" y="118" text-anchor="middle">completed</text>
+  <text class="f3-s" x="845" y="136" text-anchor="middle">结果已回收</text>
+
+  <path class="f3-flow" d="M230 120 L284 120" marker-end="url(#f3-arrow)"/>
+  <text class="f3-anno" x="257" y="82" text-anchor="middle">deps 满足</text>
+
+  <path class="f3-flow" d="M460 120 L514 120" marker-end="url(#f3-arrow)"/>
+  <text class="f3-anno" x="487" y="82" text-anchor="middle">worker-start</text>
+
+  <path class="f3-flow" d="M690 120 L754 120" marker-end="url(#f3-arrow)"/>
+  <text class="f3-anno" x="722" y="82" text-anchor="middle">succeeded</text>
+
+  <!-- 说明带 -->
+  <rect class="f3-note" x="60" y="196" width="870" height="122" rx="10"/>
+  <text class="f3-s" x="80" y="224">worker-start 把 ready 的 Task 派发成一次 Dispatch；Dispatch 在独立 worktree 里运行。</text>
+  <text class="f3-s" x="80" y="250">worker 用 worker_done 回报：succeeded 时 Task 变 completed，Dispatch 变 done。</text>
+  <text class="f3-s" x="80" y="276">Dispatch 失败、被 stop 或额度耗尽，不会自动把 Task 改成失败；Task 仍是 dispatched。</text>
+  <text class="f3-s" x="80" y="302">重试由协调者显式发起，产生一个新的 Dispatch，旧记录保留。</text>
+
+  <!-- Dispatch 行 -->
+  <text class="f3-label" x="60" y="372">DISPATCH：一次执行，有独立的生命周期</text>
+
+  <rect class="f3-node" x="60" y="400" width="170" height="60" rx="10"/>
+  <text class="f3-t" x="145" y="428" text-anchor="middle">ready</text>
+  <text class="f3-s" x="145" y="446" text-anchor="middle">已排队</text>
+
+  <rect class="f3-node f3-task" x="290" y="400" width="170" height="60" rx="10"/>
+  <text class="f3-t" x="375" y="428" text-anchor="middle">working</text>
+  <text class="f3-s" x="375" y="446" text-anchor="middle">agent 已接单</text>
+
+  <rect class="f3-node f3-done" x="760" y="370" width="170" height="56" rx="10"/>
+  <text class="f3-t" x="845" y="396" text-anchor="middle">done</text>
+  <text class="f3-s" x="845" y="413" text-anchor="middle">worker_done succeeded</text>
+
+  <rect class="f3-node f3-fail" x="760" y="450" width="170" height="56" rx="10"/>
+  <text class="f3-t" x="845" y="476" text-anchor="middle">failed / stopped</text>
+  <text class="f3-s" x="845" y="493" text-anchor="middle">失败、stop、额度耗尽</text>
+
+  <path class="f3-flow" d="M230 430 L284 430" marker-end="url(#f3-arrow)"/>
+  <text class="f3-anno" x="257" y="392" text-anchor="middle">agent 接单</text>
+
+  <path class="f3-flow" d="M460 424 C560 424 620 398 754 398" marker-end="url(#f3-arrow)"/>
+  <text class="f3-anno" x="610" y="390" text-anchor="middle">worker_done</text>
+
+  <path class="f3-flow" d="M460 436 C560 436 620 478 754 478" marker-end="url(#f3-arrow)"/>
+  <text class="f3-anno" x="600" y="500" text-anchor="middle">失败 / 停止</text>
+
+  <path class="f3-retry" d="M760 506 C500 580 60 570 60 466" marker-end="url(#f3-arrow-retry)"/>
+  <text class="f3-anno" x="420" y="590" text-anchor="middle" fill="#b45309">retry / --retry-of：产生新的 Dispatch</text>
+</svg>
