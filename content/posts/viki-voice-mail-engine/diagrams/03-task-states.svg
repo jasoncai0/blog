@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f3-t f3-d">
+<title id="f3-t">任务状态机的十个节点</title>
+<desc id="f3-d">主链从排队经处理、草稿、待审批、提交、核验到已发送，待澄清在草稿旁往返，取消与失败是右侧旁路出口，确认前要经过三道校验。</desc>
+<defs>
+<style>
+  .f3-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f3-sub { font-size: 13px; fill: #475569; }
+  .f3-node-t { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .f3-node-id { font-size: 11px; fill: #64748B; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .f3-edge { font-size: 11px; fill: #475569; }
+  .f3-callout { font-size: 11px; fill: #334155; }
+  .f3-callout-h { font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+  .f3-note { font-size: 10.5px; fill: #64748B; }
+</style>
+<marker id="f3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+</marker>
+<marker id="f3-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5">
+  <circle cx="5" cy="5" r="3" fill="#475569"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1079" height="759" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="32" y="40" class="f3-title">十个状态，一条主链，两个出口加一个往返</text>
+<text x="32" y="64" class="f3-sub">发送前后是一条直线；取消和失败各自从入口与处理中离开；待澄清挂在草稿旁边，答完就回到草稿</text>
+
+<rect x="280" y="100" width="300" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="298" y="124" class="f3-node-t">排队</text>
+<text x="298" y="143" class="f3-node-id">queued · 已入队，未取到</text>
+
+<line x1="430" y1="158" x2="430" y2="182" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="444" y="175" class="f3-edge">schedule() 取到</text>
+
+<rect x="280" y="182" width="300" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="298" y="206" class="f3-node-t">处理中</text>
+<text x="298" y="225" class="f3-node-id">working · 每轮 8 步</text>
+
+<line x1="430" y1="240" x2="430" y2="264" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="444" y="257" class="f3-edge">存草稿 / 改稿</text>
+
+<rect x="280" y="264" width="300" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="298" y="288" class="f3-node-t">草稿</text>
+<text x="298" y="307" class="f3-node-id">draft · revision 随改随增</text>
+
+<line x1="430" y1="322" x2="430" y2="346" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="444" y="339" class="f3-edge">请求发送</text>
+
+<rect x="280" y="346" width="300" height="58" rx="9" fill="#FEF3EC" stroke="#F0B394"/>
+<text x="298" y="370" class="f3-node-t">待审批</text>
+<text x="298" y="389" class="f3-node-id">awaiting_approval · 冻结 + 指纹</text>
+
+<line x1="430" y1="404" x2="430" y2="428" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="444" y="421" class="f3-edge">三关全过才放行</text>
+
+<rect x="280" y="428" width="300" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="298" y="452" class="f3-node-t">提交中</text>
+<text x="298" y="471" class="f3-node-id">submitting · operationId 已落库</text>
+
+<line x1="430" y1="486" x2="430" y2="510" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="444" y="503" class="f3-edge">回执未到</text>
+
+<rect x="280" y="510" width="300" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="298" y="534" class="f3-node-t">核验中</text>
+<text x="298" y="553" class="f3-node-id">verifying · 按操作号查询</text>
+
+<line x1="430" y1="568" x2="430" y2="592" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="444" y="585" class="f3-edge">accepted</text>
+
+<rect x="280" y="592" width="300" height="58" rx="9" fill="#ECFDF5" stroke="#86C7A4"/>
+<text x="298" y="616" class="f3-node-t">已发送</text>
+<text x="298" y="635" class="f3-node-id">sent · 终态</text>
+
+<line x1="580" y1="129" x2="736" y2="129" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="658" y="122" text-anchor="middle" class="f3-edge">取消 / 打断</text>
+<rect x="740" y="100" width="300" height="58" rx="9" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="758" y="124" class="f3-node-t">已取消</text>
+<text x="758" y="143" class="f3-node-id">cancelled · 终态</text>
+
+<line x1="580" y1="211" x2="736" y2="211" stroke="#475569" stroke-width="1.6" marker-end="url(#f3-arrow)"/>
+<text x="658" y="204" text-anchor="middle" class="f3-edge">连续 2 步无进展</text>
+<rect x="740" y="182" width="300" height="58" rx="9" fill="#FEF2F2" stroke="#E4A3A3"/>
+<text x="758" y="206" class="f3-node-t">失败</text>
+<text x="758" y="225" class="f3-node-id">failed · 终态，可从任一进行中状态进入</text>
+
+<polyline points="580,290 660,290 660,330 736,330" fill="none" stroke="#475569" stroke-width="1.6" marker-start="url(#f3-arrow)" marker-end="url(#f3-arrow)"/>
+<text x="668" y="282" class="f3-edge">缺内容 ⇄ 回答完成</text>
+<rect x="740" y="301" width="300" height="58" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="758" y="325" class="f3-node-t">待澄清</text>
+<text x="758" y="344" class="f3-node-id">awaiting_clarification · 缺收件人或正文</text>
+
+<text x="40" y="384" class="f3-callout-h">确认前的三关</text>
+<text x="40" y="404" class="f3-callout">① revision 已变</text>
+<text x="40" y="422" class="f3-callout">② 冻结指纹不符</text>
+<text x="40" y="440" class="f3-callout">③ 轮次 / clientId 不符</text>
+<text x="40" y="458" class="f3-callout">任一不过 → 重新申请</text>
+<line x1="180" y1="416" x2="424" y2="416" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" marker-start="url(#f3-dot)" marker-end="url(#f3-arrow)"/>
+
+<text x="32" y="700" class="f3-note">实线箭头是正常推进；双向箭头是草稿与澄清之间的往返；右侧的已取消与失败是出口，进去之后不再回到主链。</text>
+<text x="32" y="720" class="f3-note">对账只发生在 submitting 与 verifying 两个状态：进程重启时这两个状态的任务会重新查一次操作号，而不是重发一封信。</text>
+</svg>

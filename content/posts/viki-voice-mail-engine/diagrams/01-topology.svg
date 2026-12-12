@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">Viki 三层结构与单进程主循环</title>
+<desc id="f1-d">浏览器采集并判断停顿，HTTP 与 SSE 作为边界接入，engine 在同一进程内跑任务队列、状态机与审批，两个 SQLite 文件保存全部状态。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f1-sub { font-size: 13px; fill: #475569; }
+  .f1-band { font-size: 11.5px; font-weight: 700; fill: #475569; letter-spacing: 0.4px; }
+  .f1-card-t { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .f1-card-b { font-size: 12px; fill: #475569; }
+  .f1-pill { font-size: 12.5px; font-weight: 600; fill: #0F172A; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .f1-note { font-size: 11px; fill: #64748B; }
+  .f1-mini { font-size: 10.2px; fill: #64748B; }
+  .f1-store { font-size: 11.4px; fill: #1E293B; }
+</style>
+<marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1179" height="639" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="32" y="40" class="f1-title">三层结构：浏览器采集、服务端跑状态机、SQLite 落全部状态</text>
+<text x="32" y="64" class="f1-sub">浏览器不保存任务；进程崩了从 tasks 表恢复，submitting 与 verifying 两个状态自动进对账</text>
+
+<rect x="24" y="82" width="1132" height="134" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="44" y="106" class="f1-band">浏览器 · 只采音、判停、画卡</text>
+
+<rect x="44" y="118" width="261" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="62" y="144" class="f1-card-t">麦克风 + AudioWorklet</text>
+<text x="62" y="166" class="f1-card-b">20ms 一帧，24kHz PCM 分片</text>
+<text x="62" y="184" class="f1-card-b">回声消除在采集轨上先做</text>
+
+<rect x="321" y="118" width="261" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="339" y="144" class="f1-card-t">能量 VAD</text>
+<text x="339" y="166" class="f1-card-b">2 帧过阈值起录</text>
+<text x="339" y="184" class="f1-card-b">15 帧（300ms）静音判停</text>
+
+<rect x="598" y="118" width="261" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="616" y="144" class="f1-card-t">卡片 UI</text>
+<text x="616" y="166" class="f1-card-b">草稿、审批倒计时、澄清问题</text>
+<text x="616" y="184" class="f1-card-b">朗读走同一通道</text>
+
+<rect x="875" y="118" width="261" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="893" y="144" class="f1-card-t">SSE 客户端</text>
+<text x="893" y="166" class="f1-card-b">断线重连后整份拉 /api/state</text>
+<text x="893" y="184" class="f1-card-b">事件序号只用于排序</text>
+
+<line x1="590" y1="216" x2="590" y2="262" stroke="#64748B" stroke-width="1.5" marker-end="url(#f1-arrow)"/>
+<text x="602" y="243" class="f1-mini">一轮语音或文字</text>
+
+<text x="44" y="248" class="f1-band">HTTP + SSE 边界 · 薄，无鉴权</text>
+<rect x="44" y="262" width="340" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="60" y="287" class="f1-pill">POST /api/message</text>
+<rect x="400" y="262" width="340" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="416" y="287" class="f1-pill">POST /api/action · guard</text>
+<rect x="756" y="262" width="386" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="772" y="287" class="f1-pill">GET /api/events（SSE）</text>
+
+<line x1="590" y1="302" x2="590" y2="330" stroke="#64748B" stroke-width="1.5"/>
+<rect x="24" y="330" width="1132" height="196" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="44" y="352" class="f1-band">服务端 · 单进程（engine.ts 1442 行，全部业务状态）</text>
+
+<rect x="44" y="364" width="330" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="62" y="386" class="f1-card-t">http.ts 边界</text>
+<text x="62" y="404" class="f1-card-b">路由 + 静态文件，本机端口</text>
+
+<line x1="374" y1="391" x2="420" y2="391" stroke="#64748B" stroke-width="1.5" marker-end="url(#f1-arrow)"/>
+<text x="397" y="384" text-anchor="middle" class="f1-mini">入队</text>
+
+<rect x="420" y="364" width="330" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="438" y="386" class="f1-card-t">turnQueue</text>
+<text x="438" y="404" class="f1-card-b">priority + 联系人键决定顺序</text>
+
+<line x1="750" y1="391" x2="796" y2="391" stroke="#64748B" stroke-width="1.5" marker-end="url(#f1-arrow)"/>
+<text x="773" y="384" text-anchor="middle" class="f1-mini">调度</text>
+
+<rect x="796" y="364" width="330" height="54" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="814" y="386" class="f1-card-t">engine</text>
+<text x="814" y="404" class="f1-card-b">状态机 · 审批 · 压缩 · 记忆</text>
+
+<path d="M 961 418 L 961 430 L 169 430" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+<path d="M 1003 430 L 169 430" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+<line x1="169" y1="430" x2="169" y2="444" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#f1-arrow)"/>
+<line x1="447" y1="430" x2="447" y2="444" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#f1-arrow)"/>
+<line x1="725" y1="430" x2="725" y2="444" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#f1-arrow)"/>
+<line x1="1003" y1="430" x2="1003" y2="444" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#f1-arrow)"/>
+
+<rect x="44" y="444" width="250" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="62" y="466" class="f1-card-t">model 客户端</text>
+<text x="62" y="484" class="f1-card-b">意图路由 · 起草 · 校对</text>
+
+<rect x="322" y="444" width="250" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="340" y="466" class="f1-card-t">语音桥</text>
+<text x="340" y="484" class="f1-card-b">转写 · TTS · 会话 55 分钟</text>
+
+<rect x="600" y="444" width="250" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="618" y="466" class="f1-card-t">模拟邮箱</text>
+<text x="618" y="484" class="f1-card-b">send / receipt / lookup</text>
+
+<rect x="878" y="444" width="250" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="896" y="466" class="f1-card-t">评测钩子</text>
+<text x="896" y="484" class="f1-card-b">27 例 · 固定时钟 · 独立库</text>
+
+<line x1="590" y1="526" x2="590" y2="546" stroke="#64748B" stroke-width="1.5" marker-end="url(#f1-arrow)"/>
+<rect x="24" y="546" width="1132" height="68" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="44" y="568" class="f1-band">SQLite · node:sqlite 同步 API · BEGIN IMMEDIATE</text>
+<rect x="44" y="576" width="660" height="30" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="60" y="595" class="f1-store">演示库 5 张：viki_records · viki_events · entry_segments / deliveries / onsets</text>
+<rect x="720" y="576" width="436" height="30" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="736" y="595" class="f1-store">评测库 2 张：eval_runs · eval_results</text>
+
+<text x="32" y="630" class="f1-note">读法：从上往下是一次输入的路径；engine 是唯一持有业务状态的地方，另外四个模块都是它的同步依赖，事务内不 await 任何远程请求。</text>
+</svg>

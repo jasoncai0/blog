@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">从改口到对账的投递时间线</title>
+<desc id="f2-d">十步时间线：改口使旧审批作废，发送请求入队后复核版本、冻结快照、绑定本轮对话，通过后写操作号再提交，回执缺席时按操作号查询并退回草稿。</desc>
+<defs>
+<style>
+  .f2-title { font-size: 24px; font-weight: 800; fill: #0F172A; }
+  .f2-sub { font-size: 13px; fill: #475569; }
+  .f2-head { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f2-headsub { font-size: 10.5px; fill: #64748B; }
+  .f2-step { font-size: 12.2px; fill: #1E293B; }
+  .f2-step-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .f2-phase { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 1px; }
+  .f2-note { font-size: 11px; fill: #64748B; }
+</style>
+<marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1079" height="719" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="32" y="40" class="f2-title">投递的三道闸与一次对账：十步，两个进程重启点</text>
+<text x="32" y="64" class="f2-sub">每行左侧是动作，右侧箭头指向执行者；第三到六步是审批与记录之间的来回，任何一步不通过都会退回草稿</text>
+
+<rect x="392" y="96" width="156" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="470" y="117" text-anchor="middle" class="f2-head">语音 / 用户</text>
+<text x="470" y="134" text-anchor="middle" class="f2-headsub">一轮对话</text>
+
+<rect x="562" y="96" width="156" height="50" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="640" y="117" text-anchor="middle" class="f2-head">engine</text>
+<text x="640" y="134" text-anchor="middle" class="f2-headsub">含轮次队列</text>
+
+<rect x="732" y="96" width="156" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="810" y="117" text-anchor="middle" class="f2-head">审批与任务记录</text>
+<text x="810" y="134" text-anchor="middle" class="f2-headsub">SQLite 同一事务</text>
+
+<rect x="902" y="96" width="156" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="980" y="117" text-anchor="middle" class="f2-head">模拟收件箱</text>
+<text x="980" y="134" text-anchor="middle" class="f2-headsub">send / lookup</text>
+
+<line x1="470" y1="146" x2="470" y2="660" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="640" y1="146" x2="640" y2="660" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="810" y1="146" x2="810" y2="660" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="980" y1="146" x2="980" y2="660" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+<rect x="18" y="178" width="5" height="124" rx="2.5" fill="#1A73E8"/>
+<text x="30" y="240" transform="rotate(-90 30 240)" text-anchor="middle" class="f2-phase">排队与复核</text>
+
+<rect x="18" y="302" width="5" height="90" rx="2.5" fill="#D97757"/>
+<text x="30" y="347" transform="rotate(-90 30 347)" text-anchor="middle" class="f2-phase">冻结与确认</text>
+
+<rect x="18" y="392" width="5" height="240" rx="2.5" fill="#0F766E"/>
+<text x="30" y="512" transform="rotate(-90 30 512)" text-anchor="middle" class="f2-phase">投递与对账</text>
+
+<text x="48" y="203" class="f2-step">改口：<tspan class="f2-step-mono">revision+1</tspan>，旧审批作废</text>
+<line x1="474" y1="200" x2="636" y2="200" stroke="#1A73E8" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="249" class="f2-step">「发送」入队，priority 1，keys=[Leo]</text>
+<line x1="474" y1="246" x2="636" y2="246" stroke="#1A73E8" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="295" class="f2-step">复核轮次 / clientId / revision</text>
+<line x1="644" y1="292" x2="806" y2="292" stroke="#1A73E8" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="341" class="f2-step">冻结快照，算 sha256，TTL 5 分钟</text>
+<line x1="644" y1="338" x2="806" y2="338" stroke="#D97757" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="387" class="f2-step">确认后 <tspan class="f2-step-mono">assertCard</tspan> 三关比对</text>
+<line x1="644" y1="384" x2="806" y2="384" stroke="#D97757" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="433" class="f2-step">写 <tspan class="f2-step-mono">operationId</tspan>，状态 submitting</text>
+<line x1="644" y1="430" x2="806" y2="430" stroke="#0F766E" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="479" class="f2-step">提交，携带同一 operationId</text>
+<line x1="644" y1="476" x2="976" y2="476" stroke="#0F766E" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="525" class="f2-step">回执 accepted / rejected / absent</text>
+<line x1="976" y1="522" x2="644" y2="522" stroke="#0F766E" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="571" class="f2-step">absent：按 operationId 查询</text>
+<line x1="644" y1="568" x2="976" y2="568" stroke="#0F766E" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="48" y="617" class="f2-step">重启后仍 absent → 退回 draft</text>
+<line x1="644" y1="614" x2="806" y2="614" stroke="#0F766E" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+
+<text x="32" y="682" class="f2-note">关键点：operationId 先落库再发信；重复提交只会命中同一操作号，不会多出一封。审批同时绑定 revision、冻结指纹和本轮对话，三者任一变化即失效。</text>
+<text x="32" y="702" class="f2-note">两个进程重启点：第 5 步之前崩溃，审批仍在库里、草稿未动；第 7 步之后崩溃，任务回到 submitting，重启即进对账。</text>
+</svg>
