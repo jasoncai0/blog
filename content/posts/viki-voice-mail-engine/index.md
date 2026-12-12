@@ -116,4 +116,4 @@ Viki 是一个本地语音邮件助手。按住快捷键说一句「给 Leo 发�
 - 不引 ORM 或 Web 框架。数据就七张表，SQL 加起来不到两百行，换框架是负收益。
 - 不做 token 级精确预算。等到真有长对话和多用户，再换 tokenizer 也不算晚。
 
-代码在 [jasoncai0/viki](https://github.com/jasoncai0/viki)，`npm test` 一条命令跑完 238 项测试（234 通过、4 项需要真实模型或真实浏览器的用例按设计跳过）；`docs/项目导读.md` 是按调用链读源码的导览。
+代码在 [jasoncai0/viki](https://github.com/jasoncai0/viki)，`npm test` 一条命令跑完 238 项测试（本机跳过 4 项需要真实模型或真实浏览器的用例，其余全绿），main 分支已挂 GitHub Actions 跑同一套；`docs/项目导读.md` 是按调用链读源码的导览。
