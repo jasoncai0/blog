@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" role="img" aria-label="同租户同类型品牌规范的主色冲突判定与下游 STALE 传播图" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f5-bg { fill: #FBFCFD; }
+      .f5-card { fill: #FFFFFF; stroke: #D8E0EA; stroke-width: 1.2; }
+      .f5-card-warm { fill: #FFFDFC; stroke: #E8D2C4; stroke-width: 1.2; }
+      .f5-decision { fill: #FFF8F1; stroke: #E8C7A8; stroke-width: 1.2; }
+      .f5-panel { fill: #EEF5FF; stroke: #C4D8F2; stroke-width: 1.2; }
+      .f5-chip { fill: #FFFDF9; stroke: #E7D3BF; stroke-width: 1; }
+      .f5-h { font-size: 16px; font-weight: 650; fill: #162033; }
+      .f5-title { font-size: 14.5px; font-weight: 650; fill: #1E293B; }
+      .f5-title-warm { font-size: 14.5px; font-weight: 650; fill: #7A2E0E; }
+      .f5-body { font-size: 12.5px; font-weight: 450; fill: #334155; }
+      .f5-small { font-size: 12px; font-weight: 450; fill: #475569; }
+      .f5-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #334155; }
+      .f5-mono-warm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #7C2D12; }
+      .f5-badge { font-size: 9.5px; font-weight: 600; }
+      .f5-arrow { fill: none; stroke: #64748B; stroke-width: 1.5; }
+      .f5-arrow-red { fill: none; stroke: #B42318; stroke-width: 1.5; }
+    </style>
+    <marker id="f5-arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="f5-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B42318"/>
+    </marker>
+  </defs>
+
+  <rect class="f5-bg" width="1080" height="760"/>
+
+  <!-- #5 存量节点 -->
+  <rect class="f5-card" x="40" y="40" width="300" height="150" rx="14"/>
+  <rect x="40" y="40" width="7" height="150" rx="3.5" fill="#2563EB"/>
+  <text class="f5-h" x="64" y="75">#5 存量基线</text>
+  <rect x="204" y="57" width="116" height="22" rx="11" fill="#EAF2FF"/>
+  <text class="f5-badge" x="262" y="72" text-anchor="middle" fill="#1D5FBF">ACTIVE_VERIFIED</text>
+  <text class="f5-mono" x="64" y="104">brand-spec-v1 /1/2/5/</text>
+  <text class="f5-body" x="64" y="129">asset_type = 2 (BRAND_SPEC)</text>
+  <text class="f5-body" x="64" y="155">主色</text>
+  <rect x="102" y="141" width="18" height="18" rx="4" fill="#0044CC"/>
+  <text class="f5-mono" x="128" y="156">#0044CC</text>
+
+  <!-- #11 新节点 -->
+  <rect class="f5-card" x="740" y="40" width="300" height="150" rx="14"/>
+  <rect x="1033" y="40" width="7" height="150" rx="3.5" fill="#B42318"/>
+  <text class="f5-h" x="764" y="75">#11 新摄入资产</text>
+  <rect x="878" y="57" width="142" height="22" rx="11" fill="#FDECEA"/>
+  <text class="f5-badge" x="949" y="72" text-anchor="middle" fill="#B42318">CONFLICT_DETECTED</text>
+  <text class="f5-mono" x="764" y="104">brand-spec-v2 /1/3/11/</text>
+  <text class="f5-body" x="764" y="129">asset_type = 2 (BRAND_SPEC)</text>
+  <text class="f5-body" x="764" y="155">主色</text>
+  <rect x="802" y="141" width="18" height="18" rx="4" fill="#00C896"/>
+  <text class="f5-mono" x="828" y="156">#00C896</text>
+
+  <!-- 输入箭头 -->
+  <path class="f5-arrow" d="M 190 190 C 190 220 285 216 335 245" marker-end="url(#f5-arr-gray)"/>
+  <path class="f5-arrow" d="M 890 190 C 890 220 795 216 745 245" marker-end="url(#f5-arr-gray)"/>
+  <text class="f5-small" x="190" y="222" text-anchor="start">peer 主色进入比较</text>
+  <text class="f5-small" x="890" y="222" text-anchor="end">新资产主色进入比较</text>
+
+  <!-- 判定条件 -->
+  <rect class="f5-card" x="190" y="245" width="700" height="155" rx="16"/>
+  <text class="f5-title-warm" x="540" y="277" text-anchor="middle">编译期主色冲突判定（四条同时成立）</text>
+  <rect class="f5-chip" x="210" y="292" width="150" height="46" rx="8"/>
+  <text class="f5-mono-warm" x="285" y="311" text-anchor="middle">extractedHex</text>
+  <text class="f5-body" x="285" y="328" text-anchor="middle">非空</text>
+  <rect class="f5-chip" x="370" y="292" width="150" height="46" rx="8"/>
+  <text class="f5-mono-warm" x="445" y="311" text-anchor="middle">peer.primaryColorHex</text>
+  <text class="f5-body" x="445" y="328" text-anchor="middle">非空</text>
+  <rect class="f5-chip" x="530" y="292" width="150" height="46" rx="8"/>
+  <text class="f5-mono-warm" x="605" y="311" text-anchor="middle">equalsIgnoreCase</text>
+  <text class="f5-body" x="605" y="328" text-anchor="middle">返回 false</text>
+  <rect class="f5-chip" x="690" y="292" width="150" height="46" rx="8"/>
+  <text class="f5-mono-warm" x="765" y="311" text-anchor="middle">assetType</text>
+  <text class="f5-body" x="765" y="328" text-anchor="middle">相等</text>
+  <text class="f5-small" x="540" y="369" text-anchor="middle">命中 → 写矛盾说明与边草稿，然后 continue，跳过普通关联与 SUPERSEDES 分支</text>
+  <text class="f5-small" x="540" y="389" text-anchor="middle">#00C896 ≠ #0044CC，且两者都是 asset_type=2</text>
+
+  <!-- 输出箭头 -->
+  <path class="f5-arrow-red" d="M 350 400 C 350 425 300 428 280 455" marker-end="url(#f5-arr-red)"/>
+  <path class="f5-arrow" d="M 730 400 C 730 425 780 428 800 455" marker-end="url(#f5-arr-gray)"/>
+
+  <!-- 写入边 -->
+  <rect class="f5-card-warm" x="40" y="455" width="480" height="130" rx="14"/>
+  <text class="f5-title-warm" x="64" y="487">写入冲突边</text>
+  <text class="f5-mono" x="64" y="514">asset_wiki_link: source=11 → target=5</text>
+  <text class="f5-mono-warm" x="64" y="540">link_type=3 (CONTRADICTS)</text>
+  <text class="f5-mono" x="64" y="566">relation_note="主色定义冲突: #00C896 vs #0044CC"</text>
+
+  <!-- 节点与问题单 -->
+  <rect class="f5-card" x="560" y="455" width="480" height="130" rx="14"/>
+  <text class="f5-title" x="584" y="487">节点与告警</text>
+  <text class="f5-mono" x="584" y="514">#11 compile_status=4 (CONFLICT_DETECTED)</text>
+  <text class="f5-mono" x="584" y="540">FACT_CONTRADICTION · severity=1</text>
+  <text class="f5-small" x="584" y="566">primary_node_id=11，related_node_id=5；#5 状态不变</text>
+
+  <!-- 下游传播 -->
+  <rect class="f5-panel" x="40" y="625" width="1000" height="105" rx="14"/>
+  <path class="f5-arrow" d="M 280 585 L 280 625" marker-end="url(#f5-arr-gray)"/>
+  <text class="f5-small" x="292" y="611">落库后以 target=5 查入边</text>
+  <text class="f5-title" x="64" y="653" fill="#1E3A5F">下游 STALE 传播</text>
+  <text class="f5-body" x="64" y="680">source ∈ {6,7,8,10} 且都指向 #5、source ≠ 11 → 批量置 STALE(3)，各写 UPSTREAM_STALE</text>
+  <text class="f5-small" x="64" y="704">STALE 只沿这一跳传播；#11 的冲突边与 #5 的 ACTIVE_VERIFIED 状态分开保存</text>
+</svg>

@@ -26,7 +26,7 @@ tags: ["architecture", "context-engineering", "rag", "lineage"]
 把「编译优先」落到关系库时，最容易踩的坑是用一张带 `MEDIUMTEXT` 和 `JSON` 列的大宽表存所有字段。AssetWiki 在表结构上立了三条硬边界：
 
 1. **主表与大文本物理拆表以保护缓冲池。** `asset_node` 只保留物化路径 `materialized_path`（如 `/1/2/5/`）、类型与编译状态 `TINYINT` 枚举、提取出的主色值 `primary_color_hex`、512 字节以内的单句目录摘要 `l0_summary`，以及写入期预先算好的 `token_estimate_l0 / l1 / l2` 三个整型预估列；`TEXT` 级的 `l1_outline` 与 `MEDIUMTEXT` 级的 `l2_compiled_md` 拆进一对一从表 `asset_node_content`，不可变原文独立存进 `asset_raw_source`。高频的 L0 目录扫描只读紧凑窄行，不会把几十 KB 的编译正文页带进 InnoDB Buffer Pool。
-2. **显式关系边表替代文本正则与 JSON 数组。** 所有文档间的引用、衍生、冲突与替代关系全部物化为 `asset_wiki_link` 行记录，分别在 `(tenant_id, deleted_at, source_node_id)` 与 `(tenant_id, deleted_at, target_node_id)` 上建联合索引，彻底避开 `JSON_CONTAINS` 全表扫描与前导 `%like` 模糊匹配。
+2. **显式关系边表替代文本正则与 JSON 数组。** 编译判定出的引用、衍生、冲突与替代关系全部物化为 `asset_wiki_link` 行记录，分别在 `(tenant_id, deleted_at, source_node_id)` 与 `(tenant_id, deleted_at, target_node_id)` 上建联合索引，彻底避开 `JSON_CONTAINS` 全表扫描与前导 `%like` 模糊匹配。
 3. **物化路径左前缀承载三层继承鉴权。** 服务端过滤器绑定租户与角色后，`PermissionTreeGuard` 按 `node.materializedPath.startsWith(grantPathPrefix)` 计算有效权限位掩码（`1=发现 L0/L1`、`2=读 L2 与原文`、`4=写入库`、`8=巡检管理`）。实测同一租户 8 个种子节点（3 个空间目录 + 5 个业务资产）下，拥有根路径 `/` 权限的品牌主理人可见全部 8 个节点；仅授权 `/1/3/` 子目录的外包视觉设计师在 L0 目录查询时直接收敛为 4 个节点（1 个开放目录 + 3 个公开素材），内部核心区的保密配方连标题都不会暴露。
 
 {{< fig "diagrams/01-storage-anatomy.svg" "单节点在四张关系表中的冷热物理拆分：左区按物化路径前缀继承权限位掩码，中区将 L0 窄目录、L1/L2 编译文本与只读原文物理隔离，右区以双索引边表承载双向血缘" >}}
@@ -38,7 +38,7 @@ tags: ["architecture", "context-engineering", "rag", "lineage"]
 一次 DeepSeek JSON 生成通常耗时 2 秒到 6 秒；如果放在 `@Transactional` 方法内同步等待，几十个并发入库就会占满 HikariCP 连接池并拖垮整库。系统把请求线程的入库短事务（`Tx-Ingest`）与后台消费者的两段短事务（`Tx-Claim` 抢占、`Tx-ApplyCompile` 归并）解耦成五步流水线：
 
 1. **入库短事务只落只读原文与本地待处理消息。** `AssetIngestTxService.ingestRawAssetTx` 先查 `(tenant_id, idempotency_key)` 唯一索引拦截重复提交，接着向 `asset_raw_source` 写入 SHA-256 校验值与不可变原文，将目标 `asset_node` 乐观锁更新为 `PENDING_COMPILE`，并在同一本地事务内向 `outbox_event` 插入一条状态为 `0` 的编译事件（`event_status` 枚举：`0=待处理`、`1=处理中`、`2=已完成`、`3=重试耗尽失败`）及 `asset_wiki_log` 审计行，提交耗时小于 10 毫秒。
-2. **后台消费者抢占消息后在事务外装载对等目录。** `OutboxCompileService` 先跑一段持锁小于 5 毫秒的 `Tx-Claim` 短事务（`WHERE id = ? AND event_status = 0 AND version = ?` 将状态置为 `1`），提交后立即释放事务连接；随后在无事务状态下执行 4 条固定读 SQL：按主键读取当前 `asset_node` 与只读 `asset_raw_source` 各 1 条，再批量读取租户存量 L0 目录与候选对等节点的 `l1_outline` 核心事实清单（不拉 L2 大字段）各 1 条，组装成 `WikiCompileContext`。当单租户资产扩至上千规模时，对等候选优先按同父目录与同 `asset_type` 过滤，确保同类型存量规范始终在消歧窗口内。
+2. **后台消费者抢占消息后在事务外装载对等目录。** `OutboxCompileService` 先跑一段持锁小于 5 毫秒的 `Tx-Claim` 短事务（`WHERE id = ? AND event_status = 0 AND version = ?` 将状态置为 `1`），提交后立即释放事务连接；随后在无事务状态下执行 4 条固定读 SQL：按主键读取当前 `asset_node` 与只读 `asset_raw_source` 各 1 条，再批量读取租户存量 L0 目录与候选对等节点的 `l1_outline` 核心事实清单（不拉 L2 大字段）各 1 条，组装成 `WikiCompileContext`。当前 `selectTenantCatalogKeyset(tenantId, 0, 200)` 只取按 id 升序的前 200 个节点（跳过目录节点），没有按同父目录或同 `asset_type` 预过滤；节点规模超过 200 后，同类型规范可能落在窗口外，扩展候选查询时需要补上同父目录与同类型优先过滤。
 3. **固定 Schema 前缀驱动模型单次产出三级视图与四类边。** 大模型推理服务按首段连续完全一致的 Token 序列复用服务端 KV 缓存；`DeepSeekLlmProvider` 把定义编译契约的 `STATIC_WIKI_SCHEMA_PROMPT` 固定放在 `system` 首条消息，使连续编译请求稳定命中 DeepSeek 的 `prompt_cache_hit_tokens`。模型单次返回严格 JSON：120 字以内的 `l0Summary`、提取出的 `primaryColorHex`（如 `#00C896`）、3 至 5 条可核验约束组成的 `l1Outline`、带 `[[slug]]` 双向锚点的 `l2CompiledMd`，以及类型属于 `REFERENCES`、`DERIVED_FROM`、`CONTRADICTS`、`SUPERSEDES` 之一的边列表。未配置外部 API Key 时，`LlmProviderRouter` 自动回退至本地确定性解析器，按正则色值提取与 `[[slug]]` 词法匹配执行同构编译。
 4. **同类资产参数矛盾自动触发下游血缘陈旧级联。** 当新入库的《品牌视觉规范 v2》提取出主色 `#00C896`，而存量同为 `BRAND_SPEC` 类型的《品牌视觉规范 v1》主色为 `#0044CC` 时，解析器产出指向 v1 的 `CONTRADICTS` 边与冲突说明。在落库短事务 `Tx-ApplyCompile` 中，系统把 v2 状态置为 `CONFLICT_DETECTED` 并生成高优 `FACT_CONTRADICTION` 告警单；同时用 1 条 `UNION` 边查询找出所有反向引用了 v1 的下游节点（如《2026 春季主力瓶标素材包》），通过单条批量 `UPDATE ... WHERE id IN (...)` 把这些下游素材统一降级为 `STALE`（上游规范已变待重编），同步批量插入 `UPSTREAM_STALE` 告警单。
 5. **乐观锁防并发覆写并在提交后失效目录缓存。** `Tx-ApplyCompile` 更新节点时强制校验 `WHERE tenant_id = ? AND id = ? AND version = ?` 并将 `event_status` 推进为 `2`；若编译期间该节点又收到了更新版原文，`version` 已递增，旧编译结果直接中止回滚而不覆盖新状态。`L0CatalogCache` 的淘汰动作注册在 `TransactionSynchronization.afterCommit` 回调上，数据库提交成功后才删缓存，防止并发读把旧目录重新回填。
@@ -70,6 +70,32 @@ tx.commit()
 这段伪代码说明耗时 2 秒到 6 秒的 `compileWithStaticSchemaPrefix` 完全悬空在后台两段本地短事务之外，而阶段 3 首行的 `node.version` 乐观锁守住了并发重入库时的版本单调性不变式。
 
 {{< fig "diagrams/02-parse-compile-sequence.svg" "内容入库解析与冲突级联时序：请求线程 Tx-Ingest 短事务落原文与待处理消息，后台线程在事务锁外调 DeepSeek 解析三级视图，再由 Tx-ApplyCompile 乐观锁写回并沿反向边把下游春季瓶标级联标为 STALE" >}}
+
+## 主色冲突是怎么判出来的：#11 与 #5 的完整链路
+
+同租户、同 `asset_type` 的两条品牌规范在编译期比较主色字段。两边主色都有值且不相等时，新节点向存量节点写一条 `CONTRADICTS` 边；存量节点保持原状态，新节点转为 `CONFLICT_DETECTED`。
+
+演示库里，`#5 brand-spec-v1` 位于 `/1/2/5/`，`asset_type=2`（`BRAND_SPEC`），主色 `#0044CC`，状态 `ACTIVE_VERIFIED`；`#11 brand-spec-v2` 位于 `/1/3/11/`，同一类型，主色 `#00C896`。注入 v2 的原文写了“全面替代旧版 [[brand-spec-v1]] 的深海星蓝”。
+
+{{< fig "diagrams/05-color-conflict-11-5.svg" "同租户同类型的两条品牌规范在主色字段上比较，命中后写出 #11 指向 #5 的 CONTRADICTS 边，并把 #5 的下游引用标为 STALE" >}}
+
+冲突经过四步产生：
+
+1. **摄入阶段把新节点的事实字段写进只读记录。** `#11` 的原文入库时按请求记为 `asset_type=2`（`BRAND_SPEC`），编译器从原文提取第一个十六进制色值 `#00C896`，并向 Outbox 投递编译事件。
+2. **编译阶段装载同租户候选目录。** `OutboxCompileService.compileClaimedEvent` 调用 `selectTenantCatalogKeyset(tenantId, 0, 200)`，把前 200 个节点的 `slug`、标题、类型与主色装进 peer 摘要，`#5` 的 `#0044CC` 因此进入比较列表。
+3. **判定条件命中时追加边草稿并直接跳过普通关联。** `DeterministicLlmProvider.compileAsset` 检查四个条件：`extractedHex` 非空、`peer.primaryColorHex` 非空、两个值忽略大小写后不相等、`context.assetType().equals(peer.assetType())`。对 `#11` 来说，`#5` 四条全部满足，解析器写出 `relationNote="主色定义冲突: #00C896 vs #0044CC"`，并把 `targetSlug=brand-spec-v1`、`linkType=CONTRADICTS` 的边草稿放进结果。随后代码执行 `continue`，所以这条边不会同时落成 `SUPERSEDES`，即使 v2 的标题和正文都带“替代旧版”。
+4. **归并事务写状态、边与问题单，再沿入边标陈旧。** `applyCompiledResultTx` 把 `#11` 置为 `CONFLICT_DETECTED`，软删旧出边后插入 `source=11, target=5, link_type=3`；同一事务写一条 `FACT_CONTRADICTION` 问题单，`primary_node_id=11`、`related_node_id=5`、`severity=1`。接着按 `#5` 的入边找出除 `#11` 外的下游节点，当前库中是 `#6`、`#7`、`#8`、`#10`，把它们统一置为 `STALE`，并各写一条 `UPSTREAM_STALE` 问题单。
+
+当前实现把同类型参数矛盾放在版本升级之前：新旧规范主色不一致时，系统不自动认定新版生效，而是保留 `CONTRADICTS` 边和告警。下游节点被标为 `STALE` 表示它依赖的 `#5` 需要确认；排查时先查 `#5` 的冲突边与 `FACT_CONTRADICTION` 问题单，再查下游自己的 `UPSTREAM_STALE` 单。
+
+这条链路有两个边界：
+
+1. **比对不依赖正文里的 Wikilink。** 正文没有出现 `[[brand-spec-v1]]`，只要同类型存量节点的主色不同，同样会生成 `CONTRADICTS`。命中冲突后代码直接 `continue`，正文里的这个 Wikilink 不会额外落成 `REFERENCES` 边。
+2. **方向固定为新节点指向旧节点，旧节点不降级。** 冲突落在 `#11` 上，`#5` 仍保持 `ACTIVE_VERIFIED`。下游 `STALE` 由 `#5` 的入边触发，与正文里的普通引用分别记账。
+
+上述四条比对条件对应本地确定性解析器 `DeterministicLlmProvider`；配置 API Key 后，`DeepSeekLlmProvider` 通过编译契约提示词要求模型在关键参数冲突时返回 `CONTRADICTS` 边，落库与下游传播仍走同一个 `applyCompiledResultTx`。
+
+当前实现只取租户目录前 200 个候选节点，主色只取原文里的第一个十六进制值；节点规模超过这个窗口或原文含多个色值时，判定结果受遍历范围与提取规则约束。
 
 ## 内容是怎么被检索的：三级渐进加载与恒定 SQL 预算
 
@@ -122,10 +148,10 @@ answer = llmRouter.answerOutsideTx(question, slices, alerts)
 
 当检索请求开启 `commitAsArtifact = true`（或显式调用 `POST /api/v1/wiki/artifacts`）时，`commitArtifactTx` 先校验目标目录 `WRITE_INGEST` 权限与 `(tenant_id, operation_code, idempotency_key)` 幂等唯一键，再把模型输出写为一个类型为 `AGENT_ARTIFACT` 的新节点，并将三层视图拆开填充：`l0_summary` 截取正文首条非标题结论（控制在 120 字内），`l1_outline` 组装产物标题、上游引用 Slug 清单与核心摘要三行结构化索引，`l2_compiled_md` 保存完整方案正文。随后事务直接利用 `uk_tenant_slug_del (tenant_id, slug, deleted_at)` 联合唯一索引执行 1 条 `WHERE tenant_id = ? AND deleted_at = 0 AND slug IN (...)` 精确查出上游节点 ID，批量插入 `DERIVED_FROM` 血缘边并在 `afterCommit` 淘汰 L0 缓存。下一轮同类任务在 L0 或 L1 阶段即可用几十个 Token 命中该产物；若需对回写产物再做跨资产参数核验，也可将其投递进同一条 `outbox_event` 编译队列复检。
 
-为防止长期运行后出现无人引用的废稿或指向已归档节点的死链，`WikiLintService.runFullLintScan` 用 2 条有界批量查询把租户内的活跃节点与活跃边读入应用内存做一次图遍历，集中治理四类劣化信号：
+为防止长期运行后出现无人引用的废稿或指向已归档节点的死链，`WikiLintService.runFullLintScan` 用 2 条有界批量查询把租户内的活跃节点与活跃边读入应用内存做一次图遍历，并汇总四类劣化信号。其中断链与孤儿节点由巡检批量刷新问题单，事实冲突与上游陈旧单在编译、归并事务内生成：
 
-1. **编译期参数比对拦截同类型事实冲突（`FACT_CONTRADICTION`）。** 新旧同类型规范在色值或红线约束上出现矛盾时立即落单，并在后续检索时把冲突双方与差异说明强制置顶送入提示词告警栏。
-2. **反向引用边追踪自动标记下游陈旧资产（`UPSTREAM_STALE`）。** 上游品牌规范或角色设定发生冲突或被 `SUPERSEDES` 替代时，顺着入边索引批量把依赖它的海报、包装素材降级为 `STALE`，驱动增量重编译。
+1. **编译期参数比对拦截同类型事实冲突（`FACT_CONTRADICTION`）。** 新旧同类型规范的关键参数出现矛盾时（当前确定性解析器比对主色），归并事务立即落下冲突边与问题单，检索时把冲突双方与差异说明置顶送入提示词告警栏。
+2. **反向引用边追踪下游陈旧资产（`UPSTREAM_STALE`）。** 上游品牌规范或角色设定发生冲突或被 `SUPERSEDES` 替代时，编译归并事务顺着入边索引批量把依赖它的海报、包装素材降级为 `STALE` 并写 `UPSTREAM_STALE` 单；Lint 巡检在健康报告中汇总这些未消解单，提示优先重编译相关资产。
 3. **图遍历巡检识别指向归档节点的断链（`BROKEN_LINK`）。** 扫描发现 `asset_wiki_link` 的 `target_node_id` 已被软删除归档（`deleted_at > 0`）时批量生成警告单，提示清理悬挂引用。
 4. **零出入边度数检测清理孤儿资产（`ORPHAN_ASSET`）。** 非目录节点既无正向出边、也无反向被引用入边（如演示库中遗留的旧版展架尺寸备忘）时自动标出，交由空间主理人补齐关联或归档下线。
 
