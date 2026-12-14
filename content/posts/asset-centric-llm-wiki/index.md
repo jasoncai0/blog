@@ -75,7 +75,7 @@ tx.commit()
 
 同租户、同 `asset_type` 的两条品牌规范在编译期比较主色字段。两边主色都有值且不相等时，新节点向存量节点写一条 `CONTRADICTS` 边；存量节点保持原状态，新节点转为 `CONFLICT_DETECTED`。
 
-演示库里，`#5 brand-spec-v1` 位于 `/1/2/5/`，`asset_type=2`（`BRAND_SPEC`），主色 `#0044CC`，状态 `ACTIVE_VERIFIED`；`#11 brand-spec-v2` 位于 `/1/3/11/`，同一类型，主色 `#00C896`。注入 v2 的原文写了“全面替代旧版 [[brand-spec-v1]] 的深海星蓝”。
+本文的节点 ID 来自一次已经执行过多次入库演练的本地演示库，全新 seed 重新演练时编号会不同。演示库里，`#5 brand-spec-v1` 位于 `/1/2/5/`，`asset_type=2`（`BRAND_SPEC`），主色 `#0044CC`，状态 `ACTIVE_VERIFIED`；`#11 brand-spec-v2` 位于 `/1/3/11/`，同一类型，主色 `#00C896`。注入 v2 的原文写了“全面替代旧版 [[brand-spec-v1]] 的深海星蓝”。
 
 {{< fig "diagrams/05-color-conflict-11-5.svg" "同租户同类型的两条品牌规范在主色字段上比较，命中后写出 #11 指向 #5 的 CONTRADICTS 边，并把 #5 的下游引用标为 STALE" >}}
 
@@ -96,6 +96,26 @@ tx.commit()
 上述四条比对条件对应本地确定性解析器 `DeterministicLlmProvider`；配置 API Key 后，`DeepSeekLlmProvider` 通过编译契约提示词要求模型在关键参数冲突时返回 `CONTRADICTS` 边，落库与下游传播仍走同一个 `applyCompiledResultTx`。
 
 当前实现只取租户目录前 200 个候选节点，主色只取原文里的第一个十六进制值；节点规模超过这个窗口或原文含多个色值时，判定结果受遍历范围与提取规则约束。
+
+## 节点 #6 为什么显示“上游变更待重编”
+
+节点 `#6` 是《星河气泡水保密风味配方档案 (内部绝密)》，`slug=secret-formula-2026`，`asset_type=4`（`PRODUCT`）。它的原文只有一句视觉关联：“关联视觉：量产装遵循 [[brand-spec-v1]] 深海星蓝主色调。” 编译后它在 `asset_wiki_link` 里有一条 `source=6, target=5, link_type=1 (REFERENCES)` 的边，状态原本是 `ACTIVE_VERIFIED`。`#11` 与 `#5` 的主色冲突之后，`#6` 变成 `STALE`。
+
+`#6` 的状态由 `applyCompiledResultTx` 的冲突目标集合触发。`#11` 产出 `CONTRADICTS(11→5)` 后，`#5` 被放进 `conflictedOrSupersededTargetIds`；随后按这个集合查询有效边，查询最多取 500 条，筛出 `target` 是 `#5`、`source` 不是 `#11` 且 `source` 不在目标集合里的节点。`#6` 正好符合，所以被批量更新为 `compile_status=3`，同时新增一条 `UPSTREAM_STALE` 问题单：`primary_node_id=6`、`related_node_id=11`、`severity=2`。这一步不改 `#6` 的原文、L0、L1、L2，也不删除 `6→5` 的 `REFERENCES` 边。边数超过 500 条时，后面的直接引用者会落在这一批之外。
+
+{{< fig "diagrams/06-upstream-stale-node6.svg" "节点 #6 引用 #5 的边在 #11 与 #5 主色冲突后被一跳传播命中：节点被标为 STALE 并生成 UPSTREAM_STALE 问题单，后续消解问题单和重新入库产生不同结果" >}}
+
+这条链路有三个容易混的点：
+
+1. **`#6` 自己没有冲突边。** 冲突边是 `#11→#5`，`#6` 只是 `#5` 的入边来源。因此 `#6` 不会被置为 `CONFLICT_DETECTED`，也没有新的 `CONTRADICTS` 边。
+2. **标记只走一跳。** 代码只查直接指向冲突或替代目标的边，不递归查 `#6` 的入边。另一个只引用 `#6` 的节点不会在这次传递里被置为 `STALE`，它只有在直接指向冲突目标时才会被命中。
+3. **问题单和节点状态分开维护。** `resolveIssue` 只把 `asset_lint_issue.issue_status` 改成 `2`，不会改 `asset_node.compile_status`。消解 `#6` 的 `UPSTREAM_STALE` 问题单后，节点仍是 `STALE`，需要重新编译才会转出去。
+
+当前代码里没有扫描 `STALE` 节点并自动投递编译事件的定时任务，Outbox 也不为陈旧标记创建事件，`STALE` 只是节点上的等待状态。重编入口是再次对同一个 `slug` 调用入库：`ingestRawAssetTx` 按 slug 找到 `#6`，校验写权限，插入新原始资料，`markPendingCompileWithVersion` 把状态改回 `PENDING_COMPILE`，再写一条 `COMPILE_ASSET` Outbox 事件。后台消费者编译后，`applyCompiledResultTx` 按新原文更新节点与正文、替换出边，再关闭 `#6` 的旧问题单。调用时必须换新的幂等键，否则会被原有幂等记录直接返回，不会产生新事件。
+
+重编译只处理 `#6` 自己的原文和关系，不会自动把 `[[brand-spec-v1]]` 换成 `[[brand-spec-v2]]`。如果原文没改，按本地确定性解析器，`#6` 是 `PRODUCT` 且原文没有十六进制色值，自身不会触发主色冲突，会回到 `ACTIVE_VERIFIED`。同一次重编还会关闭旧的 `UPSTREAM_STALE` 单，并且不会因为 `#6` 自身重编产生新的陈旧单；结果就是节点恢复 `ACTIVE_VERIFIED`、告警消失、`6→5` 边仍在，但内容还是 v1。排查时先确认应该采用哪一版规范，再更新原文并重新入库。只消解问题单，或只重编而不改内容，都不等于 `#6` 已经跟上 `#11`。
+
+检索侧也不按 `STALE` 过滤节点。`progressiveQuery` 仍可能把 `#6` 的 L1 或 L2 装进预算内上下文，并在切片中标出 `STALE`；`ACTIVE_VERIFIED` 有 15 分状态加分，`STALE` 没有加分，但相关度足够时仍会入选。`progressiveQuery` 还会读取租户前 50 条开放问题单，按 `primary_node_id` 或 `related_node_id` 命中 Top-5 后放进 `governanceAlerts`；问题单关闭后，由问题单带来的这条告警会消失，但节点状态不会跟着改变。`CONTRADICTS` 边自身的告警从 `relatedLinks` 读取，不随问题单状态关闭。
 
 ## 内容是怎么被检索的：三级渐进加载与恒定 SQL 预算
 
