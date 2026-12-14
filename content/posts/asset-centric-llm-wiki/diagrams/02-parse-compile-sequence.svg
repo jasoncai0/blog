@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 665" role="img" aria-label="内容入库解析与编译期冲突级联交互时序图">
+  <defs>
+    <style>
+      .f2-bg { fill: #FFFFFF; stroke: #E2E6EC; stroke-width: 1; }
+      .f2-title { font: 600 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #14181F; }
+      .f2-actor { fill: #F8FAFC; stroke: #94A3B8; stroke-width: 1.3; rx: 6; }
+      .f2-actor-llm { fill: #EEF5FF; stroke: #1D5FBF; stroke-width: 1.4; rx: 6; }
+      .f2-actor-db { fill: #F2F9F6; stroke: #157347; stroke-width: 1.4; rx: 6; }
+      .f2-actor-txt { font: 600 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1E2430; text-anchor: middle; }
+      .f2-actor-sub { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748B; text-anchor: middle; }
+      .f2-life { stroke: #CBD5E1; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .f2-zone-tx { fill: #F4F9F6; stroke: #B7DFC9; stroke-width: 1; rx: 6; }
+      .f2-zone-notx { fill: #F5F8FF; stroke: #C5D7F7; stroke-width: 1.2; stroke-dasharray: 6 3; rx: 6; }
+      .f2-zone-conflict { fill: #FFF9F0; stroke: #F0CFA0; stroke-width: 1; rx: 6; }
+      .f2-zone-lbl { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1E293B; }
+      .f2-msg { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1F2937; }
+      .f2-note { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .f2-sync { stroke: #1E293B; stroke-width: 1.5; fill: none; }
+      .f2-llm-line { stroke: #1D5FBF; stroke-width: 1.7; fill: none; }
+      .f2-async { stroke: #B45309; stroke-width: 1.4; stroke-dasharray: 5 3; fill: none; }
+      .f2-ret { stroke: #475569; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="f2-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D5FBF"/>
+    </marker>
+    <marker id="f2-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="f2-arr-ret" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1139" height="664" rx="10" class="f2-bg"/>
+  <text x="26" y="32" class="f2-title">内容入库与解析编译时序：Outbox 两段短事务隔离远程 DeepSeek 调用与下游陈旧级联</text>
+
+  <!-- Actor Headers -->
+  <g>
+    <rect x="28" y="48" width="134" height="46" class="f2-actor"/>
+    <text x="95" y="68" class="f2-actor-txt">调用方 / Agent</text>
+    <text x="95" y="85" class="f2-actor-sub">REST / MCP</text>
+
+    <rect x="198" y="48" width="154" height="46" class="f2-actor"/>
+    <text x="275" y="68" class="f2-actor-txt">入库事务服务</text>
+    <text x="275" y="85" class="f2-actor-sub">AssetIngestTxService</text>
+
+    <rect x="394" y="48" width="162" height="46" class="f2-actor-db"/>
+    <text x="475" y="68" class="f2-actor-txt">MySQL 9.3</text>
+    <text x="475" y="85" class="f2-actor-sub">node/raw/link/outbox</text>
+
+    <rect x="598" y="48" width="164" height="46" class="f2-actor"/>
+    <text x="680" y="68" class="f2-actor-txt">异步编译编排</text>
+    <text x="680" y="85" class="f2-actor-sub">OutboxCompileService</text>
+
+    <rect x="804" y="48" width="162" height="46" class="f2-actor-llm"/>
+    <text x="885" y="68" class="f2-actor-txt">DeepSeek 编译器</text>
+    <text x="885" y="85" class="f2-actor-sub">Prefix Cache + JSON</text>
+
+    <rect x="992" y="48" width="124" height="46" class="f2-actor"/>
+    <text x="1054" y="68" class="f2-actor-txt">L0 目录缓存</text>
+    <text x="1054" y="85" class="f2-actor-sub">L0CatalogCache</text>
+  </g>
+
+  <!-- Phase Background Zones -->
+  <rect x="20" y="108" width="1100" height="156" class="f2-zone-tx"/>
+  <text x="32" y="126" class="f2-zone-lbl">阶段一：Tx-Ingest 本地短事务（仅本地 SQL，耗时 &lt; 10ms，0 网络调用）</text>
+
+  <rect x="20" y="274" width="1100" height="180" class="f2-zone-notx"/>
+  <text x="32" y="286" class="f2-zone-lbl">阶段二：事务外解析、实体对齐与冲突检测（不占数据库连接池事务锁）</text>
+
+  <rect x="20" y="464" width="1100" height="182" class="f2-zone-conflict"/>
+  <text x="32" y="482" class="f2-zone-lbl">阶段三：Tx-ApplyCompile 乐观锁落库与下游依赖级联标为 STALE</text>
+
+  <!-- Lifelines -->
+  <line x1="95" y1="94" x2="95" y2="650" class="f2-life"/>
+  <line x1="275" y1="94" x2="275" y2="650" class="f2-life"/>
+  <line x1="475" y1="94" x2="475" y2="650" class="f2-life"/>
+  <line x1="680" y1="94" x2="680" y2="650" class="f2-life"/>
+  <line x1="885" y1="94" x2="885" y2="650" class="f2-life"/>
+  <line x1="1054" y1="94" x2="1054" y2="650" class="f2-life"/>
+
+  <!-- Phase 1 Messages -->
+  <path d="M 95 148 L 271 148" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="104" y="142" class="f2-msg">1. POST /ingest (《品牌规范 v2 #00C896》, idemKey)</text>
+
+  <path d="M 275 178 L 471 178" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="284" y="172" class="f2-msg">2. 查幂等唯一键 + 校验父路径写权限 + 写 raw_source</text>
+
+  <path d="M 275 208 L 471 208" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="284" y="202" class="f2-msg">3. 置 node=PENDING_COMPILE + 插 outbox_event + COMMIT</text>
+
+  <path d="M 275 230 L 1050 230" class="f2-async" marker-end="url(#f2-arr-amber)"/>
+  <text x="692" y="224" class="f2-note">4a. afterCommit 回调淘汰租户 L0 缓存</text>
+
+  <path d="M 275 254 L 99 254" class="f2-ret" marker-end="url(#f2-arr-ret)"/>
+  <text x="104" y="248" class="f2-note">4b. 返回 nodeId (PENDING_COMPILE)</text>
+
+  <!-- Phase 2 Messages -->
+  <path d="M 680 308 L 479 308" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="488" y="302" class="f2-msg">5. [Tx-Claim] WHERE id=? AND version=? 抢占 outbox</text>
+
+  <path d="M 680 340 L 479 340" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="488" y="334" class="f2-msg">6. 无事务批量读：存量 L0 目录 + Top-50 节点 L1 事实 (2 SQL)</text>
+
+  <path d="M 680 378 L 881 378" class="f2-llm-line" marker-end="url(#f2-arr-blue)"/>
+  <text x="688" y="371" class="f2-msg">7. 固定 Schema 前缀 + 原文 + 存量 v1(#0044CC) 对照请求</text>
+
+  <path d="M 885 426 L 684 426" class="f2-ret" marker-end="url(#f2-arr-ret)"/>
+  <text x="688" y="418" class="f2-note">8. 返回结构化 JSON: L0/L1/L2 + 颜色 #00C896</text>
+  <text x="688" y="441" class="f2-note">   + CONTRADICTS(brand-spec-v1) 冲突边与差异说明</text>
+
+  <!-- Phase 3 Messages -->
+  <path d="M 680 504 L 279 504" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="350" y="498" class="f2-msg">9. 调用 applyCompiledResultTx 归并解析产物</text>
+
+  <path d="M 275 536 L 471 536" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="284" y="530" class="f2-msg">10. 乐观锁更新 v2 (CONFLICT_DETECTED) + Upsert L1/L2 拆表</text>
+
+  <path d="M 275 568 L 471 568" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="284" y="562" class="f2-msg">11. 批量写 link + 查 v1 反向入边 -> 批量将《春季瓶标》置为 STALE</text>
+
+  <path d="M 275 600 L 471 600" class="f2-sync" marker-end="url(#f2-arr-dark)"/>
+  <text x="284" y="594" class="f2-msg">12. 批量写 lint_issue 冲突/陈旧单 + 关 outbox_event + COMMIT</text>
+
+  <path d="M 275 630 L 1050 630" class="f2-async" marker-end="url(#f2-arr-amber)"/>
+  <text x="692" y="624" class="f2-note">13. afterCommit 二次失效 L0 缓存（严格先写 DB 再删缓存）</text>
+</svg>

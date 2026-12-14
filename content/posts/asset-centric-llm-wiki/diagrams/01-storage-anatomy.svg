@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 548" role="img" aria-label="统一资产权限树与三层物理拆表存储剖面">
+  <defs>
+    <style>
+      .f1-bg { fill: #FFFFFF; stroke: #E2E6EC; stroke-width: 1; }
+      .f1-panel { fill: #F9FAFB; stroke: #D6DCE5; stroke-width: 1; rx: 8; }
+      .f1-slot-hot { fill: #EEF5FF; stroke: #1D5FBF; stroke-width: 1.5; rx: 6; }
+      .f1-slot-warm { fill: #FFFFFF; stroke: #1D5FBF; stroke-width: 1.2; rx: 6; }
+      .f1-slot-cold { fill: #FFF8EE; stroke: #B45309; stroke-width: 1.2; stroke-dasharray: 5 3; rx: 6; }
+      .f1-slot-raw { fill: #F4F5F7; stroke: #64748B; stroke-width: 1.2; rx: 6; }
+      .f1-slot-edge { fill: #F2F9F6; stroke: #157347; stroke-width: 1.4; rx: 6; }
+      .f1-h1 { font: 600 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #14181F; }
+      .f1-h2 { font: 600 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1E2430; }
+      .f1-txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3E4652; }
+      .f1-muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #687385; }
+      .f1-mono { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #183B73; }
+      .f1-tag-blue { fill: #1D5FBF; }
+      .f1-tag-amber { fill: #B45309; }
+      .f1-tag-green { fill: #157347; }
+      .f1-tag-txt { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #FFFFFF; }
+      .f1-line-blue { stroke: #1D5FBF; stroke-width: 1.5; fill: none; }
+      .f1-line-amber { stroke: #B45309; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .f1-line-green { stroke: #157347; stroke-width: 1.5; fill: none; }
+      .f1-tree-line { stroke: #94A3B8; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D5FBF"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="f1-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#157347"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1079" height="547" rx="10" class="f1-bg"/>
+  <text x="28" y="34" class="f1-h1">统一物化路径权限树与冷热物理拆表剖面（单节点 id=5 在四张表中的字节分层）</text>
+
+  <!-- Left Zone: Materialized Path & Permission Tree -->
+  <rect x="24" y="54" width="298" height="470" class="f1-panel"/>
+  <text x="40" y="80" class="f1-h2">1. 物化路径与子树权限继承</text>
+  <text x="40" y="99" class="f1-muted">右前缀索引 LIKE '/1/3/%'，禁递归 Join</text>
+
+  <!-- Root Node /1/ -->
+  <rect x="40" y="118" width="264" height="54" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="52" y="138" class="f1-h2">星河品牌根空间 (SPACE)</text>
+  <text x="52" y="158" class="f1-mono">path=/1/  | 主理人 mask=15 (全权)</text>
+
+  <!-- Tree branch to /1/2/ -->
+  <path d="M 56 172 L 56 218 L 72 218" class="f1-tree-line"/>
+  <rect x="72" y="190" width="232" height="58" rx="6" fill="#FFF8EE" stroke="#D97706"/>
+  <text x="84" y="210" class="f1-h2">核心规范与配方区 (内部)</text>
+  <text x="84" y="229" class="f1-mono">path=/1/2/ | 外包角色 mask=0</text>
+  <text x="84" y="243" class="f1-muted">L0 目录层对外包直接隐藏</text>
+
+  <!-- Leaf /1/2/5/ -->
+  <path d="M 88 248 L 88 288 L 104 288" class="f1-tree-line"/>
+  <rect x="104" y="264" width="200" height="52" class="f1-slot-hot"/>
+  <text x="116" y="285" class="f1-h2">品牌视觉规范 v1 (#5)</text>
+  <text x="116" y="304" class="f1-mono">path=/1/2/5/  #0044CC</text>
+
+  <!-- Tree branch to /1/3/ -->
+  <path d="M 56 218 L 56 370 L 72 370" class="f1-tree-line"/>
+  <rect x="72" y="340" width="232" height="62" rx="6" fill="#F2F9F6" stroke="#157347"/>
+  <text x="84" y="361" class="f1-h2">外部联名素材库 (开放协同)</text>
+  <text x="84" y="380" class="f1-mono">path=/1/3/ | 外包授权 mask=7</text>
+  <text x="84" y="395" class="f1-muted">继承授权：读 L0/L1/L2 + 回写产物</text>
+
+  <!-- Leaf /1/3/8/ -->
+  <path d="M 88 402 L 88 444 L 104 444" class="f1-tree-line"/>
+  <rect x="104" y="420" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="116" y="441" class="f1-h2">春季瓶标素材包 (#8)</text>
+  <text x="116" y="460" class="f1-mono">path=/1/3/8/  引用 #5</text>
+
+  <!-- Center Zone: 3-Tier Physical Column Separation -->
+  <rect x="352" y="54" width="386" height="470" class="f1-panel"/>
+  <text x="368" y="80" class="f1-h2">2. 三层粒度与冷热列物理拆表</text>
+  <text x="368" y="99" class="f1-muted">L0 扫窄表不碰大页；L1 投影跳过 MEDIUMTEXT</text>
+
+  <!-- Hot Table: asset_node -->
+  <rect x="368" y="116" width="354" height="106" class="f1-slot-hot"/>
+  <rect x="380" y="126" width="84" height="20" rx="4" class="f1-tag-blue"/>
+  <text x="388" y="140" class="f1-tag-txt">L0 热目录表</text>
+  <text x="474" y="140" class="f1-mono">asset_node (紧凑定长+短摘要)</text>
+  <text x="380" y="164" class="f1-txt">结构列：tenant_id, parent_id, materialized_path, version</text>
+  <text x="380" y="183" class="f1-txt">事实列：asset_type=2, status=2, color=#0044CC</text>
+  <text x="380" y="202" class="f1-txt">目录列：l0_summary (&lt;=512B) + 三级 Token 预估值</text>
+
+  <!-- Separated Content Table: asset_node_content -->
+  <rect x="368" y="242" width="354" height="150" class="f1-slot-warm"/>
+  <text x="380" y="263" class="f1-mono">asset_node_content (node_id=5 一对一拆表)</text>
+
+  <!-- L1 Sub-slot -->
+  <rect x="380" y="274" width="330" height="50" rx="4" fill="#F4F8FF" stroke="#93C5FD"/>
+  <rect x="390" y="283" width="66" height="18" rx="3" class="f1-tag-blue"/>
+  <text x="398" y="296" class="f1-tag-txt">L1 激活列</text>
+  <text x="466" y="296" class="f1-mono">l1_outline (TEXT, ~90 tok)</text>
+  <text x="390" y="315" class="f1-muted">activate 仅 SELECT 此列，不把下方正文读入内存</text>
+
+  <!-- L2 Sub-slot -->
+  <rect x="380" y="332" width="330" height="50" class="f1-slot-cold"/>
+  <rect x="390" y="341" width="66" height="18" rx="3" class="f1-tag-amber"/>
+  <text x="398" y="354" class="f1-tag-txt">L2 执行列</text>
+  <text x="466" y="354" class="f1-mono">l2_compiled_md (MEDIUMTEXT)</text>
+  <text x="390" y="373" class="f1-muted">仅 Top-2 命中节点且预算充足时按主键读取</text>
+
+  <!-- Immutable Raw Table: asset_raw_source -->
+  <rect x="368" y="412" width="354" height="80" class="f1-slot-raw"/>
+  <text x="380" y="434" class="f1-mono">asset_raw_source (Layer 1 只读不可变源)</text>
+  <text x="380" y="454" class="f1-txt">uk_raw_tenant_idem 幂等防重 + content_sha256 校验</text>
+  <text x="380" y="473" class="f1-muted">LLM 编译器只读不改，保留溯源审计真值</text>
+
+  <!-- Right Zone: Explicit Bidirectional Graph Edge Table -->
+  <rect x="768" y="54" width="288" height="470" class="f1-panel"/>
+  <text x="784" y="80" class="f1-h2">3. 显式双向边与治理账本</text>
+  <text x="784" y="99" class="f1-muted">替代 Markdown 全盘正则与 JSON 列</text>
+
+  <rect x="784" y="118" width="256" height="162" class="f1-slot-edge"/>
+  <rect x="796" y="128" width="96" height="20" rx="4" class="f1-tag-green"/>
+  <text x="804" y="142" class="f1-tag-txt">双向图谱边表</text>
+  <text x="796" y="165" class="f1-mono">asset_wiki_link</text>
+  <text x="796" y="186" class="f1-txt">出边索引：(tenant, del, source_id)</text>
+  <text x="796" y="205" class="f1-txt">入边索引：(tenant, del, target_id)</text>
+  <text x="796" y="228" class="f1-mono">1=REFERENCES   2=DERIVED_FROM</text>
+  <text x="796" y="246" class="f1-mono">3=CONTRADICTS  4=SUPERSEDES</text>
+  <text x="796" y="266" class="f1-muted">UNION 双索引合并，1 条 SQL 取双向一跳</text>
+
+  <rect x="784" y="300" width="256" height="92" rx="6" fill="#FFF8EE" stroke="#D97706"/>
+  <text x="796" y="323" class="f1-mono">asset_lint_issue (健康告警单)</text>
+  <text x="796" y="344" class="f1-txt">编译期写入参数冲突与上游陈旧单</text>
+  <text x="796" y="363" class="f1-txt">巡检期写入孤儿节点与断链告警</text>
+  <text x="796" y="381" class="f1-muted">问答期自动合并至推理提示词告警栏</text>
+
+  <rect x="784" y="412" width="256" height="80" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="796" y="434" class="f1-mono">outbox_event + asset_wiki_log</text>
+  <text x="796" y="454" class="f1-txt">本地事务消息投递 + 时间序演化账本</text>
+  <text x="796" y="473" class="f1-muted">对齐 Karpathy log.md，全链路可回放</text>
+
+  <!-- Cross-zone Connectors (routed via clean gutters, zero box crossing) -->
+  <path d="M 304 290 C 330 290, 336 168, 366 168" class="f1-line-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 545 222 L 545 240" class="f1-line-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 545 412 L 545 394" class="f1-line-amber" marker-end="url(#f1-arr-amber)"/>
+  <path d="M 722 175 L 782 175" class="f1-line-green" marker-end="url(#f1-arr-green)"/>
+  <path d="M 784 252 L 753 252 L 753 508 L 204 508 L 204 475" class="f1-line-green" marker-end="url(#f1-arr-green)"/>
+</svg>

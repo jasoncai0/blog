@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 450" role="img" aria-label="资产节点编译状态机与复利巡检闭环">
+  <defs>
+    <style>
+      .f4-bg { fill: #FFFFFF; stroke: #E2E6EC; stroke-width: 1; }
+      .f4-title { font: 600 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #14181F; }
+      .f4-st-pend { fill: #F8FAFC; stroke: #64748B; stroke-width: 1.5; rx: 22; }
+      .f4-st-ok { fill: #EEF9F3; stroke: #157347; stroke-width: 1.6; rx: 22; }
+      .f4-st-conf { fill: #FEF2F2; stroke: #B91C1C; stroke-width: 1.6; rx: 22; }
+      .f4-st-stale { fill: #FFF9EB; stroke: #B45309; stroke-width: 1.6; rx: 22; }
+      .f4-st-arch { fill: #F4F5F7; stroke: #475569; stroke-width: 1.5; rx: 22; }
+      .f4-artifact { fill: #EEF5FF; stroke: #1D5FBF; stroke-width: 1.5; rx: 8; }
+      .f4-lint { fill: #FAFAFA; stroke: #94A3B8; stroke-width: 1.3; stroke-dasharray: 5 3; rx: 8; }
+      .f4-st-name { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #14181F; text-anchor: middle; }
+      .f4-st-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .f4-lbl { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .f4-edge { stroke: #334155; stroke-width: 1.5; fill: none; }
+      .f4-edge-red { stroke: #B91C1C; stroke-width: 1.5; fill: none; }
+      .f4-edge-amber { stroke: #B45309; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; }
+      .f4-edge-blue { stroke: #1D5FBF; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="f4-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f4-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="f4-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="f4-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D5FBF"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1059" height="449" rx="10" class="f4-bg"/>
+  <text x="26" y="34" class="f4-title">资产节点编译状态机与「产物回写 + Lint 巡检」双闭环回路</text>
+
+  <!-- Start dot -->
+  <circle cx="44" cy="185" r="7" fill="#1E293B"/>
+  <path d="M 51 185 L 98 185" class="f4-edge" marker-end="url(#f4-arr)"/>
+  <text x="54" y="173" class="f4-lbl">入库</text>
+
+  <!-- State 1: PENDING_COMPILE -->
+  <rect x="102" y="152" width="196" height="66" class="f4-st-pend"/>
+  <text x="200" y="179" class="f4-st-name">PENDING_COMPILE</text>
+  <text x="200" y="199" class="f4-st-sub">1 · 待 Outbox 异步编译</text>
+
+  <!-- State 2: ACTIVE_VERIFIED -->
+  <rect x="420" y="84" width="212" height="68" class="f4-st-ok"/>
+  <text x="526" y="111" class="f4-st-name">ACTIVE_VERIFIED</text>
+  <text x="526" y="132" class="f4-st-sub">2 · 已编译验证 (可正常召回)</text>
+
+  <!-- State 3: CONFLICT_DETECTED -->
+  <rect x="420" y="226" width="212" height="68" class="f4-st-conf"/>
+  <text x="526" y="253" class="f4-st-name">CONFLICT_DETECTED</text>
+  <text x="526" y="274" class="f4-st-sub">4 · 参数矛盾 (带告警加权召回)</text>
+
+  <!-- State 4: STALE -->
+  <rect x="420" y="352" width="212" height="66" class="f4-st-stale"/>
+  <text x="526" y="378" class="f4-st-name">STALE</text>
+  <text x="526" y="399" class="f4-st-sub">3 · 上游规范变更待重编</text>
+
+  <!-- Terminal State: ARCHIVED (double border) -->
+  <rect x="862" y="84" width="166" height="68" class="f4-st-arch"/>
+  <rect x="867" y="89" width="156" height="58" rx="18" fill="none" stroke="#64748B" stroke-width="1"/>
+  <text x="945" y="112" class="f4-st-name">ARCHIVED</text>
+  <text x="945" y="132" class="f4-st-sub">deleted_at &gt; 0 软删归档</text>
+
+  <!-- Compounding Feedback Node -->
+  <rect x="770" y="218" width="260" height="84" class="f4-artifact"/>
+  <text x="900" y="244" class="f4-st-name">AGENT_ARTIFACT 复利回写</text>
+  <text x="900" y="266" class="f4-st-sub">高价值问答产出直接落入资产树</text>
+  <text x="900" y="285" class="f4-st-sub">挂接 DERIVED_FROM 边进下轮 L0</text>
+
+  <!-- Periodic Lint Box -->
+  <rect x="770" y="344" width="260" height="78" class="f4-lint"/>
+  <text x="900" y="370" class="f4-st-name">WikiLintService 巡检回路</text>
+  <text x="900" y="391" class="f4-st-sub">2 条批量 SQL 扫全图：识别 0 边</text>
+  <text x="900" y="409" class="f4-st-sub">ORPHAN_ASSET 与指向归档的断链</text>
+
+  <!-- State Transitions (zero label-on-curve overlap) -->
+  <path d="M 298 168 C 344 168, 360 118, 416 118" class="f4-edge" marker-end="url(#f4-arr)"/>
+  <text x="278" y="108" class="f4-lbl">编译通过且无冲突</text>
+
+  <path d="M 298 202 C 344 202, 360 258, 416 258" class="f4-edge-red" marker-end="url(#f4-arr-red)"/>
+  <text x="272" y="278" class="f4-lbl">与同类型存量参数冲突</text>
+
+  <path d="M 526 226 L 526 156" class="f4-edge" marker-end="url(#f4-arr)"/>
+  <text x="412" y="196" class="f4-lbl">版本替代或确认消解</text>
+
+  <!-- Ripple from Conflict/Supersede to Downstream STALE -->
+  <path d="M 526 294 L 526 348" class="f4-edge-amber" marker-end="url(#f4-arr-amber)"/>
+  <text x="536" y="327" class="f4-lbl">沿反向引用边级联标记下游素材</text>
+
+  <!-- Recompile loop from STALE back to PENDING_COMPILE -->
+  <path d="M 420 385 C 250 385, 200 315, 200 222" class="f4-edge-amber" marker-end="url(#f4-arr-amber)"/>
+  <text x="228" y="408" class="f4-lbl">触发增量重编译投递 Outbox</text>
+
+  <!-- Active to Archived -->
+  <path d="M 632 118 L 858 118" class="f4-edge" marker-end="url(#f4-arr)"/>
+  <text x="676" y="106" class="f4-lbl">软删除 (唯一键含 deleted_at)</text>
+
+  <!-- Active -> Query -> Compounding Artifact -> Back to Active -->
+  <path d="M 632 134 C 720 134, 748 182, 768 236" class="f4-edge-blue" marker-end="url(#f4-arr-blue)"/>
+  <text x="744" y="156" class="f4-lbl">渐进检索命中并推理</text>
+
+  <path d="M 770 282 C 692 282, 666 196, 635 148" class="f4-edge-blue" marker-end="url(#f4-arr-blue)"/>
+  <text x="644" y="302" class="f4-lbl">新产物汇入下轮 L0 目录</text>
+
+  <!-- Archived -> Broken Link Lint Check -->
+  <path d="M 945 152 L 945 214" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+  <path d="M 632 385 L 766 385" class="f4-edge-amber" marker-end="url(#f4-arr-amber)"/>
+  <text x="646" y="376" class="f4-lbl">汇总未消解告警单</text>
+</svg>
