@@ -22,9 +22,16 @@ class NotesdTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         db = os.path.join(cls.tmp.name, "notes.db")
+        priv = os.path.join(cls.tmp.name, "private", "posts")
+        os.makedirs(priv, exist_ok=True)
+        with open(os.path.join(cls.tmp.name, "private", "index.json"), "w", encoding="utf-8") as fh:
+            json.dump({"posts": [{"slug": "secret-qa", "title": "机密终面手册", "date": "2026-12-15"}]}, fh)
+        with open(os.path.join(priv, "secret-qa.json"), "w", encoding="utf-8") as fh:
+            json.dump({"slug": "secret-qa", "title": "机密终面手册", "body_html": "<p>绝密内容</p>", "has_toc": False}, fh)
         notesd.Handler.store = notesd.Store(db)
         notesd.Handler.limiter = notesd.Limiter()
         notesd.Handler.login_limiter = notesd.Limiter()
+        notesd.Handler.private_dir = os.path.join(cls.tmp.name, "private")
         notesd.Handler.edit_key = ""
         notesd.Handler.store.create_user("Root", "root-pass-1", "admin")
         cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), notesd.Handler)
@@ -605,6 +612,33 @@ class NotesdTest(unittest.TestCase):
         self.call("PUT", "/api/notes/thread-test/thr-0002", self.note("thr-0002"))
         status, _ = self.call("POST", "/api/notes/thread-test/thr-0002/replies", {"author": "AI", "text": "   "})
         self.assertEqual(status, 400)
+
+    def test_private_posts_requires_auth(self):
+        self.assertEqual(self.call("GET", "/api/private/posts", noauth=True)[0], 401)
+        self.assertEqual(self.call("GET", "/api/private/posts/secret-qa", noauth=True)[0], 401)
+
+    def test_private_posts_forbids_non_root_user_and_non_root_admin(self):
+        self.seed_user("NormalReader", "reader-pass-1", "user")
+        u_tok = self.token_for("NormalReader", "reader-pass-1")
+        self.assertEqual(self.call("GET", "/api/private/posts", headers=self.auth(u_tok))[0], 403)
+        self.assertEqual(self.call("GET", "/api/private/posts/secret-qa", headers=self.auth(u_tok))[0], 403)
+
+        self.seed_user("SubAdmin", "subadmin-pass-1", "admin")
+        a_tok = self.token_for("SubAdmin", "subadmin-pass-1")
+        self.assertEqual(self.call("GET", "/api/private/posts", headers=self.auth(a_tok))[0], 403)
+        self.assertEqual(self.call("GET", "/api/private/posts/secret-qa", headers=self.auth(a_tok))[0], 403)
+
+    def test_private_posts_allows_root_and_validates_slug(self):
+        status, listing = self.call("GET", "/api/private/posts")
+        self.assertEqual(status, 200)
+        self.assertEqual(listing["posts"][0]["slug"], "secret-qa")
+
+        status, post = self.call("GET", "/api/private/posts/secret-qa")
+        self.assertEqual(status, 200)
+        self.assertIn("绝密内容", post["body_html"])
+
+        self.assertEqual(self.call("GET", "/api/private/posts/BAD_SLUG!")[0], 400)
+        self.assertEqual(self.call("GET", "/api/private/posts/missing-post")[0], 404)
 
 
 

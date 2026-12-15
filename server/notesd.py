@@ -625,6 +625,7 @@ class Handler(BaseHTTPRequestHandler):
     store: Store
     limiter: Limiter
     login_limiter: Limiter
+    private_dir: str = ""
 
     server_version = "notesd/1.0"
 
@@ -676,6 +677,31 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(HTTPStatus.FORBIDDEN, {"error": "admin only"})
             return None
         return user
+
+    def require_root(self) -> dict | None:
+        user = self.current_user()
+        if user is None:
+            self.send_json(HTTPStatus.UNAUTHORIZED, {"error": "login required"})
+            return None
+        if user.get("role") != "admin" or str(user.get("username") or "").lower() != "root":
+            self.send_json(HTTPStatus.FORBIDDEN, {"error": "root only"})
+            return None
+        return user
+
+    def read_private_json(self, rel_path: str) -> dict | None:
+        if not self.private_dir:
+            return None
+        base = os.path.realpath(self.private_dir)
+        if not os.path.isdir(base):
+            return None
+        target = os.path.realpath(os.path.join(base, rel_path))
+        if not target.startswith(base + os.sep) or not os.path.isfile(target):
+            return None
+        try:
+            with open(target, encoding="utf-8") as fh:
+                return json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            return None
 
     def require_user(self) -> dict | None:
         user = self.current_user()
@@ -847,6 +873,27 @@ class Handler(BaseHTTPRequestHandler):
             if token:
                 self.store.drop_other_tokens(user["id"], token_hash(token))
             self.send_json(HTTPStatus.NO_CONTENT, {})
+            return
+
+        if parts[0] == "private" and self.command == "GET":
+            if self.require_root() is None:
+                return
+            if len(parts) == 2 and parts[1] == "posts":
+                data = self.read_private_json("index.json") or {"posts": []}
+                self.send_json(HTTPStatus.OK, {"posts": data.get("posts", [])})
+                return
+            if len(parts) == 3 and parts[1] == "posts":
+                slug = parts[2]
+                if not SLUG_RE.match(slug):
+                    self.send_json(HTTPStatus.BAD_REQUEST, {"error": "bad slug"})
+                    return
+                post = self.read_private_json(os.path.join("posts", f"{slug}.json"))
+                if post is None:
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "no such private post"})
+                    return
+                self.send_json(HTTPStatus.OK, post)
+                return
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
             return
 
         if parts[0] == "summary" and self.command == "GET":
@@ -1146,12 +1193,14 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8099)
     parser.add_argument("--db", default=os.environ.get("NOTES_DB", "notes.db"))
+    parser.add_argument("--private-dir", default=os.environ.get("NOTES_PRIVATE_DIR", ""))
     args = parser.parse_args()
 
     os.makedirs(os.path.dirname(os.path.abspath(args.db)), exist_ok=True)
     Handler.store = Store(args.db)
     Handler.limiter = Limiter()
     Handler.login_limiter = Limiter()
+    Handler.private_dir = args.private_dir or os.path.join(os.path.dirname(os.path.abspath(args.db)), "private")
     # 写权限现在跟账号走，不再读 NOTES_EDIT_KEY / BRIDGE_TOKEN。
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)

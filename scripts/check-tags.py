@@ -100,16 +100,31 @@ def check_shortcodes(text: str) -> list[str]:
     return problems
 
 
-def check_tags(posts_dir: Path, vocab_path: Path) -> list[str]:
+def has_private_flag(front: list[str]) -> bool:
+    return any(re.match(r"^private:\s*true\s*$", line.strip(), re.I) for line in front)
+
+
+def check_tags(posts_dir: Path, vocab_path: Path, extra_private_dirs: list[Path] | None = None) -> list[str]:
     valid, invalid = parse_vocab(vocab_path)
     vocab = set(valid)
-    posts = sorted(path for path in posts_dir.rglob("*.md") if path.is_file())
+    scan_Targets: list[tuple[Path, Path, bool]] = [
+        (posts_dir, path, False)
+        for path in sorted(posts_dir.rglob("*.md"))
+        if path.is_file()
+    ]
+    for priv_dir in extra_private_dirs or []:
+        if priv_dir.is_dir():
+            scan_Targets.extend(
+                (priv_dir, path, True)
+                for path in sorted(priv_dir.rglob("*.md"))
+                if path.is_file()
+            )
     problems: list[str] = [f"词表 key `{key}` 不是小写连字符形式" for key in invalid]
-    if not posts:
+    if not scan_Targets:
         return problems + [f"{posts_dir}: 没有找到任何 .md 文章"]
 
-    for post in posts:
-        name = post.relative_to(posts_dir)
+    for base_dir, post, must_be_private in scan_Targets:
+        name = post.relative_to(base_dir)
         text = post.read_text(encoding="utf-8")
         problems.extend(f"{name}: {issue}" for issue in check_shortcodes(text))
 
@@ -117,6 +132,8 @@ def check_tags(posts_dir: Path, vocab_path: Path) -> list[str]:
         if front is None:
             problems.append(f"{name}: 缺少 front matter")
             continue
+        if must_be_private and not has_private_flag(front):
+            problems.append(f"{name}: 位于私有目录但缺少 `private: true`")
         tags = parse_tags(front)
         if tags is None:
             problems.append(f"{name}: 缺少 tags 字段")
@@ -137,11 +154,12 @@ def check_tags(posts_dir: Path, vocab_path: Path) -> list[str]:
 
 
 def main() -> None:
-    if len(sys.argv) != 3:
-        print("usage: check-tags.py <posts_dir> <tags_yaml>", file=sys.stderr)
+    if len(sys.argv) < 3:
+        print("usage: check-tags.py <posts_dir> <tags_yaml> [private_posts_dir ...]", file=sys.stderr)
         sys.exit(2)
     posts_dir, vocab_path = Path(sys.argv[1]), Path(sys.argv[2])
-    problems = check_tags(posts_dir, vocab_path)
+    extra_dirs = [Path(arg) for arg in sys.argv[3:]]
+    problems = check_tags(posts_dir, vocab_path, extra_dirs)
     if problems:
         for problem in problems:
             print(f"ERROR: {problem}", file=sys.stderr)
@@ -150,9 +168,12 @@ def main() -> None:
 
     valid, _ = parse_vocab(vocab_path)
     used: set[str] = set()
-    for post in posts_dir.rglob("*.md"):
-        front = split_front_matter(post.read_text(encoding="utf-8")) or []
-        used.update(parse_tags(front) or [])
+    for base in [posts_dir, *extra_dirs]:
+        if not base.is_dir():
+            continue
+        for post in base.rglob("*.md"):
+            front = split_front_matter(post.read_text(encoding="utf-8")) or []
+            used.update(parse_tags(front) or [])
     for orphan in sorted(set(valid) - used):
         print(f"WARN: 词表里的 `{orphan}` 没有文章在用", file=sys.stderr)
     print(f"OK: {len(valid)} 个 tag，全部文章合规")

@@ -168,6 +168,7 @@ function syncProgress() {
 function boot() {
   const host = document.querySelector(".post-body[data-progress-post]");
   if (!host) {
+    if (document.querySelector("[data-private-shell]")) return;
     homeStore = parseStore(safeGet() || "");
     initHomeFilter();
     refreshHome();
@@ -391,3 +392,5 @@ if (document.readyState === "loading") {
 } else {
   boot();
 }
+window.addEventListener("jasoncai:private-hydrated", boot, { once: true });
+window.addEventListener("jasoncai:private-list-updated", () => refreshHome());

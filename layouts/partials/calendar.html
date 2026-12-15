@@ -2,7 +2,7 @@
 {{- $first := time (printf "%d-01-01" $year) -}}
 {{- $last := time (printf "%d-12-31" $year) -}}
 {{- $byDay := dict -}}
-{{- range where site.RegularPages "Section" "posts" -}}
+{{- range where (where site.RegularPages "Section" "posts") "Params.private" "ne" true -}}
 {{- $key := dateFormat "2006-01-02" .Date -}}
 {{- $byDay = merge $byDay (dict $key (add (index $byDay $key | default 0) 1)) -}}
 {{- end -}}

@@ -1,6 +1,32 @@
 {{ define "main" }}
 {{- $toc := .TableOfContents }}
 {{- $hasToc := and $toc (gt (len $toc) 30) }}
+{{- if .Params.private }}
+{{- $payload := dict
+  "slug" .File.ContentBaseName
+  "title" .Title
+  "date" (.Date.Format "2006-01-02")
+  "iso_date" (.Date.Format "2006-01-02T15:04:05-07:00")
+  "summary" (.Params.summary | default "")
+  "rel_permalink" .RelPermalink
+  "tags_html" (partial "tag-chips.html" .)
+  "source_session_html" (partial "source-session.html" .)
+  "toc_html" (cond $hasToc (partial "rail-article.html" .) "")
+  "has_toc" $hasToc
+  "body_html" (string .Content)
+}}
+<div class="layout layout-narrow" data-private-shell="{{ .File.ContentBaseName }}">
+<div class="main-col">
+<p class="back"><a href="{{ "/" | relURL }}">← 返回首页</a></p>
+<div class="private-gate" data-private-gate="{{ .File.ContentBaseName }}">
+<h1 class="private-gate-title">私有文档</h1>
+<p class="private-gate-msg">本文仅对 Root 用户开放，正在校验登录权限…</p>
+<p class="private-gate-actions" hidden><button type="button" class="private-login-btn">使用 Root 账号登录</button></p>
+</div>
+</div>
+</div>
+<script type="application/json" id="__private_payload__">{{ $payload | jsonify | safeJS }}</script>
+{{- else }}
 <div class="layout{{ if not $hasToc }} layout-narrow{{ end }}">
 {{- if $hasToc }}{{ partial "rail-article.html" . }}{{ end }}
 <div class="main-col">
@@ -20,4 +46,5 @@
 </aside>
 {{- end }}
 </div>
+{{- end }}
 {{ end }}

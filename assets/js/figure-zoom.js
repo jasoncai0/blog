@@ -101,18 +101,24 @@ function open(svg, caption, trigger) {
   box.querySelector(".lb-close").focus({ preventScroll: true });
 }
 
-function init() {
+function bindFigures() {
   const figures = document.querySelectorAll("figure");
   figures.forEach((figure) => {
+    if (figure.dataset.zoomBound === "1") return;
     const svg = figure.querySelector(".diagram svg");
     const button = figure.querySelector(".fig-zoom");
     if (!svg || !button) return;
+    figure.dataset.zoomBound = "1";
     button.hidden = false;
     button.addEventListener("click", () => {
       const caption = figure.querySelector("figcaption")?.textContent.trim() ?? "";
       open(svg, caption, button);
     });
   });
+}
+
+function init() {
+  bindFigures();
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") close();
@@ -129,3 +135,4 @@ if (document.readyState === "loading") {
 } else {
   init();
 }
+window.addEventListener("jasoncai:private-hydrated", bindFigures, { once: true });

@@ -328,6 +328,7 @@ function promptForKey(retry) {
 function initNotes() {
   const body = document.querySelector(".post-body[data-progress-post]");
   if (!body) {
+    if (document.querySelector("[data-private-shell]")) return;
     markHome();
     // 补传放到页面空闲时：它不该和首屏抢连接。
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 900));
@@ -970,3 +971,5 @@ if (document.readyState === "loading") {
 } else {
   initNotes();
 }
+window.addEventListener("jasoncai:private-hydrated", initNotes, { once: true });
+window.addEventListener("jasoncai:private-list-updated", () => markHome());

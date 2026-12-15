@@ -189,3 +189,11 @@ if (document.readyState === "loading") {
 } else {
   boot();
 }
+window.addEventListener("jasoncai:private-hydrated", () => {
+  mount();
+  render();
+}, { once: true });
+window.addEventListener("jasoncai:private-list-updated", () => {
+  mount();
+  render();
+});

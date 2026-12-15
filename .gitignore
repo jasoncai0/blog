@@ -1,4 +1,6 @@
 public/
+private-dist/
+content-private/posts/
 resources/
 .hugo_build.lock
 __pycache__/

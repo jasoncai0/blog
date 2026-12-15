@@ -3,7 +3,10 @@
 <h1>标签</h1>
 <nav class="tag-cloud" aria-label="全部标签">
 {{- range .Data.Terms.Alphabetical }}
-<a class="tag-chip" href="{{ .Page.RelPermalink }}">{{ with index hugo.Data.tags .Term }}{{ .name }}{{ else }}{{ .Term }}{{ end }}<span class="count">{{ .Count }}</span></a>
+{{- $pub := where .Pages "Params.private" "ne" true }}
+{{- if gt (len $pub) 0 }}
+<a class="tag-chip" href="{{ .Page.RelPermalink }}">{{ with index hugo.Data.tags .Term }}{{ .name }}{{ else }}{{ .Term }}{{ end }}<span class="count">{{ len $pub }}</span></a>
+{{- end }}
 {{- end }}
 </nav>
 {{ end }}

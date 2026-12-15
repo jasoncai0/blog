@@ -4,7 +4,7 @@
 {{ partial "rail-home.html" . }}
 </aside>
 <div class="main-col">
-{{- $pages := where site.RegularPages "Section" "posts" }}
+{{- $pages := where (where site.RegularPages "Section" "posts") "Params.private" "ne" true }}
 <header>
 <h1>{{ .Site.Title }}</h1>
 <p class="tagline">{{ .Site.Params.description }}</p>

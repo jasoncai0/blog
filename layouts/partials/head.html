@@ -1,10 +1,18 @@
+{{- $isPrivate := and .IsPage (eq .Params.private true) -}}
 {{- $title := .Site.Title -}}
-{{- if not .IsHome -}}{{- $title = printf "%s · %s" .Title .Site.Title -}}{{- end -}}
-{{- $desc := .Description | default .Params.summary | default .Site.Params.description -}}
+{{- if $isPrivate -}}
+  {{- $title = printf "私有文档 · %s" .Site.Title -}}
+{{- else if not .IsHome -}}
+  {{- $title = printf "%s · %s" .Title .Site.Title -}}
+{{- end -}}
+{{- $desc := cond $isPrivate "私有文档（仅 Root 用户可见）" (.Description | default .Params.summary | default .Site.Params.description) -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+{{- if $isPrivate }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
@@ -17,6 +25,8 @@
 <meta name="theme-color" content="#2d3142">
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "/rss.xml" | relURL }}">
 {{- if or .IsHome .IsPage }}
+{{- $priv := resources.Get "js/private-posts.js" | js.Build (dict "minify" true) | fingerprint }}
+<script type="module" src="{{ $priv.RelPermalink }}"></script>
 {{- $js := resources.Get "js/reading-progress.js" | js.Build (dict "minify" true) | fingerprint }}
 <script type="module" src="{{ $js.RelPermalink }}"></script>
 {{- $fav := resources.Get "js/favorites.js" | js.Build (dict "minify" true) | fingerprint }}

@@ -293,5 +293,10 @@ if (document.readyState === "loading") {
 } else {
   boot();
 }
+window.addEventListener("jasoncai:private-hydrated", () => {
+  initToc();
+  initTocSpy();
+  initFold();
+}, { once: true });
 
 export { WEEK_MS };
