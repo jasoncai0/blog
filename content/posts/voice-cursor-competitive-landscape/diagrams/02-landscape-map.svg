@@ -1,4 +1,4 @@
-<svg font-family="-apple-system, BlinkMacSystemFont, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei&#39;, &#39;Segoe UI&#39;, Roboto, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="语音输入赛道竞争定位图">
+<svg font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="1200" height="770" role="img" aria-label="语音输入赛道竞争定位图">
   <defs>
     <style>
       .f2-t { font-family: 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#1f2328; }
@@ -6,73 +6,62 @@
       .f2-axis { stroke:#9ca3af; stroke-width:1.5; }
       .f2-dash { stroke:#d1d5db; stroke-width:1; stroke-dasharray:6 6; }
     </style>
-  </defs>
-  <rect width="1200" height="760" fill="#ffffff"/>
-  <text class="f2-t" x="40" y="42" font-size="24" font-weight="700">语音输入赛道竞争定位图（定性）</text>
-  <text class="f2-t f2-muted" x="40" y="68" font-size="13">横轴：把话变成字 → 替你把事做完　　纵轴：单点工具 → 平台/系统级入口　　坐标不代表市场份额</text>
-
-  <rect x="100" y="100" width="1040" height="580" fill="#fafafa"/>
-  <line x1="620" y1="100" x2="620" y2="680" class="f2-dash"/>
-  <line x1="100" y1="390" x2="1140" y2="390" class="f2-dash"/>
-  <line x1="100" y1="680" x2="1150" y2="680" class="f2-axis" marker-end="url(#f2-arrow)"/>
-  <line x1="100" y1="680" x2="100" y2="90" class="f2-axis" marker-end="url(#f2-arrow)"/>
-  <defs>
     <marker id="f2-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
       <path d="M0,0 L8,3 L0,6 Z" fill="#9ca3af"/>
     </marker>
   </defs>
-
+  <rect width="1200" height="770" fill="#ffffff"/>
+  <text class="f2-t" x="40" y="42" font-size="24" font-weight="700">语音输入赛道竞争定位图（定性）</text>
+  <text class="f2-t f2-muted" x="40" y="68" font-size="13">横轴：把话变成字 → 替你把事做完　　纵轴：单点工具 → 平台/系统级入口　　坐标不代表市场份额</text>
+  <rect x="100" y="100" width="1040" height="560" fill="#fafafa"/>
+  <line x1="620" y1="100" x2="620" y2="660" class="f2-dash"/>
+  <line x1="100" y1="380" x2="1140" y2="380" class="f2-dash"/>
+  <line x1="100" y1="660" x2="1150" y2="660" class="f2-axis" marker-end="url(#f2-arrow)"/>
+  <line x1="100" y1="660" x2="100" y2="90" class="f2-axis" marker-end="url(#f2-arrow)"/>
   <text class="f2-t f2-muted" x="112" y="128" font-size="12">平台级 · 输入层</text>
   <text class="f2-t f2-muted" x="1128" y="128" font-size="12" text-anchor="end">平台级 · 执行层</text>
-  <text class="f2-t f2-muted" x="112" y="664" font-size="12">单点 · 输入层</text>
-  <text class="f2-t f2-muted" x="1128" y="664" font-size="12" text-anchor="end">单点 · 执行层</text>
-
-  <!-- OS IME -->
-  <circle cx="300" cy="210" r="10" fill="#64748b"/>
-  <text class="f2-t" x="320" y="206" font-size="14" font-weight="700">系统输入法</text>
-  <text class="f2-t f2-muted" x="320" y="226" font-size="11">豆包 / 微信 / 千问（内置语音）</text>
-
-  <!-- Skydive -->
-  <circle cx="960" cy="205" r="12" fill="#7c3aed"/>
-  <text class="f2-t" x="940" y="200" font-size="14" font-weight="700" text-anchor="end">OpenAI Skydive</text>
-  <text class="f2-t f2-muted" x="940" y="220" font-size="11" text-anchor="end">实时 computer-use Agent（仅 macOS）</text>
-
-  <!-- Voice Cursor -->
-  <circle cx="720" cy="460" r="13" fill="#2563eb"/>
-  <text class="f2-t" x="720" y="496" font-size="14" font-weight="700" text-anchor="middle">Voice Cursor</text>
-  <text class="f2-t f2-muted" x="720" y="516" font-size="11" text-anchor="middle">跨应用听写 + 编辑 + Action Mode + VoiceKit</text>
-
-  <!-- MosMos -->
-  <circle cx="390" cy="500" r="12" fill="#059669"/>
-  <text class="f2-t" x="410" y="496" font-size="14" font-weight="700">MosMos（模思智能）</text>
-  <text class="f2-t f2-muted" x="410" y="516" font-size="11">本地/离线、会议纪要、当前免费</text>
-
-  <!-- Wispr Flow -->
-  <circle cx="270" cy="410" r="10" fill="#9ca3af"/>
-  <text class="f2-t" x="290" y="406" font-size="14" font-weight="700">Wispr Flow</text>
-  <text class="f2-t f2-muted" x="290" y="426" font-size="11">成熟听写，含团队版</text>
-
-  <!-- Typeless -->
+  <text class="f2-t f2-muted" x="112" y="644" font-size="12">单点 · 输入层</text>
+  <text class="f2-t f2-muted" x="1128" y="644" font-size="12" text-anchor="end">单点 · 执行层</text>
+  <circle cx="300" cy="205" r="10" fill="#64748b"/>
+  <text class="f2-t" x="320" y="201" font-size="14" font-weight="700" text-anchor="start">系统输入法</text>
+  <text class="f2-t f2-muted" x="320" y="221" font-size="11" text-anchor="start">豆包 / 微信 / 千问（内置语音）</text>
+  <circle cx="980" cy="200" r="12" fill="#7c3aed"/>
+  <text class="f2-t" x="960" y="195" font-size="14" font-weight="700" text-anchor="end">OpenAI Skydive</text>
+  <text class="f2-t f2-muted" x="960" y="215" font-size="11" text-anchor="end">实时 computer-use Agent（仅 macOS）</text>
+  <circle cx="600" cy="320" r="11" fill="#9ca3af"/>
+  <text class="f2-t" x="620" y="316" font-size="14" font-weight="700" text-anchor="start">Wispr Flow</text>
+  <text class="f2-t f2-muted" x="620" y="336" font-size="11" text-anchor="start">听写 + Notetaker + 团队</text>
+  <circle cx="400" cy="395" r="10" fill="#9ca3af"/>
+  <text class="f2-t" x="380" y="391" font-size="14" font-weight="700" text-anchor="end">Granola</text>
+  <text class="f2-t f2-muted" x="380" y="411" font-size="11" text-anchor="end">会议记录 + 免费听写</text>
+  <circle cx="760" cy="455" r="13" fill="#2563eb"/>
+  <text class="f2-t" x="760" y="490" font-size="14" font-weight="700" text-anchor="middle">Voice Cursor</text>
+  <text class="f2-t f2-muted" x="760" y="510" font-size="11" text-anchor="middle">跨应用听写 + 编辑 + Action Mode + VoiceKit</text>
+  <circle cx="380" cy="500" r="12" fill="#059669"/>
+  <text class="f2-t" x="400" y="496" font-size="14" font-weight="700" text-anchor="start">MosMos（模思智能）</text>
+  <text class="f2-t f2-muted" x="400" y="516" font-size="11" text-anchor="start">本地/离线、会议、当前免费</text>
+  <circle cx="620" cy="570" r="11" fill="#9ca3af"/>
+  <text class="f2-t" x="620" y="606" font-size="14" font-weight="700" text-anchor="middle">Aqua Voice</text>
+  <text class="f2-t f2-muted" x="620" y="626" font-size="11" text-anchor="middle">听写 + Notetaker + 长按语音</text>
+  <circle cx="470" cy="600" r="9" fill="#9ca3af"/>
+  <text class="f2-t" x="450" y="596" font-size="14" font-weight="700" text-anchor="end">Willow Voice</text>
+  <text class="f2-t f2-muted" x="450" y="616" font-size="11" text-anchor="end">移动键盘听写</text>
   <circle cx="230" cy="540" r="9" fill="#9ca3af"/>
-  <text class="f2-t" x="250" y="536" font-size="14" font-weight="700">Typeless</text>
-  <text class="f2-t f2-muted" x="250" y="556" font-size="11">轻量听写</text>
-
-  <!-- Superwhisper -->
+  <text class="f2-t" x="250" y="536" font-size="14" font-weight="700" text-anchor="start">Typeless</text>
+  <text class="f2-t f2-muted" x="250" y="556" font-size="11" text-anchor="start">轻量听写</text>
   <circle cx="190" cy="625" r="9" fill="#9ca3af"/>
-  <text class="f2-t" x="210" y="621" font-size="14" font-weight="700">Superwhisper</text>
-  <text class="f2-t f2-muted" x="210" y="641" font-size="11">本地模型，Mac/Windows/移动</text>
-
-  <!-- Legend -->
-  <circle cx="105" cy="706" r="6" fill="#2563eb"/>
-  <text class="f2-t" x="118" y="710" font-size="12">Voice Cursor</text>
-  <circle cx="265" cy="706" r="6" fill="#059669"/>
-  <text class="f2-t" x="278" y="710" font-size="12">MosMos</text>
-  <circle cx="400" cy="706" r="6" fill="#7c3aed"/>
-  <text class="f2-t" x="413" y="710" font-size="12">OpenAI Skydive</text>
-  <circle cx="590" cy="706" r="6" fill="#9ca3af"/>
-  <text class="f2-t" x="603" y="710" font-size="12">其他听写工具</text>
-  <circle cx="770" cy="706" r="6" fill="#64748b"/>
-  <text class="f2-t" x="783" y="710" font-size="12">系统输入法</text>
-
-  <text class="f2-t f2-muted" x="40" y="742" font-size="11">注：本图为基于公开信息的定性判断；实时反馈、离线能力、平台覆盖等依据见正文表格与来源。</text>
+  <text class="f2-t" x="210" y="621" font-size="14" font-weight="700" text-anchor="start">Superwhisper</text>
+  <text class="f2-t f2-muted" x="210" y="641" font-size="11" text-anchor="start">本地模型，Mac/Win/移动</text>
+  <line x1="40" y1="686" x2="1160" y2="686" stroke="#e5e7eb" stroke-width="1"/>
+  <circle cx="105" cy="708" r="6" fill="#2563eb"/>
+  <text class="f2-t" x="118" y="712" font-size="12">Voice Cursor</text>
+  <circle cx="265" cy="708" r="6" fill="#059669"/>
+  <text class="f2-t" x="278" y="712" font-size="12">MosMos</text>
+  <circle cx="400" cy="708" r="6" fill="#7c3aed"/>
+  <text class="f2-t" x="413" y="712" font-size="12">OpenAI Skydive</text>
+  <circle cx="590" cy="708" r="6" fill="#9ca3af"/>
+  <text class="f2-t" x="603" y="712" font-size="12">其他听写/会议工具</text>
+  <circle cx="800" cy="708" r="6" fill="#64748b"/>
+  <text class="f2-t" x="813" y="712" font-size="12">系统输入法</text>
+  <text class="f2-t f2-muted" x="40" y="746" font-size="11">注：本图为基于公开信息的定性判断；实时反馈、离线能力、平台覆盖等依据见正文表格与来源。</text>
 </svg>

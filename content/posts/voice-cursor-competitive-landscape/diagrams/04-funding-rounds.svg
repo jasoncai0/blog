@@ -1,0 +1,62 @@
+<svg font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="语音输入及相关赛道最近一轮公开融资对比">
+  <defs>
+    <style>
+      .f4-t { font-family: 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#1f2328; }
+      .f4-muted { fill:#6b7280; }
+      .f4-grid { stroke:#e5e7eb; stroke-width:1; }
+      .f4-axis { stroke:#9ca3af; stroke-width:1.3; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text class="f4-t" x="40" y="42" font-size="24" font-weight="700">语音输入及相关赛道：最近一轮公开融资</text>
+  <text class="f4-t f4-muted" x="40" y="66" font-size="13">金额为美元；对数刻度；截至 2026-12-15 的公开信息</text>
+  <line x1="320.0" y1="100" x2="320.0" y2="420" class="f4-grid"/>
+  <text class="f4-t f4-muted" x="320.0" y="444" font-size="11" text-anchor="middle">$1M</text>
+  <line x1="586.7" y1="100" x2="586.7" y2="420" class="f4-grid"/>
+  <text class="f4-t f4-muted" x="586.7" y="444" font-size="11" text-anchor="middle">$10M</text>
+  <line x1="853.3" y1="100" x2="853.3" y2="420" class="f4-grid"/>
+  <text class="f4-t f4-muted" x="853.3" y="444" font-size="11" text-anchor="middle">$100M</text>
+  <line x1="1120.0" y1="100" x2="1120.0" y2="420" class="f4-grid"/>
+  <text class="f4-t f4-muted" x="1120.0" y="444" font-size="11" text-anchor="middle">$1B</text>
+  <line x1="320" y1="100" x2="320" y2="420" class="f4-axis"/>
+  <line x1="320" y1="420" x2="1120" y2="420" class="f4-axis"/>
+  <text class="f4-t" x="300" y="129" font-size="13" text-anchor="end">Otter.ai（邻接）</text>
+  <line x1="320" y1="124" x2="988.0" y2="124" stroke="#64748b" stroke-width="2" opacity="0.55"/>
+  <circle cx="988.0" cy="124" r="7" fill="#64748b"/>
+  <text class="f4-t" x="1000.0" y="129" font-size="12" fill="#64748b">$320M</text>
+  <text class="f4-t" x="300" y="167" font-size="13" text-anchor="end">Wispr Flow（直接）</text>
+  <line x1="320" y1="162" x2="972.6" y2="162" stroke="#059669" stroke-width="2" opacity="0.55"/>
+  <circle cx="972.6" cy="162" r="7" fill="#059669"/>
+  <text class="f4-t" x="984.6" y="167" font-size="12" fill="#059669">$280M</text>
+  <text class="f4-t" x="300" y="205" font-size="13" text-anchor="end">MosMos（直接）</text>
+  <line x1="320" y1="200" x2="892.3" y2="200" stroke="#059669" stroke-width="2" opacity="0.55"/>
+  <circle cx="892.3" cy="200" r="7" fill="#059669"/>
+  <text class="f4-t" x="904.3" y="205" font-size="12" fill="#059669">&gt;¥1B（≈$140M）</text>
+  <text class="f4-t" x="300" y="243" font-size="13" text-anchor="end">Granola（邻接）</text>
+  <line x1="320" y1="238" x2="879.2" y2="238" stroke="#64748b" stroke-width="2" opacity="0.55"/>
+  <circle cx="879.2" cy="238" r="7" fill="#64748b"/>
+  <text class="f4-t" x="891.2" y="243" font-size="12" fill="#64748b">$125M</text>
+  <text class="f4-t" x="300" y="281" font-size="13" text-anchor="end">Voice Cursor（对象）</text>
+  <line x1="320" y1="276" x2="560.8" y2="276" stroke="#2563eb" stroke-width="2" opacity="0.55"/>
+  <circle cx="560.8" cy="276" r="7" fill="#2563eb"/>
+  <text class="f4-t" x="572.8" y="281" font-size="12" fill="#2563eb">$8M</text>
+  <text class="f4-t" x="300" y="319" font-size="13" text-anchor="end">Willow Voice（直接）</text>
+  <line x1="320" y1="314" x2="486.2" y2="314" stroke="#059669" stroke-width="2" opacity="0.55"/>
+  <circle cx="486.2" cy="314" r="7" fill="#059669"/>
+  <text class="f4-t" x="498.2" y="319" font-size="12" fill="#059669">$4.2M</text>
+  <text class="f4-t" x="300" y="357" font-size="13" text-anchor="end">Aqua Voice（直接）</text>
+  <line x1="320" y1="352" x2="437.2" y2="352" stroke="#059669" stroke-width="2" opacity="0.55"/>
+  <circle cx="437.2" cy="352" r="7" fill="#059669"/>
+  <text class="f4-t" x="449.2" y="357" font-size="12" fill="#059669">≈$2.75M</text>
+  <text class="f4-t" x="300" y="395" font-size="13" text-anchor="end">Superwhisper（直接）</text>
+  <circle cx="320" cy="390" r="7" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text class="f4-t f4-muted" x="336" y="395" font-size="12">无外部融资</text>
+  <line x1="40" y1="470" x2="1160" y2="470" stroke="#e5e7eb" stroke-width="1"/>
+  <circle cx="60" cy="492" r="6" fill="#2563eb"/>
+  <text class="f4-t" x="73" y="496" font-size="12">Voice Cursor</text>
+  <circle cx="230" cy="492" r="6" fill="#059669"/>
+  <text class="f4-t" x="243" y="496" font-size="12">直接竞品</text>
+  <circle cx="360" cy="492" r="6" fill="#64748b"/>
+  <text class="f4-t" x="373" y="496" font-size="12">邻接赛道</text>
+  <text class="f4-t f4-muted" x="40" y="526" font-size="11">注：Typeless 金额未披露，未列入；Aqua 取第三方口径上限；MosMos 按 ¥1B≈$140M 估算；Otter 为 growth 轮，其余为最近一轮股权融资。</text>
+</svg>

@@ -161,6 +161,15 @@
   "pre": 1,
   "table": 1
  },
+ "asset-centric-llm-wiki": {
+  "figure": 6,
+  "h1": 1,
+  "h2": 7,
+  "h3": 0,
+  "hr": 0,
+  "pre": 2,
+  "table": 2
+ },
  "asset-llm-wiki": {
   "figure": 4,
   "h1": 1,
@@ -268,6 +277,15 @@
   "hr": 0,
   "pre": 2,
   "table": 4
+ },
+ "cli-anything-agent-native-cli": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 11,
+  "h3": 1,
+  "hr": 0,
+  "pre": 1,
+  "table": 2
  },
  "coding-agent-loop": {
   "figure": 2,
@@ -1097,6 +1115,15 @@
   "pre": 0,
   "table": 2
  },
+ "github-trending-2026-w51": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 7,
+  "h3": 7,
+  "hr": 0,
+  "pre": 0,
+  "table": 2
+ },
  "grill-resume-agent-arch": {
   "figure": 0,
   "h1": 1,
@@ -1430,6 +1457,33 @@
   "pre": 6,
   "table": 7
  },
+ "orca-agent-orchestration-tutorial": {
+  "figure": 5,
+  "h1": 1,
+  "h2": 8,
+  "h3": 21,
+  "hr": 0,
+  "pre": 20,
+  "table": 4
+ },
+ "orca-operation-guide": {
+  "figure": 5,
+  "h1": 1,
+  "h2": 12,
+  "h3": 0,
+  "hr": 0,
+  "pre": 2,
+  "table": 6
+ },
+ "orca-orchestration-run-task-dispatch": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 11,
+  "h3": 15,
+  "hr": 0,
+  "pre": 29,
+  "table": 3
+ },
  "ot-crdt-lww": {
   "figure": 9,
   "h1": 1,
@@ -1582,6 +1636,24 @@
   "hr": 0,
   "pre": 9,
   "table": 5
+ },
+ "viki-voice-mail-engine": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 8,
+  "h3": 3,
+  "hr": 0,
+  "pre": 0,
+  "table": 1
+ },
+ "voice-cursor-competitive-landscape": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 10,
+  "h3": 11,
+  "hr": 0,
+  "pre": 0,
+  "table": 4
  },
  "webfetch-internals": {
   "figure": 4,
