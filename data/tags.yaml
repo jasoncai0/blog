@@ -93,3 +93,7 @@ image-generation:
 git:
   name: Git
   description: 内容寻址对象存储、提交有向无环图与分支回退机制
+
+industry:
+  name: 产业研究
+  description: 公司、赛道与竞品的公开信息调研

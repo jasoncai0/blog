@@ -1,0 +1,79 @@
+<svg font-family="-apple-system, BlinkMacSystemFont, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei&#39;, &#39;Segoe UI&#39;, Roboto, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 580" width="1360" height="580" role="img" aria-label="Voice Cursor 能力链路">
+  <defs>
+    <style>
+      .f1-t { font-family: 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#1f2328; }
+      .f1-muted { fill:#6b7280; }
+      .f1-arrowline { stroke:#94a3b8; stroke-width:2.5; fill:none; marker-end:url(#f1-a); }
+      .f1-card { fill:#ffffff; stroke:#d1d5db; stroke-width:1.2; }
+      .f1-bullet { fill:#334155; font-size:12px; }
+    </style>
+    <marker id="f1-a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1360" height="580" fill="#ffffff"/>
+  <text class="f1-t" x="40" y="42" font-size="24" font-weight="700">Voice Cursor 能力链路：从"把话变成字"到"替你把事做完"</text>
+  <text class="f1-t f1-muted" x="40" y="66" font-size="13">能力按输入处理顺序排列；右侧两段是 Voice Cursor 相对纯听写工具多出的部分</text>
+
+  <!-- Stage 1 -->
+  <rect x="20" y="110" width="240" height="260" rx="10" class="f1-card"/>
+  <rect x="20" y="110" width="240" height="46" rx="10" fill="#334155"/>
+  <rect x="20" y="140" width="240" height="16" fill="#334155"/>
+  <text class="f1-t" x="140" y="140" font-size="15" font-weight="700" style="fill:#ffffff" text-anchor="middle">① 触发与采集</text>
+  <text class="f1-bullet" x="38" y="198">全局热键 / 跨 App 调用</text>
+  <text class="f1-bullet" x="38" y="230">光标、选区与前文上下文</text>
+  <text class="f1-bullet" x="38" y="262">麦克风与音频预处理</text>
+
+  <!-- Stage 2 -->
+  <rect x="290" y="110" width="240" height="260" rx="10" class="f1-card"/>
+  <rect x="290" y="110" width="240" height="46" rx="10" fill="#475569"/>
+  <rect x="290" y="140" width="240" height="16" fill="#475569"/>
+  <text class="f1-t" x="410" y="140" font-size="15" font-weight="700" style="fill:#ffffff" text-anchor="middle">② 识别</text>
+  <text class="f1-bullet" x="308" y="198">100+ 语言自动切换</text>
+  <text class="f1-bullet" x="308" y="230">专名 / 术语上下文校正</text>
+  <text class="f1-bullet" x="308" y="262">自动标点与大小写</text>
+
+  <!-- Stage 3 -->
+  <rect x="560" y="110" width="240" height="260" rx="10" class="f1-card"/>
+  <rect x="560" y="110" width="240" height="46" rx="10" fill="#0f766e"/>
+  <rect x="560" y="140" width="240" height="16" fill="#0f766e"/>
+  <text class="f1-t" x="680" y="140" font-size="15" font-weight="700" style="fill:#ffffff" text-anchor="middle">③ 润色</text>
+  <text class="f1-bullet" x="578" y="198">去口头禅、重复、停顿</text>
+  <text class="f1-bullet" x="578" y="230">按 App 调语气</text>
+  <text class="f1-bullet" x="578" y="262">词典 / 热词</text>
+  <text class="f1-bullet" x="578" y="294">自动清理与格式化</text>
+
+  <!-- Stage 4 -->
+  <rect x="830" y="110" width="240" height="260" rx="10" class="f1-card" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="830" y="110" width="240" height="46" rx="10" fill="#2563eb"/>
+  <rect x="830" y="140" width="240" height="16" fill="#2563eb"/>
+  <text class="f1-t" x="950" y="140" font-size="15" font-weight="700" style="fill:#ffffff" text-anchor="middle">④ 编辑与执行</text>
+  <text class="f1-bullet" x="848" y="194">选中文本后语音改写/缩短/翻译/改细节</text>
+  <text class="f1-bullet" x="848" y="230">Action Mode：跨 App 执行操作</text>
+  <text class="f1-bullet" x="848" y="266">手机远程控制 Claude Code（Beta）</text>
+
+  <!-- Stage 5 -->
+  <rect x="1100" y="110" width="240" height="260" rx="10" class="f1-card" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="1100" y="110" width="240" height="46" rx="10" fill="#1d4ed8"/>
+  <rect x="1100" y="140" width="240" height="16" fill="#1d4ed8"/>
+  <text class="f1-t" x="1220" y="140" font-size="15" font-weight="700" style="fill:#ffffff" text-anchor="middle">⑤ 入口与设备</text>
+  <text class="f1-bullet" x="1118" y="194">macOS / iOS / Android / Chrome</text>
+  <text class="f1-bullet" x="1118" y="230">VoiceKit 硬件（$99；年付赠送）</text>
+  <text class="f1-bullet" x="1118" y="266">跨设备与移动场景</text>
+
+  <!-- arrows -->
+  <line x1="262" y1="270" x2="286" y2="270" class="f1-arrowline"/>
+  <line x1="532" y1="270" x2="556" y2="270" class="f1-arrowline"/>
+  <line x1="802" y1="270" x2="826" y2="270" class="f1-arrowline"/>
+  <line x1="1072" y1="270" x2="1096" y2="270" class="f1-arrowline"/>
+
+  <!-- footer bands -->
+  <rect x="20" y="398" width="1320" height="58" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text class="f1-t" x="40" y="423" font-size="13" font-weight="700">商业模式与融资</text>
+  <text class="f1-bullet" x="40" y="443">Free；Pro $20/月（年付约 $144）　·　2026-05 宣布 $8M 种子轮，宿华个人领投　·　100+ 语言</text>
+
+  <rect x="20" y="470" width="1320" height="86" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text class="f1-t" x="40" y="495" font-size="13" font-weight="700">主要短板（据公开信息与用户实测）</text>
+  <text class="f1-bullet" x="40" y="518">实时反馈弱：停顿后整段插入，非输入法级组合态　·　离线/本地能力未见宣传</text>
+  <text class="f1-bullet" x="40" y="540">Action Mode 与 OpenAI Skydive 直接竞争　·　部分地区/平台限制　·　硬件生态刚起步</text>
+</svg>

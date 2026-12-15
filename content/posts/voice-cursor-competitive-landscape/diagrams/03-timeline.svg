@@ -1,0 +1,107 @@
+<svg font-family="-apple-system, BlinkMacSystemFont, &#39;PingFang SC&#39;, &#39;Hiragino Sans GB&#39;, &#39;Microsoft YaHei&#39;, &#39;Segoe UI&#39;, Roboto, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" role="img" aria-label="2026 年语音输入赛道关键事件时间线">
+  <defs>
+    <style>
+      .f3-t { font-family: 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#1f2328; }
+      .f3-muted { fill:#6b7280; }
+      .f3-card { fill:#ffffff; stroke:#d1d5db; stroke-width:1.2; }
+      .f3-date { font-size:12px; font-weight:700; }
+      .f3-desc { font-size:12px; fill:#334155; }
+      .f3-sub { font-size:11px; fill:#6b7280; }
+    </style>
+  </defs>
+  <rect width="1400" height="500" fill="#ffffff"/>
+  <text class="f3-t" x="40" y="42" font-size="24" font-weight="700">2026 年语音输入赛道关键事件时间线</text>
+  <text class="f3-t f3-muted" x="40" y="66" font-size="13">按公开信息整理；日期以官方公告 / 媒体报道为准</text>
+
+  <!-- month ticks -->
+  <line x1="100" y1="250" x2="1320" y2="250" stroke="#94a3b8" stroke-width="2"/>
+  <g stroke="#cbd5e1" stroke-width="1">
+    <line x1="120" y1="250" x2="120" y2="258"/>
+    <line x1="238" y1="250" x2="238" y2="258"/>
+    <line x1="352" y1="250" x2="352" y2="258"/>
+    <line x1="470" y1="250" x2="470" y2="258"/>
+    <line x1="584" y1="250" x2="584" y2="258"/>
+    <line x1="702" y1="250" x2="702" y2="258"/>
+    <line x1="820" y1="250" x2="820" y2="258"/>
+    <line x1="934" y1="250" x2="934" y2="258"/>
+    <line x1="1052" y1="250" x2="1052" y2="258"/>
+    <line x1="1166" y1="250" x2="1166" y2="258"/>
+    <line x1="1280" y1="250" x2="1280" y2="258"/>
+  </g>
+  <g class="f3-t f3-muted" font-size="12" text-anchor="middle">
+    <text x="120" y="274">3月</text>
+    <text x="238" y="274">4月</text>
+    <text x="352" y="274">5月</text>
+    <text x="470" y="274">6月</text>
+    <text x="584" y="274">7月</text>
+    <text x="702" y="274">8月</text>
+    <text x="820" y="274">9月</text>
+    <text x="934" y="274">10月</text>
+    <text x="1052" y="274">11月</text>
+    <text x="1166" y="274">12月</text>
+  </g>
+
+  <!-- Event helper: vertical connector + dot -->
+  <!-- 1 Mar -->
+  <line x1="120" y1="250" x2="120" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="120" cy="250" r="5" fill="#2563eb"/>
+  <rect x="20" y="96" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="34" y="118" fill="#2563eb">2026-03</text>
+  <text class="f3-t f3-desc" x="34" y="140">Voice Cursor 联合创立</text>
+  <text class="f3-t f3-sub" x="34" y="160">Long Chen 2026-03 起任</text>
+  <text class="f3-t f3-sub" x="34" y="176">联合创始人（公开履历）</text>
+
+  <!-- 2 May 22 below -->
+  <line x1="432" y1="250" x2="432" y2="304" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="432" cy="250" r="5" fill="#2563eb"/>
+  <rect x="327" y="304" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="341" y="326" fill="#2563eb">2026-05-22</text>
+  <text class="f3-t f3-desc" x="341" y="348">Voice Cursor 宣布</text>
+  <text class="f3-t f3-desc" x="341" y="366">$8M 种子轮</text>
+  <text class="f3-t f3-sub" x="341" y="384">宿华个人领投</text>
+
+  <!-- 3 Aug above -->
+  <line x1="702" y1="250" x2="702" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="702" cy="250" r="5" fill="#2563eb"/>
+  <rect x="597" y="96" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="611" y="118" fill="#2563eb">2026-08</text>
+  <text class="f3-t f3-desc" x="611" y="140">Voice Cursor 公开发布</text>
+  <text class="f3-t f3-sub" x="611" y="160">招聘信息称产品已上线</text>
+
+  <!-- 4 Sep 19 below -->
+  <line x1="888" y1="250" x2="888" y2="304" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="888" cy="250" r="5" fill="#059669"/>
+  <rect x="783" y="304" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="797" y="326" fill="#059669">2026-09-19</text>
+  <text class="f3-t f3-desc" x="797" y="348">MosMos 登陆 Product Hunt</text>
+  <text class="f3-t f3-sub" x="797" y="366">本地/离线听写 + 会议纪要</text>
+
+  <!-- 5 Oct 12 above -->
+  <line x1="976" y1="250" x2="976" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="976" cy="250" r="5" fill="#059669"/>
+  <rect x="871" y="96" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="862" y="118" fill="#059669">2026-10-12</text>
+  <text class="f3-t f3-desc" x="862" y="140">模思智能完成</text>
+  <text class="f3-t f3-desc" x="862" y="158">超 10 亿元 Pre-A</text>
+  <text class="f3-t f3-sub" x="862" y="176">华控基金领投</text>
+
+  <!-- 6 Nov 29 below -->
+  <line x1="1158" y1="250" x2="1158" y2="304" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="1158" cy="250" r="5" fill="#2563eb"/>
+  <rect x="1053" y="304" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="1067" y="326" fill="#2563eb">2026-11-29</text>
+  <text class="f3-t f3-desc" x="1067" y="348">Voice Cursor 登顶</text>
+  <text class="f3-t f3-desc" x="1067" y="366">Product Hunt 当日第一</text>
+  <text class="f3-t f3-sub" x="1067" y="384">媒体口径</text>
+
+  <!-- 7 Dec 14 above -->
+  <line x1="1215" y1="250" x2="1215" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
+  <circle cx="1215" cy="250" r="5" fill="#7c3aed"/>
+  <rect x="1110" y="96" width="210" height="96" rx="8" class="f3-card"/>
+  <text class="f3-t f3-date" x="1124" y="118" fill="#7c3aed">2026-12-14</text>
+  <text class="f3-t f3-desc" x="1124" y="140">OpenAI 发布 Skydive</text>
+  <text class="f3-t f3-sub" x="1124" y="160">实时 computer-use Agent</text>
+  <text class="f3-t f3-sub" x="1124" y="176">仅 macOS，Pro 100+ 起</text>
+
+  <text class="f3-t f3-muted" x="40" y="452" font-size="12">说明：Voice Cursor 公开上线时间来自其招聘信息，Product Hunt 名次来自媒体报道；Skydive 需 ChatGPT Pro（$100/200/500 档）或 Business Premium。</text>
+</svg>
