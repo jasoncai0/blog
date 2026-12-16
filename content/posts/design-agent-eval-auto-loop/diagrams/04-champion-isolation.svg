@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" aria-label="防优化互相踩踏的冠军基线示意：候选只能从当前冠军分叉；017 标题字号缩小使 L2 上涨但 L3 回退，被拒绝；018 层级重排通过五维护栏、holdout、canary 和人工抽检后成为新冠军；019 在旧冠军上的通过证据随 018 生效而过期，rebase 到 v1.4.2 重跑后 L2 层级越过噪声、L3 越过 -2.0pp 边界，被拒绝">
+  <defs>
+    <marker id="e4-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+    <marker id="e4-arrow-red" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="e4-arrow-amber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <style>
+    .e4-bg { fill: #f8fafc; }
+    .e4-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+    .e4-head { font-size: 14px; font-weight: 700; }
+    .e4-node { font-size: 15px; font-weight: 700; }
+    .e4-body { font-size: 12.5px; fill: #334155; }
+    .e4-small { font-size: 11.5px; fill: #64748b; }
+    .e4-flow { font-size: 12px; fill: #334155; }
+    .e4-blue { fill: #eef4ff; stroke: #2563eb; }
+    .e4-green { fill: #eff8f1; stroke: #15803d; }
+    .e4-red { fill: #fef2f2; stroke: #dc2626; }
+    .e4-amber { fill: #fff7ed; stroke: #b45309; }
+    .e4-line { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .e4-dash { stroke: #b45309; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+    .e4-reject { stroke: #dc2626; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect class="e4-bg" x="0" y="0" width="1000" height="660" rx="18"/>
+
+  <rect class="e4-blue" x="40" y="70" width="220" height="100" rx="12" stroke-width="1.4"/>
+  <text class="e4-t e4-node" x="56" y="98">冠军 v1.4.1</text>
+  <text class="e4-t e4-body" x="56" y="122">30 任务 × 3 · judge-v2</text>
+  <text class="e4-t e4-small" x="56" y="144">L2 0.87 · 成本 42.0s</text>
+
+  <path class="e4-line" d="M260 120 L326 120" marker-end="url(#e4-arrow)"/>
+  <text class="e4-t e4-flow" x="270" y="112">018</text>
+
+  <rect class="e4-green" x="330" y="60" width="300" height="120" rx="12" stroke-width="1.4"/>
+  <text class="e4-t e4-node" x="346" y="88">chg-018 标题层级重排</text>
+  <text class="e4-t e4-body" x="346" y="112">L2 +0.03 · L3 +1.7pp</text>
+  <text class="e4-t e4-body" x="346" y="134">硬门禁 90/90 · 成本 42.0s</text>
+  <text class="e4-t e4-small" x="346" y="156">五维护栏通过</text>
+
+  <path class="e4-line" d="M630 120 L696 120" marker-end="url(#e4-arrow)"/>
+  <text class="e4-t e4-flow" x="640" y="112">通过</text>
+
+  <rect class="e4-blue" x="700" y="70" width="260" height="100" rx="12" stroke-width="1.4"/>
+  <text class="e4-t e4-node" x="716" y="98">冠军 v1.4.2</text>
+  <text class="e4-t e4-body" x="716" y="122">holdout/canary/抽检 通过</text>
+  <text class="e4-t e4-small" x="716" y="144">L2 0.90 · 回滚点 v1.4.1</text>
+
+  <path class="e4-line" d="M150 170 L150 290" marker-end="url(#e4-arrow)"/>
+  <text class="e4-t e4-flow" x="160" y="232">候选 017（从冠军分叉）</text>
+
+  <rect class="e4-red" x="40" y="300" width="310" height="105" rx="12" stroke-width="1.4"/>
+  <text class="e4-t e4-node" x="56" y="326">chg-017 标题字号 -10%</text>
+  <text class="e4-t e4-body" x="56" y="350">L2 +0.02（层级 +0.10）</text>
+  <text class="e4-t e4-body" x="56" y="372">L3 44.4%（-5.6pp）</text>
+  <text class="e4-t e4-small" x="56" y="394">L3 护栏不过</text>
+
+  <path class="e4-reject" d="M350 352 L396 352" marker-end="url(#e4-arrow-red)"/>
+  <rect class="e4-red" x="400" y="322" width="140" height="60" rx="10" stroke-width="1.4"/>
+  <text class="e4-t e4-head" x="470" y="348" text-anchor="middle">拒绝</text>
+  <text class="e4-t e4-small" x="470" y="366" text-anchor="middle">不更新冠军</text>
+
+  <path class="e4-dash" d="M230 170 L230 245 L750 245 L750 296" marker-end="url(#e4-arrow-amber)"/>
+  <text class="e4-t e4-flow" x="400" y="238">019 在 018 验收前已跑完（旧冠军 v1.4.1）</text>
+
+  <rect class="e4-amber" x="560" y="300" width="380" height="105" rx="12" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text class="e4-t e4-node" x="576" y="326">chg-019 继续加留白（旧基线）</text>
+  <text class="e4-t e4-body" x="576" y="350">旧证据：L2 +0.02 · L3 +1.1pp</text>
+  <text class="e4-t e4-small" x="576" y="372">018 生效后，旧证据过期</text>
+
+  <path class="e4-dash" d="M750 405 L750 461" marker-end="url(#e4-arrow-amber)"/>
+  <text class="e4-t e4-flow" x="760" y="438">rebase 到 v1.4.2 重跑</text>
+
+  <rect class="e4-red" x="560" y="465" width="380" height="95" rx="12" stroke-width="1.4"/>
+  <text class="e4-t e4-node" x="576" y="491">019R · 对 v1.4.2 重跑</text>
+  <text class="e4-t e4-body" x="576" y="515">L2 -0.01（层级 -0.06）· L3 -2.2pp</text>
+  <text class="e4-t e4-small" x="576" y="537">拒绝，不得叠加</text>
+
+  <rect x="20" y="575" width="960" height="70" rx="10" fill="#fff7ed" stroke="#e5c08e"/>
+  <text class="e4-t e4-body" x="34" y="600">一个冠军线：未通过的改动不更新冠军，也不被下一候选继承；换冠军后旧通过证据作废。</text>
+  <text class="e4-t e4-body" x="34" y="625">017 的 L2 涨幅不能抵消 L3 回退。真实 tradeoff 要人工显式改护栏，系统不自动接受。</text>
+</svg>

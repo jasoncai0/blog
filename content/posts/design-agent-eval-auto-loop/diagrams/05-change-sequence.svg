@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-label="优化变更集的验收时序：优化器提交 chg-018，变更管理锁可调面、查变更账本与冲突，配对评测后护栏通过，进 holdout、canary 与人工抽检，更新冠军 v1.4.2；之后 019 的旧证据作废，rebase 到新冠军重跑，因 L2 和 L3 回退被拒，不能与 018 叠加">
+  <defs>
+    <marker id="e5-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .e5-bg { fill: #f8fafc; }
+    .e5-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+    .e5-head { font-size: 14px; font-weight: 700; }
+    .e5-note { font-size: 12.5px; fill: #334155; }
+    .e5-label { font-size: 12px; fill: #334155; }
+    .e5-blue { fill: #eef4ff; stroke: #2563eb; }
+    .e5-green { fill: #eff8f1; stroke: #15803d; }
+    .e5-amber { fill: #fff7ed; stroke: #b45309; }
+    .e5-line { stroke: #475569; stroke-width: 1.4; fill: none; }
+    .e5-life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 5; fill: none; }
+  </style>
+  <rect class="e5-bg" x="0" y="0" width="1000" height="650" rx="18"/>
+
+  <rect class="e5-blue" x="20" y="20" width="150" height="40" rx="10"/>
+  <text class="e5-t e5-head" x="95" y="45" text-anchor="middle">Optimizer</text>
+  <rect class="e5-blue" x="185" y="20" width="160" height="40" rx="10"/>
+  <text class="e5-t e5-head" x="265" y="45" text-anchor="middle">变更管理</text>
+  <rect class="e5-blue" x="360" y="20" width="160" height="40" rx="10"/>
+  <text class="e5-t e5-head" x="440" y="45" text-anchor="middle">配对评测</text>
+  <rect class="e5-green" x="535" y="20" width="150" height="40" rx="10"/>
+  <text class="e5-t e5-head" x="610" y="45" text-anchor="middle">护栏</text>
+  <rect class="e5-amber" x="700" y="20" width="280" height="40" rx="10"/>
+  <text class="e5-t e5-head" x="840" y="45" text-anchor="middle">发布 / 人工</text>
+
+  <path class="e5-life" d="M95 60 L95 548"/>
+  <path class="e5-life" d="M265 60 L265 548"/>
+  <path class="e5-life" d="M440 60 L440 548"/>
+  <path class="e5-life" d="M610 60 L610 548"/>
+  <path class="e5-life" d="M840 60 L840 548"/>
+
+  <rect x="20" y="72" width="960" height="32" rx="8" fill="#eef4ff" stroke="#bfd3f5"/>
+  <text class="e5-t e5-note" x="500" y="93" text-anchor="middle">输入冻结：base v1.4.1 · chg-018 / 019 旧队列 · 30 任务 × 3 · judge-v2</text>
+
+  <path class="e5-line" d="M95 145 L261 145" marker-end="url(#e5-arrow)"/>
+  <rect x="100" y="122" width="330" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="106" y="136">1 · 提交 chg-018（scope / 预期 / 回滚点）</text>
+
+  <path class="e5-line" d="M265 170 L292 170 L292 195 L268 195" marker-end="url(#e5-arrow)"/>
+  <rect x="300" y="170" width="330" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="306" y="184">2 · 锁可调面；查变更账本与冲突，只留一个验收中的候选</text>
+
+  <path class="e5-line" d="M265 225 L436 225" marker-end="url(#e5-arrow)"/>
+  <rect x="270" y="202" width="320" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="276" y="216">3 · 同题配对：30 任务 × 3，同 seed / judge</text>
+
+  <path class="e5-line" d="M440 265 L606 265" marker-end="url(#e5-arrow)"/>
+  <rect x="445" y="242" width="200" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="451" y="256">4 · 返回逐任务 Δ 向量</text>
+
+  <path class="e5-line" d="M610 305 L269 305" marker-end="url(#e5-arrow)"/>
+  <rect x="270" y="282" width="350" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="276" y="296">5 · 018 通过五维护栏（含受保护切片）</text>
+
+  <path class="e5-line" d="M265 345 L836 345" marker-end="url(#e5-arrow)"/>
+  <rect x="270" y="322" width="360" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="276" y="336">6 · 候选 018 进 holdout/canary/抽检</text>
+
+  <path class="e5-line" d="M840 385 L269 385" marker-end="url(#e5-arrow)"/>
+  <rect x="270" y="362" width="320" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="276" y="376">7 · 通过；冠军 v1.4.2，回滚点 v1.4.1</text>
+
+  <path class="e5-line" d="M265 425 L436 425" marker-end="url(#e5-arrow)"/>
+  <rect x="270" y="402" width="330" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="276" y="416">8 · 019 旧证据作废，rebase 到 v1.4.2 重跑</text>
+
+  <path class="e5-line" d="M440 465 L606 465" marker-end="url(#e5-arrow)"/>
+  <rect x="445" y="442" width="250" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="451" y="456">9 · 019R：L2 -0.01（层级 -0.06）· L3 -2.2pp</text>
+
+  <path class="e5-line" d="M610 505 L269 505" marker-end="url(#e5-arrow)"/>
+  <rect x="270" y="482" width="300" height="18" fill="#f8fafc"/>
+  <text class="e5-t e5-label" x="276" y="496">10 · 019R 拒绝；冠军仍是 v1.4.2</text>
+
+  <rect x="20" y="555" width="960" height="72" rx="10" fill="#fff7ed" stroke="#e5c08e"/>
+  <text class="e5-t e5-note" x="34" y="580">017：真实 tradeoff（L3 -5.6pp）→ 拒绝；人工要接受这笔交易，必须显式改护栏或权重。</text>
+  <text class="e5-t e5-note" x="34" y="606">019：旧冠军上的通过证据失效；换到 v1.4.2 重跑失败，不能与 018 叠加。</text>
+</svg>
