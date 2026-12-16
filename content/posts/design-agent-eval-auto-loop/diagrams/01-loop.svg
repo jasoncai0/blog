@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="设计 Agent 自动评测闭环：冻结输入进入 Runner，经 Design Agent、产物与轨迹、L0/L1 硬门禁、L2/L3 自动裁判到汇总门禁；失败样本回到只读 tuning 的优化器，holdout 与人工校准在隔离外层">
+  <defs>
+    <marker id="e1-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+    <marker id="e1-arrow-purple" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="e1-arrow-amber" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <style>
+    .e1-bg { fill: #f8fafc; }
+    .e1-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+    .e1-head { font-size: 15px; font-weight: 700; }
+    .e1-body { font-size: 13px; fill: #475569; }
+    .e1-node { font-size: 14px; font-weight: 700; }
+    .e1-sub { font-size: 12.5px; fill: #475569; }
+    .e1-small { font-size: 11.5px; fill: #64748b; }
+    .e1-flow { font-size: 12px; fill: #334155; }
+    .e1-blue { fill: #eef4ff; stroke: #2563eb; }
+    .e1-green { fill: #eff8f1; stroke: #15803d; }
+    .e1-amber { fill: #fff7ed; stroke: #b45309; }
+    .e1-purple { fill: #f5f3ff; stroke: #7c3aed; }
+    .e1-line { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .e1-dash { stroke: #7c3aed; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+    .e1-human { stroke: #b45309; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+    .e1-loop { stroke: #15803d; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect class="e1-bg" x="0" y="0" width="1000" height="600" rx="18"/>
+
+  <rect class="e1-blue" x="30" y="30" width="300" height="125" rx="14" stroke-width="1.4"/>
+  <text class="e1-t e1-head" x="46" y="54">冻结输入</text>
+  <text class="e1-t e1-body" x="46" y="78">Task spec @ revision</text>
+  <text class="e1-t e1-body" x="46" y="98">seed 素材 + brand kit</text>
+  <text class="e1-t e1-body" x="46" y="118">rubric / judge 版本</text>
+  <text class="e1-t e1-small" x="46" y="140">题目一旦开跑，不在本轮修改</text>
+
+  <rect class="e1-purple" x="350" y="30" width="230" height="125" rx="14" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text class="e1-t e1-head" x="366" y="54">Holdout 隔离区</text>
+  <text class="e1-t e1-body" x="366" y="78">只在发布评测打开</text>
+  <text class="e1-t e1-body" x="366" y="98">优化器不可见</text>
+  <text class="e1-t e1-small" x="366" y="120">防止调优贴合评测题</text>
+
+  <rect class="e1-amber" x="600" y="30" width="370" height="125" rx="14" stroke-width="1.4"/>
+  <text class="e1-t e1-head" x="616" y="54">人工校准与抽检</text>
+  <text class="e1-t e1-body" x="616" y="78">标注锚点 · 争议仲裁</text>
+  <text class="e1-t e1-body" x="616" y="98">发布前看高分样本和异常样本</text>
+  <text class="e1-t e1-small" x="616" y="120">校准 judge，不在每轮全量重跑</text>
+
+  <path class="e1-line" d="M180 155 L180 250" marker-end="url(#e1-arrow)"/>
+  <text class="e1-t e1-flow" x="190" y="205">本轮输入</text>
+
+  <rect class="e1-blue" x="30" y="250" width="120" height="115" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="90" y="280" text-anchor="middle">Runner</text>
+  <text class="e1-t e1-sub" x="90" y="304" text-anchor="middle">task / seed / trial</text>
+  <text class="e1-t e1-sub" x="90" y="324" text-anchor="middle">沙箱与预算</text>
+
+  <rect class="e1-blue" x="165" y="250" width="140" height="115" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="235" y="280" text-anchor="middle">Design Agent</text>
+  <text class="e1-t e1-sub" x="235" y="304" text-anchor="middle">规划 · 工具 · 渲染</text>
+  <text class="e1-t e1-sub" x="235" y="324" text-anchor="middle">产物 + trace</text>
+
+  <rect class="e1-blue" x="320" y="250" width="150" height="115" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="395" y="280" text-anchor="middle">Artifact + Trace</text>
+  <text class="e1-t e1-sub" x="395" y="304" text-anchor="middle">sha256 不可变</text>
+  <text class="e1-t e1-sub" x="395" y="324" text-anchor="middle">图片 / 视频 + 轨迹</text>
+
+  <rect class="e1-green" x="485" y="250" width="140" height="115" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="555" y="280" text-anchor="middle">L0/L1 硬门禁</text>
+  <text class="e1-t e1-sub" x="555" y="304" text-anchor="middle">规则 · 几何 · OCR</text>
+  <text class="e1-t e1-sub" x="555" y="324" text-anchor="middle">任一项失败即淘汰</text>
+
+  <rect class="e1-green" x="640" y="250" width="155" height="115" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="717" y="280" text-anchor="middle">L2/L3 自动裁判</text>
+  <text class="e1-t e1-sub" x="717" y="304" text-anchor="middle">多模态 · pairwise</text>
+  <text class="e1-t e1-sub" x="717" y="324" text-anchor="middle">盲测 + 多裁判</text>
+
+  <rect class="e1-green" x="810" y="250" width="160" height="115" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="890" y="280" text-anchor="middle">汇总与门禁</text>
+  <text class="e1-t e1-sub" x="890" y="304" text-anchor="middle">三态结论</text>
+  <text class="e1-t e1-sub" x="890" y="324" text-anchor="middle">胜率 · 成本</text>
+
+  <path class="e1-line" d="M150 307 L161 307" marker-end="url(#e1-arrow)"/>
+  <path class="e1-line" d="M305 307 L316 307" marker-end="url(#e1-arrow)"/>
+  <path class="e1-line" d="M470 307 L481 307" marker-end="url(#e1-arrow)"/>
+  <path class="e1-line" d="M625 307 L636 307" marker-end="url(#e1-arrow)"/>
+  <path class="e1-line" d="M795 307 L806 307" marker-end="url(#e1-arrow)"/>
+
+  <path class="e1-dash" d="M460 155 L460 210 L890 210 L890 246" marker-end="url(#e1-arrow-purple)"/>
+  <text class="e1-t e1-flow" x="650" y="201">holdout 批次</text>
+
+  <path class="e1-human" d="M940 155 L940 232 L717 232 L717 246" marker-end="url(#e1-arrow-amber)"/>
+  <text class="e1-t e1-flow" x="725" y="223">校准 / 抽检</text>
+
+  <path class="e1-loop" d="M890 365 L890 495 L604 495" marker-end="url(#e1-arrow)"/>
+  <text class="e1-t e1-flow" x="735" y="486" text-anchor="middle">失败样本 → 只读 tuning</text>
+
+  <rect class="e1-green" x="350" y="440" width="250" height="110" rx="12" stroke-width="1.4"/>
+  <text class="e1-t e1-node" x="475" y="470" text-anchor="middle">优化器</text>
+  <text class="e1-t e1-sub" x="475" y="494" text-anchor="middle">只读 tuning 失败</text>
+  <text class="e1-t e1-sub" x="475" y="514" text-anchor="middle">改 prompt / 工具 / skill</text>
+  <text class="e1-t e1-sub" x="475" y="534" text-anchor="middle">候选改动回到 Runner</text>
+
+  <path class="e1-loop" d="M350 495 L90 495 L90 369" marker-end="url(#e1-arrow)"/>
+  <text class="e1-t e1-flow" x="190" y="486" text-anchor="middle">候选改动</text>
+
+  <path d="M30 572 L75 572" stroke="#15803d" stroke-width="1.6" fill="none"/>
+  <text class="e1-t e1-small" x="85" y="576">自动流</text>
+  <path d="M175 572 L215 572" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="6 4" fill="none"/>
+  <text class="e1-t e1-small" x="225" y="576">holdout 隔离</text>
+  <path d="M330 572 L370 572" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6 4" fill="none"/>
+  <text class="e1-t e1-small" x="380" y="576">人工校准 / 抽检</text>
+</svg>
