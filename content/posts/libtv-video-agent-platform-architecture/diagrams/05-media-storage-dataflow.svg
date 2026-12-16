@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 486" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f5-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f5-zone-c { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; }
+      .f5-zone-u { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .f5-zone-m { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.4; }
+      .f5-ztitle { font-size: 14px; font-weight: 700; fill: #18181b; }
+      .f5-zsub { font-size: 11.5px; fill: #52525b; }
+      .f5-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.3; }
+      .f5-card-m { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .f5-ctitle { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .f5-ctext { font-size: 11.5px; fill: #3f3f46; }
+      .f5-lbl { font-size: 11.5px; font-weight: 600; fill: #27272a; }
+      .f5-pill { fill: #ffffff; stroke: #a1a1aa; stroke-width: 1; }
+      .f5-sig { stroke: #0f766e; stroke-width: 1.6; stroke-dasharray: 5 3; fill: none; }
+      .f5-heavy { stroke: #d97706; stroke-width: 2.6; fill: none; }
+    </style>
+    <marker id="f5-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f5-arr-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="474" rx="10" class="f5-bg" />
+
+  <!-- Column 1: Three Ends (shifted down to y=50 to leave clean top corridor y=16..42) -->
+  <rect x="24" y="50" width="224" height="394" rx="8" class="f5-zone-c" />
+  <text x="38" y="74" class="f5-ztitle">三端创作客户端</text>
+  <text x="38" y="92" class="f5-zsub">零文件流经业务应用容器</text>
+
+  <rect x="38" y="112" width="196" height="84" rx="6" class="f5-card" />
+  <text x="50" y="136" class="f5-ctitle">实拍与设计素材上传</text>
+  <text x="50" y="156" class="f5-ctext">1. 先算文件哈希请求秒传比对</text>
+  <text x="50" y="176" class="f5-ctext">2. 未命中凭 15min STS 分片直传</text>
+
+  <rect x="38" y="220" width="196" height="92" rx="6" class="f5-card" />
+  <text x="50" y="244" class="f5-ctitle">Web 画布 / App 审片</text>
+  <text x="50" y="266" class="f5-ctext">经边缘 CDN 秒开 720p HLS 代理流</text>
+  <text x="50" y="286" class="f5-ctext">与时间线雪碧图，省带宽防卡顿</text>
+
+  <rect x="38" y="336" width="196" height="90" rx="6" class="f5-card" />
+  <text x="50" y="360" class="f5-ctitle">桌面端专业 NLE 剪辑器</text>
+  <text x="50" y="382" class="f5-ctext">本地轨道挂 720p 代理流流畅粗剪；</text>
+  <text x="50" y="402" class="f5-ctext">最终导出时关联云端 4K 母片渲染</text>
+
+  <!-- Column 2: Unified Object Access Chain -->
+  <rect x="284" y="50" width="236" height="394" rx="8" class="f5-zone-u" />
+  <text x="300" y="74" class="f5-ztitle">统一对象访问链路 (逻辑层)</text>
+  <text x="300" y="92" class="f5-zsub">租户权限树 · 虚拟句柄 · 血缘</text>
+
+  <rect x="300" y="112" width="204" height="84" rx="6" class="f5-card" />
+  <text x="312" y="136" class="f5-ctitle">STS 签发与哈希秒传</text>
+  <text x="312" y="156" class="f5-ctext">校验空间写权限，绑定三段式句柄</text>
+  <text x="312" y="176" class="f5-ctext">asset://team/project/id</text>
+
+  <rect x="300" y="220" width="204" height="92" rx="6" class="f5-card" />
+  <text x="312" y="244" class="f5-ctitle">入库事件与算子编排器</text>
+  <text x="312" y="266" class="f5-ctext">监听 ObjectCreated，按成本递增</text>
+  <text x="312" y="286" class="f5-ctext">编排「先抽帧送审 → 后超分转码」</text>
+
+  <rect x="300" y="336" width="204" height="90" rx="6" class="f5-card" />
+  <text x="312" y="360" class="f5-ctitle">血缘图谱与多模态检索</text>
+  <text x="312" y="382" class="f5-ctext">记录父分镜/角色图/Model/Seed；</text>
+  <text x="312" y="402" class="f5-ctext">结构化标签 + 向量混合召回 L1</text>
+
+  <!-- Column 3: TOS + AI MediaKit Near-Storage Compute -->
+  <rect x="574" y="50" width="482" height="394" rx="8" class="f5-zone-m" />
+  <text x="592" y="74" class="f5-ztitle">TOS 多级存储池 + AI MediaKit 近存储算子底座 (物理层)</text>
+  <text x="592" y="92" class="f5-zsub">同地域存储内网原地高速读写，免除业务节点跨网下载回传</text>
+
+  <rect x="592" y="112" width="214" height="72" rx="6" class="f5-card-m" />
+  <text x="604" y="134" class="f5-ctitle">1. TOS 临时废片桶 (7–30 天)</text>
+  <text x="604" y="154" class="f5-ctext">承载未采纳的中间抽卡草稿；</text>
+  <text x="604" y="172" class="f5-ctext">到期生命周期自动清理或归档降本</text>
+
+  <rect x="592" y="198" width="214" height="72" rx="6" class="f5-card-m" />
+  <text x="604" y="220" class="f5-ctitle">2. TOS 团队项目母片桶</text>
+  <text x="604" y="240" class="f5-ctext">持久化 4K60 高码率成片与原图</text>
+  <text x="604" y="258" class="f5-ctext">12 个 9 持久性，仅导出/重绘读取</text>
+
+  <rect x="592" y="284" width="214" height="68" rx="6" class="f5-card-m" />
+  <text x="604" y="306" class="f5-ctitle">3. TOS 代理预览桶 (+CDN)</text>
+  <text x="604" y="326" class="f5-ctext">存放 720p HLS 切片与雪碧图</text>
+  <text x="604" y="342" class="f5-ctext">供三端毫秒级起播与粗剪预览</text>
+
+  <rect x="592" y="366" width="214" height="62" rx="6" class="f5-card-m" />
+  <text x="604" y="388" class="f5-ctitle">4. TOS Vectors 原生向量库</text>
+  <text x="604" y="408" class="f5-ctext">绑定对象生命周期，删文件同步清索引</text>
+
+  <!-- AI MediaKit 3 Operator Categories -->
+  <rect x="828" y="112" width="212" height="316" rx="6" class="f5-card-m" />
+  <text x="842" y="136" class="f5-ctitle" fill="#b45309">AI MediaKit 100+ 算子集群</text>
+  <text x="842" y="156" class="f5-ctext">封装 CLI 与 Skill 供上层声明式编排</text>
+
+  <line x1="842" y1="170" x2="1026" y2="170" stroke="#fde68a" stroke-width="1.2" />
+  <text x="842" y="190" class="f5-lbl">A. 预处理理解算子</text>
+  <text x="842" y="208" class="f5-ctext">· 镜头切分检测与关键帧抽取</text>
+  <text x="842" y="226" class="f5-ctext">· 人声/BGM 音轨分离与 ASR 字幕</text>
+
+  <line x1="842" y1="242" x2="1026" y2="242" stroke="#fde68a" stroke-width="1.2" />
+  <text x="842" y="262" class="f5-lbl">B. 生成后处理增强算子</text>
+  <text x="842" y="280" class="f5-ctext">· 硬字幕、台标与角落水印擦除</text>
+  <text x="842" y="298" class="f5-ctext">· 720p → 4K 60fps 超分插帧修复</text>
+  <text x="842" y="316" class="f5-ctext">· 跨镜头色彩匹配与画质增强</text>
+
+  <line x1="842" y1="332" x2="1026" y2="332" stroke="#fde68a" stroke-width="1.2" />
+  <text x="842" y="352" class="f5-lbl">C. 多轨合成导出算子</text>
+  <text x="842" y="370" class="f5-ctext">· 多语种配音口型对齐</text>
+  <text x="842" y="388" class="f5-ctext">· 时间线转场混音与云端批量渲染</text>
+
+  <!-- Flows (Clean dedicated corridors, zero box/text crossing) -->
+  <!-- 1. STS Sign -->
+  <path d="M 234 150 L 296 150" class="f5-sig" marker-end="url(#f5-arr-s)" />
+
+  <!-- 2. Direct Upload along top corridor y=28 -> down gap x=546 -> into Mother Bucket y=230 -->
+  <path d="M 136 112 L 136 28 L 546 28 L 546 230 L 588 230" class="f5-heavy" marker-end="url(#f5-arr-h)" />
+  <rect x="242" y="17" width="206" height="22" rx="4" class="f5-pill" />
+  <text x="252" y="32" class="f5-lbl" fill="#b45309">STS 分片直传母片 (绕过业务容器)</text>
+
+  <!-- 3. Trigger & Orchestrate -->
+  <path d="M 504 266 L 588 266" class="f5-sig" marker-end="url(#f5-arr-s)" />
+
+  <!-- 4. In-place Read/Write between Buckets & MediaKit -->
+  <path d="M 806 234 L 824 234" class="f5-heavy" marker-end="url(#f5-arr-h)" />
+  <path d="M 828 318 L 810 318" class="f5-heavy" marker-end="url(#f5-arr-h)" />
+  <path d="M 828 396 L 810 396" class="f5-heavy" marker-end="url(#f5-arr-h)" />
+
+  <!-- 5. Proxy stream back to Web/App/Desktop along bottom corridor y=462 -->
+  <path d="M 592 326 L 558 326 L 558 462 L 136 462 L 136 430" class="f5-heavy" marker-end="url(#f5-arr-h)" />
+  <rect x="234" y="451" width="248" height="22" rx="4" class="f5-pill" />
+  <text x="244" y="466" class="f5-lbl" fill="#b45309">CDN 分发 720p 代理流 / 导出拉 4K 母片</text>
+</svg>
