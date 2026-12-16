@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-label="语境相关审美评审的时序：任务方先给出每段意图与参考锚点，评测负责人交 rubric 审批并冻结 task 和 rubric 版本；自动流水线只在同一段、同一意图下让裁判集合盲评 A/B，三票合成 trial 和批次并检查校准；没有多数、无法判断或校准失败时交人工复核，人工澄清意图或修订 rubric 后由新 revision 重跑，正常路径通过五维护栏才进入冠军验收">
+  <defs>
+    <marker id="e7-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+    <marker id="e7-arrow-ticket" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <style>
+    .e7-bg { fill: #f8fafc; }
+    .e7-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+    .e7-head { font-size: 14px; font-weight: 700; }
+    .e7-note { font-size: 13px; fill: #334155; }
+    .e7-label { font-size: 12px; fill: #334155; }
+    .e7-blue { fill: #eef4ff; stroke: #2563eb; }
+    .e7-green { fill: #eff8f1; stroke: #15803d; }
+    .e7-amber { fill: #fff7ed; stroke: #b45309; }
+    .e7-line { stroke: #475569; stroke-width: 1.4; fill: none; }
+    .e7-dash { stroke: #7c3aed; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+    .e7-life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 5; fill: none; }
+    .e7-note-box { fill: #ffffff; stroke: #cbd5e1; }
+  </style>
+  <rect class="e7-bg" x="0" y="0" width="1000" height="720" rx="18"/>
+
+  <rect class="e7-blue" x="5" y="20" width="140" height="40" rx="10"/>
+  <text class="e7-t e7-head" x="75" y="45" text-anchor="middle">任务方</text>
+  <rect class="e7-blue" x="175" y="20" width="140" height="40" rx="10"/>
+  <text class="e7-t e7-head" x="245" y="45" text-anchor="middle">评测负责人</text>
+  <rect class="e7-blue" x="345" y="20" width="140" height="40" rx="10"/>
+  <text class="e7-t e7-head" x="415" y="45" text-anchor="middle">自动流水线</text>
+  <rect class="e7-green" x="510" y="20" width="140" height="40" rx="10"/>
+  <text class="e7-t e7-head" x="580" y="45" text-anchor="middle">裁判集合</text>
+  <rect class="e7-green" x="675" y="20" width="140" height="40" rx="10"/>
+  <text class="e7-t e7-head" x="745" y="45" text-anchor="middle">人工复核</text>
+  <rect class="e7-amber" x="850" y="20" width="140" height="40" rx="10"/>
+  <text class="e7-t e7-head" x="920" y="45" text-anchor="middle">冠军 / 发布</text>
+
+  <path class="e7-life" d="M75 60 L75 600"/>
+  <path class="e7-life" d="M245 60 L245 600"/>
+  <path class="e7-life" d="M415 60 L415 600"/>
+  <path class="e7-life" d="M580 60 L580 600"/>
+  <path class="e7-life" d="M745 60 L745 600"/>
+  <path class="e7-life" d="M920 60 L920 600"/>
+
+  <rect x="20" y="72" width="960" height="32" rx="8" fill="#eef4ff" stroke="#bfd3f5"/>
+  <text class="e7-t e7-note" x="500" y="93" text-anchor="middle">输入：brief + 每段意图（舒缓 / 动作 / 停顿）+ 参考锚点；task 与 rubric 版本冻结</text>
+
+  <path class="e7-line" d="M75 140 L241 140" marker-end="url(#e7-arrow)"/>
+  <rect x="80" y="117" width="250" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="86" y="131">1 · brief + 每段意图 + 锚点</text>
+
+  <path class="e7-line" d="M245 178 L79 178" marker-end="url(#e7-arrow)"/>
+  <rect x="80" y="155" width="230" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="86" y="169">2 · 歧义澄清；交 rubric 审批</text>
+
+  <path class="e7-line" d="M75 216 L241 216" marker-end="url(#e7-arrow)"/>
+  <rect x="80" y="193" width="240" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="86" y="207">3 · 批准并冻结 task / rubric</text>
+
+  <path class="e7-line" d="M245 254 L411 254" marker-end="url(#e7-arrow)"/>
+  <rect x="250" y="231" width="280" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="256" y="245">4 · 语境卡 + 目标带 + 校准锚点</text>
+
+  <path class="e7-line" d="M415 292 L576 292" marker-end="url(#e7-arrow)"/>
+  <rect x="420" y="269" width="250" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="426" y="283">5 · A/B 盲评：同段、同意图</text>
+
+  <path class="e7-line" d="M580 330 L419 330" marker-end="url(#e7-arrow)"/>
+  <rect x="420" y="307" width="240" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="426" y="321">6 · 票 + 镜头证据 / 无法判断</text>
+
+  <path class="e7-line" d="M415 373 L445 373 L445 403 L419 403" marker-end="url(#e7-arrow)"/>
+  <rect x="450" y="379" width="260" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="456" y="393">7 · 三票→trial→批次；查校准</text>
+
+  <path class="e7-dash" d="M415 430 L741 430" marker-end="url(#e7-arrow-ticket)"/>
+  <rect x="420" y="407" width="360" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="426" y="421">8a · 无多数 / 无法判断 / 校准失败 / 越界 → 人工</text>
+
+  <path class="e7-line" d="M415 473 L916 473" marker-end="url(#e7-arrow)"/>
+  <rect x="420" y="450" width="320" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="426" y="464">8b · 语境清晰且校准过 → 五维护栏</text>
+
+  <path class="e7-dash" d="M745 518 L249 518" marker-end="url(#e7-arrow-ticket)"/>
+  <rect x="250" y="495" width="330" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="256" y="509">9 · 澄清意图 / 修订 rubric / 重校准</text>
+
+  <path class="e7-line" d="M245 563 L411 563" marker-end="url(#e7-arrow)"/>
+  <rect x="250" y="540" width="250" height="18" fill="#f8fafc"/>
+  <text class="e7-t e7-label" x="256" y="554">10 · 新 revision 重跑</text>
+
+  <rect class="e7-note-box" x="20" y="610" width="960" height="80" rx="12"/>
+  <text class="e7-t e7-note" x="40" y="640">人工不逐对打分：先审 rubric 和校准，再裁例外；候选问题才写成签名进 tuning。</text>
+  <text class="e7-t e7-note" x="40" y="668">holdout 不因裁决改变；语境清晰、校准通过时，自动流水线才产出冠军结论。</text>
+</svg>
