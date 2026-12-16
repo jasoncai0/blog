@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="四类评测节奏：每次合并的冒烟门禁、每夜全量、每周线上归因、每季度题集体检">
+  <style>
+    .f4-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+    .f4-k { font-size: 11px; font-weight: 700; letter-spacing: .05em; fill: #667085; }
+    .f4-b { font-size: 15px; font-weight: 700; }
+    .f4-s { font-size: 11.5px; fill: #4b5b70; }
+    .f4-m { font-size: 12.5px; fill: #344054; }
+    .f4-o { font-size: 12px; font-weight: 700; }
+    .f4-d { font-size: 10.5px; fill: #4b5b70; }
+    .f4-n { font-size: 11px; font-weight: 700; fill: #ffffff; }
+  </style>
+  <rect x="0" y="0" width="900" height="520" rx="18" fill="#f7f9fc"/>
+  <text class="f4-t f4-k" x="72" y="46">节奏</text>
+  <text class="f4-t f4-k" x="260" y="46">做什么</text>
+  <text class="f4-t f4-k" x="740" y="46" text-anchor="middle">产出</text>
+
+  <rect x="50" y="68" width="800" height="96" rx="14" fill="#eef4ff" stroke="#2b5cb8" stroke-width="1.3"/>
+  <rect x="66" y="92" width="40" height="36" rx="9" fill="#2b5cb8"/>
+  <text class="f4-t f4-n" x="86" y="115" text-anchor="middle">PR</text>
+  <text class="f4-t f4-b" x="122" y="105">每次合并</text>
+  <text class="f4-t f4-s" x="122" y="126">PR 冒烟</text>
+  <path d="M242 84 L242 148" stroke="#c5d5ef" stroke-width="1.2"/>
+  <text class="f4-t f4-m" x="260" y="103">冻结小套件 · 确定性回放 · 分钟级</text>
+  <text class="f4-t f4-s" x="260" y="125">回答：这次改动有没有弄坏既有机制</text>
+  <path d="M636 84 L636 148" stroke="#c5d5ef" stroke-width="1.2"/>
+  <rect x="650" y="88" width="182" height="56" rx="10" fill="#ffffff" stroke="#9db7e4"/>
+  <text class="f4-t f4-o" x="741" y="112" text-anchor="middle" fill="#1d3f8a">硬门禁</text>
+  <text class="f4-t f4-d" x="741" y="131" text-anchor="middle">失败即阻止合并</text>
+
+  <rect x="50" y="176" width="800" height="96" rx="14" fill="#eef8f1" stroke="#2e7d32" stroke-width="1.3"/>
+  <rect x="66" y="200" width="40" height="36" rx="9" fill="#2e7d32"/>
+  <text class="f4-t f4-n" x="86" y="223" text-anchor="middle">夜</text>
+  <text class="f4-t f4-b" x="122" y="213">每日 / 每夜</text>
+  <text class="f4-t f4-s" x="122" y="234">全量回归</text>
+  <path d="M242 192 L242 256" stroke="#bfdcc7" stroke-width="1.2"/>
+  <text class="f4-t f4-m" x="260" y="211">live 模型 · 每 case 多次 trial · 小时级</text>
+  <text class="f4-t f4-s" x="260" y="233">回答：能力与稳定性有没有变化</text>
+  <path d="M636 192 L636 256" stroke="#bfdcc7" stroke-width="1.2"/>
+  <rect x="650" y="196" width="182" height="56" rx="10" fill="#ffffff" stroke="#9bc9a6"/>
+  <text class="f4-t f4-o" x="741" y="220" text-anchor="middle" fill="#1f5a27">统计门禁</text>
+  <text class="f4-t f4-d" x="741" y="239" text-anchor="middle">区间 + 成本上限</text>
+
+  <rect x="50" y="284" width="800" height="96" rx="14" fill="#fff7ec" stroke="#b26a00" stroke-width="1.3"/>
+  <rect x="66" y="308" width="40" height="36" rx="9" fill="#b26a00"/>
+  <text class="f4-t f4-n" x="86" y="331" text-anchor="middle">周</text>
+  <text class="f4-t f4-b" x="122" y="321">每周</text>
+  <text class="f4-t f4-s" x="122" y="342">线上归因</text>
+  <path d="M242 300 L242 364" stroke="#efd5ae" stroke-width="1.2"/>
+  <text class="f4-t f4-m" x="260" y="319">抽失败会话 · 人看 30 分钟 · 导出候选</text>
+  <text class="f4-t f4-s" x="260" y="341">回答：失败是新缺陷还是题集缺口</text>
+  <path d="M636 300 L636 364" stroke="#efd5ae" stroke-width="1.2"/>
+  <rect x="650" y="304" width="182" height="56" rx="10" fill="#ffffff" stroke="#e0b574"/>
+  <text class="f4-t f4-o" x="741" y="328" text-anchor="middle" fill="#7d4a00">候选任务</text>
+  <text class="f4-t f4-d" x="741" y="347" text-anchor="middle">人工冻结入库</text>
+
+  <rect x="50" y="392" width="800" height="96" rx="14" fill="#f4ecff" stroke="#6a3fb5" stroke-width="1.3"/>
+  <rect x="66" y="416" width="40" height="36" rx="9" fill="#6a3fb5"/>
+  <text class="f4-t f4-n" x="86" y="439" text-anchor="middle">季</text>
+  <text class="f4-t f4-b" x="122" y="429">每季度</text>
+  <text class="f4-t f4-s" x="122" y="450">题集体检</text>
+  <path d="M242 408 L242 472" stroke="#d6c3ef" stroke-width="1.2"/>
+  <text class="f4-t f4-m" x="260" y="427">污染审计 · holdout 轮换 · 裁判对齐</text>
+  <text class="f4-t f4-s" x="260" y="449">回答：题集和判分器还可靠吗</text>
+  <path d="M636 408 L636 472" stroke="#d6c3ef" stroke-width="1.2"/>
+  <rect x="650" y="412" width="182" height="56" rx="10" fill="#ffffff" stroke="#bda2dd"/>
+  <text class="f4-t f4-o" x="741" y="436" text-anchor="middle" fill="#4a2a80">题集 vN+1</text>
+  <text class="f4-t f4-d" x="741" y="455" text-anchor="middle">旧题淘汰与轮换</text>
+</svg>

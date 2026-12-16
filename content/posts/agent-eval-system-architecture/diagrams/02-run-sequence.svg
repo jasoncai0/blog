@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 665" role="img" aria-label="一次评测 trial 的时序：冻结 manifest、创建执行沙箱、运行 Agent、冻结 diff、销毁执行沙箱、新建判分沙箱应用 diff、注入隐藏测试并判定">
+  <style>
+    .f2-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+    .f2-h { font-size: 14px; font-weight: 700; }
+    .f2-s { font-size: 12px; fill: #344054; }
+    .f2-m { font-size: 11.5px; fill: #4b5b70; }
+    .f2-l { font-size: 12px; fill: #4b5b70; }
+  </style>
+  <defs>
+    <marker id="f2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#5b6b82"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="665" rx="18" fill="#f7f9fc"/>
+
+  <rect x="40" y="24" width="820" height="48" rx="10" fill="#eef2f8" stroke="#c5d0e0"/>
+  <text class="f2-t f2-s" x="60" y="54">第 0 步  冻结 run manifest：case revision · 镜像 digest · harness 提交 · prompt 版本 · 判分器版本 · trials</text>
+
+  <rect x="50" y="104" width="200" height="42" rx="10" fill="#e8f0fe" stroke="#2b5cb8"/>
+  <text class="f2-t f2-h" x="150" y="130" text-anchor="middle">评测调度 EvalRunner</text>
+  <rect x="280" y="104" width="200" height="42" rx="10" fill="#e6f4ea" stroke="#2e7d32"/>
+  <text class="f2-t f2-h" x="380" y="130" text-anchor="middle">沙箱 Sandbox</text>
+  <rect x="490" y="104" width="200" height="42" rx="10" fill="#f4ecff" stroke="#6a3fb5"/>
+  <text class="f2-t f2-h" x="590" y="130" text-anchor="middle">被测 Agent harness</text>
+  <rect x="700" y="104" width="180" height="42" rx="10" fill="#fde8e8" stroke="#b42318"/>
+  <text class="f2-t f2-h" x="790" y="130" text-anchor="middle">判分器 Grader</text>
+
+  <path d="M150 146 L150 650" fill="none" stroke="#c5d0e0" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <path d="M380 146 L380 650" fill="none" stroke="#c5d0e0" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <path d="M590 146 L590 650" fill="none" stroke="#c5d0e0" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <path d="M790 146 L790 650" fill="none" stroke="#c5d0e0" stroke-width="1.2" stroke-dasharray="4 5"/>
+
+  <path d="M150 198 L372 198" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f2-a)"/>
+  <text class="f2-t f2-l" x="260" y="186" text-anchor="middle">① 创建执行沙箱（seed + 镜像 digest）</text>
+
+  <path d="M150 252 L582 252" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f2-a)"/>
+  <text class="f2-t f2-l" x="370" y="240" text-anchor="middle">② harness.run(任务, 预算)</text>
+
+  <rect x="290" y="285" width="490" height="95" rx="12" fill="#ffffff" stroke="#9aa8bd" stroke-dasharray="5 4"/>
+  <text class="f2-t f2-s" x="535" y="312" text-anchor="middle">③ 循环：模型请求 ↔ 工具调用 / 写文件 / 观察结果</text>
+  <path d="M385 340 L585 340" fill="none" stroke="#6a3fb5" stroke-width="1.4" marker-end="url(#f2-a)"/>
+  <path d="M585 364 L385 364" fill="none" stroke="#6a3fb5" stroke-width="1.4" marker-end="url(#f2-a)"/>
+
+  <path d="M380 448 L158 448" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f2-a)"/>
+  <text class="f2-t f2-l" x="265" y="436" text-anchor="middle">④ freeze：diff、未跟踪文件、受保护文件哈希</text>
+
+  <path d="M150 508 L372 508" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f2-a)"/>
+  <text class="f2-t f2-l" x="310" y="496" text-anchor="middle">⑤ 销毁执行沙箱；新建判分沙箱(seed) 并应用 diff</text>
+
+  <path d="M380 568 L782 568" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f2-a)"/>
+  <text class="f2-t f2-l" x="585" y="556" text-anchor="middle">⑥ 注入隐藏测试并运行（网络关闭）</text>
+
+  <path d="M790 620 L158 620" fill="none" stroke="#8a5a00" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#f2-a)"/>
+  <text class="f2-t f2-l" x="475" y="608" text-anchor="middle" fill="#8a5a00">⑦ 判定 + 日志 → 证据账本；有效失败与无效 trial 分开</text>
+</svg>

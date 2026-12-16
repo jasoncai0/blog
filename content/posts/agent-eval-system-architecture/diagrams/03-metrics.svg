@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-label="指标示意：一条 case 的 3 次 trial 成功 2 次，pass@1 为 2/3，pass@3 为 1，pass^3 约为 0.30">
+  <style>
+    .f3-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+    .f3-h { font-size: 16px; font-weight: 700; }
+    .f3-k { font-size: 13px; font-weight: 700; }
+    .f3-v { font-size: 30px; font-weight: 700; }
+    .f3-s { font-size: 12px; fill: #344054; }
+    .f3-m { font-size: 11.5px; fill: #667085; }
+    .f3-f { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 11.5px; fill: #344054; }
+  </style>
+  <rect x="0" y="0" width="900" height="540" rx="18" fill="#f7f9fc"/>
+
+  <rect x="50" y="60" width="300" height="420" rx="16" fill="#ffffff" stroke="#d5dce8"/>
+  <text class="f3-t f3-h" x="74" y="96">一条 case 的 3 次 trial</text>
+  <text class="f3-t f3-m" x="74" y="116">同一任务重复跑，看稳定性</text>
+
+  <rect x="76" y="132" width="248" height="48" rx="10" fill="#f3faf5" stroke="#cfe6d5"/>
+  <circle cx="102" cy="156" r="14" fill="#2e7d32"/>
+  <path d="M95 156 L100 161 L109 151" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="f3-t f3-k" x="128" y="162">trial 1 · 通过</text>
+
+  <rect x="76" y="194" width="248" height="48" rx="10" fill="#f3faf5" stroke="#cfe6d5"/>
+  <circle cx="102" cy="218" r="14" fill="#2e7d32"/>
+  <path d="M95 218 L100 223 L109 213" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="f3-t f3-k" x="128" y="224">trial 2 · 通过</text>
+
+  <rect x="76" y="256" width="248" height="48" rx="10" fill="#fdf2f2" stroke="#f1c9c5"/>
+  <circle cx="102" cy="280" r="14" fill="#b42318"/>
+  <path d="M96 274 L108 286 M108 274 L96 286" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <text class="f3-t f3-k" x="128" y="286">trial 3 · 失败</text>
+
+  <text class="f3-t f3-s" x="76" y="336">n = 3（总 trial）　c = 2（成功）</text>
+  <rect x="80" y="354" width="72" height="26" rx="4" fill="#2e7d32"/>
+  <rect x="156" y="354" width="72" height="26" rx="4" fill="#2e7d32"/>
+  <rect x="232" y="354" width="72" height="26" rx="4" fill="#b42318"/>
+  <text class="f3-t f3-m" x="80" y="402">同一 case 的 trial 相关，聚合按 case 聚类</text>
+  <text class="f3-t f3-m" x="80" y="422">而不是把 k 次运行当独立样本</text>
+
+  <rect x="390" y="60" width="460" height="120" rx="14" fill="#e8f0fe" stroke="#2b5cb8" stroke-width="1.4"/>
+  <text class="f3-t f3-k" x="414" y="90" fill="#2b5cb8">pass@1　单次期望</text>
+  <text class="f3-t f3-v" x="414" y="132" fill="#1d3f8a">2 / 3 ≈ 0.67</text>
+  <text class="f3-t f3-s" x="700" y="112">n 次 trial 的平均成功率</text>
+  <text class="f3-t f3-s" x="700" y="134">回答「单次跑」的水平</text>
+
+  <rect x="390" y="194" width="460" height="140" rx="14" fill="#eef8f1" stroke="#2e7d32" stroke-width="1.4"/>
+  <text class="f3-t f3-k" x="414" y="224" fill="#21642a">pass@3　至少一次成功</text>
+  <text class="f3-t f3-v" x="414" y="264" fill="#1f5a27">1.00</text>
+  <text class="f3-f" x="560" y="242">1 − C(n−c, k) / C(n, k)</text>
+  <text class="f3-f" x="560" y="264">= 1 − C(1, 3) / C(3, 3)</text>
+  <text class="f3-t f3-s" x="414" y="302">从 n 次里任取 k 次，至少成功 1 次；</text>
+  <text class="f3-t f3-s" x="414" y="320">随 k 增大，代表能力上界。</text>
+
+  <rect x="390" y="348" width="460" height="140" rx="14" fill="#fff7ec" stroke="#b26a00" stroke-width="1.4"/>
+  <text class="f3-t f3-k" x="414" y="378" fill="#965600">pass^3　连续三次都成功</text>
+  <text class="f3-t f3-v" x="414" y="418" fill="#7d4a00">≈ 0.30</text>
+  <text class="f3-f" x="560" y="396">(c / n)^k</text>
+  <text class="f3-f" x="560" y="418">= (2 / 3)^3</text>
+  <text class="f3-t f3-s" x="414" y="456">k 次连续运行全部成功；</text>
+  <text class="f3-t f3-s" x="414" y="474">随 k 减小，代表生产可靠性。</text>
+
+  <text class="f3-t f3-m" x="450" y="518" text-anchor="middle">n = 3，c = 2，k = 3：pass@k 随 k 增大，pass^k 随 k 减小</text>
+</svg>

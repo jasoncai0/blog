@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-label="评测系统参考架构：任务注册、环境供给、被测 harness、判分器、证据账本与门禁六个部件组成两条回路">
+  <style>
+    .f1-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+    .f1-h { font-size: 17px; font-weight: 700; }
+    .f1-s { font-size: 12.5px; fill: #344054; }
+    .f1-l { font-size: 12px; fill: #4b5b70; }
+    .f1-k { font-size: 11px; font-weight: 700; letter-spacing: .04em; fill: #667085; }
+  </style>
+  <defs>
+    <marker id="f1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#5b6b82"/>
+    </marker>
+    <marker id="f1-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#8a5a00"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="660" rx="18" fill="#f7f9fc"/>
+
+  <rect x="50" y="80" width="240" height="150" rx="14" fill="#e8f0fe" stroke="#2b5cb8" stroke-width="1.4"/>
+  <text class="f1-t f1-k" x="72" y="110">01</text>
+  <text class="f1-t f1-h" x="72" y="136">任务注册表</text>
+  <text class="f1-t f1-s" x="72" y="164">任务文本 · 仓库快照</text>
+  <text class="f1-t f1-s" x="72" y="188">隐藏测试 · 来源与版本</text>
+  <text class="f1-t f1-s" x="72" y="212">修订不可变，改题 = 新 revision</text>
+
+  <rect x="340" y="80" width="230" height="150" rx="14" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.4"/>
+  <text class="f1-t f1-k" x="362" y="110">02</text>
+  <text class="f1-t f1-h" x="362" y="136">环境供给</text>
+  <text class="f1-t f1-s" x="362" y="164">镜像 digest · 工具链</text>
+  <text class="f1-t f1-s" x="362" y="188">依赖缓存 · 资源上限</text>
+  <text class="f1-t f1-s" x="362" y="212">网络默认关闭，白名单按需开</text>
+
+  <rect x="630" y="80" width="220" height="150" rx="14" fill="#fff4e5" stroke="#b26a00" stroke-width="1.4"/>
+  <text class="f1-t f1-k" x="652" y="110">06</text>
+  <text class="f1-t f1-h" x="652" y="136">门禁与报告</text>
+  <text class="f1-t f1-s" x="652" y="164">PASS / FAIL / INCONCLUSIVE</text>
+  <text class="f1-t f1-s" x="652" y="188">硬失败 · 统计失败</text>
+  <text class="f1-t f1-s" x="652" y="212">p50/p95 · 成本 · 失败定位</text>
+
+  <rect x="50" y="440" width="240" height="150" rx="14" fill="#f4ecff" stroke="#6a3fb5" stroke-width="1.4"/>
+  <text class="f1-t f1-k" x="72" y="470">03</text>
+  <text class="f1-t f1-h" x="72" y="496">被测 harness</text>
+  <text class="f1-t f1-s" x="72" y="524">真实循环 · 工具 · 审批</text>
+  <text class="f1-t f1-s" x="72" y="548">预算 · 压缩 · 记忆</text>
+  <text class="f1-t f1-s" x="72" y="572">评测时不换成简化循环</text>
+
+  <rect x="340" y="440" width="230" height="150" rx="14" fill="#fde8e8" stroke="#b42318" stroke-width="1.4"/>
+  <text class="f1-t f1-k" x="362" y="470">04</text>
+  <text class="f1-t f1-h" x="362" y="496">判分与统计</text>
+  <text class="f1-t f1-s" x="362" y="524">结果 · 过程 · 质量</text>
+  <text class="f1-t f1-s" x="362" y="548">三态判定 · 失败归因</text>
+  <text class="f1-t f1-s" x="362" y="572">pass@1/k/hat · false success</text>
+
+  <rect x="630" y="440" width="220" height="150" rx="14" fill="#e8f6f8" stroke="#0e7490" stroke-width="1.4"/>
+  <text class="f1-t f1-k" x="652" y="470">05</text>
+  <text class="f1-t f1-h" x="652" y="496">证据账本</text>
+  <text class="f1-t f1-s" x="652" y="524">manifest · 轨迹</text>
+  <text class="f1-t f1-s" x="652" y="548">diff · 判分输出</text>
+  <text class="f1-t f1-s" x="652" y="572">任意分数可回溯到 trial</text>
+
+  <path d="M170 230 L170 432" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f1-a)"/>
+  <text class="f1-t f1-l" x="180" y="300" paint-order="stroke" stroke="#f7f9fc" stroke-width="5" stroke-linejoin="round">任务修订</text>
+  <text class="f1-t f1-l" x="180" y="320" paint-order="stroke" stroke="#f7f9fc" stroke-width="5" stroke-linejoin="round">seed + 隐藏测试</text>
+
+  <path d="M455 230 L290 432" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f1-a)"/>
+  <text class="f1-t f1-l" x="340" y="322" paint-order="stroke" stroke="#f7f9fc" stroke-width="5" stroke-linejoin="round">环境清单</text>
+
+  <path d="M290 500 L332 500" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f1-a)"/>
+  <path d="M570 500 L622 500" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f1-a)"/>
+  <text class="f1-t f1-l" x="310" y="488" text-anchor="middle">diff</text>
+  <text class="f1-t f1-l" x="598" y="488" text-anchor="middle">判定</text>
+
+  <path d="M740 432 L740 238" fill="none" stroke="#5b6b82" stroke-width="1.6" marker-end="url(#f1-a)"/>
+  <text class="f1-t f1-l" x="752" y="330" paint-order="stroke" stroke="#f7f9fc" stroke-width="5" stroke-linejoin="round">读 manifest</text>
+  <text class="f1-t f1-l" x="752" y="350" paint-order="stroke" stroke="#f7f9fc" stroke-width="5" stroke-linejoin="round">与统计区间</text>
+
+  <path d="M740 80 L740 40 L170 40 L170 72" fill="none" stroke="#8a5a00" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#f1-d)"/>
+  <text class="f1-t f1-l" x="455" y="30" text-anchor="middle" fill="#8a5a00">失败样本回流 · 候选任务 → 人工冻结 → 下一版题集</text>
+</svg>
