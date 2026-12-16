@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="f1-title f1-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f1-title">源头减量：12 个同域工具合并为 1 个入口</title>
+  <desc id="f1-desc">左侧 12 个 jira 工具各自有 schema；右侧合并为一个 jira 工具，用 action 参数区分动作。</desc>
+  <defs>
+    <marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c05621"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#f7f7f4"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#1f2a33">源头减量：12 个同域工具合并为 1 个入口</text>
+  <text x="36" y="64" font-size="12" fill="#5c6b78">先把能并的动作并掉；动态加载留给并完还嫌多的那部分</text>
+
+  <rect x="36" y="86" width="406" height="252" rx="12" fill="#ffffff" stroke="#dcdfe0"/>
+  <text x="56" y="115" font-size="13" font-weight="700" fill="#1f2a33">合并前：同域 12 个动作</text>
+  <text x="56" y="134" font-size="11" fill="#6b7883">每个动作一个入口，名字近似</text>
+  <g font-size="9.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" fill="#33414d">
+    <g>
+      <rect x="56" y="146" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="112" y="164" text-anchor="middle">jira_create</text>
+    </g>
+    <g>
+      <rect x="177" y="146" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="233" y="164" text-anchor="middle">jira_update</text>
+    </g>
+    <g>
+      <rect x="298" y="146" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="354" y="164" text-anchor="middle">jira_search</text>
+    </g>
+    <g>
+      <rect x="56" y="184" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="112" y="202" text-anchor="middle">jira_get</text>
+    </g>
+    <g>
+      <rect x="177" y="184" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="233" y="202" text-anchor="middle">jira_comment</text>
+    </g>
+    <g>
+      <rect x="298" y="184" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="354" y="202" text-anchor="middle">jira_assign</text>
+    </g>
+    <g>
+      <rect x="56" y="222" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="112" y="240" text-anchor="middle">jira_transition</text>
+    </g>
+    <g>
+      <rect x="177" y="222" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="233" y="240" text-anchor="middle">jira_delete</text>
+    </g>
+    <g>
+      <rect x="298" y="222" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="354" y="240" text-anchor="middle">jira_list</text>
+    </g>
+    <g>
+      <rect x="56" y="260" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="112" y="278" text-anchor="middle">jira_attach</text>
+    </g>
+    <g>
+      <rect x="177" y="260" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="233" y="278" text-anchor="middle">jira_sprint</text>
+    </g>
+    <g>
+      <rect x="298" y="260" width="112" height="28" rx="6" fill="#f2f4f5" stroke="#d8dde0"/>
+      <text x="354" y="278" text-anchor="middle">jira_log</text>
+    </g>
+  </g>
+  <text x="56" y="320" font-size="11" fill="#6b7883">schema 12 份 ｜ 候选入口 12 个</text>
+
+  <line x1="446" y1="212" x2="508" y2="212" stroke="#c05621" stroke-width="1.6" marker-end="url(#f1-arrow)"/>
+  <text x="477" y="200" text-anchor="middle" font-size="11" fill="#c05621">合并</text>
+  <text x="477" y="232" text-anchor="middle" font-size="11" fill="#c05621">12 → 1</text>
+
+  <rect x="518" y="86" width="406" height="252" rx="12" fill="#ffffff" stroke="#dcdfe0"/>
+  <text x="538" y="115" font-size="13" font-weight="700" fill="#1f2a33">合并后：1 个入口带 action</text>
+  <text x="538" y="134" font-size="11" fill="#6b7883">公共 schema 只留一份，动作靠参数分派</text>
+  <rect x="538" y="148" width="366" height="70" rx="10" fill="#fbf1ea" stroke="#e0b393"/>
+  <text x="556" y="178" font-size="13" font-family="'SF Mono', ui-monospace, Menlo, monospace" fill="#8a3f16">jira(action, issueKey, ...)</text>
+  <text x="556" y="201" font-size="9.5" fill="#7a5a48">action ∈ {create, update, search, transition, comment, ...}</text>
+  <text x="538" y="252" font-size="12" fill="#33414d">schema：12 份 → 1 份 + 一段公共参数</text>
+  <text x="538" y="278" font-size="12" fill="#33414d">候选入口：12 个 → 1 个</text>
+  <text x="538" y="304" font-size="12" fill="#33414d">代价：错误定位细化到具体 action</text>
+  <text x="538" y="326" font-size="10.5" fill="#6b7883">只合并参数能对齐的入口；转发空壳工具直接删</text>
+</svg>

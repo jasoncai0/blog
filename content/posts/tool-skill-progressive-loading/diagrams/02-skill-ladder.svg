@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="f2-title f2-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f2-title">Skill 路由：目录常驻，正文与工具用法按需加载</title>
+  <desc id="f2-desc">四步阶梯：常驻区只有 skill 工具与目录；命中后载入正文；资源文件再按需读取；工具 schema 仍在请求里。</desc>
+  <defs>
+    <marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a97a3"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#f7f7f4"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#1f2a33">Skill 路由：目录常驻，正文按需进入</text>
+  <text x="36" y="64" font-size="12" fill="#5c6b78">目录让模型知道有这个技能；正文等匹配后才加载，资源再按需读取</text>
+
+  <rect x="36" y="96" width="204" height="120" rx="10" fill="#eef2f6" stroke="#c9d3dc"/>
+  <text x="52" y="121" font-size="12" font-weight="700" fill="#1f2a33">① 常驻区</text>
+  <text x="52" y="147" font-size="10.5" fill="#33414d">skill 工具 schema ×1</text>
+  <text x="52" y="167" font-size="10.5" fill="#33414d">技能目录：name + 一句描述</text>
+  <text x="52" y="189" font-size="10" fill="#6b7883">目录也可以不发布</text>
+
+  <rect x="272" y="158" width="204" height="120" rx="10" fill="#e8f2ef" stroke="#bfd6cf"/>
+  <text x="288" y="183" font-size="12" font-weight="700" fill="#1f2a33">② 调 skill 载入正文</text>
+  <text x="288" y="209" font-size="10.5" fill="#33414d">SKILL.md 正文进上下文</text>
+  <text x="288" y="229" font-size="10.5" fill="#33414d">写清先调哪个工具、失败怎么退</text>
+  <text x="288" y="251" font-size="10" fill="#6b7883">模板与长参考只给文件路径</text>
+
+  <rect x="508" y="220" width="204" height="120" rx="10" fill="#f4f4f1" stroke="#d6d6d0"/>
+  <text x="524" y="245" font-size="12" font-weight="700" fill="#1f2a33">③ 读资源文件</text>
+  <text x="524" y="271" font-size="10.5" fill="#33414d">模板、参考文档进上下文</text>
+  <text x="524" y="291" font-size="10.5" fill="#33414d">正文只留路径和一句话</text>
+  <text x="524" y="313" font-size="10" fill="#6b7883">大文件只读用到的段落</text>
+
+  <rect x="744" y="282" width="180" height="120" rx="10" fill="#fbf1ea" stroke="#e0b393"/>
+  <text x="760" y="307" font-size="12" font-weight="700" fill="#1f2a33">④ 按路由调工具</text>
+  <text x="760" y="333" font-size="10.5" fill="#8a3f16">工具 schema 不在正文里</text>
+  <text x="760" y="353" font-size="10.5" fill="#8a3f16">仍留在 tools 数组中</text>
+  <text x="760" y="379" font-size="10" fill="#8a3f16">要省 schema：靠检索或延迟</text>
+
+  <path d="M240 156 H256 V218 H270" fill="none" stroke="#8a97a3" stroke-width="1.5" marker-end="url(#f2-arrow)"/>
+  <path d="M476 218 H492 V280 H506" fill="none" stroke="#8a97a3" stroke-width="1.5" marker-end="url(#f2-arrow)"/>
+  <path d="M712 280 H728 V342 H742" fill="none" stroke="#8a97a3" stroke-width="1.5" marker-end="url(#f2-arrow)"/>
+
+  <text x="36" y="438" font-size="12" fill="#5c6b78">没命中时的退路：search_tools 或列全量；工具 schema 不进正文，仍由请求携带。</text>
+</svg>

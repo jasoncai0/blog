@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="f6-title f6-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f6-title">MCP server 级延迟：初始请求只带核心工具与 search_tools</title>
+  <desc id="f6-desc">初始请求包含 5 个核心工具与 search_tools；四台 MCP server 的工具定义标记 deferred；search_tools 命中后只有选中的 schema 展开进请求。</desc>
+  <defs>
+    <marker id="f6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6b7883"/>
+    </marker>
+    <marker id="f6-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c05621"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" fill="#f7f7f4"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#1f2a33">MCP server 级延迟：整台按需展开</text>
+  <text x="36" y="64" font-size="12" fill="#5c6b78">初始请求只带核心工具与 search_tools，工具定义不进 prompt；命中后只展开命中的 schema</text>
+
+  <rect x="36" y="96" width="250" height="228" rx="12" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="52" y="122" font-size="13" font-weight="700" fill="#1f2a33">初始请求</text>
+  <rect x="52" y="140" width="218" height="34" rx="8" fill="#e8f2ef" stroke="#bfd6cf"/>
+  <text x="161" y="161" text-anchor="middle" font-size="11" fill="#1f2a33">5 个核心工具</text>
+  <rect x="52" y="182" width="218" height="38" rx="8" fill="#fbf1ea" stroke="#e0b393"/>
+  <text x="161" y="200" text-anchor="middle" font-size="11" font-family="'SF Mono', ui-monospace, Menlo, monospace" fill="#8a3f16">search_tools</text>
+  <text x="161" y="214" text-anchor="middle" font-size="9" fill="#8a3f16">按需展开工具定义</text>
+  <text x="52" y="248" font-size="10.5" fill="#5c6b78">每台 server 常热 1–2 个工具</text>
+  <rect x="52" y="258" width="218" height="30" rx="8" fill="#f2f4f5" stroke="#d8dde0"/>
+  <text x="161" y="277" text-anchor="middle" font-size="9.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" fill="#33414d">github.search / slack.get</text>
+  <text x="52" y="308" font-size="10" fill="#6b7883">其余 server 与工具延迟</text>
+
+  <rect x="346" y="168" width="160" height="82" rx="10" fill="#fbf1ea" stroke="#e0b393"/>
+  <text x="426" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a33">search_tools</text>
+  <text x="426" y="218" text-anchor="middle" font-size="10" fill="#8a3f16">检索 server 与工具</text>
+  <text x="426" y="236" text-anchor="middle" font-size="9.5" fill="#8a3f16">只展开命中的定义</text>
+
+  <rect x="566" y="84" width="358" height="266" rx="12" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="582" y="112" font-size="12" font-weight="700" fill="#1f2a33">MCP server 清单</text>
+  <rect x="582" y="124" width="326" height="34" rx="7" fill="#f2f4f5" stroke="#d8dde0"/>
+  <text x="596" y="145" font-size="10.5" fill="#33414d">github · 35 tools · deferred</text>
+  <rect x="582" y="164" width="326" height="34" rx="7" fill="#f2f4f5" stroke="#d8dde0"/>
+  <text x="596" y="185" font-size="10.5" fill="#33414d">slack · 11 tools · deferred</text>
+  <rect x="582" y="204" width="326" height="34" rx="7" fill="#f2f4f5" stroke="#d8dde0"/>
+  <text x="596" y="225" font-size="10.5" fill="#33414d">sentry · 5 tools · deferred</text>
+  <rect x="582" y="244" width="326" height="34" rx="7" fill="#f2f4f5" stroke="#d8dde0"/>
+  <text x="596" y="265" font-size="10.5" fill="#33414d">jira · 约 17K tokens · deferred</text>
+  <rect x="582" y="284" width="326" height="34" rx="7" fill="#fbf1ea" stroke="#e0b393"/>
+  <text x="596" y="305" font-size="10" fill="#8a3f16">github.createPullRequest → 展开进请求</text>
+
+  <line x1="288" y1="210" x2="342" y2="210" stroke="#6b7883" stroke-width="1.5" marker-end="url(#f6-arrow)"/>
+  <path d="M506 210 H546 V301 H580" fill="none" stroke="#c05621" stroke-width="1.5" marker-end="url(#f6-arrow-accent)"/>
+  <text x="512" y="200" font-size="10" fill="#c05621">命中</text>
+
+  <text x="36" y="408" font-size="12" fill="#5c6b78">延迟的 schema 不进初始 prompt；模型先搜，命中的定义才展开。整台 server 也可以延迟连接。</text>
+</svg>

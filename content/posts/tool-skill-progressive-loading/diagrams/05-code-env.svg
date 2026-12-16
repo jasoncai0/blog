@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="f5-title f5-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f5-title">代码环境承载工具：schema 与中间结果留在沙箱</title>
+  <desc id="f5-desc">模型写代码调用 SDK 函数，执行环境按需读取函数签名并在内部完成循环与工具调用，只有最终结果回到模型上下文。</desc>
+  <defs>
+    <marker id="f5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5c6b78"/>
+    </marker>
+  </defs>
+  <rect width="960" height="450" fill="#f7f7f4"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#1f2a33">代码环境承载：工具定义移到 SDK</text>
+  <text x="36" y="64" font-size="12" fill="#5c6b78">模型写代码调用函数，循环与中间结果留在执行环境，只把最终结果带回来</text>
+
+  <rect x="24" y="84" width="912" height="112" rx="12" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="42" y="106" font-size="12" font-weight="700" fill="#1f2a33">模型上下文</text>
+  <rect x="44" y="118" width="310" height="58" rx="8" fill="#f2f4f5" stroke="#d8dde0"/>
+  <text x="60" y="143" font-size="12" fill="#1f2a33">模型写代码调用 SDK 函数</text>
+  <text x="60" y="164" font-size="10" font-family="'SF Mono', ui-monospace, Menlo, monospace" fill="#5c6b78">await tools.search({...})</text>
+  <rect x="652" y="118" width="264" height="58" rx="8" fill="#e8f2ef" stroke="#bfd6cf"/>
+  <text x="668" y="143" font-size="12" fill="#1f2a33">只看到最终结果</text>
+  <text x="668" y="164" font-size="10" fill="#5c6b78">stdout / 摘要，约定大小上限</text>
+
+  <rect x="24" y="228" width="912" height="164" rx="12" fill="#f5f8f7" stroke="#bfd6cf"/>
+  <text x="42" y="250" font-size="12" font-weight="700" fill="#2f6f62">代码执行环境（沙箱）</text>
+  <rect x="44" y="266" width="250" height="96" rx="8" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="60" y="290" font-size="11.5" font-weight="700" fill="#1f2a33">SDK / MCP 函数签名</text>
+  <text x="60" y="313" font-size="10.5" fill="#33414d">按需 read，不进 SP</text>
+  <text x="60" y="334" font-size="10.5" fill="#6b7883">类型与说明在文件里</text>
+  <rect x="344" y="266" width="250" height="96" rx="8" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="360" y="290" font-size="11.5" font-weight="700" fill="#1f2a33">循环 / 条件 / 并行</text>
+  <text x="360" y="313" font-size="10.5" fill="#33414d">中间结果留在环境里</text>
+  <text x="360" y="334" font-size="10.5" fill="#6b7883">失败重试与截断在此完成</text>
+  <rect x="644" y="266" width="272" height="96" rx="8" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="660" y="290" font-size="11.5" font-weight="700" fill="#1f2a33">工具执行</text>
+  <text x="660" y="313" font-size="10.5" fill="#33414d">只回最终输出</text>
+  <text x="660" y="334" font-size="10.5" fill="#6b7883">日志留在沙箱供排查</text>
+
+  <line x1="294" y1="314" x2="342" y2="314" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f5-arrow)"/>
+  <line x1="594" y1="314" x2="642" y2="314" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f5-arrow)"/>
+
+  <line x1="199" y1="176" x2="199" y2="262" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f5-arrow)"/>
+  <text x="209" y="220" font-size="10" fill="#5c6b78">执行代码</text>
+  <line x1="780" y1="266" x2="780" y2="180" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f5-arrow)"/>
+  <text x="790" y="220" font-size="10" fill="#5c6b78">最终结果</text>
+
+  <text x="36" y="428" font-size="12" fill="#5c6b78">工具 schema 与中间结果都留在代码环境；模型只需写对调用，不必读完整定义。</text>
+</svg>

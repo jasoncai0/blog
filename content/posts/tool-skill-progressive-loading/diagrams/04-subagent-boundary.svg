@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="f4-title f4-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f4-title">子 agent 隔离：主会话只挂 delegate，子域工具留在子会话</title>
+  <desc id="f4-desc">父会话工具表只有 delegate 与少量通用工具；三个子 agent 各自带窄工具集执行，只回传最终结论。</desc>
+  <defs>
+    <marker id="f4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5c6b78"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#f7f7f4"/>
+  <text x="36" y="40" font-size="17" font-weight="700" fill="#1f2a33">子 agent 隔离：父会话只挂 delegate</text>
+  <text x="36" y="64" font-size="12" fill="#5c6b78">父会话只保留窄工具表，子域工具 schema 与中间结果留在子会话</text>
+
+  <rect x="36" y="92" width="888" height="96" rx="12" fill="#ffffff" stroke="#d6dbe0"/>
+  <text x="58" y="120" font-size="13" font-weight="700" fill="#1f2a33">父会话</text>
+  <text x="58" y="144" font-size="12" fill="#33414d">工具表：delegate + 少量通用核心工具</text>
+  <text x="58" y="166" font-size="11" fill="#6b7883">子域工具 schema 与中间结果不进入父上下文</text>
+  <rect x="772" y="104" width="130" height="30" rx="8" fill="#e8f2ef" stroke="#bfd6cf"/>
+  <text x="837" y="123" text-anchor="middle" font-size="10.5" fill="#2f6f62">只收最终结果</text>
+
+  <rect x="24" y="224" width="912" height="152" rx="14" fill="none" stroke="#b9c6cd" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="44" y="246" font-size="11" fill="#5c6b78">子会话边界：各自独立上下文</text>
+
+  <rect x="52" y="260" width="264" height="96" rx="10" fill="#eef2f6" stroke="#c9d3dc"/>
+  <text x="70" y="286" font-size="12" font-weight="700" fill="#1f2a33">子 agent A</text>
+  <text x="70" y="310" font-size="10.5" fill="#33414d">工具集 A：shell / 文件</text>
+  <text x="70" y="334" font-size="10" fill="#6b7883">schema 只在子会话内加载</text>
+
+  <rect x="348" y="260" width="264" height="96" rx="10" fill="#e8f2ef" stroke="#bfd6cf"/>
+  <text x="366" y="286" font-size="12" font-weight="700" fill="#1f2a33">子 agent B</text>
+  <text x="366" y="310" font-size="10.5" fill="#33414d">工具集 B：检索 / 网页</text>
+  <text x="366" y="334" font-size="10" fill="#6b7883">schema 只在子会话内加载</text>
+
+  <rect x="644" y="260" width="264" height="96" rx="10" fill="#f4f4f1" stroke="#d6d6d0"/>
+  <text x="662" y="286" font-size="12" font-weight="700" fill="#1f2a33">子 agent C</text>
+  <text x="662" y="310" font-size="10.5" fill="#33414d">工具集 C：代码 / 测试</text>
+  <text x="662" y="334" font-size="10" fill="#6b7883">schema 只在子会话内加载</text>
+
+  <line x1="184" y1="188" x2="184" y2="256" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f4-arrow)"/>
+  <line x1="480" y1="188" x2="480" y2="256" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f4-arrow)"/>
+  <line x1="776" y1="188" x2="776" y2="256" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#f4-arrow)"/>
+  <text x="194" y="220" font-size="10" fill="#5c6b78">delegate</text>
+  <text x="490" y="220" font-size="10" fill="#5c6b78">delegate</text>
+  <text x="786" y="220" font-size="10" fill="#5c6b78">delegate</text>
+
+  <text x="36" y="412" font-size="12" fill="#5c6b78">失败模式常出在任务拆错：delegate 描述写清何时派、派给谁；子结果固定结构，父会话只留汇总。</text>
+</svg>
