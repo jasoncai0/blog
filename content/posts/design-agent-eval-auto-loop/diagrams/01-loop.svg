@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="设计 Agent 自动评测闭环：冻结输入进入 Runner，经 Design Agent、产物与轨迹、L0/L1 硬门禁、L2/L3 自动裁判到汇总门禁；失败样本回到只读 tuning 的优化器，holdout 与人工校准在隔离外层">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="设计 Agent 自动评测闭环：冻结输入进入 Runner，经 Design Agent、产物与轨迹、L0/L1 硬门禁、L2/L3 自动裁判到汇总门禁；失败样本经归因分流后进入优化器，优化器只读 confirmed 失败，holdout 与人工校准在隔离外层">
   <defs>
     <marker id="e1-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
@@ -95,11 +95,11 @@
   <text class="e1-t e1-flow" x="725" y="223">校准 / 抽检</text>
 
   <path class="e1-loop" d="M890 365 L890 495 L604 495" marker-end="url(#e1-arrow)"/>
-  <text class="e1-t e1-flow" x="735" y="486" text-anchor="middle">失败样本 → 只读 tuning</text>
+  <text class="e1-t e1-flow" x="735" y="486" text-anchor="middle">失败样本 → 归因分流 → 只读 tuning</text>
 
   <rect class="e1-green" x="350" y="440" width="250" height="110" rx="12" stroke-width="1.4"/>
   <text class="e1-t e1-node" x="475" y="470" text-anchor="middle">优化器</text>
-  <text class="e1-t e1-sub" x="475" y="494" text-anchor="middle">只读 tuning 失败</text>
+  <text class="e1-t e1-sub" x="475" y="494" text-anchor="middle">只读 confirmed 失败</text>
   <text class="e1-t e1-sub" x="475" y="514" text-anchor="middle">改 prompt / 工具 / skill</text>
   <text class="e1-t e1-sub" x="475" y="534" text-anchor="middle">候选改动回到 Runner</text>
 

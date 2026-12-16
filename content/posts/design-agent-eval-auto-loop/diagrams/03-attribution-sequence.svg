@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="评测后归因的时序：归因工作台从 Eval Store 拉取失败 trial 的 artifact、trace、门禁和裁判证据，生成归因草稿交人工确认；确认后 agent、judge、题集与环境问题分别分流，只有经过确认的 agent 失败进入优化器，再由 CI Runner 重跑并写回新 run">
+  <defs>
+    <marker id="e3-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+    <marker id="e3-arrow-ticket" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <style>
+    .e3-bg { fill: #f8fafc; }
+    .e3-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+    .e3-head { font-size: 14px; font-weight: 700; }
+    .e3-note { font-size: 12.5px; fill: #334155; }
+    .e3-label { font-size: 12px; fill: #334155; }
+    .e3-blue { fill: #eef4ff; stroke: #2563eb; }
+    .e3-green { fill: #eff8f1; stroke: #15803d; }
+    .e3-amber { fill: #fff7ed; stroke: #b45309; }
+    .e3-line { stroke: #475569; stroke-width: 1.4; fill: none; }
+    .e3-dash { stroke: #7c3aed; stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+    .e3-life { stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 4 5; fill: none; }
+  </style>
+  <rect class="e3-bg" x="0" y="0" width="1000" height="640" rx="18"/>
+
+  <rect class="e3-blue" x="5" y="20" width="140" height="40" rx="10"/>
+  <text class="e3-t e3-head" x="75" y="45" text-anchor="middle">Eval Store</text>
+  <rect class="e3-blue" x="175" y="20" width="140" height="40" rx="10"/>
+  <text class="e3-t e3-head" x="245" y="45" text-anchor="middle">Attribution</text>
+  <rect class="e3-green" x="345" y="20" width="140" height="40" rx="10"/>
+  <text class="e3-t e3-head" x="415" y="45" text-anchor="middle">Human Reviewer</text>
+  <rect class="e3-green" x="510" y="20" width="140" height="40" rx="10"/>
+  <text class="e3-t e3-head" x="580" y="45" text-anchor="middle">Judge Calibrator</text>
+  <rect class="e3-amber" x="675" y="20" width="140" height="40" rx="10"/>
+  <text class="e3-t e3-head" x="745" y="45" text-anchor="middle">Optimizer</text>
+  <rect class="e3-blue" x="850" y="20" width="140" height="40" rx="10"/>
+  <text class="e3-t e3-head" x="920" y="45" text-anchor="middle">CI Runner</text>
+
+  <path class="e3-life" d="M75 60 L75 548"/>
+  <path class="e3-life" d="M245 60 L245 548"/>
+  <path class="e3-life" d="M415 60 L415 548"/>
+  <path class="e3-life" d="M580 60 L580 548"/>
+  <path class="e3-life" d="M745 60 L745 548"/>
+  <path class="e3-life" d="M920 60 L920 548"/>
+
+  <rect x="20" y="72" width="960" height="32" rx="8" fill="#eef4ff" stroke="#bfd3f5"/>
+  <text class="e3-t e3-note" x="500" y="93" text-anchor="middle">输入：eval-20261216-0900 的 10 条待归因项（2 条硬门禁 + 8 条 L2&lt;0.80）</text>
+
+  <path class="e3-line" d="M245 145 L79 145" marker-end="url(#e3-arrow)"/>
+  <rect x="80" y="122" width="180" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="86" y="136">1 · 拉 10 条失败 trial</text>
+
+  <path class="e3-line" d="M75 180 L241 180" marker-end="url(#e3-arrow)"/>
+  <rect x="80" y="157" width="250" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="86" y="171">2 · artifact / trace / gate / judge</text>
+
+  <path class="e3-line" d="M245 205 L272 205 L272 240 L248 240" marker-end="url(#e3-arrow)"/>
+  <rect x="278" y="214" width="150" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="282" y="228">3 · 按 signature 聚类</text>
+
+  <path class="e3-line" d="M245 280 L411 280" marker-end="url(#e3-arrow)"/>
+  <rect x="250" y="257" width="260" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="256" y="271">4 · 归因草稿：根因、置信度、动作</text>
+
+  <path class="e3-line" d="M415 315 L249 315" marker-end="url(#e3-arrow)"/>
+  <rect x="250" y="292" width="190" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="256" y="306">5 · confirmed / rejected</text>
+
+  <path class="e3-dash" d="M245 360 L576 360" marker-end="url(#e3-arrow-ticket)"/>
+  <rect x="250" y="337" width="230" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="256" y="351">6a · judge 问题：重标锚点</text>
+
+  <path class="e3-dash" d="M245 395 L741 395" marker-end="url(#e3-arrow-ticket)"/>
+  <rect x="250" y="372" width="310" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="256" y="386">6b · agent 问题：失败样本 + 回归 case</text>
+
+  <path class="e3-dash" d="M245 430 L916 430" marker-end="url(#e3-arrow-ticket)"/>
+  <rect x="250" y="407" width="280" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="256" y="421">6c · 题集/环境：修题或修环境</text>
+
+  <path class="e3-line" d="M745 475 L916 475" marker-end="url(#e3-arrow)"/>
+  <rect x="750" y="452" width="225" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="756" y="466">7 · 候选改动，重跑 tuning</text>
+
+  <path class="e3-line" d="M920 515 L79 515" marker-end="url(#e3-arrow)"/>
+  <rect x="80" y="492" width="235" height="18" fill="#f8fafc"/>
+  <text class="e3-t e3-label" x="86" y="506">8 · 新 run 落库，回到评测</text>
+
+  <rect x="20" y="558" width="960" height="64" rx="10" fill="#fff7ed" stroke="#e5c08e"/>
+  <text class="e3-t e3-note" x="34" y="583">confirmed 后归因才分流；只有 agent 失败进优化器，judge / task / environment 各自修。</text>
+  <text class="e3-t e3-note" x="34" y="607">原始 trial 与归因记录只追加；holdout 只做发布判定，不进入这条数据流。</text>
+</svg>

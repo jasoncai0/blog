@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" aria-label="一条海报 trial 的时序：Runner 向 Design Agent 发任务，Agent 在沙箱产出产物并写入 Artifact Store，Runner 读取哈希后交 L0/L1 Gate 与 Judge，失败样本才沿虚线进入 Optimizer，底部标注 holdout 与人工校准在门禁外层">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" aria-label="一条海报 trial 的时序：Runner 向 Design Agent 发任务，Agent 在沙箱产出产物并写入 Artifact Store，Runner 读取哈希后交 L0/L1 Gate 与 Judge，失败样本交给 Attribution，确认 agent 缺陷后才触发优化，后续交互见图 3">
   <defs>
     <marker id="e2-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
@@ -32,8 +32,8 @@
   <text class="e2-t e2-head" x="580" y="45" text-anchor="middle">L0/L1 Gate</text>
   <rect class="e2-green" x="675" y="20" width="140" height="40" rx="10"/>
   <text class="e2-t e2-head" x="745" y="45" text-anchor="middle">Judge Ensemble</text>
-  <rect class="e2-amber" x="850" y="20" width="140" height="40" rx="10"/>
-  <text class="e2-t e2-head" x="920" y="45" text-anchor="middle">Optimizer</text>
+  <rect class="e2-blue" x="850" y="20" width="140" height="40" rx="10"/>
+  <text class="e2-t e2-head" x="920" y="45" text-anchor="middle">Attribution</text>
 
   <path class="e2-life" d="M75 60 L75 568"/>
   <path class="e2-life" d="M245 60 L245 568"/>
@@ -83,13 +83,13 @@
 
   <path class="e2-dash" d="M75 505 L916 505" marker-end="url(#e2-arrow-dash)"/>
   <rect x="80" y="482" width="240" height="18" fill="#f8fafc"/>
-  <text class="e2-t e2-label" x="86" y="496">10 · 仅当 FAIL：failure sample</text>
+  <text class="e2-t e2-label" x="86" y="496">10 · 仅当 FAIL：交归因</text>
 
   <path class="e2-dash" d="M920 540 L79 540" marker-end="url(#e2-arrow-dash)"/>
   <rect x="80" y="517" width="255" height="18" fill="#f8fafc"/>
-  <text class="e2-t e2-label" x="86" y="531">11 · prompt / tool 改动候选</text>
+  <text class="e2-t e2-label" x="86" y="531">11 · confirmed agent：触发重跑</text>
 
   <rect x="20" y="576" width="960" height="64" rx="10" fill="#fff7ed" stroke="#e5c08e"/>
   <text class="e2-t e2-note" x="34" y="601">holdout 与人工校准在门禁外层：holdout 只进发布评测；人工校准 judge、抽检高分与异常。</text>
-  <text class="e2-t e2-note" x="34" y="625">优化器看不到这两类输入；失败样本必须带 task 修订、artifact 哈希和 trace。</text>
+  <text class="e2-t e2-note" x="34" y="625">归因与优化器都看不到这两类输入；失败样本必须带 task 修订、artifact 哈希和 trace。</text>
 </svg>

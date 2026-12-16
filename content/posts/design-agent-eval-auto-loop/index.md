@@ -1,15 +1,15 @@
 ---
 title: "设计 Agent 的自动评测闭环：从任务快照到自调优数据链路"
 date: "2026-12-16T21:06:00+08:00"
-summary: "设计 Agent 的产物没有唯一标准答案。把 L0/L1 硬门禁、L2 语义裁判、L3 成对比较、自动执行和独立 holdout 串成一条数据链路，再用自动裁判驱动调优；给出一条海报任务从 task spec 到失败样本、候选改动和回归门禁的完整示例。自动裁判要先经过人工校准，优化器不能改题集、判分器和 holdout。"
-description: "设计 Agent 自动评测与自调优的完整链路：四层尺子、自动裁判校准、task spec 到 verdict 的数据流、海报任务示例、优化器隔离、防刷分与最小落地顺序。"
+summary: "设计 Agent 的产物没有唯一标准答案。把 L0/L1 硬门禁、L2 语义裁判、L3 成对比较、自动执行和独立 holdout 串成一条可追溯链路；给出一条海报任务从 task spec 到 trial、90 条 trial 的评测结果、失败归因记录、优化器候选改动和回归门禁的示例。自动裁判先经人工校准，优化器不能改题集、判分器和 holdout。"
+description: "设计 Agent 自动评测与自调优的完整链路：四层尺子、自动裁判校准、task spec 到 verdict 的数据流、90 条 trial 的结果样例、失败归因数据、优化器隔离、防刷分与最小落地顺序。"
 tags: ["evaluation", "agent", "architecture"]
 slug: "design-agent-eval-auto-loop"
 ---
 
 设计 Agent 的评测可以自动执行。前提是把“可接受”拆成硬约束、语义检查和相对偏好，再让自动裁判接受人工校准。自调优只能在评测器外面改 prompt、工具和策略。
 
-之前分别写过[设计 Agent 的四层 Rubric 与回测门禁](/posts/design-agent-eval-system.html)、[评测要同时定义的六处缺口](/posts/design-agent-eval-gaps.html)和[设计 Agent 的自调优架构](/posts/design-agent-self-tuning.html)。这些文章回答了尺子怎么定、题集怎么来、调优改哪一层。还有一个工程问题没有串起来：一条具体任务怎样变成 trial、产物、门禁结果、失败样本，再回到优化器。
+之前分别写过[设计 Agent 的四层 Rubric 与回测门禁](/posts/design-agent-eval-system.html)、[评测要同时定义的六处缺口](/posts/design-agent-eval-gaps.html)和[设计 Agent 的自调优架构](/posts/design-agent-self-tuning.html)。这些文章回答了尺子怎么定、题集怎么来、调优改哪一层。还有一个工程问题没有串起来：一条具体任务怎样变成 trial、产物、门禁结果、失败样本，经过归因分流后再决定是否回到优化器。
 
 下面用一条虚构的海报任务走一遍。
 
@@ -51,14 +51,14 @@ Coding Agent 有可执行的测试，设计 Agent 的 oracle 由规则、裁判�
 
 自动执行靠一条不可变数据链。图 1 把冻结输入、自动执行、门禁汇总和优化回路画在一起。
 
-{{< fig "diagrams/01-loop.svg" "自动评测链路把冻结输入、产物、门禁、裁判和汇总串成一条可追溯的数据流；优化器只拿到 tuning 失败样本，holdout 和人工校准留在外层。" >}}
+{{< fig "diagrams/01-loop.svg" "自动评测链路把冻结输入、产物、门禁、裁判和汇总串成一条可追溯的数据流；优化器只拿到归因确认后的 tuning 失败样本，holdout 和人工校准留在外层。" >}}
 
 链路有四个数据约束：
 
 1. **Task spec 只读。** 用 `taskId@revision` 固定 brief、素材、约束、rubric 和 judge 版本。改题就升 revision，旧 run 绑定旧修订。
 2. **产物不可变。** 每个 trial 写一份 artifact、trace、成本和哈希。门禁和裁判读哈希，不在人工查看时重新生成产物。
 3. **判分器版本化。** rubric、judge 提示词、模型和成对比较规则都写版本。换 judge 要重跑锚点集，历史分数不能直接沿用。
-4. **失败样本只流向 tuning。** 优化器看得到 tuning 的失败分类、trace 和 artifact 哈希，看不到 holdout。holdout 只在阶段评测和发布评测打开。
+4. **失败样本只流向 tuning。** 优化器只看到 confirmed 的 tuning 失败样本：失败分类、trace 和 artifact 哈希，看不到 holdout。holdout 只在阶段评测和发布评测打开。
 
 Runner 负责建 trial、固定 seed、准备沙箱、控制预算和收集产物。Design Agent 在沙箱里规划、找素材、排版、渲染。门禁和裁判分开跑，门禁失败时不再给审美打分，避免把“不能发”包装成一个高分。汇总节点只做聚合，不覆盖原始 trial。
 
@@ -93,22 +93,129 @@ Runner 负责建 trial、固定 seed、准备沙箱、控制预算和收集产�
 | 阶段 | 示例值 | 谁写入 | 后面谁读 |
 | --- | --- | --- | --- |
 | Task | `poster-aster-osmanthus-001@r3` | 题集 | Runner、裁判 |
-| Trial | `eval-20261216-210600-a1b2c3 / trial 1/3 / seed 42` | Runner | 产物、报告 |
+| Trial | `eval-20261216-0900 / trial 1/3 / seed 42` | Runner | 产物、报告 |
 | Artifact | `sha256:9f2c…`，1080×1350，42.0s，18.4k tokens | Agent、Store | 门禁、裁判、优化器 |
 | Gate | 尺寸通过、OCR 3/3、logo 完好、安全区通过 | L0/L1 规则 | 汇总 |
 | Judge | 三个裁判投 `A、A、tie`；L2 加权 0.86；L3 胜 | 裁判集合 | 汇总 |
-| Aggregate | `hard=1`，L2 0.86，L3 胜，成本 42s / 18.4k tokens | 聚合器 | 门禁、基线 |
-| Failure | `dimension=版式节奏`，带 artifact 哈希和 trace | 失败样本 | 只给 tuning 优化器 |
 
-图 2 把一次 trial 的交互顺序画成时序图。Runner 发起任务，Agent 在沙箱里产出产物和轨迹，门禁通过后裁判才介入；失败样本带齐证据回到优化器。
+图 2 把一次 trial 的交互顺序画成时序图。Runner 发起任务，Agent 在沙箱里产出产物和轨迹，门禁通过后裁判才介入；失败样本带齐证据进入归因，确认后再分流到对应出口。
 
-{{< fig "diagrams/02-sequence.svg" "一条海报 trial 的交互顺序：Runner 发起任务，Agent 产出产物与轨迹，门禁和裁判依次写回判定，失败样本才进入优化器。" >}}
+{{< fig "diagrams/02-sequence.svg" "一条海报 trial 的交互顺序：Runner 发起任务，Agent 产出产物与轨迹，门禁和裁判依次写回判定，失败样本交给归因；归因与优化器的后续交互见图 3。" >}}
 
-聚合到一批任务后，报告看四类数：硬门禁失败数、L2 分布、L3 的胜/负/平数量和单个被接受交付物的成本。示例里 30 个任务、每题 3 次 trial，共 90 条 trial；假定硬门禁通过 88 条、L2 均值 0.84、成对比较 52 胜 28 负 10 平，按平局计半胜率 63.3%。这些数字只示范报告格式，不构成模型结论。
+这条 trial 通过，所以没有失败记录。单条 trial 通过也不等于批次通过；失败 trial 还要多写一条归因记录。把 30 个任务各跑 3 次，得到 90 条 trial 后，结果和失败结构怎么看，放在后面两节。
 
-## 5. 自调优在一个圈外进行
+## 5. 评测结果：先看失败结构
 
-优化器是读 tuning 失败样本、提出候选改动的模块。它只改可调面：prompt、skill、工具策略、规划、重试和路由。题集、rubric、judge、holdout 不在它的输入里。所有候选改动先在 tuning 集重跑，固定同一个 judge，再和当前基线比较。
+把 30 个任务各跑 3 次，得到 90 条 trial。候选是 `design-agent-v1.4.0`，基线是 `design-agent-v1.3.2`，裁判固定 `judge-v2`。下面仍是虚构示例。
+
+一次批次的结果记录可以写成这样：
+
+```json
+{
+  "evalId": "eval-20261216-0900",
+  "candidate": "design-agent-v1.4.0",
+  "baseline": "design-agent-v1.3.2",
+  "judgeVersion": "judge-v2",
+  "tasks": 30,
+  "trials": 90,
+  "hardGate": {"passed": 88, "failed": 2, "l0Failed": 1, "l1Failed": 1},
+  "l2": {"evaluated": 88, "mean": 0.84, "belowThreshold": 8},
+  "l3": {"evaluated": 88, "wins": 52, "losses": 26, "ties": 10, "winRate": 0.648},
+  "cost": {"meanSeconds": 42.0, "p95Seconds": 61.0, "maxSeconds": 96.5, "meanTokens": 18400, "maxTokens": 31200},
+  "verdict": "RED",
+  "reason": "hard gate failed 2/90"
+}
+```
+
+硬门禁失败的 trial 不再做 L2/L3，所以后面两行按 88 条算。L3 胜率是 `(52 + 0.5×10) / 88 = 64.8%`。
+
+| 指标 | 示例值 | 怎么读 |
+| --- | --- | --- |
+| 硬门禁 | 88/90 通过；L0 失败 1 条，L1 失败 1 条 | 先看门禁，有硬失败就是红灯 |
+| L2 | 88 条评估，均值 0.84，8 条低于 0.80 | 看尾部失败，不只看均值 |
+| L3 | 88 次比较，52 胜 26 负 10 平，胜率 64.8% | 相对质量好，也不能抵消硬门禁 |
+| 成本 | 均值 42s / 18.4k tokens，P95 61s，最大 96.5s / 31.2k | 预算 120s / 40k，本批未超 |
+| 结论 | 红灯，不发布 | 2 条硬门禁失败进入归因 |
+
+按旧文的三档门禁，L0 出现失败已经是红灯。L3 的 64.8% 只说明候选的相对质量高于基线；它不能解释品牌色或文案溢出为什么发生，也不能把红灯变绿。
+
+任务级结果要能追到每个 trial：
+
+| taskId@revision | 硬门禁 | L2 均值 | L3 胜/负/平 | 备注 |
+| --- | --- | --- | --- | --- |
+| `poster-aster-osmanthus-001@r3` | 2/3 | 0.81 | 1/1/0 | t2 L1 文案溢出；t3 L2 0.76 |
+| `poster-aster-osmanthus-002@r2` | 3/3 | 0.86 | 2/1/0 | — |
+| `poster-aster-osmanthus-007@r1` | 3/3 | 0.78 | 1/1/1 | 3 条 L2 低于 0.80 |
+| `poster-aster-osmanthus-014@r4` | 2/3 | 0.84 | 1/1/0 | t1 L0 品牌色 ΔE=4.2 |
+| `poster-aster-osmanthus-022@r2` | 3/3 | 0.83 | 2/0/1 | — |
+
+这里只列 5 个任务，其余 25 个省略。L2 均值只统计通过硬门禁的 trial；被门禁拦下的 trial 不拿审美分补回来。
+
+读结果先看四件事：硬门禁有没有失败、L2 的尾部有多长、L3 的胜负平结构和基线差异、成本是否在预算内。总分或均值放在最后看。均值 0.84 会掩盖 8 条低于 0.80 的尾部；胜率 64.8% 会掩盖 26 条负例。本批的待归因项是 2 条硬门禁失败加 8 条 L2 低于阈值，共 10 条；L3 的 26 条负例用于相对质量分析，不自动升级成缺陷。
+
+## 6. 评测后的归因：从指标到行动
+
+归因不是写一句“效果不好”，而是把一条失败 trial 变成可复现的证据、一个可聚合的失败签名和一个能执行的动作。证据在 `evalId + taskId@revision + trial` 下找，不重新生成产物。
+
+本批 10 条待归因项中，两条硬门禁失败优先查，因为门禁失败时 L2/L3 根本没有跑。`poster-aster-osmanthus-001@r3` 的 t2 门禁失败和 t3 L2 0.76 是两条独立待归因项，不要合并成一条。图 3 是归因环节的交互顺序。
+
+{{< fig "diagrams/03-attribution-sequence.svg" "评测后归因的交互：归因工作台读取失败 trial 的证据，生成归因草稿并交人工确认；agent、judge、题集和环境问题分别流向不同出口，只有 confirmed 的 agent 失败进入优化器。" >}}
+
+一条归因记录可以写成这样：
+
+```json
+{
+  "attributionId": "attr-20261216-0007",
+  "evalId": "eval-20261216-0900",
+  "taskId": "poster-aster-osmanthus-001@r3",
+  "trial": 2,
+  "failureSignature": "L1.text_overflow.after_font_fallback",
+  "evidence": {
+    "artifact": "sha256:7a3b…",
+    "traceSteps": [12, 14],
+    "gate": {"failedItem": "textOverflow", "lines": 2},
+    "judge": null
+  },
+  "rootCause": "agent",
+  "detail": "标题字体回退后没有重新测量文本框高度，标题溢出 2 行",
+  "confidence": 0.82,
+  "review": {
+    "reviewer": "human-01",
+    "reviewedAt": "2026-12-16T10:20:00+08:00",
+    "decision": "confirmed",
+    "actionVerified": false
+  },
+  "owner": "agent",
+  "action": "render 前按回退后的字体度量重新排版，并补一条字体回退回归任务",
+  "status": "confirmed"
+}
+```
+
+这条记录里，`failureSignature` 用来聚合同类失败，`evidence` 用来回看现场，`rootCause` 决定出口；`confidence` 是草稿置信度，低于 0.60 必须人工复核，示例 0.82 也经过人工 confirmed。`review` 记录谁在什么时候确认、动作是否已验证：重跑通过后才把 `actionVerified` 置 true。归因记录只追加，不覆盖 raw trial。
+
+归因先分四类，出口不同：
+
+| 归因 | 典型证据 | 谁处理 | 出口 |
+| --- | --- | --- | --- |
+| agent | trace 里漏检查、选错工具或提示词缺约束 | 优化器 | 改 prompt、工具或编排，重跑 tuning |
+| judge | 裁判理由与人工标签冲突，或位置偏差、重测不稳 | 裁判校准 | 改 rubric、锚点或重标，不喂优化器 |
+| task | brief 自相矛盾、素材缺失、版本放错 | 题集 owner | 修题并升 revision，旧 run 仍绑旧版 |
+| environment | 字体缺失、网络超时、沙箱依赖没装 | Runner / 环境 owner | 修环境，原任务重跑 |
+
+判别时先找证据，再选类别。`poster-aster-osmanthus-001@r3` 的 t2 是 L1 溢出，trace 显示字体回退后没有重新测量文本高度，归到 agent；`poster-aster-osmanthus-014@r4` 的 t1 是 L0 品牌色 ΔE=4.2，先查导出色彩配置和素材版本，如果配置被环境改过，归到 environment，而不是改优化器。L2 低于 0.80 的 8 条中，若 brief 写了渠道规格而产物漏了，归到 agent；若 brief 本身没写，归到 task。
+
+归因后有四个动作：
+
+1. **agent 失败。** 进入优化器的只有这类 confirmed 失败：带失败签名、trace 和回归 case，先改 prompt、工具或编排，再重跑。
+2. **judge 失败。** 走裁判校准，重标锚点或调整 rubric；不进入优化器，避免把裁判偏差当成能力缺口。
+3. **task 失败。** 题集 owner 修题升 revision；旧 run 继续绑定旧 revision，不追改历史结果。
+4. **environment 失败。** 修 Runner、素材或网络后重跑同一任务；不把环境错误算成 Agent 失败。
+
+人工确认要回答问题：证据是否支持这个根因，动作是否能验证；确认结果写入 `review`。动作重跑通过后，才把 `actionVerified` 置 true。确认后的归因才进入相应出口；被驳回的归因保留记录，不改原始结果。holdout 只做发布判定，不进入这条归因和优化数据流。
+
+## 7. 自调优在一个圈外进行
+
+优化器是读确认后的 tuning 失败样本、提出候选改动的模块。它只改可调面：prompt、skill、工具策略、规划、重试和路由。题集、rubric、judge、holdout 不在它的输入里。所有候选改动先在 tuning 集重跑，固定同一个 judge，再和当前基线比较。
 
 门禁看四条：硬门禁不退化，L2 不低于基线，L3 胜率不低于基线，成本在预算内。通过后更新基线；再跑 holdout 和人工抽检，决定是否进发布。完整循环是：
 
@@ -126,7 +233,7 @@ tuning 失败样本
 
 线上 A/B 是最后一层验证。它需要随机分组、预注册指标和护栏指标，看首轮接受率、返工轮数、到接受的时间和留存。线上指标验证真实用户接受度，不替代离线 oracle，也不能写成 pass@1。
 
-## 6. 防止自动调优变成刷分
+## 8. 防止自动调优变成刷分
 
 自动裁判被当成目标后，优化压力会去找它的偏差。常见的刷分方式有几种：偏好留白多的构图，复制高分模板，把文字减少到 OCR 还能识别，替裁判会看重的区域做局部美化，或者在测试集上反复试到高分。它们都能让自动分数上涨。
 
@@ -140,7 +247,7 @@ tuning 失败样本
 
 自动分数、holdout 分数和人工分数长期同向，才说明裁判在测能力。只有自动分数涨，先怀疑裁判被优化了。
 
-## 7. 最小落地顺序
+## 9. 最小落地顺序
 
 先跑通链路，再谈自动化。
 
@@ -148,10 +255,10 @@ tuning 失败样本
 2. **先自动化 L0/L1。** 尺寸、OCR、logo、安全区、字体和导出规格用规则检查，产物和 trace 落到不可变存储。
 3. **校准 L2/L3。** 用人工标注的成对样本测裁判一致性、位置偏差和重测差异。达不到门槛就停在人工复核，不进优化器。
 4. **接入自动汇总。** 显示硬门禁失败、L2 分布、L3 胜/负/平和成本，保留每个 trial 的原始证据。
-5. **最后才打开优化器。** 优化器只读 tuning 失败样本，改 prompt、工具和编排；holdout 与人工抽检负责确认。
+5. **最后才打开优化器。** 优化器只读确认后的 tuning 失败样本，改 prompt、工具和编排；holdout 与人工抽检负责确认。
 
 “一条任务能追溯到一个产物、一个裁判版本和一个失败原因”，比“总分涨了两分”更能说明评测系统在工作。
 
 分数异常时按链路从上游往下游查：先看 artifact、trace 和预算是否完整，再看 L0/L1 的失败项，最后看裁判投票和成本。自动分数涨、holdout 或人工分数不涨，先查裁判被优化。
 
-下一步先按第 7 节的顺序，用 30 到 50 个任务跑通一条 trial；链路和裁判稳定后再打开优化器。
+下一步先按第 9 节的顺序，用 30 到 50 个任务跑通一条 trial；链路和裁判稳定后再打开优化器。
