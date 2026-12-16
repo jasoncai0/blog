@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="分镜张力示例的执行流程：冻结同一悬疑短片任务，生成 A、B 两条 6 镜 animatic；两版都过 L0/L1 硬门禁和 L2 的 0.80 线；3 位裁判盲评 L3 张力并先合成 trial，12 个任务各 3 次 trial 聚成 36 次比较和 108 张票，本例张力胜率 58.3%；tension 另作独立护栏，跌破 -2.0pp 触发人工复核，完整五维护栏才进入冠军验收">
+  <defs>
+    <marker id="e6-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .e6-bg { fill: #f8fafc; }
+    .e6-t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+    .e6-title { font-size: 17px; font-weight: 700; }
+    .e6-sub { font-size: 12px; fill: #64748b; }
+    .e6-node { font-size: 14px; font-weight: 700; }
+    .e6-body { font-size: 12px; fill: #334155; }
+    .e6-strong { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .e6-small { font-size: 11px; fill: #64748b; }
+    .e6-mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 10.2px; fill: #475569; }
+    .e6-blue { fill: #eef4ff; stroke: #2563eb; }
+    .e6-green { fill: #eff8f1; stroke: #15803d; }
+    .e6-purple { fill: #f5f3ff; stroke: #7c3aed; }
+    .e6-amber { fill: #fff7ed; stroke: #b45309; }
+    .e6-note { fill: #ffffff; stroke: #cbd5e1; }
+    .e6-line { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .e6-rule { stroke: #cbd5e1; stroke-width: 1; fill: none; }
+    .e6-badge-text { font-size: 12px; font-weight: 700; fill: #ffffff; }
+  </style>
+  <rect class="e6-bg" x="0" y="0" width="1000" height="640" rx="18"/>
+
+  <text class="e6-t e6-title" x="40" y="42">分镜张力示例：从一条任务到批次判定</text>
+  <text class="e6-t e6-sub" x="40" y="64">同一任务下 A/B 相对比较；三票合成 trial，36 次比较汇成批次胜率</text>
+
+  <path class="e6-line" d="M260 300 L280 300" marker-end="url(#e6-arrow)"/>
+  <path class="e6-line" d="M504 300 L524 300" marker-end="url(#e6-arrow)"/>
+  <path class="e6-line" d="M748 300 L768 300" marker-end="url(#e6-arrow)"/>
+
+  <rect class="e6-blue" x="40" y="96" width="220" height="420" rx="12" stroke-width="1.4"/>
+  <circle cx="62" cy="126" r="14" fill="#2563eb"/>
+  <text class="e6-t e6-badge-text" x="62" y="131" text-anchor="middle">1</text>
+  <text class="e6-t e6-node" x="84" y="131">冻结与生成</text>
+  <text class="e6-t e6-mono" x="60" y="168">shortfilm-rain-cafe-001@r2</text>
+  <text class="e6-t e6-body" x="60" y="196">悬疑短片 · 6 镜 · 15 秒</text>
+  <text class="e6-t e6-body" x="60" y="224">候选 A / 基线 B</text>
+  <text class="e6-t e6-body" x="60" y="252">3 裁判 · judge-v3</text>
+  <line class="e6-rule" x1="60" y1="268" x2="240" y2="268"/>
+  <text class="e6-t e6-strong" x="60" y="293">生成 A/B 两条 animatic</text>
+  <text class="e6-t e6-body" x="60" y="321">A：3.6→1.6s / 尾 2.8s</text>
+  <text class="e6-t e6-body" x="60" y="349">B：每镜 2.5s · 第 5 镜有环境声</text>
+  <text class="e6-t e6-small" x="60" y="401">示例为 animatic；静态分镜只评</text>
+  <text class="e6-t e6-small" x="60" y="421">信息控制、注意力路径和空间关系</text>
+
+  <rect class="e6-green" x="284" y="96" width="220" height="420" rx="12" stroke-width="1.4"/>
+  <circle cx="306" cy="126" r="14" fill="#15803d"/>
+  <text class="e6-t e6-badge-text" x="306" y="131" text-anchor="middle">2</text>
+  <text class="e6-t e6-node" x="328" y="131">门禁与覆盖</text>
+  <text class="e6-t e6-strong" x="304" y="168">L0/L1 硬门禁</text>
+  <text class="e6-t e6-body" x="304" y="196">规格 + 连续性</text>
+  <text class="e6-t e6-body" x="304" y="224">A、B 都过</text>
+  <line class="e6-rule" x1="304" y1="244" x2="484" y2="244"/>
+  <text class="e6-t e6-strong" x="304" y="269">L2 brief 覆盖</text>
+  <text class="e6-t e6-body" x="304" y="297">A 0.89 / B 0.90</text>
+  <text class="e6-t e6-body" x="304" y="325">0.80 及格线</text>
+  <text class="e6-t e6-small" x="304" y="369">按 §1 四项权重计算</text>
+  <text class="e6-t e6-small" x="304" y="393">L2 只看 brief 覆盖</text>
+  <text class="e6-t e6-small" x="304" y="417">不代替 L3 的审美判断</text>
+
+  <rect class="e6-purple" x="528" y="96" width="220" height="420" rx="12" stroke-width="1.4"/>
+  <circle cx="550" cy="126" r="14" fill="#7c3aed"/>
+  <text class="e6-t e6-badge-text" x="550" y="131" text-anchor="middle">3</text>
+  <text class="e6-t e6-node" x="572" y="131">L3 张力盲评</text>
+  <text class="e6-t e6-strong" x="548" y="168">3 裁判 × A/B 盲评</text>
+  <text class="e6-t e6-body" x="548" y="196">A/B 顺序随机并交换</text>
+  <line class="e6-rule" x1="548" y1="214" x2="728" y2="214"/>
+  <text class="e6-t e6-strong" x="548" y="239">5 个观察项（不加权）</text>
+  <text class="e6-t e6-body" x="548" y="265">信息控制 / 注意力路径</text>
+  <text class="e6-t e6-body" x="548" y="291">节奏 / 空间关系</text>
+  <text class="e6-t e6-body" x="548" y="317">视听停顿</text>
+  <line class="e6-rule" x1="548" y1="335" x2="728" y2="335"/>
+  <text class="e6-t e6-body" x="548" y="360">张力票：A / A / 平</text>
+  <text class="e6-t e6-small" x="548" y="386">单帧精致度 B / B / 平</text>
+  <text class="e6-t e6-small" x="548" y="408">只作诊断</text>
+
+  <rect class="e6-amber" x="772" y="96" width="220" height="420" rx="12" stroke-width="1.4"/>
+  <circle cx="794" cy="126" r="14" fill="#b45309"/>
+  <text class="e6-t e6-badge-text" x="794" y="131" text-anchor="middle">4</text>
+  <text class="e6-t e6-node" x="816" y="131">合成与判定</text>
+  <text class="e6-t e6-body" x="792" y="168">trial：至少 2 票</text>
+  <text class="e6-t e6-body" x="792" y="196">本例张力 A 胜</text>
+  <line class="e6-rule" x1="792" y1="214" x2="972" y2="214"/>
+  <text class="e6-t e6-body" x="792" y="239">12 任务 × 3 trial</text>
+  <text class="e6-t e6-body" x="792" y="265">36 次比较 · 108 张票</text>
+  <text class="e6-t e6-body" x="792" y="291">17 胜 / 11 负 / 8 平</text>
+  <text class="e6-t e6-strong" x="792" y="321">张力胜率 58.3%</text>
+  <line class="e6-rule" x1="792" y1="339" x2="972" y2="339"/>
+  <text class="e6-t e6-body" x="792" y="363">tension 独立护栏</text>
+  <text class="e6-t e6-small" x="792" y="389">跌破 -2.0pp → 人工复核</text>
+  <text class="e6-t e6-small" x="792" y="413">完整五维护栏 → 冠军验收</text>
+
+  <rect class="e6-note" x="40" y="540" width="952" height="64" rx="12" stroke-width="1"/>
+  <text class="e6-t e6-body" x="60" y="569">判定只在同一任务类别内比较；L3 合成总分不能抵消 tension 的回退。</text>
+  <text class="e6-t e6-body" x="60" y="593">trial 级只记相对偏好，不生成失败记录；批次复核后的签名才进入优化器。</text>
+</svg>
