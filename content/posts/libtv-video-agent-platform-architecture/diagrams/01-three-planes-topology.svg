@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 656" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12.5px; fill: #52525b; }
+      .f1-lane-ctrl { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.2; }
+      .f1-lane-net { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.2; }
+      .f1-lane-med { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.2; }
+      .f1-lane-gov { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .f1-lane-title-c { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .f1-lane-title-n { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .f1-lane-title-m { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+      .f1-lane-title-g { font-size: 13px; font-weight: 700; fill: #3f3f46; }
+      .f1-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.3; }
+      .f1-box-c { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .f1-box-n { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .f1-box-m { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .f1-btitle { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f1-bdesc { font-size: 12px; fill: #52525b; }
+      .f1-tag { font-size: 11.5px; font-weight: 600; fill: #27272a; }
+      .f1-pill { fill: #ffffff; stroke: #a1a1aa; stroke-width: 1; }
+      .f1-edge-c { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .f1-edge-n { stroke: #4338ca; stroke-width: 1.7; fill: none; }
+      .f1-edge-m { stroke: #d97706; stroke-width: 2.5; stroke-dasharray: 7 4; fill: none; }
+      .f1-edge-g { stroke: #71717a; stroke-width: 1.2; stroke-dasharray: 3 3; fill: none; }
+    </style>
+    <marker id="f1-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f1-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="644" rx="10" class="f1-bg" />
+
+  <!-- Top Entry Bar: Three Ends -->
+  <rect x="28" y="22" width="888" height="62" rx="8" class="f1-box" />
+  <text x="46" y="46" class="f1-h1">创作应用层入口（Web 画布 · 移动 App · 桌面剪辑客户端 · 团队项目空间）</text>
+  <text x="46" y="68" class="f1-sub">左路发百字节会话意图与 @资产引用；右路凭 STS 令牌直传原片或拉取 720p HLS 代理预览流</text>
+
+  <!-- Plane 1: Control & Orchestration -->
+  <rect x="28" y="132" width="276" height="456" rx="8" class="f1-lane-ctrl" />
+  <text x="42" y="156" class="f1-lane-title-c">平面一：控制与上下文编排轨</text>
+  <text x="42" y="174" class="f1-bdesc">只流转 JSON 状态与 asset://</text>
+
+  <rect x="44" y="192" width="244" height="156" rx="6" class="f1-box-c" />
+  <text x="58" y="216" class="f1-btitle">Canda 编排系统 (Platform)</text>
+  <text x="58" y="238" class="f1-bdesc">· Session &amp; Checkpoint 持久化</text>
+  <text x="58" y="258" class="f1-bdesc">· ReAct 单步 + 微型 DAG 并发引擎</text>
+  <text x="58" y="278" class="f1-bdesc">· 分钟级异步等待协程挂起/唤醒</text>
+  <text x="58" y="298" class="f1-bdesc">· 工具拦截器：URI 校验与解引</text>
+  <text x="58" y="324" class="f1-tag" fill="#0f766e">内存零媒体二进制驻留</text>
+
+  <rect x="44" y="396" width="244" height="168" rx="6" class="f1-box-c" />
+  <text x="58" y="420" class="f1-btitle">策略与扩展 (Platform)</text>
+  <text x="58" y="442" class="f1-bdesc">· 三端 Device Profile 差异挂载</text>
+  <text x="58" y="462" class="f1-bdesc">· 分镜/运镜版本化 Prompt 模板</text>
+  <text x="58" y="482" class="f1-bdesc">· AB 实验分桶染色 (exp_id)</text>
+  <text x="58" y="502" class="f1-bdesc">· Skills 运行时 &amp; 端/云 MCP Host</text>
+  <text x="58" y="534" class="f1-tag" fill="#0f766e">隔离三端差异，保持内核同构</text>
+
+  <!-- Plane 2: Model Routing & Egress -->
+  <rect x="326" y="132" width="310" height="456" rx="8" class="f1-lane-net" />
+  <text x="342" y="156" class="f1-lane-title-n">平面二：双层模型路由与安全出网轨</text>
+  <text x="342" y="174" class="f1-bdesc">业务选型、协议连通与域名级出口解耦</text>
+
+  <rect x="342" y="192" width="278" height="114" rx="6" class="f1-box-n" />
+  <text x="356" y="216" class="f1-btitle">TGW 模型调度 (Platform)</text>
+  <text x="356" y="238" class="f1-bdesc">· 模态能力矩阵 (首尾帧/音画/时长) 匹配</text>
+  <text x="356" y="258" class="f1-bdesc">· 会员权益档位、成本与排队水位路由</text>
+  <text x="356" y="278" class="f1-bdesc">· 三方异构生视频异步提交与轮询托管</text>
+
+  <rect x="342" y="334" width="278" height="104" rx="6" class="f1-box-n" />
+  <text x="356" y="358" class="f1-btitle">AgentKit 模型网关 (AI Infra)</text>
+  <text x="356" y="380" class="f1-bdesc">· OpenAI 标准协议归一与 KMS 密钥托管</text>
+  <text x="356" y="400" class="f1-bdesc">· TPM/RPM 限流、429/超时跨区无感切备</text>
+  <text x="356" y="420" class="f1-bdesc">· SSE 流式 Input/Cached/Output 计量</text>
+
+  <rect x="342" y="464" width="278" height="108" rx="6" class="f1-box-n" />
+  <text x="356" y="488" class="f1-btitle">EgressService (AI Infra)</text>
+  <text x="356" y="510" class="f1-bdesc">· HTTP Host / TLS SNI 域名嗅探匹配</text>
+  <text x="356" y="530" class="f1-bdesc">· 私网 PrivateLink / 国内固定IP / 跨境专线</text>
+  <text x="356" y="550" class="f1-bdesc">· 沙箱 SSRF 内网网段封禁与出网审计</text>
+
+  <!-- Plane 3: Near-Storage Media Data Plane -->
+  <rect x="658" y="132" width="258" height="456" rx="8" class="f1-lane-med" />
+  <text x="672" y="156" class="f1-lane-title-m">平面三：近存储媒体数据轨</text>
+  <text x="672" y="174" class="f1-bdesc">直传落盘与原地算子加工</text>
+
+  <rect x="674" y="192" width="226" height="148" rx="6" class="f1-box-m" />
+  <text x="688" y="216" class="f1-btitle">统一对象访问链路 (Platform)</text>
+  <text x="688" y="238" class="f1-bdesc">· 全局 asset:// 映射与短效 STS</text>
+  <text x="688" y="258" class="f1-bdesc">· 租户资源树校验与哈希秒传去重</text>
+  <text x="688" y="278" class="f1-bdesc">· 生成血缘图谱 (父资产/Seed/模型)</text>
+  <text x="688" y="298" class="f1-bdesc">· L0 目录与 L1 摘要渐进式供给</text>
+  <text x="688" y="322" class="f1-tag" fill="#b45309">逻辑资产目录与权限边界</text>
+
+  <rect x="674" y="396" width="226" height="168" rx="6" class="f1-box-m" />
+  <text x="688" y="420" class="f1-btitle">TOS / AI MediaKit (AI Infra)</text>
+  <text x="688" y="442" class="f1-bdesc">· TOS 原片母片桶 + 720p 代理流桶</text>
+  <text x="688" y="462" class="f1-bdesc">· TOS Vectors 关键帧多模态向量库</text>
+  <text x="688" y="482" class="f1-bdesc">· 100+ 近存储原地算子：抽帧、擦字幕</text>
+  <text x="688" y="502" class="f1-bdesc">  人声分离、4K60 超分、多轨合成</text>
+  <text x="688" y="534" class="f1-tag" fill="#b45309">物理字节零业务容器搬运</text>
+
+  <!-- Right Vertical Governance Column -->
+  <rect x="934" y="22" width="122" height="566" rx="8" class="f1-lane-gov" />
+  <text x="948" y="50" class="f1-lane-title-g">贯穿各层治理</text>
+  <rect x="946" y="76" width="98" height="70" rx="5" class="f1-box" />
+  <text x="956" y="102" class="f1-btitle">账号与权限</text>
+  <text x="956" y="124" class="f1-bdesc">空间权限树</text>
+
+  <rect x="946" y="166" width="98" height="70" rx="5" class="f1-box" />
+  <text x="956" y="192" class="f1-btitle">权益与计费</text>
+  <text x="956" y="214" class="f1-bdesc">Token/算力扣减</text>
+
+  <rect x="946" y="256" width="98" height="70" rx="5" class="f1-box" />
+  <text x="956" y="282" class="f1-btitle">内容安全</text>
+  <text x="956" y="304" class="f1-bdesc">输入/成片送审</text>
+
+  <rect x="946" y="346" width="98" height="70" rx="5" class="f1-box" />
+  <text x="956" y="372" class="f1-btitle">成本与质量</text>
+  <text x="956" y="394" class="f1-bdesc">耗时/采纳率</text>
+
+  <rect x="946" y="436" width="98" height="70" rx="5" class="f1-box" />
+  <text x="956" y="462" class="f1-btitle">开放接口</text>
+  <text x="956" y="484" class="f1-bdesc">OpenAPI/Skill</text>
+
+  <!-- Clean Routed Connectors (Zero crossing over lane header text!) -->
+  <!-- UI -> Canda (enters along right margin x=268 of Plane 1, completely clear of header text x=42..220) -->
+  <path d="M 268 84 L 268 188" class="f1-edge-c" marker-end="url(#f1-arr-c)" />
+
+  <!-- UI <-> Unified Object (enters along right margin x=884 of Plane 3, clear of header text x=672..838) -->
+  <path d="M 884 84 L 884 188" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+
+  <!-- Canda <-> Unified Object Bridge in dedicated corridor y=106, entering at x=282 and x=854 -->
+  <path d="M 282 192 L 282 106 L 854 106 L 854 188" class="f1-edge-c" marker-end="url(#f1-arr-c)" />
+  <rect x="434" y="95" width="224" height="22" rx="4" class="f1-pill" />
+  <text x="444" y="110" class="f1-tag">拉取 L1 摘要 / 解引短效签名 URL</text>
+
+  <!-- Canda <-> Strategy -->
+  <path d="M 166 394 L 166 352" class="f1-edge-c" marker-end="url(#f1-arr-c)" />
+  <rect x="96" y="361" width="140" height="22" rx="4" class="f1-pill" />
+  <text x="105" y="376" class="f1-tag">注入 Profile / Skill</text>
+
+  <!-- Canda -> TGW -->
+  <path d="M 288 242 L 338 242" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <!-- Canda -> AgentKit -->
+  <path d="M 288 310 L 314 310 L 314 370 L 338 370" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+
+  <!-- TGW -> AgentKit -->
+  <path d="M 455 306 L 455 330" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <!-- TGW -> Egress -->
+  <path d="M 604 306 L 604 460" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <!-- AgentKit -> Egress -->
+  <path d="M 455 438 L 455 460" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <!-- Strategy MCP -> Egress -->
+  <path d="M 288 518 L 338 518" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+
+  <!-- TGW -> Unified Object (Async result ingest) -->
+  <path d="M 620 250 L 670 250" class="f1-edge-c" marker-end="url(#f1-arr-c)" />
+
+  <!-- Unified Object <-> TOS/MediaKit (Heavy Data Flow) -->
+  <path d="M 787 340 L 787 392" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+  <rect x="697" y="355" width="180" height="22" rx="4" class="f1-pill" />
+  <text x="708" y="370" class="f1-tag">tos:// 落盘与原地算子编排</text>
+
+  <!-- Governance Dashed Tap -->
+  <path d="M 900 264 L 944 264" class="f1-edge-g" />
+  <path d="M 620 386 L 646 386 L 646 574 L 944 574" class="f1-edge-g" />
+
+  <!-- Legend Footer -->
+  <line x1="36" y1="620" x2="74" y2="620" class="f1-edge-c" marker-end="url(#f1-arr-c)" />
+  <text x="82" y="624" class="f1-bdesc">控制与资产句柄信令 (百字节级 JSON)</text>
+
+  <line x1="330" y1="620" x2="368" y2="620" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <text x="376" y="624" class="f1-bdesc">模型推理与受控域名出网流量</text>
+
+  <line x1="596" y1="620" x2="638" y2="620" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+  <text x="646" y="624" class="f1-bdesc">物理音视频大文件流 (STS 直传 / 存储侧原地读写)</text>
+</svg>

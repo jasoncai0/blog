@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 634" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f3-head { fill: #ffffff; stroke: #3f3f46; stroke-width: 1.4; }
+      .f3-head-m { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+      .f3-htxt { font-size: 12.5px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f3-hsub { font-size: 11px; fill: #52525b; text-anchor: middle; }
+      .f3-life { stroke: #d4d4d8; stroke-width: 1.3; stroke-dasharray: 4 4; }
+      .f3-msg { stroke: #27272a; stroke-width: 1.5; fill: none; }
+      .f3-ret { stroke: #52525b; stroke-width: 1.4; stroke-dasharray: 5 3; fill: none; }
+      .f3-med { stroke: #d97706; stroke-width: 2.5; fill: none; }
+      .f3-lbl { font-size: 11.5px; fill: #18181b; }
+      .f3-mut { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.2; }
+      .f3-mut-m { fill: #fffbeb; stroke: #d97706; stroke-width: 1.2; }
+      .f3-mut-txt { font-size: 11.5px; font-weight: 600; fill: #312e81; }
+      .f3-mut-mtxt { font-size: 11.5px; font-weight: 600; fill: #92400e; }
+      .f3-susp { fill: #f4f4f5; stroke: #a1a1aa; stroke-width: 1.3; stroke-dasharray: 6 4; }
+      .f3-susp-txt { font-size: 12.5px; font-weight: 700; fill: #3f3f46; }
+      .f3-susp-sub { font-size: 11.5px; fill: #52525b; }
+    </style>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#27272a" />
+    </marker>
+    <marker id="f3-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+    <marker id="f3-arr-med" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1108" height="622" rx="10" class="f3-bg" />
+
+  <!-- 7 Lifelines X coordinates: 82, 240, 394, 548, 706, 868, 1026 -->
+  <rect x="24" y="22" width="116" height="46" rx="6" class="f3-head" />
+  <text x="82" y="42" class="f3-htxt">1. 三端画布</text>
+  <text x="82" y="58" class="f3-hsub">Web / App / 桌面</text>
+
+  <rect x="180" y="22" width="120" height="46" rx="6" class="f3-head" />
+  <text x="240" y="42" class="f3-htxt">2. Canda 编排</text>
+  <text x="240" y="58" class="f3-hsub">Loop &amp; 拦截器</text>
+
+  <rect x="334" y="22" width="120" height="46" rx="6" class="f3-head" />
+  <text x="394" y="42" class="f3-htxt">3. 策略与扩展</text>
+  <text x="394" y="58" class="f3-hsub">Profile / Skill</text>
+
+  <rect x="488" y="22" width="120" height="46" rx="6" class="f3-head" />
+  <text x="548" y="42" class="f3-htxt">4. TGW 调度</text>
+  <text x="548" y="58" class="f3-hsub">能力路由 &amp; 轮询</text>
+
+  <rect x="640" y="22" width="132" height="46" rx="6" class="f3-head" />
+  <text x="706" y="42" class="f3-htxt">5. Egress / 厂商</text>
+  <text x="706" y="58" class="f3-hsub">专线出口 &amp; 模型</text>
+
+  <rect x="802" y="22" width="132" height="46" rx="6" class="f3-head-m" />
+  <text x="868" y="42" class="f3-htxt">6. 统一对象链路</text>
+  <text x="868" y="58" class="f3-hsub">asset:// &amp; 血缘</text>
+
+  <rect x="960" y="22" width="132" height="46" rx="6" class="f3-head-m" />
+  <text x="1026" y="42" class="f3-htxt">7. TOS / MediaKit</text>
+  <text x="1026" y="58" class="f3-hsub">存储 &amp; 原地算子</text>
+
+  <!-- Vertical Lifelines -->
+  <line x1="82" y1="68" x2="82" y2="608" class="f3-life" />
+  <line x1="240" y1="68" x2="240" y2="608" class="f3-life" />
+  <line x1="394" y1="68" x2="394" y2="608" class="f3-life" />
+  <line x1="548" y1="68" x2="548" y2="608" class="f3-life" />
+  <line x1="706" y1="68" x2="706" y2="608" class="f3-life" />
+  <line x1="868" y1="68" x2="868" y2="608" class="f3-life" />
+  <line x1="1026" y1="68" x2="1026" y2="608" class="f3-life" />
+
+  <!-- Step 1: UI -> Canda -->
+  <line x1="82" y1="98" x2="234" y2="98" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="88" y="91" class="f3-lbl">1. 发起首尾帧生视频</text>
+
+  <!-- Step 2: Canda -> Strategy -->
+  <line x1="240" y1="126" x2="388" y2="126" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="248" y="119" class="f3-lbl">2. 加载 Profile + Skill</text>
+
+  <!-- Mutation 1: Ingest Compress (centered vertically on y=158) -->
+  <line x1="868" y1="158" x2="246" y2="158" class="f3-ret" marker-end="url(#f3-arr-ret)" />
+  <rect x="418" y="146" width="342" height="24" rx="5" class="f3-mut" />
+  <text x="430" y="162" class="f3-mut-txt">变形 ① 入圈压缩：MB 级原图 → 140 Tokens 首尾帧姿态摘要</text>
+
+  <!-- Mutation 2: Outbound Deref (centered vertically on y=198) -->
+  <line x1="240" y1="198" x2="862" y2="198" class="f3-msg" marker-end="url(#f3-arr)" />
+  <rect x="418" y="186" width="342" height="24" rx="5" class="f3-mut" />
+  <text x="430" y="202" class="f3-mut-txt">变形 ② 出圈解引：拦截器校验 URI → 换 2h 只读预签名 URL</text>
+
+  <!-- Step 3 & 4: Canda -> TGW -> Egress -->
+  <line x1="240" y1="240" x2="542" y2="240" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="250" y="233" class="f3-lbl">3. 提交任务契约 (caps=[i2v,首尾帧], tier=pro)</text>
+
+  <line x1="548" y1="268" x2="700" y2="268" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="556" y="261" class="f3-lbl">4. SNI 匹配跨境专线提交</text>
+
+  <line x1="706" y1="298" x2="246" y2="298" class="f3-ret" marker-end="url(#f3-arr-ret)" />
+  <text x="352" y="291" class="f3-lbl">5. 返回 tgw_task_id=tgw_552, status=PENDING (预计 110s)</text>
+
+  <!-- Horizontal Suspend Break Band -->
+  <rect x="30" y="318" width="1060" height="52" rx="6" class="f3-susp" />
+  <text x="52" y="340" class="f3-susp-txt">异步挂起断裂带：Canda 写入 Checkpoint 快照并销毁执行协程（90–180 秒等待期内运行时容器零内存占用）</text>
+  <text x="52" y="359" class="f3-susp-sub">三端可随时关闭页面或跨设备切换；TGW 后台指数退避轮询或等待厂商 Webhook 回调唤醒</text>
+
+  <!-- Step 6 & 7: Webhook -> TGW -> Unified Object -->
+  <line x1="706" y1="400" x2="554" y2="400" class="f3-ret" marker-end="url(#f3-arr-ret)" />
+  <text x="560" y="393" class="f3-lbl">6. Webhook 完成回调 (临时外链)</text>
+
+  <line x1="548" y1="430" x2="862" y2="430" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="564" y="423" class="f3-lbl">7. 下发转存与 MediaKit 后处理流水线指令</text>
+
+  <!-- Step 8: Heavy Media In-place Processing -->
+  <line x1="868" y1="462" x2="1020" y2="462" class="f3-med" marker-end="url(#f3-arr-med)" />
+  <text x="876" y="454" class="f3-lbl" fill="#92400e">8. 拉流直写 TOS + 原地算子</text>
+  <rect x="764" y="474" width="326" height="42" rx="5" class="f3-mut-m" />
+  <text x="776" y="492" class="f3-mut-mtxt">近存储原地 DAG：抽帧送审通过 → 水印擦除 → 4K60 超分</text>
+  <text x="776" y="508" class="f3-mut-mtxt">→ 720p HLS 代理流 → 关键帧写 TOS Vectors</text>
+
+  <!-- Mutation 3: Converge & Resume Canda (centered vertically on y=544) -->
+  <line x1="868" y1="544" x2="246" y2="544" class="f3-ret" marker-end="url(#f3-arr-ret)" />
+  <rect x="348" y="532" width="440" height="24" rx="5" class="f3-mut" />
+  <text x="360" y="548" class="f3-mut-txt">变形 ③ 落盘收敛：实扣积分 + 绑父血缘 → 新句柄 vid_552 唤醒 Canda</text>
+
+  <!-- Step 9 & 10: Push UI & Multi-end Consume -->
+  <line x1="240" y1="580" x2="88" y2="580" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="96" y="573" class="f3-lbl">9. 恢复会话推送节点</text>
+
+  <line x1="1026" y1="598" x2="88" y2="598" class="f3-med" marker-end="url(#f3-arr-med)" />
+  <text x="356" y="591" class="f3-lbl" fill="#92400e">10. Web/App 拉 720p HLS 秒播 · 桌面端剪辑轨道按需挂载 4K 母片</text>
+</svg>

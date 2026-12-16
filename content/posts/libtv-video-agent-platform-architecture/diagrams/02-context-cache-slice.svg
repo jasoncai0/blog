@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-sec { font-size: 15px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 12px; fill: #52525b; }
+      .f2-tick { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #71717a; }
+      .f2-b1 { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+      .f2-b2 { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.5; }
+      .f2-b3 { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.5; }
+      .f2-b4 { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.8; }
+      .f2-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.3; }
+      .f2-bypass { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 6 3; }
+      .f2-btitle { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f2-btext { font-size: 12px; fill: #3f3f46; }
+      .f2-mono { font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #27272a; }
+      .f2-badge-g { fill: #059669; }
+      .f2-badge-b { fill: #0284c7; }
+      .f2-badge-i { fill: #4f46e5; }
+      .f2-badge-o { fill: #ea580c; }
+      .f2-badge-txt { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .f2-pill-r { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1; }
+      .f2-link { stroke: #4f46e5; stroke-width: 1.6; fill: none; }
+      .f2-link-o { stroke: #ea580c; stroke-width: 1.7; fill: none; }
+      .f2-link-r { stroke: #dc2626; stroke-width: 1.7; stroke-dasharray: 5 3; fill: none; }
+    </style>
+    <marker id="f2-arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="f2-arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ea580c" />
+    </marker>
+    <marker id="f2-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1088" height="560" rx="10" class="f2-bg" />
+
+  <!-- Left Column Header -->
+  <text x="84" y="36" class="f2-sec">AssembleContext 四段连续字节槽位剖面（从静到动排列）</text>
+  <text x="84" y="55" class="f2-sub">任何动态字段上移都会破坏前缀哈希，导致该位置以下全部 KV Cache 失效重算</text>
+
+  <!-- Offset Ticks -->
+  <text x="20" y="84" class="f2-tick">0 Tok</text>
+  <text x="20" y="176" class="f2-tick">~1.8k</text>
+  <text x="20" y="268" class="f2-tick">~3.4k</text>
+  <text x="20" y="388" class="f2-tick">~15k</text>
+  <text x="20" y="492" class="f2-tick">~17k</text>
+
+  <!-- Block 1 -->
+  <rect x="84" y="72" width="484" height="88" rx="6" class="f2-b1" />
+  <rect x="418" y="80" width="138" height="22" rx="4" class="f2-badge-g" />
+  <text x="487" y="95" class="f2-badge-txt">全局 Prefix 100% 命中</text>
+  <text x="98" y="96" class="f2-btitle">Block 1 · 全局冻结内核 (System 顶层)</text>
+  <text x="98" y="118" class="f2-btext">Canda 状态机输出协议 (ReAct / 微型 DAG) + 安全与只读数据块护栏</text>
+  <text x="98" y="138" class="f2-mono">原子工具 Schema 字典序固定 + Canonical JSON 键序固化</text>
+
+  <!-- Block 2 -->
+  <rect x="84" y="166" width="484" height="88" rx="6" class="f2-b2" />
+  <rect x="418" y="174" width="138" height="22" rx="4" class="f2-badge-b" />
+  <text x="487" y="189" class="f2-badge-txt">按 [端+Skill+桶] 命中</text>
+  <text x="98" y="190" class="f2-btitle">Block 2 · 端侧与工序策略层 (System 底层)</text>
+  <text x="98" y="212" class="f2-btext">Device Profile (桌面端 NLE 轨道工具 / App 单链模板) + Skill 词库 + AB 块</text>
+  <text x="98" y="232" class="f2-mono">禁混入 timestamp / request_id / uid 等单次请求波动字段</text>
+
+  <!-- Block 3 -->
+  <rect x="84" y="260" width="484" height="112" rx="6" class="f2-b3" />
+  <rect x="418" y="268" width="138" height="22" rx="4" class="f2-badge-i" />
+  <text x="487" y="283" class="f2-badge-txt">单会话多轮增量命中</text>
+  <text x="98" y="284" class="f2-btitle">Block 3 · 项目锚点与追加历史 (Messages 前缀)</text>
+  <text x="98" y="306" class="f2-btext">项目默认画幅/画风锚点 + 会话启动冻结的基线 L0 目录快照 (~400 Tok)</text>
+  <text x="98" y="326" class="f2-btext">Append-Only 历史轨迹：超阈值按固定步长分段归档为已确认 asset://</text>
+  <text x="98" y="348" class="f2-mono">L0 示例: [scenes/tavern_01, roles/role_01, shots/vid_01..24]</text>
+
+  <!-- Block 4 -->
+  <rect x="84" y="378" width="484" height="116" rx="6" class="f2-b4" />
+  <rect x="418" y="386" width="138" height="22" rx="4" class="f2-badge-o" />
+  <text x="487" y="401" class="f2-badge-txt">每轮仅重算末尾 ~1.5k</text>
+  <text x="98" y="402" class="f2-btitle">Block 4 · 当轮动态工作区 (末尾 User Message)</text>
+  <text x="98" y="424" class="f2-mono">&lt;canvas_state&gt; 当前框选节点与时间线游标</text>
+  <text x="98" y="444" class="f2-mono">&lt;active_assets readonly="true"&gt; 分级裁剪后的 L1 资产摘要</text>
+  <text x="98" y="464" class="f2-btext">跨成员新增 &lt;l0_delta&gt; + 配额提示 + 用户指令 (日常 ~1.5k / 资产封顶 3.5k)</text>
+
+  <!-- Right Column Header -->
+  <text x="626" y="36" class="f2-sec">资产体系三级渐进供给与物理层旁路</text>
+  <text x="626" y="55" class="f2-sub">单次批量权限树校验，按上下文预算分级裁剪</text>
+
+  <!-- Funnel Step L0 -->
+  <rect x="626" y="78" width="444" height="92" rx="6" class="f2-card" />
+  <text x="642" y="102" class="f2-btitle">第一级：L0 目录树骨架 (~10 Tokens / 资产)</text>
+  <text x="642" y="124" class="f2-btext">范围：当前团队项目空间内全部授权资产，仅暴露 URI、名称与模态。</text>
+  <text x="642" y="146" class="f2-btext">作用：让 PlanAndThink 知道有哪些存量素材可调 asset_search 展开。</text>
+
+  <!-- Funnel Step L1 -->
+  <rect x="626" y="192" width="444" height="150" rx="6" class="f2-card" />
+  <text x="642" y="216" class="f2-btitle">第二级：L1 多粒度控制摘要 (单轮预算 ≤ 3500 Tokens)</text>
+  <text x="642" y="240" class="f2-btext">· 焦点资产 (L1-Full, ~140 Tok)：用户 @ 或框选对象，注入固定外貌锚点词</text>
+  <text x="642" y="260" class="f2-btext">  及视频首帧/尾帧姿态朝向 (first_frame_state / last_frame_state)。</text>
+  <text x="642" y="284" class="f2-btext">· 邻接镜头 (L1-Compact, ~40 Tok)：前后 2 镜景别与尾帧动作，防轴线跳变。</text>
+  <text x="642" y="308" class="f2-btext">· 动态补齐：推理期按需混合检索，新命中的 L1 卡片写入 Tool Result。</text>
+
+  <!-- Funnel Step L2 -->
+  <rect x="626" y="366" width="444" height="128" rx="6" class="f2-bypass" />
+  <text x="642" y="390" class="f2-btitle" fill="#b91c1c">第三级：L2 物理参数解引（严禁进入左侧上下文窗口）</text>
+  <text x="642" y="414" class="f2-btext">1. PlanAndThink 输出仅含 asset:// 句柄与 $step_1.output_uri 占位符；</text>
+  <text x="642" y="436" class="f2-btext">2. Tool Interceptor 静态校验 URI 存在于权限树，拦截幻觉编造 ID；</text>
+  <text x="642" y="458" class="f2-btext">3. 进程内批量兑换为 2h 只读预签名 URL / LoRA / 音色 ID 发往 TGW。</text>
+
+  <!-- Mapping Arrows -->
+  <path d="M 626 124 L 594 124 L 594 316 L 572 316" class="f2-link" marker-end="url(#f2-arr-i)" />
+  <path d="M 626 268 L 606 268 L 606 440 L 572 440" class="f2-link-o" marker-end="url(#f2-arr-o)" />
+
+  <!-- Bottom Clean Bypass Path with Label Pill -->
+  <path d="M 326 494 L 326 534 L 848 534 L 848 498" class="f2-link-r" marker-end="url(#f2-arr-r)" />
+  <rect x="376" y="521" width="432" height="24" rx="4" class="f2-pill-r" />
+  <text x="388" y="537" class="f2-mono" fill="#b91c1c">PlanAndThink 输出 DAG (仅含 asset://) ─▶ 拦截器校验并解引物理地址</text>
+</svg>
