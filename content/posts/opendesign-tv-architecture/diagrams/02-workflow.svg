@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 800" width="1040" height="800" class="f2-root" role="img" aria-label="OpenDesign TV 一次工作流运行的执行流程">
+<defs><marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#49647a"/></marker><style>
+.f2-root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif}
+.bg{fill:#fbfaf7}.title{font-size:17px;font-weight:700;fill:#172033}.subtitle{font-size:11.5px;fill:#64748b}
+.step{fill:#ffffff;stroke:#49647a;stroke-width:1.3}.step.key{fill:#fff6ef;stroke:#b4533a;stroke-width:1.6}.branch{fill:#ffffff;stroke:#b4533a;stroke-width:1.1;stroke-dasharray:4 3}.done{fill:#f8fafc;stroke:#64748b;stroke-width:1.3}
+.t{font-size:13px;font-weight:700;fill:#172033}.s{font-size:10.5px;fill:#64748b}.l{font-size:10.5px;fill:#49647a}.note{font-size:10.5px;fill:#64748b}
+.edge{fill:none;stroke:#49647a;stroke-width:1.4}.dashed{fill:none;stroke:#b4533a;stroke-width:1.2;stroke-dasharray:4 3}.lmask{fill:#fbfaf7}
+</style></defs>
+<rect class="bg" x="0" y="0" width="1040" height="800"/>
+<text class="title" x="40" y="35">一次 run 如何推进到成片</text>
+<text class="subtitle" x="40" y="56">通用路径；失败、视频等待和取消会改变本轮推进，下一层等本层全部落定</text>
+<rect class="step" x="240" y="88" width="520" height="64" rx="6"/>
+<text class="t" x="258" y="115">1. 提交运行</text>
+<text class="s" x="258" y="135">范围二选一：all:true，或非空且不重复的 nodeIds</text>
+<rect class="step" x="240" y="184" width="520" height="64" rx="6"/>
+<text class="t" x="258" y="211">2. 校验并创建 job</text>
+<text class="s" x="258" y="231">scope、画布 revision、幂等键、账号 scope；后台提交后返回 202 + jobId</text>
+<rect class="step" x="240" y="280" width="520" height="64" rx="6"/>
+<text class="t" x="258" y="307">3. 计算拓扑层</text>
+<text class="s" x="258" y="327">按选中节点及其边做 Kahn 入度分层；存在环则拒绝</text>
+<rect class="step key" x="240" y="376" width="520" height="70" rx="6"/>
+<text class="t" x="258" y="403">4. 逐层并发执行节点</text>
+<text class="s" x="258" y="423">本层并发默认 3；每个节点登记子 job、取消信号；等待节点不产生成功结果</text>
+<rect class="step" x="240" y="478" width="520" height="72" rx="6"/>
+<text class="t" x="258" y="505">5. 节点结果提交</text>
+<text class="s" x="258" y="525">素材与 take 落盘；节点状态按 lastJobId 守卫更新；SSE 推送画布事件</text>
+<rect class="step" x="240" y="582" width="520" height="64" rx="6"/>
+<text class="t" x="258" y="609">6. 本层结束，继续下一层</text>
+<text class="s" x="258" y="629">下游节点只在本层屏障结束后启动；失败节点的下游置为跳过</text>
+<rect class="done" x="240" y="686" width="520" height="58" rx="6"/>
+<text class="t" x="258" y="713">7. 结束并汇总</text>
+<text class="s" x="258" y="733">job 状态、项目总成本、最终资产都可查询</text>
+<path class="edge" d="M500 152 L500 184" marker-end="url(#f2-arrow)"/>
+<path class="edge" d="M500 248 L500 280" marker-end="url(#f2-arrow)"/>
+<path class="edge" d="M500 344 L500 376" marker-end="url(#f2-arrow)"/>
+<path class="edge" d="M500 446 L500 478" marker-end="url(#f2-arrow)"/>
+<path class="edge" d="M500 550 L500 582" marker-end="url(#f2-arrow)"/>
+<path class="edge" d="M500 646 L500 686" marker-end="url(#f2-arrow)"/>
+<path class="edge" d="M760 614 L850 614 L850 411 L760 411" marker-end="url(#f2-arrow)"/>
+<rect class="lmask" x="884" y="507" width="56" height="20" rx="2"/><text class="l" x="912" y="521" text-anchor="middle">下一层</text>
+<rect class="branch" x="36" y="376" width="160" height="58" rx="6"/>
+<text class="t" x="54" y="403">等待（waiting）</text>
+<text class="s" x="54" y="423">订单未回，本轮暂停</text>
+<rect class="branch" x="36" y="478" width="160" height="58" rx="6"/>
+<text class="t" x="54" y="505">失败 / 取消</text>
+<text class="s" x="54" y="525">节点错误；下游跳过</text>
+<path class="dashed" d="M240 405 L196 405" marker-end="url(#f2-arrow)"/>
+<path class="dashed" d="M240 507 L196 507" marker-end="url(#f2-arrow)"/>
+<text class="note" x="36" y="338">分支结果：</text>
+<text class="note" x="40" y="782">取消或重跑前，先核实已经提交到模型服务商的订单，避免重复计费。</text>
+</svg>
