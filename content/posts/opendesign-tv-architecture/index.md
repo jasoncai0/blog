@@ -1,8 +1,8 @@
 ---
 title: "OpenDesign TV 的架构与执行流程"
 date: 2026-12-16T23:45:00+08:00
-summary: "OpenDesign TV 把短剧生成放进本地无限画布：Studio 和 Agent 共用一套项目状态与执行器，DAG 按拓扑层并发调用模型，剪辑节点收口到 FFmpeg。本文拆解架构和一次 run 的推进方式，并用仓库自带的《霓虹雨夜》走完整流程。"
-description: "从 Hono API、ProjectStore、ProviderService、WorkflowExecutor 和 FFmpeg 的职责划分，到 202 作业、拓扑分层、并发与失败传播，再以 8 节点 6 边的示例项目说明实际生成流程。"
+summary: "OpenDesign TV 把短剧生成放进本地无限画布：Studio 和 Agent 共用一套项目状态与执行器，DAG 按拓扑层并发调用模型，剪辑节点收口到 FFmpeg。本文拆解架构和一次 run 的推进方式，并用《霓虹雨夜》走完整流程，列出节点输入、一致性片段和最终 Prompt。"
+description: "从 Hono API、ProjectStore、ProviderService、WorkflowExecutor 和 FFmpeg 的职责划分，到 202 作业、拓扑分层、并发与失败传播，再以 8 节点 6 边的示例项目说明实际生成流程，并给出脚本与视频节点的最终 Prompt。"
 tags: ["architecture", "planning", "concurrency"]
 slug: "opendesign-tv-architecture"
 ---
@@ -76,19 +76,110 @@ Agent 和界面的差别在入口。Agent 先调用 `opentv_list_projects` 或 `
 
 对应到已提交的样例元数据，各节点记录的耗时和成本如下：
 
-| 节点 | 模型或处理 | 记录耗时 | 记录成本 |
-|---|---|---|---|
-| premise | 文本，无模型调用 | — | $0 |
-| script | `deepseek-ai/deepseek-v4.1-flash` | 12.2 秒 | $0.00028 |
-| image 1 | `google/nano-banana-3/text-to-image` | 13.2 秒 | $0.017 |
-| image 2 | `google/nano-banana-3/text-to-image` | 14.5 秒 | $0.017 |
-| video 1 | `minimax/h3-developer/image-to-video` | 103.7 秒 | $0.075 |
-| video 2 | `alibaba/happywan/image-to-video` | 215.7 秒 | $0.225 |
-| audio | `google/gemini-2.5-flash-tts` | 22.6 秒 | $0.004 |
-| editor | FFmpeg | 1.1 秒 | $0 |
-| **合计** |  |  | **$0.33828** |
+| 节点 | 任务 | 模型或处理 | 记录耗时 | 记录成本 |
+|---|---|---|---|---|
+| premise | 保存创意设定 | 无模型调用 | — | $0 |
+| script | 拆成 2 个 5 秒分镜 | `deepseek-ai/deepseek-v4.1-flash` | 12.2 秒 | $0.00028 |
+| image 1 | 生成镜头 1 首帧 | `google/nano-banana-3/text-to-image` | 13.2 秒 | $0.017 |
+| image 2 | 生成镜头 2 首帧 | `google/nano-banana-3/text-to-image` | 14.5 秒 | $0.017 |
+| video 1 | 用首帧生成 5 秒视频 | `minimax/h3-developer/image-to-video` | 103.7 秒 | $0.075 |
+| video 2 | 用首帧生成 5 秒视频 | `alibaba/happywan/image-to-video` | 215.7 秒 | $0.225 |
+| audio | 生成旁白 | `google/gemini-2.5-flash-tts` | 22.6 秒 | $0.004 |
+| editor | 拼接、混音、输出成片 | FFmpeg | 1.1 秒 | $0 |
+| **合计** |  |  |  | **$0.33828** |
 
 成片是 720×1280 的 MP4，时长 10.229 秒；样例在运行时记录了每个节点的 `lastDurationMs`。这些耗时不能直接相加得到整轮时间，同层节点是并行的，项目本身也没有记录端到端耗时。
+
+## 一次 run 的输入、上下文和最终 Prompt
+
+图 2 从 `提交运行` 开始。OpenDesign 的 run 没有运行时的 LLM 任务规划，执行器也不保存 Append-Only 的对话历史；Agent 的规划结果是上一节的 8 个节点和 6 条边，Agent 的原始会话由 Agent 自己管理。下面把《霓虹雨夜》代入，拆开一次运行里的用户输入、临时拼装的上下文和最终 Prompt。
+
+### 用户输入与 run 请求
+
+样例没有随项目保存用户和 Agent 的原始聊天。创意输入保存在 `neon-premise` 的 `prompt` 字段：
+
+> 竖屏 9:16 赛博都市悬疑短剧《霓虹雨夜》。主角林夜（穿黑色风衣、冷峻气质的年轻侦探）在暴雨倾盆的霓虹巷道中发现一枚发光的记忆芯片，突然听到背后脚步声转身对峙。需要极强电影感、湿润霓虹反光、2 个紧凑镜头（每个 5 秒）。
+
+Agent 层把它拆成 8 个任务（上表的“任务”列），落成 8 个节点、6 条边。执行器只在这个图上按边调度，不再调用 LLM 重新规划任务。从空画布重建时，`run` 请求只带执行范围和并发数：
+
+```http
+POST /api/projects/short-drama-neon-rain/canvases/canvas-1/run
+Content-Type: application/json
+
+{
+  "all": true,
+  "concurrency": 3
+}
+```
+
+样例文件里的节点已经全部完成，这次请求描述的是重跑场景；`all: true` 表示覆盖整张画布。
+
+### Appended context：调用前临时拼装
+
+OpenDesign 的执行器没有 Append-Only 的消息列表。每次调用模型前，执行器用 `composePrompt` 把节点自身的 `prompt`、上游文本和预设片段拼起来。上游文本只从 `text`、`script`、`director` 类型的源节点取，优先取 `outputText`，取不到再退回源节点的 `prompt`；图片、视频和音频节点的 prompt 不会作为文本进入下游。样例的 `presets` 为空，所以这里只剩节点 prompt 和上游文本。
+
+`neon-script` 的唯一上游是 `neon-premise`，两者拼出的 `combinedPrompt` 为：
+
+```text
+请将上述短剧拆解为恰好 2 个竖屏 9:16 分镜（每个 5 秒），保持主角林夜（黑风衣、雨夜霓虹冷蓝洋红光影）外貌一致。严格只输出 2 个 shot！
+
+竖屏 9:16 赛博都市悬疑短剧《霓虹雨夜》。主角林夜（穿黑色风衣、冷峻气质的年轻侦探）在暴雨倾盆的霓虹巷道中发现一枚发光的记忆芯片，突然听到背后脚步声转身对峙。需要极强电影感、湿润霓虹反光、2 个紧凑镜头（每个 5 秒）。
+```
+
+样例当前的 `neon-premise.outputText` 是短版：“竖屏 9:16 赛博都市悬疑短剧《霓虹雨夜》。主角林夜在暴雨霓虹巷道拾起记忆芯片并转身对峙。”从空画布按 `all: true` 重跑时，premise 没有配置模型，执行器会把 `outputText` 写回它的完整 `prompt`，所以这里使用完整版。脚本节点的外层模板在下一小节。
+
+图片和视频节点还会追加上画布一致性锁里的 5 个文本片段，每段用空行分隔：
+
+1. 锁里的 `stylePrompt`。
+2. 样式素材 `style-cinematic-neon` 的 `promptSnippet`。
+3. 调色板素材 `palette-teal-amber` 的 `promptSnippet`。
+4. 角色“林夜”的 `visualPrompt`。
+5. 角色“神秘黑衣追杀者”的 `visualPrompt`。
+
+音频和剪辑器不追加这组片段。剪辑器没有 LLM prompt，直接调用 FFmpeg。`neon-vid-1` 的上游是图片节点，图片节点的 prompt 不会追加到视频文本；首帧图片走媒体输入，和文本分开传递：
+
+```text
+assets/images/neon-img-1-1-614807.jpg → 首帧
+neon-vid-1.prompt + 5 个一致性片段 → prompt 文本
+```
+
+### 最终 Prompt
+
+脚本节点把 `combinedPrompt` 放进外层模板，交给 `deepseek-ai/deepseek-v4.1-flash`。两条消息的文本是：
+
+```text
+System:
+你是专业短剧与漫剧分镜编剧。只输出合法 JSON，不要多余解释。
+
+User:
+请把以下故事或创意拆解为 3-5 个适合竖屏短剧/漫剧制作的分镜 JSON：
+
+请将上述短剧拆解为恰好 2 个竖屏 9:16 分镜（每个 5 秒），保持主角林夜（黑风衣、雨夜霓虹冷蓝洋红光影）外貌一致。严格只输出 2 个 shot！
+
+竖屏 9:16 赛博都市悬疑短剧《霓虹雨夜》。主角林夜（穿黑色风衣、冷峻气质的年轻侦探）在暴雨倾盆的霓虹巷道中发现一枚发光的记忆芯片，突然听到背后脚步声转身对峙。需要极强电影感、湿润霓虹反光、2 个紧凑镜头（每个 5 秒）。
+
+严格返回 JSON 格式：{"title":"剧名","shots":[{"index":1,"title":"镜头标题","scene":"中文场景描述","camera":"运镜","visualPrompt":"detailed English visual prompt for keyframe image generation","motionPrompt":"camera and subject motion prompt for I2V","dialogue":"中文台词","durationSec":5}]}
+```
+
+节点自身的提示词要求“恰好 2 个”，外层模板写的是“3-5 个”；样例记录的是 2 个 shot，重跑时模型会同时看到两条数量要求。
+
+视频节点不套脚本模板。`neon-vid-1` 把节点 prompt 和 5 个一致性片段拼成下面的文本，连同首帧图片交给 `minimax/h3-developer/image-to-video`：
+
+```text
+Rain pours heavily; the camera slowly pushes in toward the glowing chip in his fingers while slightly sinking downward. Lin Ye's wet hair and trench coat flutter in the wind, water drips from his fingers, the chip pulses with a faint blue glow, puddle reflections ripple with neon colors.
+
+Cinematic cyberpunk noir, pouring rain, neon cyan and magenta wet reflections, detective Lin Ye in black trench coat
+
+cinematic live-action film still, 35mm anamorphic lens, wet asphalt reflections, atmospheric rain mist, subtle film grain, dramatic chiaroscuro lighting
+
+color palette of deep midnight teal, electric cyan, and warm amber-orange neon accents, high cinematic contrast
+
+林夜: East Asian male detective, late 20s, lean sharp-boned face, cold narrowed eyes, short damp black hair slicked back by rain, thin pale scar above right eyebrow, black knee-length trench coat with high upturned collar, dark shirt and tie, black leather gloves, holding a small glowing blue chip in right hand, neon reflections of cyan and magenta on wet fabric, cinematic low-key lighting, cyberpunk noir, full body three-view character sheet, front view, side view, back view, neutral pose, consistent design
+
+神秘黑衣追杀者: tall mysterious masked pursuer, muscular build, fully covered in matte black tactical coat with high collar hiding lower face, black visor goggles with faint red glow, black gloves and boots, no visible skin, slight rain dripping from shoulders, glowing blue and magenta neon rim light on silhouette, cyberpunk noir, full body three-view character sheet, front view, side view, back view, neutral pose, consistent design
+```
+
+样例的 `takeHistory` 是静态快照，里面的 `prompt` 只保存了节点自身 prompt；上面两段最终文本是按当前 `main` 代码重新拼装的结果。
 
 ## 四个需要留意的边界
 
