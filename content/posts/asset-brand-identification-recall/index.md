@@ -129,7 +129,7 @@ P1 已实现的内容：
 - Flyway V4 六张表与索引。
 - `BrandAnchorService`、`AliasNormalizer`、`AssetIdentifyService`、`AssetSearchService`。
 - REST 接口和两个 MCP 工具 `wiki_identify_asset`、`wiki_search_assets`。
-- `BrandRecallIntegrationTest` 四个真实 MySQL 用例：锁定与品牌内搜索隔离、共享别名进入 AMBIGUOUS、跨租户与 tokenBudget、1 个品牌和 20 个品牌时 identify 的 SQL 条数相同。全量测试 14 个通过。
+- `BrandRecallIntegrationTest` 四个真实 MySQL 用例：锁定与品牌内搜索隔离、共享别名进入 AMBIGUOUS、跨租户与 tokenBudget、1 个品牌和 20 个品牌时 identify 的 SQL 条数相同。`AliasNormalizerTest`、`AssetIdentifyServiceTest` 和 `BrandRecallEndToEndTest`（REST + MCP）补上规范化、权重门禁和接口端到端校验，全量 23 个测试通过。
 
 还没做的是 P2/P3：真正的 `EmbeddingProvider`、品牌卡 builder 的 Outbox 消费者、资产向量、存量回填命令、向量门禁校准和评测集。当前代码里没有 embedding 依赖；在接入真实服务并拿到标注数据前，向量锁定规则保持关闭。
 
