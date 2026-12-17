@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="670" viewBox="0 0 960 670" role="img" aria-labelledby="f3-title f3-desc">
+  <title id="f3-title">一次认领与完成的交互时序：每根串行事务里校验，revision 拦住旧视图</title>
+  <desc id="f3-desc">Teammate 对 task-1 发起 claim，携带 expected_revision=1；team_task_* 工具调用 TeamService.updateTask，TeamTaskBoard 在根 Session 的串行事务里校验状态与 revision，追加 rev2 并 flush；工具返回 owner=reviewer。随后 Teammate 以 expected_revision=2 发起 complete；若根日志已经被改到 rev3，事务返回 TEAM_TASK_STALE_REVISION，模型需要先 get 再重试；否则追加 rev3 completed。</desc>
+  <defs>
+    <marker id="f3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7f8ea3"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-bg { fill: #f6f7f9; }
+    .f3-eyebrow { font-family: 'Geist Mono', 'SF Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; fill: #b8431f; }
+    .f3-title { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 20px; font-weight: 650; fill: #111827; }
+    .f3-sub { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 11.5px; fill: #5b6472; }
+    .f3-actor { fill: #ffffff; stroke: #b8431f; stroke-width: 1.3; }
+    .f3-actor-data { fill: #ffffff; stroke: #2c6e86; stroke-width: 1.3; }
+    .f3-actor-title { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; font-weight: 650; fill: #111827; }
+    .f3-actor-sub { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 9.5px; fill: #5b6472; }
+    .f3-life { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 5; }
+    .f3-call { fill: none; stroke: #5b6778; stroke-width: 1.35; }
+    .f3-return { fill: none; stroke: #5b6778; stroke-width: 1.35; stroke-dasharray: 5 4; }
+    .f3-label-bg { fill: #f6f7f9; }
+    .f3-label { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #334155; }
+    .f3-frame { fill: none; stroke: #94a3b8; stroke-width: 1; }
+    .f3-frame-tab { fill: #eef2f6; stroke: #94a3b8; stroke-width: 1; }
+    .f3-frame-title { font-family: 'Geist Mono', 'SF Mono', ui-monospace, monospace; font-size: 9.5px; fill: #475569; }
+    .f3-frame-cond { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10px; fill: #5b6472; }
+    .f3-divider { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 4; }
+  </style>
+
+  <rect class="f3-bg" width="960" height="670"/>
+
+  <text class="f3-eyebrow" x="48" y="38">CLAIM → COMPLETE</text>
+  <text class="f3-title" x="48" y="68">一次认领：队列串行，revision 拒绝旧视图</text>
+  <text class="f3-sub" x="48" y="92">前置：Lead 已创建任务并 send_message；任务变化不会唤醒成员；complete 仍要带 expected_revision</text>
+
+  <!-- Actors -->
+  <rect class="f3-actor" x="60" y="106" width="180" height="52" rx="6"/>
+  <text class="f3-actor-title" x="150" y="127" text-anchor="middle">Teammate reviewer</text>
+  <text class="f3-actor-sub" x="150" y="145" text-anchor="middle">成员会话</text>
+
+  <rect class="f3-actor" x="290" y="106" width="180" height="52" rx="6"/>
+  <text class="f3-actor-title" x="380" y="127" text-anchor="middle">team_task_* 工具</text>
+  <text class="f3-actor-sub" x="380" y="145" text-anchor="middle">每个 Agent 各自持有</text>
+
+  <rect class="f3-actor" x="520" y="106" width="180" height="52" rx="6"/>
+  <text class="f3-actor-title" x="610" y="127" text-anchor="middle">TeamService</text>
+  <text class="f3-actor-sub" x="610" y="145" text-anchor="middle">Board + Journal</text>
+
+  <rect class="f3-actor-data" x="750" y="106" width="180" height="52" rx="6"/>
+  <text class="f3-actor-title" x="840" y="127" text-anchor="middle">根 Session 日志</text>
+  <text class="f3-actor-sub" x="840" y="145" text-anchor="middle">team/task 快照</text>
+
+  <!-- Lifelines -->
+  <line class="f3-life" x1="150" y1="158" x2="150" y2="646"/>
+  <line class="f3-life" x1="380" y1="158" x2="380" y2="646"/>
+  <line class="f3-life" x1="610" y1="158" x2="610" y2="646"/>
+  <line class="f3-life" x1="840" y1="158" x2="840" y2="646"/>
+
+  <!-- 1 -->
+  <line class="f3-call" x1="150" y1="190" x2="377" y2="190" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="185" y="171" width="160" height="16" rx="2"/>
+  <text class="f3-label" x="265" y="183" text-anchor="middle">claim(expected_revision=1)</text>
+
+  <!-- 2 -->
+  <line class="f3-call" x1="380" y1="222" x2="607" y2="222" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="410" y="203" width="170" height="16" rx="2"/>
+  <text class="f3-label" x="495" y="215" text-anchor="middle">updateTask(caller, request)</text>
+
+  <!-- 3 -->
+  <line class="f3-call" x1="610" y1="254" x2="837" y2="254" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="660" y="235" width="130" height="16" rx="2"/>
+  <text class="f3-label" x="725" y="247" text-anchor="middle">append rev2 + flush</text>
+
+  <!-- 4 -->
+  <line class="f3-return" x1="610" y1="286" x2="383" y2="286" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="480" y="267" width="30" height="16" rx="2"/>
+  <text class="f3-label" x="495" y="279" text-anchor="middle">rev2</text>
+
+  <!-- 5 -->
+  <line class="f3-return" x1="380" y1="318" x2="153" y2="318" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="217" y="299" width="96" height="16" rx="2"/>
+  <text class="f3-label" x="265" y="311" text-anchor="middle">owner=reviewer</text>
+
+  <!-- 6 -->
+  <line class="f3-call" x1="150" y1="350" x2="377" y2="350" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="170" y="331" width="190" height="16" rx="2"/>
+  <text class="f3-label" x="265" y="343" text-anchor="middle">complete(expected_revision=2)</text>
+
+  <!-- 7 -->
+  <line class="f3-call" x1="380" y1="382" x2="607" y2="382" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="460" y="363" width="70" height="16" rx="2"/>
+  <text class="f3-label" x="495" y="375" text-anchor="middle">updateTask</text>
+
+  <!-- Alt frame -->
+  <rect class="f3-frame" x="80" y="404" width="820" height="226"/>
+  <path class="f3-frame-tab" d="M 80 404 H 316 L 304 430 H 80 Z"/>
+  <text class="f3-frame-title" x="94" y="421">alt 根日志已有 rev3</text>
+
+  <!-- 8 stale -->
+  <line class="f3-return" x1="610" y1="452" x2="383" y2="452" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="395" y="433" width="200" height="16" rx="2"/>
+  <text class="f3-label" x="495" y="445" text-anchor="middle">TEAM_TASK_STALE_REVISION</text>
+
+  <!-- 9 stale -->
+  <line class="f3-return" x1="380" y1="486" x2="153" y2="486" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="215" y="467" width="100" height="16" rx="2"/>
+  <text class="f3-label" x="265" y="479" text-anchor="middle">get 最新再重试</text>
+
+  <line class="f3-divider" x1="80" y1="505" x2="900" y2="505"/>
+  <text class="f3-frame-cond" x="94" y="523">else 仍是 rev2</text>
+
+  <!-- 10 -->
+  <line class="f3-call" x1="610" y1="545" x2="837" y2="545" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="660" y="526" width="130" height="16" rx="2"/>
+  <text class="f3-label" x="725" y="538" text-anchor="middle">append rev3 + flush</text>
+
+  <!-- 11 -->
+  <line class="f3-return" x1="610" y1="577" x2="383" y2="577" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="440" y="558" width="110" height="16" rx="2"/>
+  <text class="f3-label" x="495" y="570" text-anchor="middle">rev3 completed</text>
+
+  <!-- 12 -->
+  <line class="f3-return" x1="380" y1="609" x2="153" y2="609" marker-end="url(#f3-arrow)"/>
+  <rect class="f3-label-bg" x="232" y="590" width="66" height="16" rx="2"/>
+  <text class="f3-label" x="265" y="602" text-anchor="middle">completed</text>
+</svg>

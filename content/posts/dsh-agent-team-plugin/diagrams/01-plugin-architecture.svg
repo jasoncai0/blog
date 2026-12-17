@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-labelledby="f1-title f1-desc">
+  <title id="f1-title">DSH 编队插件的三个包：任务服务、工具注入、只读面板</title>
+  <desc id="f1-desc">Web UI 通过远程调用开关根会话；TeamService 负责 Team 状态和任务写操作；TeamTaskBoard 在每根的串行事务里校验并追加 team/task；工具插件按 Agent 装卸 4 个任务工具；agentTeam 投影回放根日志并推送浏览器。TeamId 就是根 Session id。</desc>
+  <defs>
+    <marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7f8ea3"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #f6f7f9; }
+    .f1-eyebrow { font-family: 'Geist Mono', 'SF Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; fill: #b8431f; }
+    .f1-title { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 20px; font-weight: 650; fill: #111827; }
+    .f1-sub { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 11.5px; fill: #5b6472; }
+    .f1-host { fill: #fbfcfd; stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 5 5; }
+    .f1-node { fill: #ffffff; stroke: #d5dde8; stroke-width: 1; }
+    .f1-node-code { fill: #ffffff; stroke: #b8431f; stroke-width: 1.3; }
+    .f1-node-data { fill: #ffffff; stroke: #2c6e86; stroke-width: 1.3; }
+    .f1-node-dashed { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 4 4; }
+    .f1-label { font-family: 'Geist Mono', 'SF Mono', ui-monospace, monospace; font-size: 9px; letter-spacing: .12em; fill: #b8431f; }
+    .f1-node-title { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; font-weight: 650; fill: #111827; }
+    .f1-node-body { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 11px; fill: #475569; }
+    .f1-node-muted { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10px; fill: #7b8794; }
+    .f1-arrow { fill: none; stroke: #7f8ea3; stroke-width: 1.3; }
+    .f1-label-text { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10px; fill: #475569; }
+    .f1-label-bg { fill: #f6f7f9; }
+    .f1-note { fill: #eef2f6; stroke: #d5dde8; stroke-width: 1; }
+    .f1-note-text { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #475569; }
+  </style>
+
+  <rect class="f1-bg" width="960" height="660"/>
+
+  <text class="f1-eyebrow" x="48" y="38">TEAM PLUGINS · 0.3.0</text>
+  <text class="f1-title" x="48" y="68">三个包，三段职责：任务服务、工具注入、只读面板</text>
+  <text class="f1-sub" x="48" y="92">任务事实只存根日志；工具按 Agent 装卸；浏览器读 agentTeam 投影</text>
+
+  <rect class="f1-host" x="270" y="126" width="650" height="330" rx="10"/>
+  <text class="f1-label" x="286" y="149">DSH HOST 进程</text>
+
+  <!-- Browser / client package -->
+  <rect class="f1-node" x="48" y="168" width="184" height="92" rx="8"/>
+  <text class="f1-label" x="64" y="188">WEB UI</text>
+  <text class="f1-node-title" x="64" y="211">client-ui-agent-team</text>
+  <text class="f1-node-body" x="64" y="230">模型菜单开关 / Session 面板</text>
+  <text class="f1-node-body" x="64" y="247">只读 agentTeam 投影</text>
+
+  <!-- Row 1 -->
+  <rect class="f1-node-code" x="294" y="170" width="168" height="96" rx="8"/>
+  <text class="f1-node-title" x="310" y="196">TeamService</text>
+  <text class="f1-node-body" x="310" y="218">ctx.agentTeams</text>
+  <text class="f1-node-body" x="310" y="237">setEnabled / create / update</text>
+  <text class="f1-node-body" x="310" y="256">rootOf(caller)</text>
+
+  <rect class="f1-node" x="522" y="170" width="170" height="96" rx="8"/>
+  <text class="f1-node-title" x="538" y="196">TeamTaskBoard</text>
+  <text class="f1-node-body" x="538" y="218">TeamJournal 串行队列</text>
+  <text class="f1-node-body" x="538" y="237">revision CAS</text>
+  <text class="f1-node-body" x="538" y="256">状态机 / 依赖图</text>
+
+  <rect class="f1-node-data" x="752" y="170" width="152" height="96" rx="8"/>
+  <text class="f1-node-title" x="768" y="196">根 Session 日志</text>
+  <text class="f1-node-body" x="768" y="218">team/mode</text>
+  <text class="f1-node-body" x="768" y="237">team/task × N</text>
+  <text class="f1-node-body" x="768" y="256">append → flush</text>
+
+  <!-- Row 2 -->
+  <rect class="f1-node" x="294" y="326" width="168" height="104" rx="8"/>
+  <text class="f1-node-title" x="310" y="352">Subagent runtime</text>
+  <text class="f1-node-body" x="310" y="375">rootOf / listDescendants</text>
+  <text class="f1-node-body" x="310" y="396">resolveName</text>
+  <text class="f1-node-body" x="310" y="417">成员派生与寻址</text>
+
+  <rect class="f1-node-code" x="522" y="326" width="170" height="104" rx="8"/>
+  <text class="f1-node-title" x="538" y="352">tool-agent-team</text>
+  <text class="f1-node-body" x="538" y="375">team_task_* × 4</text>
+  <text class="f1-node-body" x="538" y="396">team:policy</text>
+  <text class="f1-node-body" x="538" y="417">按 Agent 装 / 卸</text>
+
+  <rect class="f1-node-data" x="752" y="326" width="152" height="104" rx="8"/>
+  <text class="f1-node-title" x="768" y="352">agentTeam 投影</text>
+  <text class="f1-node-body" x="768" y="375">stateVersion 7</text>
+  <text class="f1-node-body" x="768" y="396">过滤 deleted</text>
+  <text class="f1-node-body" x="768" y="417">任务板只读视图</text>
+
+  <!-- Member sessions -->
+  <rect class="f1-node-dashed" x="294" y="500" width="168" height="72" rx="8"/>
+  <text class="f1-node-title" x="310" y="524">成员 Session</text>
+  <text class="f1-node-body" x="310" y="545">reviewer / tester</text>
+  <text class="f1-node-body" x="310" y="562">各自日志与收件箱</text>
+
+  <!-- Arrows -->
+  <line class="f1-arrow" x1="232" y1="214" x2="291" y2="214" marker-end="url(#f1-arrow)"/>
+  <rect class="f1-label-bg" x="230" y="191" width="60" height="15" rx="2"/>
+  <text class="f1-label-text" x="260" y="203" text-anchor="middle">setEnabled</text>
+
+  <line class="f1-arrow" x1="462" y1="214" x2="519" y2="214" marker-end="url(#f1-arrow)"/>
+  <rect class="f1-label-bg" x="472" y="191" width="40" height="15" rx="2"/>
+  <text class="f1-label-text" x="492" y="203" text-anchor="middle">写操作</text>
+
+  <line class="f1-arrow" x1="692" y1="214" x2="749" y2="214" marker-end="url(#f1-arrow)"/>
+  <rect class="f1-label-bg" x="698" y="191" width="48" height="15" rx="2"/>
+  <text class="f1-label-text" x="722" y="203" text-anchor="middle">append</text>
+
+  <line class="f1-arrow" x1="388" y1="266" x2="388" y2="323" marker-end="url(#f1-arrow)"/>
+  <text class="f1-label-text" x="398" y="301">rootOf</text>
+
+  <line class="f1-arrow" x1="388" y1="430" x2="388" y2="497" marker-end="url(#f1-arrow)"/>
+  <text class="f1-label-text" x="398" y="470">子会话</text>
+
+  <path class="f1-arrow" d="M 607 326 L 607 300 L 436 300 L 436 266" marker-end="url(#f1-arrow)"/>
+  <rect class="f1-label-bg" x="486" y="278" width="70" height="15" rx="2"/>
+  <text class="f1-label-text" x="521" y="290" text-anchor="middle">任务操作</text>
+
+  <line class="f1-arrow" x1="828" y1="266" x2="828" y2="323" marker-end="url(#f1-arrow)"/>
+  <text class="f1-label-text" x="838" y="301">回放事件</text>
+
+  <path class="f1-arrow" d="M 904 378 L 930 378 L 930 118 L 140 118 L 140 168" marker-end="url(#f1-arrow)"/>
+  <rect class="f1-label-bg" x="448" y="99" width="144" height="15" rx="2"/>
+  <text class="f1-label-text" x="520" y="111" text-anchor="middle">agentTeam 视图</text>
+
+  <rect class="f1-note" x="48" y="598" width="864" height="38" rx="6"/>
+  <text class="f1-note-text" x="480" y="622" text-anchor="middle">TeamId = 根 Session id；普通 Session fork 成为新树，继承前缀里的 team/mode 不算作新根的选择</text>
+</svg>

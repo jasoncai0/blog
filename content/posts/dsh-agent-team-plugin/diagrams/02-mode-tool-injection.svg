@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="f2-title f2-desc">
+  <title id="f2-title">一次编队开关的交互时序：追加 team/mode，工具插件重算每个 Agent 的工具与策略</title>
+  <desc id="f2-desc">浏览器 UI 调用 setEnabled，TeamService 在根会话日志追加 team/mode 并 flush；工具插件收到会话事件后，对每个 Agent 重新计算是否启用，并通过 AgentToolRegistry 装卸 4 个任务工具；新派生的 reviewer 在 subagent/start 后也得到同一组工具；system prompt 组装时按当前模式求值 team:policy。</desc>
+  <defs>
+    <marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7f8ea3"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #f6f7f9; }
+    .f2-eyebrow { font-family: 'Geist Mono', 'SF Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .14em; fill: #b8431f; }
+    .f2-title { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 20px; font-weight: 650; fill: #111827; }
+    .f2-sub { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 11.5px; fill: #5b6472; }
+    .f2-actor { fill: #ffffff; stroke: #b8431f; stroke-width: 1.3; }
+    .f2-actor-data { fill: #ffffff; stroke: #2c6e86; stroke-width: 1.3; }
+    .f2-actor-title { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 12.5px; font-weight: 650; fill: #111827; }
+    .f2-actor-sub { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 9.5px; fill: #5b6472; }
+    .f2-life { stroke: #cbd5e1; stroke-width: 1; stroke-dasharray: 4 5; }
+    .f2-call { fill: none; stroke: #5b6778; stroke-width: 1.35; }
+    .f2-return { fill: none; stroke: #5b6778; stroke-width: 1.35; stroke-dasharray: 5 4; }
+    .f2-label-bg { fill: #f6f7f9; }
+    .f2-label { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #334155; }
+    .f2-note { fill: #eef2f6; stroke: #d5dde8; stroke-width: 1; }
+    .f2-note-text { font-family: 'Geist', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 10.5px; fill: #475569; }
+  </style>
+
+  <rect class="f2-bg" width="960" height="600"/>
+
+  <text class="f2-eyebrow" x="48" y="38">MODE → TOOLS</text>
+  <text class="f2-title" x="48" y="68">开关只改一个事件，工具按 Agent 重新装卸</text>
+  <text class="f2-sub" x="48" y="92">setEnabled 追加 team/mode 并 flush；工具插件监听会话事件，逐个 Agent 重算工具与 team:policy</text>
+
+  <!-- Actors -->
+  <rect class="f2-actor" x="36" y="106" width="148" height="52" rx="6"/>
+  <text class="f2-actor-title" x="110" y="127" text-anchor="middle">浏览器 UI</text>
+  <text class="f2-actor-sub" x="110" y="145" text-anchor="middle">模型菜单 / Session 面板</text>
+
+  <rect class="f2-actor" x="214" y="106" width="156" height="52" rx="6"/>
+  <text class="f2-actor-title" x="292" y="127" text-anchor="middle">TeamService</text>
+  <text class="f2-actor-sub" x="292" y="145" text-anchor="middle">ctx.agentTeams</text>
+
+  <rect class="f2-actor-data" x="398" y="106" width="160" height="52" rx="6"/>
+  <text class="f2-actor-title" x="478" y="127" text-anchor="middle">根 Session 日志</text>
+  <text class="f2-actor-sub" x="478" y="145" text-anchor="middle">事件回放 → 投影</text>
+
+  <rect class="f2-actor" x="582" y="106" width="160" height="52" rx="6"/>
+  <text class="f2-actor-title" x="662" y="127" text-anchor="middle">tool-agent-team</text>
+  <text class="f2-actor-sub" x="662" y="145" text-anchor="middle">4 工具 + team:policy</text>
+
+  <rect class="f2-actor" x="764" y="106" width="156" height="52" rx="6"/>
+  <text class="f2-actor-title" x="842" y="127" text-anchor="middle">Lead / 成员 Agent</text>
+  <text class="f2-actor-sub" x="842" y="145" text-anchor="middle">根与后代共享模式</text>
+
+  <!-- Lifelines -->
+  <line class="f2-life" x1="110" y1="158" x2="110" y2="528"/>
+  <line class="f2-life" x1="292" y1="158" x2="292" y2="528"/>
+  <line class="f2-life" x1="478" y1="158" x2="478" y2="528"/>
+  <line class="f2-life" x1="662" y1="158" x2="662" y2="528"/>
+  <line class="f2-life" x1="842" y1="158" x2="842" y2="528"/>
+
+  <!-- 1 -->
+  <line class="f2-call" x1="110" y1="190" x2="289" y2="190" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="135" y="171" width="132" height="16" rx="2"/>
+  <text class="f2-label" x="201" y="183" text-anchor="middle">setEnabled(root, true)</text>
+
+  <!-- 2 -->
+  <line class="f2-call" x1="292" y1="220" x2="475" y2="220" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="341" y="201" width="88" height="16" rx="2"/>
+  <text class="f2-label" x="385" y="213" text-anchor="middle">append team/mode</text>
+
+  <!-- 3 -->
+  <line class="f2-call" x1="292" y1="250" x2="475" y2="250" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="325" y="231" width="120" height="16" rx="2"/>
+  <text class="f2-label" x="385" y="243" text-anchor="middle">sessions.flush(root)</text>
+
+  <!-- 4 -->
+  <line class="f2-return" x1="478" y1="280" x2="295" y2="280" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="325" y="261" width="120" height="16" rx="2"/>
+  <text class="f2-label" x="385" y="273" text-anchor="middle">participated = true</text>
+
+  <!-- 5 -->
+  <line class="f2-call" x1="478" y1="310" x2="659" y2="310" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="480" y="291" width="180" height="16" rx="2"/>
+  <text class="f2-label" x="570" y="303" text-anchor="middle">team/mode 事件 → syncAll()</text>
+
+  <!-- 6 -->
+  <line class="f2-call" x1="662" y1="340" x2="295" y2="340" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="427" y="321" width="100" height="16" rx="2"/>
+  <text class="f2-label" x="477" y="333" text-anchor="middle">isEnabled(agent)</text>
+
+  <!-- 7 -->
+  <line class="f2-return" x1="292" y1="370" x2="659" y2="370" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="423" y="351" width="108" height="16" rx="2"/>
+  <text class="f2-label" x="477" y="363" text-anchor="middle">true（读根投影）</text>
+
+  <!-- 8 -->
+  <line class="f2-call" x1="662" y1="400" x2="839" y2="400" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="687" y="381" width="130" height="16" rx="2"/>
+  <text class="f2-label" x="752" y="393" text-anchor="middle">tools.set(4 个工具)</text>
+
+  <!-- 9 -->
+  <line class="f2-call" x1="662" y1="430" x2="839" y2="430" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="667" y="411" width="170" height="16" rx="2"/>
+  <text class="f2-label" x="752" y="423" text-anchor="middle">prompt 组装注入 team:policy</text>
+
+  <!-- 10 self -->
+  <path class="f2-call" d="M 842 462 L 892 462 L 892 482 L 845 482" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="646" y="458" width="184" height="16" rx="2"/>
+  <text class="f2-label" x="830" y="471" text-anchor="end">派生 reviewer → subagent/start</text>
+
+  <!-- 11 -->
+  <line class="f2-call" x1="662" y1="505" x2="839" y2="505" marker-end="url(#f2-arrow)"/>
+  <rect class="f2-label-bg" x="662" y="486" width="180" height="16" rx="2"/>
+  <text class="f2-label" x="752" y="498" text-anchor="middle">reviewer 同样注入 4 个工具</text>
+
+  <!-- Note -->
+  <rect class="f2-note" x="56" y="534" width="848" height="36" rx="6"/>
+  <text class="f2-note-text" x="480" y="557" text-anchor="middle">关闭同路径：撤下工具并追加退场提示；已开始的调用跑完，排队操作在开始时被 TEAM_DISABLED 拒绝</text>
+</svg>
