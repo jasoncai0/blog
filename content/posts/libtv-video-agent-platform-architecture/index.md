@@ -1,8 +1,8 @@
 ---
 title: "三端共用的多模态视频 Agent 平台架构：控制编排、双层模型路由与近存储媒体数据面"
 date: "2026-12-16T14:40:00+08:00"
-summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约。"
-description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界及分镜/生视频端到端 Handoff。"
+summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；文末补充视频创作 Agent 常见 Skills/Tools 清单与三段镜头合成的 DAG 编排示例。"
+description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff，以及视频创作 Skills/Tools 清单与视频合成任务编排示例。"
 tags: ["architecture", "harness", "context-engineering", "agent"]
 slug: "libtv-video-agent-platform-architecture"
 ---
@@ -371,3 +371,97 @@ for batch in plan.topological_batches():             # 同层无依赖子任务�
 | 连续镜头人物服装或朝向穿帮，或工具报资产不存在 | `Canda` 拦截器 URI 静态校验拒绝计数、L1 摘要字段完整度及 `TGW` 下发参数 | 入库抽帧队列积压导致 `visual_anchors` / `last_frame_state` 为空；或 `TGW` 适配层漏传了首尾帧参考权重与 Seed | 扩容入库抽帧消费队列；核对 `TGW` 厂商参数映射表中的角色参考图权重，确保 `@` 焦点资产不被裁剪降级 |
 | 海外生视频接口或外部 MCP 间歇报 TLS 握手重置 | `EgressService` 按目标域名统计的上游连接失败率与出口通道命中日志 | 新接入的海外模型域名未登记进跨境专线规则，回落到普通公网出口或被沙箱域名白名单拦截 | 在 `EgressService` 动态域名表中补齐目标域名与专线出口映射，校验固定出口 EIP 连通性 |
 | 昨天生成的视频在画布可预览，但外部导出或旧链接报 403 | `统一对象访问链路` 的 `TOS` 转存落盘完成率与前端返回字段审计 | 适配器直接把第三方厂商 24 小时过期的临时 CDN 外链写进了业务库，跳过了 `TOS` 母片转存 | 封禁前端响应出现第三方临时域名，强制走完 `TOS` 转存与 `proxy_hls` 切片后再发出 `AssetReady` |
+
+## 7. 视频创作 Agent 的常见 Skills 与 Tools 清单
+
+前文的 `storyboard_v4` 与 `gen_keyframe` 只覆盖了分镜到关键帧的一段。把视角拉到整个创作链路，一个视频 Agent 的能力通常拆成两层：Skill 是工序级 SOP，回答这一步按什么顺序思考、产物必须符合哪个 JSON Schema；Tool 是原子动作，回答这一步能读写哪类状态、调用哪个模型或媒体算子。Skill 由策略与扩展注册并按版本灰度，Tool 由运行时白名单托管；平台内部的路由、出网与断点保存不暴露给模型，否则上下文会被基础设施细节占满。
+
+一个可运行的 Skill 通常带五类元数据：版本与实验桶、激活后的 SOP 提示词、允许调用的 Tool 白名单、输出 schema、评分 rubric。Skill 的正文只在激活时注入，目录里只保留名称和一句描述；这样既避免一次性把全部工序塞进上下文，也让不同版本可以在 AB 实验里平行比较。
+
+### 工序级 Skill
+
+按影视 AIGC 的五个环节，常见 Skill 及其输入输出如下表：
+
+| 工序 | 常见 Skill（示例 ID） | 输入 → 输出 | 作用与容易出错的点 |
+|---|---|---|---|
+| 策划 | `brief_refine_v2` | 一句话需求 + 平台/时长约束 → CreativeBriefV2 | 补全画幅、时长、风格与受众；缺少约束时给默认值并请用户确认，不直接开分镜 |
+| 剧本 | `novel_to_screenplay_v2` | 小说章节/大纲 + 集数 → ScriptV2（分场、对白、动作） | 长文先分段摘要再合并场次；只输出剧本结构，不在这里决定镜头数 |
+| 分镜 | `script_to_storyboard_v4` | ScriptV2 + 角色/场景设定 → ShotListV2 | 每个镜头必须带 `duration`、景别、运镜、首尾帧画面描述；本文前例就是这一版本 |
+| 角色设定 | `character_sheet_v2` | 角色小传 + 参考图 → 角色卡 | 产出三视图、`visual_anchors` 与 `voice_id`；服装、发型、配饰必须落到字段 |
+| 场景设定 | `scene_concept_v2` | 场景描述 + 时间光线 → 概念图与场景锚点 | 同一场景跨集复用；把光线、材质、时段写进 `scene_anchor` 供分镜引用 |
+| 连续性检查 | `continuity_check_v2` | 相邻分镜 + 上一镜 `last_frame_state` → 校验报告 | 只读 L1 摘要，不把整段视频塞进上下文；失败只回改当前分镜 |
+| 图像生成 | `keyframe_gen_v2` | 分镜描述 + 角色/场景参考 → 关键帧图 | 固定参考权重与 Seed 便于复现；一次返回多候选供人挑选 |
+| 视频生成 | `keyframe_to_video_v3` | 首尾帧 + 运镜/台词 + 时长 → 视频镜头 | 首尾帧不齐时先补图或降级 T2V；时长按模型能力裁剪 |
+| 镜头修补 | `shot_repair_v2` | 问题区间 + 修改指令 + 原镜头 → 局部修补片段 | 只重生成问题帧段或替换 clip，已确认镜头不整段重跑 |
+| 配音 | `voiceover_v2` | 台词 + 角色音色 + 情绪 → 旁白/对白音频 | 需要授权音色；返回字级时间戳，直接喂给字幕对齐 |
+| 音乐音效 | `bgm_sfx_v1` | 情绪/节奏/时码表 → BGM 与音效轨 | 从授权曲库检索；按目标响度与混音规则给参数，不凭文本描述猜时长 |
+| 粗剪 | `rough_cut_v2` | 镜头列表 + 旁白 + 字幕 + 转场规则 → 时间线草稿 | 按台词落点对齐画面；输出 `timeline_version`，不直接改媒体文件 |
+| 声音母版 | `audio_master_v1` | 多轨音频 → 混合、响度归一、人声避让 | 检查削波、静音、BGM 压人声；响度按投放平台标准 |
+| 质检审片 | `compose_qc_v2` | 时间线版本/预览流 → 通过或问题清单 | 检查黑帧、冻帧、音画同步、字幕越界、角色一致性；每个问题定位到区间 |
+| 合成 | `video_compose_v3` | 镜头 + 旁白/字幕/BGM + 输出规格 → 成片与交付单 | 串起时间线、渲染、质检；先 720p 预览，用户确认后再出母版 |
+| 平台交付 | `platform_export_v2` | 成片 + 渠道规格 → 多画幅母版与交付文件 | 按 16:9 / 9:16 与平台码率裁切转码；封面、字幕文件与成片一起产出 |
+
+### 原子 Tool
+
+Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，落地时通常统一前缀（`gen_`、`media_`、`timeline_`、`render_`、`qc_`），由运行时注册中心校验参数 schema：
+
+| 能力域 | 常见 Tool（示例名） | 输入 → 输出 | 工程约束 |
+|---|---|---|---|
+| 资产检索 | `asset_search` / `asset_inspect` / `asset_register` / `asset_lineage` | query、URIs、本地文件 → L1 摘要、新 `asset://`、血缘 | 批量取摘要；字节不进上下文；按租户权限树过滤 |
+| 画布与会话 | `canvas_read` / `canvas_patch` / `project_read` | 项目/会话 ID → 节点、版本、素材句柄 | 以 `expectedRevision` 乐观锁提交增量，不整页覆盖 |
+| 图像生成 | `gen_image` / `gen_keyframe` | prompt + 参考图/深度图/姿态 → 图像句柄 | 支持 character_ref / depth / pose；权重与 Seed 可复现 |
+| 视频生成 | `gen_video_t2v` / `gen_video_i2v` / `gen_video_extend` | prompt + 首尾帧/参考 + 时长 → 视频句柄 | 异步返回 PENDING；能力由 TGW 矩阵决定；幂等键去重 |
+| 音频生成 | `tts_synthesize` / `voice_clone` / `music_generate` | 文本、样本、风格 → 音频句柄 + 时间戳 | 音色克隆需授权；采样率与响度先归一 |
+| 媒体理解 | `media_analyze` | 图像/视频/音频 → 镜头切分、关键帧、ASR、首尾帧状态、摘要 | 入库流水线自动触发；按需补跑；结果写 L1 供后续召回 |
+| 媒体后处理 | `media_enhance` / `media_transcode` / `color_match` / `lip_sync` | 源句柄 + 算子参数 → 新句柄或代理流 | 在 TOS 同地域内网原地执行；按目标资产计费 |
+| 时间线 | `timeline_create` / `timeline_apply` / `subtitle_align` | 剪辑决策、入出点、字幕 → `timeline_version` | 乐观锁 version；只提交受影响的 clip/track；不写媒体字节 |
+| 渲染导出 | `render_preview` / `render_export` / `thumbnail_generate` | `timeline_version` + 输出规格 → 代理流/母版/封面 | 固定版本快照；异步；默认先预览后母版 |
+| 质检合规 | `qc_check` / `content_safety_check` / `consistency_check` | 成片/剧本/时间线 → 通过或问题清单 | 输入与画面双检；命中即拦截；问题定位到区间 |
+| 外部检索 | `web_search` / `web_fetch` | 查询词/URL → 摘要与来源 | 经 EgressService 白名单出口；结果引用需带来源 |
+| 端侧桥接 | `local_file_read` / `local_nle_apply` / `render_3d_preview` | 本地路径、时间线操作、3D 场景 → 本地变更或预览 | 只在桌面端注册；经本地 MCP bridge 进沙箱；不跨租户 |
+
+表里没有 `tgw.dispatch`、`assets.batch_resolve_l2`、`save_checkpoint_cas` 这类运行时内部调用：句柄解引、模型路由、供应商协议适配与断点落盘都由 Canda 拦截器和运行时完成。模型可见的工具表只保留业务动作，并且每个工具的输入输出有固定 schema；工具描述与键序在相邻请求间保持稳定，才能避免因工具表变化击穿 Block 1 的前缀缓存。Skill 与 Tool 的另一层边界是：Skill 只能在注册中心声明的工具白名单内调度，不能凭提示词临时发明一个工具。
+
+## 8. 视频合成任务的示例编排：从三段镜头到双画幅成片
+
+合成环节通常不再新增生成模型调用，主要消耗确定性媒体算子。下面用一次常见的收尾任务说明编排：Web 画布上已有 3 段已确认的 5 秒镜头 `vid_shot_01` 到 `vid_shot_03`，用户要求拼成 15 秒成片，配一段约 12 秒的旁白和 BGM，输出 16:9 与 9:16 两个画幅，先看 720p 预览。
+
+{{< fig "diagrams/06-video-compose-flow.svg" "视频合成沿控制面、模型面与媒体数据面推进：素材并行准备、时间线收敛后渲染预览、质检通过再出双画幅母版，长任务在 PENDING 处挂起。" >}}
+
+### 一次合成的五个阶段
+
+1. **接入、预取与规划。** 画布提交 session、3 个镜头句柄、旁白文本、音色句柄和输出规格；API 网关校验 RBAC 与配额后交给 Canda。`AssembleContext` 先激活 `video_compose_v3`，取回该 Skill 的 SOP、工具白名单和 `ComposeSpecV2` schema，再经拦截器批量调 `asset_inspect`，拿到 3 段镜头的 L1 摘要（时长、分辨率、音轨、首尾帧状态）；旁白文本走一次 `content_safety_check` 预检。`PlanAndThink` 把这些上下文与输出约束转成 DAG：每个节点只写 `step_id`、工具名和参数占位符，不携带媒体字节。
+2. **并行准备音频与字幕。** 计划批准后，`tts_synthesize` 与 `bgm_search` 同时派出。旁白经 TGW 选 TTS 模型、AgentKit 归一协议、EgressService 出网，返回音频句柄与字级时间戳；若上游仍在推理就返回 PENDING，Canda 把已返回的 BGM 句柄与批次状态写入 Checkpoint，释放协程。`bgm_search` 从授权曲库按情绪与时码召回候选；`subtitle_align` 依赖 TTS 的字级时间戳，生成 SRT 并检查行长与越长时间。
+3. **收敛时间线并出预览。** 屏障清零后重载快照，Canda 调 `timeline_create` 建一条 15 秒时间线：3 个视频 clip、1 条旁白轨、1 条 BGM 轨、1 条字幕轨；再用 `timeline_apply` 一次写入入出点、转场与音量包络。时间线用版本号加乐观锁提交，若用户同时在画布拖动 clip，旧版本提交会失败并触发重规划，不会覆盖。随后 `render_preview` 由 TOS / AI MediaKit 在存储内网渲染 720p HLS 代理流，返回任务号，Canda 再次写屏障挂起。
+4. **质检与局部回退。** 预览就绪后并行跑 `qc_check`、`content_safety_check` 与 `consistency_check`，检查黑帧、冻帧、响度、音画同步、字幕越界和相邻镜头角色一致性。任一项失败时只重跑受影响区间：9:16 裁切偏了改该画幅的构图参数，某个镜头黑帧只回退该 clip，不重生成已经确认的镜头，也不重跑 16:9 母版。
+5. **双画幅导出与资产回写。** 质检通过后，`platform_export_v2` 触发 `render_export` 分别生成 16:9 与 9:16 母版，`media_transcode` 产出 HLS 与封面，最后由 `asset_register` 把母版、代理流与字幕文件登记成新的 `asset://`，并挂上「3 镜头 + 旁白 + BGM」的父子血缘。三端画布收到完成事件后替换预览链接；之后重剪只引用新的时间线版本，不回调生成模型。
+
+### 模块、Skill 与 Tool 的对应关系
+
+把上述过程按模块边界收拢，每一步流经的组件和调度的能力如下：
+
+| 阶段 | 流经模块 | 激活 Skill | 主要 Tool 与调用方式 | 产物 |
+|---|---|---|---|---|
+| 接入规划 | 三端画布 → API 网关 → Canda → 策略与扩展；模型调用经 TGW / AgentKit | `video_compose_v3` | `asset_inspect`（批量，同步）、`content_safety_check`（同步）；`PlanAndThink` 输出 DAG | 3 段镜头 L1 摘要、`ComposeSpecV2`、可执行 DAG |
+| 并行准备 | Canda → TGW / AgentKit → EgressService；Canda → 时间线服务 | `voiceover_v2`、`bgm_sfx_v1` | `tts_synthesize`（异步，可能 PENDING）、`bgm_search`；`subtitle_align` 依赖 TTS | 旁白音频 + 字级时间戳、SRT、BGM 句柄 |
+| 合成预览 | Canda → 时间线服务 → TOS / AI MediaKit | `rough_cut_v2`、`video_compose_v3` | `timeline_create`、`timeline_apply`、`render_preview`（异步 PENDING） | `timeline_version` v1、720p HLS 预览 |
+| 质检 | Canda → 治理竖线 | `compose_qc_v2` | `qc_check`、`content_safety_check`、`consistency_check` | 质检报告；失败时生成局部重跑计划 |
+| 导出回写 | 时间线服务 → TOS / AI MediaKit → 统一对象访问链路 → 三端画布 | `platform_export_v2` | `render_export` ×2、`media_transcode`、`thumbnail_generate`、`asset_register` | 双画幅母版、HLS、封面、`asset://` 与血缘 |
+
+### 拓扑批次与同步方式
+
+把 DAG 按依赖展开，同一批次内的节点可并发，跨批次通过屏障或版本号衔接：
+
+| 批次 | 并发节点 | 前置依赖 | 同步方式 |
+|---|---|---|---|
+| 预取 | `asset_inspect`（3 段镜头批量） ∥ `content_safety_check`（旁白文本） | 无 | 同步，秒级返回 |
+| 规划 | `PlanAndThink` 输出 DAG | 镜头摘要与安全预检结果 | 模型调用；产物只有 `step_id` 与参数占位符 |
+| 音频 | `tts_synthesize` ∥ `bgm_search` | 规划完成；两者互不依赖 | TTS 异步，PENDING 时写 Checkpoint；BGM 同步结果先存句柄 |
+| 字幕 | `subtitle_align` | TTS 的字级时间戳 | 同步 |
+| 时间线 | `timeline_create` → `timeline_apply` | 镜头、旁白、字幕、BGM 全部就绪 | 同步；乐观锁 version |
+| 预览与质检 | `render_preview` → `qc_check` ∥ `content_safety_check` ∥ `consistency_check` | 时间线版本提交成功 | 渲染异步 PENDING；质检在回调唤醒后同步执行 |
+| 交付 | `render_export` 16:9 ∥ `render_export` 9:16 ∥ `thumbnail_generate`；`media_transcode` → `asset_register` | 质检通过 | 渲染异步 PENDING；回调收敛后转入回写 |
+
+这张表里有两类长任务：TTS 与渲染。`tts_synthesize` 返回 PENDING 时，Canda 把 `tgw_task_id`、已完成的素材句柄和当前计划版本一起写入 Checkpoint，然后释放协程；`render_preview` 同样。回调到达时只做原子减计数，减到零再重载快照，把下一批节点送入队列。这个设计让运行时容器在分钟级等待中可以随时重启，也避免了前置预览失败就把整条 15 秒成片从头生成。
+
+需要注意，`PlanAndThink` 与 `video_compose_v3` 不是工具：前者是 Canda 的规划循环，后者是策略与扩展里的 SOP。它们产出的 DAG 里只出现上表列出的业务工具；时间线、渲染与质检三个环节之间用 `timeline_version` 和 `asset://` 关联，而不是把预览视频的二进制或临时 URL 写进下一轮消息。合成链路之所以能从整条成片重跑缩到某个 clip 或某条音轨，靠的正是这一层版本化边界。

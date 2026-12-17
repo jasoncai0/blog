@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f6-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f6-title { font-size: 22px; font-weight: 700; fill: #18181b; }
+      .f6-sub { font-size: 12.5px; fill: #52525b; }
+      .f6-phase { fill: #f1f5f9; stroke: #e2e8f0; stroke-width: 1.2; }
+      .f6-phase-txt { font-size: 13px; font-weight: 700; fill: #334155; }
+      .f6-node { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f6-node-dash { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .f6-mod { font-size: 11px; font-weight: 600; }
+      .f6-main { font-size: 14.5px; font-weight: 700; fill: #18181b; }
+      .f6-desc { font-size: 11.5px; fill: #52525b; }
+      .f6-edge { stroke: #94a3b8; stroke-width: 1.6; fill: none; marker-end: url(#f6-arrow); }
+      .f6-tag { font-size: 10px; font-weight: 700; fill: #b45309; }
+      .f6-tag-bg { fill: #fef3c7; }
+      .f6-note-title { font-size: 12.5px; font-weight: 700; fill: #334155; }
+      .f6-note-desc { font-size: 11px; fill: #64748b; }
+      .f6-susp { fill: #f4f4f5; stroke: #a1a1aa; stroke-width: 1.3; stroke-dasharray: 6 4; }
+      .f6-susp-title { font-size: 12.5px; font-weight: 700; fill: #3f3f46; }
+      .f6-susp-desc { font-size: 11.5px; fill: #52525b; }
+      .f6-legend { font-size: 11px; fill: #52525b; }
+      .f6-legend-title { font-size: 11px; font-weight: 700; fill: #3f3f46; }
+      .f6-blue { fill: #4f46e5; }
+      .f6-orange { fill: #d97706; }
+      .f6-green { fill: #059669; }
+      .f6-slate { fill: #475569; }
+      .f6-blue-t { fill: #3730a3; }
+      .f6-orange-t { fill: #92400e; }
+      .f6-green-t { fill: #065f46; }
+      .f6-slate-t { fill: #334155; }
+    </style>
+    <marker id="f6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1168" height="648" rx="10" class="f6-bg" />
+
+  <text x="30" y="42" class="f6-title">视频合成：素材并行准备，时间线收敛后渲染</text>
+  <text x="30" y="66" class="f6-sub">控制面只流转 asset:// 句柄与摘要，媒体算子留在 TOS / AI MediaKit 内网</text>
+
+  <!-- Phase headers -->
+  <rect x="24" y="84" width="236" height="32" rx="7" class="f6-phase" />
+  <text x="142" y="105" text-anchor="middle" class="f6-phase-txt">① 接入与规划</text>
+  <rect x="294" y="84" width="252" height="32" rx="7" class="f6-phase" />
+  <text x="420" y="105" text-anchor="middle" class="f6-phase-txt">② 并行准备</text>
+  <rect x="596" y="84" width="236" height="32" rx="7" class="f6-phase" />
+  <text x="714" y="105" text-anchor="middle" class="f6-phase-txt">③ 时间线合成</text>
+  <rect x="876" y="84" width="280" height="32" rx="7" class="f6-phase" />
+  <text x="1016" y="105" text-anchor="middle" class="f6-phase-txt">④ 质检与交付</text>
+
+  <!-- Column 1: intake, context, planning, validation -->
+  <g>
+    <rect x="34" y="130" width="216" height="64" rx="9" class="f6-node" />
+    <rect x="34" y="130" width="4" height="64" rx="2" class="f6-blue" />
+    <text x="50" y="150" class="f6-mod f6-blue-t">三端画布 · API 网关</text>
+    <text x="50" y="172" class="f6-main">提交合成意图</text>
+    <text x="50" y="188" class="f6-desc">3 镜头 + 旁白 + 双画幅</text>
+  </g>
+
+  <g>
+    <rect x="34" y="218" width="216" height="80" rx="9" class="f6-node" />
+    <rect x="34" y="218" width="4" height="80" rx="2" class="f6-blue" />
+    <text x="50" y="238" class="f6-mod f6-blue-t">Canda + 策略与扩展</text>
+    <text x="50" y="260" class="f6-main">video_compose_v3</text>
+    <text x="50" y="278" class="f6-desc">AssembleContext + Plan DAG</text>
+  </g>
+
+  <g>
+    <rect x="34" y="322" width="216" height="74" rx="9" class="f6-node" />
+    <rect x="34" y="322" width="4" height="74" rx="2" class="f6-orange" />
+    <text x="50" y="342" class="f6-mod f6-orange-t">TGW → AgentKit</text>
+    <text x="50" y="364" class="f6-main">PlanAndThink</text>
+    <text x="50" y="382" class="f6-desc">JSON Schema 输出 step_id DAG</text>
+  </g>
+
+  <g>
+    <rect x="34" y="420" width="216" height="70" rx="9" class="f6-node" />
+    <rect x="34" y="420" width="4" height="70" rx="2" class="f6-blue" />
+    <text x="50" y="440" class="f6-mod f6-blue-t">Canda 工具拦截器</text>
+    <text x="50" y="462" class="f6-main">校验权限并解引 L2</text>
+    <text x="50" y="480" class="f6-desc">URI 静态校验 · 预签名替换</text>
+  </g>
+
+  <!-- Column 2: parallel preparation -->
+  <g>
+    <rect x="300" y="128" width="240" height="70" rx="9" class="f6-node" />
+    <rect x="300" y="128" width="4" height="70" rx="2" class="f6-orange" />
+    <text x="316" y="146" class="f6-mod f6-orange-t">TGW · AgentKit · Egress</text>
+    <text x="316" y="168" class="f6-main">tts_synthesize</text>
+    <text x="316" y="186" class="f6-desc">旁白音频 + 字级时间戳</text>
+    <rect x="474" y="138" width="58" height="18" rx="9" class="f6-tag-bg" />
+    <text x="503" y="151" text-anchor="middle" class="f6-tag">PENDING</text>
+  </g>
+
+  <g>
+    <rect x="300" y="226" width="240" height="70" rx="9" class="f6-node" />
+    <rect x="300" y="226" width="4" height="70" rx="2" class="f6-blue" />
+    <text x="316" y="244" class="f6-mod f6-blue-t">Canda · 确定性工具</text>
+    <text x="316" y="266" class="f6-main">subtitle_align</text>
+    <text x="316" y="284" class="f6-desc">SRT + 行长 / 时码校验</text>
+  </g>
+
+  <g>
+    <rect x="300" y="324" width="240" height="70" rx="9" class="f6-node" />
+    <rect x="300" y="324" width="4" height="70" rx="2" class="f6-green" />
+    <text x="316" y="342" class="f6-mod f6-green-t">统一对象链路 · 授权曲库</text>
+    <text x="316" y="364" class="f6-main">bgm_search</text>
+    <text x="316" y="382" class="f6-desc">BGM 候选 + 版权信息</text>
+  </g>
+
+  <!-- Column 3: timeline and preview -->
+  <g>
+    <rect x="604" y="160" width="220" height="78" rx="9" class="f6-node" />
+    <rect x="604" y="160" width="4" height="78" rx="2" class="f6-green" />
+    <text x="620" y="180" class="f6-mod f6-green-t">Canda → 时间线服务</text>
+    <text x="620" y="202" class="f6-main">timeline_create / apply</text>
+    <text x="620" y="221" class="f6-desc">3 clip · 旁白 · BGM · 字幕轨</text>
+  </g>
+
+  <g>
+    <rect x="604" y="270" width="220" height="78" rx="9" class="f6-node" />
+    <rect x="604" y="270" width="4" height="78" rx="2" class="f6-green" />
+    <text x="620" y="290" class="f6-mod f6-green-t">TOS / AI MediaKit</text>
+    <text x="620" y="312" class="f6-main">render_preview</text>
+    <text x="620" y="331" class="f6-desc">720p HLS 代理流</text>
+    <rect x="764" y="280" width="58" height="18" rx="9" class="f6-tag-bg" />
+    <text x="793" y="293" text-anchor="middle" class="f6-tag">PENDING</text>
+  </g>
+
+  <g>
+    <rect x="604" y="380" width="220" height="62" rx="9" class="f6-node-dash" />
+    <text x="620" y="404" class="f6-note-title">时间线是唯一事实源</text>
+    <text x="620" y="423" class="f6-note-desc">失败只重渲受影响 clip / 音轨</text>
+  </g>
+
+  <!-- Column 4: QC, export, register, push -->
+  <g>
+    <rect x="884" y="130" width="264" height="68" rx="9" class="f6-node" />
+    <rect x="884" y="130" width="4" height="68" rx="2" class="f6-slate" />
+    <text x="900" y="148" class="f6-mod f6-slate-t">Canda → 治理竖线</text>
+    <text x="900" y="170" class="f6-main">质检与内容安全</text>
+    <text x="900" y="188" class="f6-desc">qc_check · 安全 · 一致性</text>
+  </g>
+
+  <g>
+    <rect x="884" y="218" width="264" height="68" rx="9" class="f6-node" />
+    <rect x="884" y="218" width="4" height="68" rx="2" class="f6-green" />
+    <text x="900" y="236" class="f6-mod f6-green-t">TOS / AI MediaKit</text>
+    <text x="900" y="258" class="f6-main">render_export ×2</text>
+    <text x="900" y="276" class="f6-desc">16:9 与 9:16 母版</text>
+    <rect x="1080" y="228" width="58" height="18" rx="9" class="f6-tag-bg" />
+    <text x="1109" y="241" text-anchor="middle" class="f6-tag">PENDING</text>
+  </g>
+
+  <g>
+    <rect x="884" y="306" width="264" height="68" rx="9" class="f6-node" />
+    <rect x="884" y="306" width="4" height="68" rx="2" class="f6-green" />
+    <text x="900" y="324" class="f6-mod f6-green-t">统一对象访问链路</text>
+    <text x="900" y="346" class="f6-main">转码、封面与回写</text>
+    <text x="900" y="364" class="f6-desc">media_transcode · asset_register</text>
+  </g>
+
+  <g>
+    <rect x="884" y="394" width="264" height="64" rx="9" class="f6-node" />
+    <rect x="884" y="394" width="4" height="64" rx="2" class="f6-blue" />
+    <text x="900" y="412" class="f6-mod f6-blue-t">三端画布</text>
+    <text x="900" y="434" class="f6-main">预览秒开 / 下载</text>
+    <text x="900" y="450" class="f6-desc">Web · App · 桌面同源</text>
+  </g>
+
+  <!-- Arrows column 1 -->
+  <line x1="142" y1="194" x2="142" y2="214" class="f6-edge" />
+  <line x1="142" y1="298" x2="142" y2="318" class="f6-edge" />
+  <line x1="142" y1="396" x2="142" y2="416" class="f6-edge" />
+
+  <!-- Arrows from validation to parallel batch -->
+  <path d="M 250 455 C 272 455, 280 163, 296 163" class="f6-edge" />
+  <path d="M 250 455 C 268 455, 276 359, 296 359" class="f6-edge" />
+
+  <!-- TTS produces word timestamps for subtitle alignment -->
+  <line x1="420" y1="198" x2="420" y2="222" class="f6-edge" />
+  <text x="430" y="215" class="f6-legend">字级时间戳</text>
+
+  <!-- Merge B1/B2/B3 into timeline -->
+  <path d="M 540 163 L 574 163 L 574 359 L 540 359" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+  <path d="M 540 261 L 574 261" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+  <line x1="574" y1="199" x2="600" y2="199" class="f6-edge" />
+  <circle cx="574" cy="199" r="3" fill="#94a3b8" />
+
+  <!-- Timeline to render, render to QC -->
+  <line x1="714" y1="238" x2="714" y2="266" class="f6-edge" />
+  <path d="M 824 309 C 854 309, 860 164, 880 164" class="f6-edge" />
+
+  <!-- Column 4 arrows -->
+  <line x1="1016" y1="198" x2="1016" y2="214" class="f6-edge" />
+  <line x1="1016" y1="286" x2="1016" y2="302" class="f6-edge" />
+  <line x1="1016" y1="374" x2="1016" y2="390" class="f6-edge" />
+
+  <!-- Async wait banner -->
+  <rect x="24" y="556" width="800" height="66" rx="9" class="f6-susp" />
+  <text x="40" y="578" class="f6-susp-title">异步挂起与唤醒</text>
+  <text x="40" y="598" class="f6-susp-desc">TTS / 预览 / 导出返回 PENDING → 写 Checkpoint 释放协程；Webhook 回调收敛 join_barrier 后恢复</text>
+
+  <!-- Legend -->
+  <text x="856" y="572" class="f6-legend-title">链路归属</text>
+  <rect x="856" y="582" width="9" height="9" rx="2" class="f6-blue" />
+  <text x="872" y="591" class="f6-legend">控制面 Canda</text>
+  <rect x="1012" y="582" width="9" height="9" rx="2" class="f6-orange" />
+  <text x="1028" y="591" class="f6-legend">模型面 TGW</text>
+  <rect x="856" y="604" width="9" height="9" rx="2" class="f6-green" />
+  <text x="872" y="613" class="f6-legend">数据面 MediaKit</text>
+  <rect x="1012" y="604" width="9" height="9" rx="2" class="f6-slate" />
+  <text x="1028" y="613" class="f6-legend">治理 安全/计费</text>
+</svg>
