@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 730" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f7-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f7-title { font-size: 22px; font-weight: 700; fill: #18181b; }
+      .f7-sub { font-size: 12.5px; fill: #52525b; }
+      .f7-caller { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f7-control { fill: #f8fafc; stroke: #c7d2fe; stroke-width: 1.3; }
+      .f7-node { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f7-pool { fill: #fffdf7; stroke: #f59e0b; stroke-width: 1.3; }
+      .f7-pool-zone { fill: none; stroke: #f59e0b; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .f7-data { fill: #ecfdf5; stroke: #34d399; stroke-width: 1.3; }
+      .f7-egress { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; }
+      .f7-mod { font-size: 11px; font-weight: 700; }
+      .f7-main { font-size: 14.5px; font-weight: 700; fill: #18181b; }
+      .f7-desc { font-size: 11.5px; fill: #52525b; }
+      .f7-sched { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+      .f7-pool-title { font-size: 11.5px; font-weight: 700; fill: #92400e; }
+      .f7-tag { font-size: 10px; font-weight: 700; fill: #b45309; }
+      .f7-note { font-size: 11px; fill: #52525b; }
+      .f7-zone-label { font-size: 10.5px; font-weight: 700; fill: #b45309; }
+      .f7-legend { font-size: 11px; fill: #52525b; }
+      .f7-blue-t { fill: #3730a3; }
+      .f7-orange-t { fill: #92400e; }
+      .f7-green-t { fill: #065f46; }
+      .f7-slate-t { fill: #334155; }
+      .f7-blue { fill: #4f46e5; }
+      .f7-orange { fill: #d97706; }
+      .f7-green { fill: #059669; }
+      .f7-slate { fill: #475569; }
+      .f7-edge { stroke: #94a3b8; stroke-width: 1.6; fill: none; marker-end: url(#f7-arr); }
+      .f7-edge-blue { stroke: #4f46e5; stroke-width: 1.6; fill: none; marker-end: url(#f7-arr-blue); }
+      .f7-edge-orange { stroke: #d97706; stroke-width: 1.6; fill: none; marker-end: url(#f7-arr-orange); }
+      .f7-edge-green { stroke: #059669; stroke-width: 1.5; fill: none; marker-end: url(#f7-arr-green); }
+      .f7-edge-dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; marker-end: url(#f7-arr); }
+      .f7-edge-dash-green { stroke: #059669; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#f7-arr-green); }
+      .f7-fill-click { fill: #fcfcfb; }
+    </style>
+    <marker id="f7-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94a3b8" />
+    </marker>
+    <marker id="f7-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="f7-arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="f7-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1168" height="718" rx="10" class="f7-bg" />
+
+  <text x="30" y="42" class="f7-title">沙箱执行器：声明式任务进入可信控制面，按池创建一次性执行环境</text>
+  <text x="30" y="66" class="f7-sub">执行器归入 AI MediaKit 运行时；调用方只提交 profile 与 asset://，worker 不拿长期凭据</text>
+
+  <!-- Caller -->
+  <rect x="30" y="90" width="280" height="132" rx="10" class="f7-caller" />
+  <rect x="30" y="90" width="4" height="132" rx="2" class="f7-blue" />
+  <text x="44" y="112" class="f7-mod f7-blue-t">调用方 · 声明式任务</text>
+  <text x="44" y="136" class="f7-main">Canda / MCP Host</text>
+  <text x="44" y="156" class="f7-desc">media_transcode · mcp_call</text>
+  <text x="44" y="173" class="f7-desc">render_preview · typed adapter</text>
+  <text x="44" y="190" class="f7-desc">asset:// + profile + 幂等键</text>
+  <text x="44" y="207" class="f7-desc">无任意 shell · 无原始 URL</text>
+
+  <line x1="310" y1="140" x2="384" y2="140" class="f7-edge-blue" />
+  <text x="345" y="132" text-anchor="middle" class="f7-desc">submit</text>
+  <line x1="384" y1="164" x2="310" y2="164" class="f7-edge-dash" />
+  <text x="345" y="180" text-anchor="middle" class="f7-desc">task_id</text>
+
+  <!-- Executor control plane -->
+  <rect x="370" y="90" width="780" height="170" rx="10" class="f7-control" />
+  <text x="386" y="110" class="f7-mod f7-blue-t">沙箱执行器（AI MediaKit 运行时）· 可信控制面</text>
+
+  <rect x="386" y="120" width="220" height="58" rx="8" class="f7-node" />
+  <rect x="386" y="120" width="4" height="58" rx="2" class="f7-blue" />
+  <text x="400" y="141" class="f7-main">Sandbox API</text>
+  <text x="400" y="159" class="f7-desc">mTLS · RBAC · schema · 幂等</text>
+
+  <rect x="626" y="120" width="220" height="58" rx="8" class="f7-node" />
+  <rect x="626" y="120" width="4" height="58" rx="2" class="f7-blue" />
+  <text x="640" y="141" class="f7-main">Admission / 配额</text>
+  <text x="640" y="159" class="f7-desc">租户并发 · 优先级 · 排队</text>
+
+  <rect x="866" y="120" width="264" height="58" rx="8" class="f7-node" />
+  <rect x="866" y="120" width="4" height="58" rx="2" class="f7-blue" />
+  <text x="880" y="141" class="f7-main">Lifecycle Controller</text>
+  <text x="880" y="159" class="f7-desc">状态机 · 超时 · 重试 · 事件</text>
+
+  <rect x="386" y="190" width="220" height="56" rx="8" class="f7-node" />
+  <rect x="386" y="190" width="4" height="56" rx="2" class="f7-blue" />
+  <text x="400" y="211" class="f7-main">Profile / 镜像缓存</text>
+  <text x="400" y="229" class="f7-desc">签名 · digest 锁定 · 预热</text>
+
+  <rect x="626" y="190" width="220" height="56" rx="8" class="f7-node" />
+  <rect x="626" y="190" width="4" height="56" rx="2" class="f7-orange" />
+  <text x="640" y="211" class="f7-main">Scheduler / 租约</text>
+  <text x="640" y="229" class="f7-desc">池路由 · 资源预留 · lease</text>
+
+  <rect x="866" y="190" width="264" height="56" rx="8" class="f7-node" />
+  <rect x="866" y="190" width="4" height="56" rx="2" class="f7-slate" />
+  <text x="880" y="211" class="f7-main">Watchdog / 审计 / 指标</text>
+  <text x="880" y="229" class="f7-desc">杀进程组 · 无内容日志 · 配额回收</text>
+
+  <!-- Scheduler bus -->
+  <line x1="736" y1="246" x2="736" y2="278" class="f7-edge-orange" />
+  <line x1="205" y1="278" x2="975" y2="278" class="f7-edge-orange" />
+  <line x1="205" y1="278" x2="205" y2="296" class="f7-edge-orange" />
+  <line x1="590" y1="278" x2="590" y2="296" class="f7-edge-orange" />
+  <line x1="975" y1="278" x2="975" y2="296" class="f7-edge-orange" />
+  <rect x="410" y="264" width="210" height="20" rx="6" class="f7-fill-click" />
+  <text x="515" y="278" text-anchor="middle" class="f7-tag">调度 / lease / 回收</text>
+
+  <!-- Untrusted execution zone -->
+  <rect x="20" y="286" width="1140" height="190" rx="12" class="f7-pool-zone" />
+  <text x="32" y="282" class="f7-zone-label">不可信执行区（每任务一次性沙箱）</text>
+
+  <!-- Pools -->
+  <rect x="30" y="298" width="350" height="168" rx="10" class="f7-pool" />
+  <rect x="30" y="298" width="4" height="168" rx="2" class="f7-orange" />
+  <text x="46" y="320" class="f7-pool-title">media-cpu 池 · ffmpeg / ffprobe</text>
+  <text x="46" y="344" class="f7-sched">Node Agent + runc / runsc</text>
+  <text x="46" y="366" class="f7-desc">Worker（ffmpeg）+ I/O Sidecar</text>
+  <text x="46" y="388" class="f7-desc">只读根 · 只读输入 · 独立输出</text>
+  <text x="46" y="410" class="f7-desc">seccomp / AppArmor · cgroup：CPU/Mem/IO</text>
+  <text x="46" y="432" class="f7-desc">无公网 · 无宿主路径 · 无长期凭据</text>
+
+  <rect x="415" y="298" width="350" height="168" rx="10" class="f7-pool" />
+  <rect x="415" y="298" width="4" height="168" rx="2" class="f7-orange" />
+  <text x="431" y="320" class="f7-pool-title">media-gpu 池 · 超分 / 插帧 / 渲染</text>
+  <text x="431" y="344" class="f7-sched">Node Agent + Kata 微虚机</text>
+  <text x="431" y="366" class="f7-desc">Worker（GPU 算子）+ I/O Sidecar</text>
+  <text x="431" y="388" class="f7-desc">GPU device cgroup · 显存配额</text>
+  <text x="431" y="410" class="f7-desc">只读根 · 只读输入 · 独立输出</text>
+  <text x="431" y="432" class="f7-desc">无公网 · 固定 GPU 节点池</text>
+
+  <rect x="800" y="298" width="350" height="168" rx="10" class="f7-pool" />
+  <rect x="800" y="298" width="4" height="168" rx="2" class="f7-orange" />
+  <text x="816" y="320" class="f7-pool-title">tool 池 · 云端 MCP 插件</text>
+  <text x="816" y="344" class="f7-sched">Node Agent + runsc / Kata</text>
+  <text x="816" y="366" class="f7-desc">Worker（插件）+ I/O Sidecar</text>
+  <text x="816" y="388" class="f7-desc">短 TTL · 只读根 · 资源配额</text>
+  <text x="816" y="410" class="f7-desc">只经 EgressService 白名单出网</text>
+  <text x="816" y="432" class="f7-desc">无宿主路径 · 不复用容器</text>
+
+  <!-- Data plane and egress -->
+  <line x1="205" y1="466" x2="205" y2="504" class="f7-edge-green" />
+  <line x1="590" y1="466" x2="590" y2="504" class="f7-edge-green" />
+  <text x="214" y="490" class="f7-note">只读输入 / staging 输出</text>
+  <line x1="975" y1="466" x2="975" y2="504" class="f7-edge-dash" />
+  <text x="985" y="490" class="f7-note">白名单出网</text>
+  <line x1="850" y1="466" x2="775" y2="504" class="f7-edge-dash-green" />
+  <text x="860" y="488" class="f7-note">按需 asset</text>
+
+  <rect x="30" y="506" width="760" height="108" rx="10" class="f7-data" />
+  <text x="44" y="528" class="f7-mod f7-green-t">TOS / 资产链路 · 数据面</text>
+  <text x="44" y="552" class="f7-main">只读输入快照 → staging 输出 → asset://</text>
+  <text x="44" y="572" class="f7-desc">I/O Sidecar 以 task-scoped token 访问本租户前缀</text>
+  <text x="44" y="590" class="f7-desc">输出先校验大小/格式与内容安全，登记后才对画布可见</text>
+
+  <rect x="800" y="506" width="350" height="108" rx="10" class="f7-egress" />
+  <rect x="800" y="506" width="4" height="108" rx="2" class="f7-slate" />
+  <text x="814" y="528" class="f7-mod f7-slate-t">EgressService · 仅 tool profile</text>
+  <text x="814" y="552" class="f7-main">域名白名单与专线出口</text>
+  <text x="814" y="572" class="f7-desc">私网 / 元数据地址封禁</text>
+  <text x="814" y="590" class="f7-desc">tool 池的出口；media 池无出网</text>
+
+  <rect x="30" y="626" width="1120" height="52" rx="9" class="f7-egress" />
+  <text x="44" y="646" class="f7-note">执行区约束：每任务从干净 rootfs / microVM 启动，不复用沙箱实例。</text>
+  <text x="44" y="664" class="f7-note">worker 仅访问本地 sidecar；控制面 API、K8s API、云元数据与其它租户路径一律拒绝。</text>
+
+  <!-- Legend -->
+  <rect x="30" y="696" width="10" height="10" rx="2" class="f7-blue" />
+  <text x="46" y="706" class="f7-legend">控制面（可信）</text>
+  <rect x="176" y="696" width="10" height="10" rx="2" class="f7-orange" />
+  <text x="192" y="706" class="f7-legend">一次性沙箱池</text>
+  <rect x="322" y="696" width="10" height="10" rx="2" class="f7-green" />
+  <text x="338" y="706" class="f7-legend">数据面</text>
+  <rect x="436" y="696" width="10" height="10" rx="2" class="f7-slate" />
+  <text x="452" y="706" class="f7-legend">网络出口</text>
+</svg>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 930" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f9-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f9-title { font-size: 22px; font-weight: 700; fill: #18181b; }
+      .f9-sub { font-size: 12.5px; fill: #52525b; }
+      .f9-head { fill: #ffffff; stroke: #3f3f46; stroke-width: 1.3; }
+      .f9-head-blue { fill: #eff6ff; stroke: #4f46e5; stroke-width: 1.4; }
+      .f9-head-orange { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .f9-head-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.4; }
+      .f9-head-slate { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.4; }
+      .f9-htxt { font-size: 12px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f9-hsub { font-size: 10.2px; fill: #52525b; text-anchor: middle; }
+      .f9-life { stroke: #d4d4d8; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .f9-msg { stroke: #27272a; stroke-width: 1.45; fill: none; marker-end: url(#f9-arr); }
+      .f9-ret { stroke: #52525b; stroke-width: 1.35; stroke-dasharray: 5 3; fill: none; marker-end: url(#f9-arr-ret); }
+      .f9-opt { stroke: #d97706; stroke-width: 1.45; stroke-dasharray: 5 3; fill: none; marker-end: url(#f9-arr-orange); }
+      .f9-lbl { font-size: 10.4px; fill: #18181b; }
+      .f9-note { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .f9-note-txt { font-size: 10.5px; fill: #334155; text-anchor: middle; }
+      .f9-fail { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.1; stroke-dasharray: 5 4; }
+      .f9-fail-txt { font-size: 10.8px; fill: #9a3412; }
+    </style>
+    <marker id="f9-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#27272a" />
+    </marker>
+    <marker id="f9-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+    <marker id="f9-arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1168" height="918" rx="10" class="f9-bg" />
+
+  <text x="30" y="42" class="f9-title">一次媒体任务的沙箱交互：提交后挂起，回调时唤醒</text>
+  <text x="30" y="66" class="f9-sub">Canda 只拿 task_id；执行器内部完成调度、创建干净沙箱、只读输入与 staging 回写</text>
+
+  <!-- Lifelines: 86, 230, 374, 518, 662, 806, 950, 1094 -->
+  <line x1="86" y1="134" x2="86" y2="836" class="f9-life" />
+  <line x1="230" y1="134" x2="230" y2="836" class="f9-life" />
+  <line x1="374" y1="134" x2="374" y2="836" class="f9-life" />
+  <line x1="518" y1="134" x2="518" y2="836" class="f9-life" />
+  <line x1="662" y1="134" x2="662" y2="836" class="f9-life" />
+  <line x1="806" y1="134" x2="806" y2="836" class="f9-life" />
+  <line x1="950" y1="134" x2="950" y2="836" class="f9-life" />
+  <line x1="1094" y1="134" x2="1094" y2="836" class="f9-life" />
+
+  <!-- Headers -->
+  <rect x="21" y="86" width="130" height="48" rx="7" class="f9-head-blue" />
+  <text x="86" y="107" class="f9-htxt">1. Canda</text>
+  <text x="86" y="123" class="f9-hsub">typed tool + Checkpoint</text>
+
+  <rect x="165" y="86" width="130" height="48" rx="7" class="f9-head-orange" />
+  <text x="230" y="107" class="f9-htxt">2. Sandbox API</text>
+  <text x="230" y="123" class="f9-hsub">鉴权 / 幂等 / 事件</text>
+
+  <rect x="309" y="86" width="130" height="48" rx="7" class="f9-head-orange" />
+  <text x="374" y="107" class="f9-htxt">3. Scheduler</text>
+  <text x="374" y="123" class="f9-hsub">配额 / 选池 / lease</text>
+
+  <rect x="453" y="86" width="130" height="48" rx="7" class="f9-head" />
+  <text x="518" y="107" class="f9-htxt">4. Node Agent</text>
+  <text x="518" y="123" class="f9-hsub">runtime / watchdog</text>
+
+  <rect x="597" y="86" width="130" height="48" rx="7" class="f9-head" />
+  <text x="662" y="107" class="f9-htxt">5. Worker</text>
+  <text x="662" y="123" class="f9-hsub">ffmpeg / MCP 插件</text>
+
+  <rect x="741" y="86" width="130" height="48" rx="7" class="f9-head-green" />
+  <text x="806" y="107" class="f9-htxt">6. I/O Sidecar</text>
+  <text x="806" y="123" class="f9-hsub">TOS 读写 / 凭据</text>
+
+  <rect x="885" y="86" width="130" height="48" rx="7" class="f9-head-green" />
+  <text x="950" y="107" class="f9-htxt">7. TOS / 资产</text>
+  <text x="950" y="123" class="f9-hsub">快照 / staging / 登记</text>
+
+  <rect x="1029" y="86" width="130" height="48" rx="7" class="f9-head-slate" />
+  <text x="1094" y="107" class="f9-htxt">8. EgressService</text>
+  <text x="1094" y="123" class="f9-hsub">白名单出网</text>
+
+  <!-- 1 submit -->
+  <line x1="86" y1="166" x2="226" y2="166" class="f9-msg" />
+  <text x="156" y="158" text-anchor="middle" class="f9-lbl">submit(task)</text>
+
+  <!-- 2 accepted -->
+  <line x1="230" y1="194" x2="90" y2="194" class="f9-ret" />
+  <text x="160" y="186" text-anchor="middle" class="f9-lbl">task_id / ACCEPTED</text>
+
+  <!-- note on Canda -->
+  <rect x="14" y="210" width="262" height="40" rx="6" class="f9-note" />
+  <text x="145" y="227" class="f9-note-txt">写 PENDING Checkpoint</text>
+  <text x="145" y="243" class="f9-note-txt">释放协程，等事件</text>
+
+  <!-- API validate -->
+  <path d="M 230 282 h 34 v 20 h -34" class="f9-msg" />
+  <text x="272" y="295" class="f9-lbl">鉴权 / 幂等</text>
+
+  <!-- enqueue -->
+  <line x1="230" y1="324" x2="370" y2="324" class="f9-msg" />
+  <text x="300" y="316" text-anchor="middle" class="f9-lbl">enqueue(task_id)</text>
+
+  <!-- scheduler select -->
+  <path d="M 374 356 h 34 v 20 h -34" class="f9-msg" />
+  <text x="416" y="369" class="f9-lbl">配额 / 选池 / lease</text>
+
+  <!-- create -->
+  <line x1="374" y1="398" x2="514" y2="398" class="f9-msg" />
+  <text x="444" y="390" text-anchor="middle" class="f9-lbl">create(profile)</text>
+
+  <!-- start sidecar -->
+  <line x1="518" y1="432" x2="802" y2="432" class="f9-msg" />
+  <text x="660" y="424" text-anchor="middle" class="f9-lbl">start sidecar + task token</text>
+
+  <!-- fetch input -->
+  <line x1="806" y1="464" x2="946" y2="464" class="f9-msg" />
+  <text x="876" y="456" text-anchor="middle" class="f9-lbl">fetch input snapshot</text>
+
+  <!-- start worker -->
+  <line x1="518" y1="498" x2="658" y2="498" class="f9-msg" />
+  <text x="588" y="490" text-anchor="middle" class="f9-lbl">start clean worker</text>
+
+  <!-- run worker -->
+  <path d="M 662 534 h 34 v 20 h -34" class="f9-msg" />
+  <text x="704" y="547" class="f9-lbl">run + watchdog</text>
+
+  <!-- optional egress -->
+  <line x1="662" y1="570" x2="1090" y2="570" class="f9-opt" />
+  <text x="876" y="562" text-anchor="middle" class="f9-lbl">仅 tool：白名单出网</text>
+
+  <!-- write staging -->
+  <line x1="662" y1="604" x2="802" y2="604" class="f9-msg" />
+  <text x="732" y="596" text-anchor="middle" class="f9-lbl">write staging</text>
+
+  <!-- put staging -->
+  <line x1="806" y1="636" x2="946" y2="636" class="f9-msg" />
+  <text x="876" y="628" text-anchor="middle" class="f9-lbl">put staging</text>
+
+  <!-- finalize -->
+  <line x1="518" y1="668" x2="234" y2="668" class="f9-msg" />
+  <text x="376" y="660" text-anchor="middle" class="f9-lbl">finalize(exit, manifest)</text>
+
+  <!-- register -->
+  <line x1="230" y1="700" x2="946" y2="700" class="f9-msg" />
+  <text x="588" y="692" text-anchor="middle" class="f9-lbl">register + scan</text>
+
+  <!-- callback -->
+  <line x1="230" y1="732" x2="90" y2="732" class="f9-ret" />
+  <text x="160" y="724" text-anchor="middle" class="f9-lbl">task.succeeded</text>
+
+  <!-- destroy -->
+  <line x1="230" y1="764" x2="514" y2="764" class="f9-msg" />
+  <text x="372" y="756" text-anchor="middle" class="f9-lbl">destroy / release</text>
+
+  <!-- Canda resume note -->
+  <rect x="14" y="782" width="262" height="40" rx="6" class="f9-note" />
+  <text x="145" y="799" class="f9-note-txt">重载 Checkpoint，继续 DAG</text>
+  <text x="145" y="815" class="f9-note-txt">按 task_id + version 去重</text>
+
+  <!-- Failure / semantics footer -->
+  <rect x="20" y="842" width="1120" height="64" rx="9" class="f9-fail" />
+  <text x="34" y="864" class="f9-fail-txt">失败：非零退出 / OOM / 超时 → FAILED 或 TIMED_OUT；节点失联 → LOST；仅对基础设施故障按 policy 重试。</text>
+  <text x="34" y="884" class="f9-fail-txt">回调至少一次：Canda 用 task_id + task_version 去重；状态事件缺失时用查询接口补偿。</text>
+</svg>

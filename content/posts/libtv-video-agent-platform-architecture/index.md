@@ -1,8 +1,8 @@
 ---
 title: "三端共用的多模态视频 Agent 平台架构：控制编排、双层模型路由与近存储媒体数据面"
 date: "2026-12-16T14:40:00+08:00"
-summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；文末补充视频创作 Agent 常见 Skills/Tools 清单、三段镜头合成的 DAG 编排示例、质检三层门禁与人工回路，以及 FFmpeg 与整套执行环境的沙箱隔离边界。"
-description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff、视频创作 Skills/Tools 清单与视频合成任务编排示例、技术/模型/人工三层质检机制，以及 FFmpeg 与 LibTV 执行环境的沙箱隔离边界。"
+summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；文末补充视频创作 Agent 常见 Skills/Tools 清单、三段镜头合成的 DAG 编排示例、质检三层门禁与人工回路、FFmpeg 与整套执行环境的沙箱隔离边界，以及沙箱执行器（Sandbox Executor）的模块设计、生命周期与交互时序。"
+description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff、视频创作 Skills/Tools 清单与视频合成任务编排示例、技术/模型/人工三层质检机制、FFmpeg 与 LibTV 执行环境的沙箱隔离边界，以及 Sandbox Executor 的架构、原理与交互时序设计。"
 tags: ["architecture", "harness", "context-engineering", "agent"]
 slug: "libtv-video-agent-platform-architecture"
 ---
@@ -567,3 +567,42 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 隔离强度按部署形态和风险分级。多租户公有云按上表全部执行；单租户内网可以合并部分控制面隔离，但媒体解析、第三方 MCP 代码和出网边界不能省。桌面端本地渲染也遵循同一原则：`ffmpeg` 子进程按项目授权目录读写，受 CPU、内存和时长限制，不能拿到用户整个磁盘。
 
 落地时，`ffmpeg` 必须跑在每任务沙箱里；LibTV 按信任边界分层隔离，没有一个统一的大沙箱可以代替所有边界控制。
+
+## 10. 沙箱执行器（Sandbox Executor）的模块设计
+
+第 9 节给出了隔离边界，这一节把边界落到执行器模块。执行器是 AI MediaKit 的运行时子系统：对上提供内部 Sandbox API，对下管理 media 与 tool 两类节点池。Canda 和策略与扩展里的 MCP Host 通过各自带类型的工具适配器提交声明式任务；调用方不接触 worker、镜像或进程参数，也不把预签名 URL 交给沙箱。
+
+{{< fig "diagrams/07-sandbox-executor-architecture.svg" "沙箱执行器架构：可信控制面接收声明式任务，按 profile 路由到 media-cpu、media-gpu 与 tool 节点池；每个池由 Node Agent 创建一次性沙箱，I/O Sidecar 经 TOS 内网拉取只读输入并回写 staging 输出。" >}}
+
+### 模块边界与执行 Profile
+
+执行器不把通用 shell 执行暴露成 Canda 的工具。模型看到的仍是 `media_transcode`、`render_preview`、`mcp_call` 这类声明式工具；工具适配器把它们编译成固定命令模板和 `profile`，再调用执行器的内部接口。内部接口保持四件事：`POST /sandbox/tasks` 接收 profile、模板引用、`asset://` 输入输出、资源上限、幂等键与回调；`GET /sandbox/tasks/{id}` 查询状态和产物；`POST /sandbox/tasks/{id}:cancel` 取消排队或运行中的任务；`SandboxTaskEventV1` 回调只带 `task_id`、`task_version`、`state`、输出句柄和 `error_code`。
+
+Profile 是版本化的执行配方：镜像 digest、runtime、rootfs、命令模板白名单、网络策略、sidecar、资源上限和 seccomp / AppArmor 配置都写在其中。调用方只能选注册表中的 profile 和模板引用，不能临时替换镜像或运行时。
+
+| Profile | 运行时与池 | 输入 / 输出 | 典型用途 |
+|---|---|---|---|
+| `media/ffmpeg-transform@v3` | runc / runsc，高风险时切 Kata；media-cpu | TOS 只读输入 / staging 输出；无公网 | 转码、抽帧、滤镜 |
+| `media/ffmpeg-gpu@v2` | Kata 微虚机；media-gpu | TOS 只读输入 / staging 输出；无公网 | 超分、插帧、GPU 渲染 |
+| `tool/mcp-plugin@v1` | runsc / Kata；tool | 按需只读输入；经 EgressService 白名单 | 第三方 MCP 插件 |
+
+### 生命周期与单任务隔离信封
+
+{{< fig "diagrams/08-sandbox-executor-principle.svg" "沙箱任务从 ACCEPTED 到 SUCCEEDED 的七个阶段，以及单任务隔离信封内的只读输入、独立 worker、I/O Sidecar、网络拒绝与资源配额；失败重试受幂等键和策略约束。" >}}
+
+Lifecycle Controller 推进状态机，每次转移写 `task_version` 并留审计；Node Agent 用心跳续租 lease，Reaper 回收过期任务。准备阶段把镜像摘要、干净 rootfs、只读输入和 cgroup / seccomp 全部固定，worker 以非 root 启动、不挂载凭据。I/O Sidecar 是独立容器，持有 task-scoped token，只能访问本租户前缀，通过共享任务卷或 Unix socket 与 worker 交换输入输出；worker 的网络命名空间默认拒绝，控制面 API、K8s API 和云元数据不可达，tool profile 只有经 EgressService 的域名白名单出口，media profile 没有出网。
+
+失败按类型处理：输入或参数错误不重试；超时、OOM 与节点故障按 policy 和原幂等键重试。超时或内存越界后先杀整个进程组再回收 worker；中断的任务在 Reaper 中标记为 LOST，不能继续写出旧产物。输出由 sidecar 先写 `staging/<task_id>/<attempt>`，做大小、格式和内容安全校验，再登记 `asset://`；登记前画布和模型都看不到半成品。
+
+### 交互时序与回调语义
+
+{{< fig "diagrams/09-sandbox-executor-sequence.svg" "一次媒体任务的沙箱交互：Canda 提交后写 PENDING 并释放协程；Sandbox API、Scheduler、Node Agent、Worker、I/O Sidecar 与 TOS 完成调度、只读输入、执行与 staging 回写；task.succeeded 事件唤醒 Canda。" >}}
+
+时序里，Canda 只等到 `task_id`，随后把工具状态写 PENDING、释放协程。执行器内部继续异步推进，完成后用 `task.succeeded` 事件带回 `task_version` 和输出句柄。事件可能重复，Canda 按 `task_id + task_version` 去重；事件丢失时，对账任务用查询接口补偿。Canda 的 Checkpoint 只保存自己的计划状态与句柄，执行器不替它保存编排现场；两边通过同一个 `task_id` 关联，但状态机互相独立。
+
+### 调度、配额与可观测约束
+
+- **池隔离与调度**：media-cpu、media-gpu、tool 是分开的节点池，节点标签和污点约束调度，GPU 任务不跨池、不超额分配；镜像缓存只预热只读层和节点，跨任务不复用沙箱内可写状态。
+- **公平与背压**：租户并发、每池配额、优先级、队列上限和取消共同约束准入；队列满时返回可重试的拒绝原因，排队时间进入指标，长任务不会挡住轻量查询。
+- **凭据与审计**：调用方走 mTLS 和服务身份，task-scoped token 的 TTL 不超过任务超时，只允许访问本租户前缀；worker 拿不到长期密钥。审计记录镜像摘要、参数摘要、输入输出版本和出口决策，日志不写媒体内容，stdout / stderr 设上限并限制访问。
+- **指标**：按 task_id、租户、profile、池和镜像摘要记录排队时长、冷启动、P95 执行时长、失败率、OOM、超时和出口拒绝次数；这些指标同时用于计费与容量规划。

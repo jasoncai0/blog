@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 740" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f8-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f8-title { font-size: 22px; font-weight: 700; fill: #18181b; }
+      .f8-sub { font-size: 12.5px; fill: #52525b; }
+      .f8-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f8-mod { font-size: 10.5px; font-weight: 700; }
+      .f8-state { font-size: 14.5px; font-weight: 700; fill: #18181b; }
+      .f8-desc { font-size: 10.8px; fill: #52525b; }
+      .f8-fail { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .f8-fail-txt { font-size: 11px; fill: #9a3412; }
+      .f8-panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+      .f8-panel-title { font-size: 12.5px; font-weight: 700; fill: #334155; }
+      .f8-nodeagent { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.1; }
+      .f8-boundary { fill: none; stroke: #f59e0b; stroke-width: 1.4; stroke-dasharray: 7 4; }
+      .f8-boundary-label { font-size: 10.5px; font-weight: 700; fill: #b45309; }
+      .f8-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .f8-box-orange { fill: #fffdf7; stroke: #f59e0b; stroke-width: 1.2; }
+      .f8-box-green { fill: #ecfdf5; stroke: #34d399; stroke-width: 1.1; }
+      .f8-box-net { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.1; }
+      .f8-box-title { font-size: 11px; font-weight: 700; fill: #334155; }
+      .f8-box-main { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f8-box-desc { font-size: 10.8px; fill: #52525b; }
+      .f8-constraint { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .f8-constraint-title { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .f8-constraint-text { font-size: 10.8px; fill: #52525b; }
+      .f8-info { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .f8-info-title { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .f8-info-text { font-size: 10.8px; fill: #52525b; }
+      .f8-blue-t { fill: #3730a3; }
+      .f8-orange-t { fill: #92400e; }
+      .f8-green-t { fill: #065f46; }
+      .f8-blue { fill: #4f46e5; }
+      .f8-orange { fill: #d97706; }
+      .f8-green { fill: #059669; }
+      .f8-edge { stroke: #94a3b8; stroke-width: 1.5; fill: none; marker-end: url(#f8-arr); }
+      .f8-edge-blue { stroke: #4f46e5; stroke-width: 1.5; fill: none; marker-end: url(#f8-arr-blue); }
+      .f8-edge-green { stroke: #059669; stroke-width: 1.5; fill: none; marker-end: url(#f8-arr-green); }
+    </style>
+    <marker id="f8-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#94a3b8" />
+    </marker>
+    <marker id="f8-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4f46e5" />
+    </marker>
+    <marker id="f8-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1168" height="728" rx="10" class="f8-bg" />
+
+  <text x="30" y="42" class="f8-title">沙箱执行器原理：声明式任务在干净 worker 中执行，产物先隔离再登记</text>
+  <text x="30" y="66" class="f8-sub">任务级幂等 + 租约看门狗 + 只读输入 / 独立输出；失败只按策略重试基础设施，不重放业务副作用</text>
+
+  <!-- Seven state cards -->
+  <g>
+    <rect x="22" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="22" y="92" width="4" height="112" rx="2" class="f8-blue" />
+    <text x="36" y="114" class="f8-mod f8-blue-t">① 受理</text>
+    <text x="36" y="136" class="f8-state">ACCEPTED</text>
+    <text x="36" y="158" class="f8-desc">mTLS / RBAC / schema</text>
+    <text x="36" y="176" class="f8-desc">幂等键去重</text>
+  </g>
+  <g>
+    <rect x="186" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="186" y="92" width="4" height="112" rx="2" class="f8-blue" />
+    <text x="200" y="114" class="f8-mod f8-blue-t">② 排队</text>
+    <text x="200" y="136" class="f8-state">QUEUED</text>
+    <text x="200" y="158" class="f8-desc">租户并发 + 优先级</text>
+    <text x="200" y="176" class="f8-desc">背压 / 取消</text>
+  </g>
+  <g>
+    <rect x="350" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="350" y="92" width="4" height="112" rx="2" class="f8-blue" />
+    <text x="364" y="114" class="f8-mod f8-blue-t">③ 调度</text>
+    <text x="364" y="136" class="f8-state">SCHEDULED</text>
+    <text x="364" y="158" class="f8-desc">profile 选池</text>
+    <text x="364" y="176" class="f8-desc">预留资源 + lease</text>
+  </g>
+  <g>
+    <rect x="514" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="514" y="92" width="4" height="112" rx="2" class="f8-orange" />
+    <text x="528" y="114" class="f8-mod f8-orange-t">④ 准备</text>
+    <text x="528" y="136" class="f8-state">PREPARING</text>
+    <text x="528" y="158" class="f8-desc">干净 rootfs / digest</text>
+    <text x="528" y="176" class="f8-desc">只读卷 / seccomp / cgroup</text>
+  </g>
+  <g>
+    <rect x="678" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="678" y="92" width="4" height="112" rx="2" class="f8-orange" />
+    <text x="692" y="114" class="f8-mod f8-orange-t">⑤ 执行</text>
+    <text x="692" y="136" class="f8-state">RUNNING</text>
+    <text x="692" y="158" class="f8-desc">argv 模板 / no shell</text>
+    <text x="692" y="176" class="f8-desc">heartbeat + watchdog</text>
+  </g>
+  <g>
+    <rect x="842" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="842" y="92" width="4" height="112" rx="2" class="f8-green" />
+    <text x="856" y="114" class="f8-mod f8-green-t">⑥ 回收</text>
+    <text x="856" y="136" class="f8-state">FINALIZING</text>
+    <text x="856" y="158" class="f8-desc">staging + manifest</text>
+    <text x="856" y="176" class="f8-desc">校验 + 内容安全</text>
+  </g>
+  <g>
+    <rect x="1006" y="92" width="150" height="112" rx="9" class="f8-card" />
+    <rect x="1006" y="92" width="4" height="112" rx="2" class="f8-green" />
+    <text x="1020" y="114" class="f8-mod f8-green-t">⑦ 完成</text>
+    <text x="1020" y="136" class="f8-state">SUCCEEDED</text>
+    <text x="1020" y="158" class="f8-desc">asset:// 登记</text>
+    <text x="1020" y="176" class="f8-desc">回调 + 销毁释放</text>
+  </g>
+
+  <line x1="172" y1="148" x2="184" y2="148" class="f8-edge" />
+  <line x1="336" y1="148" x2="348" y2="148" class="f8-edge" />
+  <line x1="500" y1="148" x2="512" y2="148" class="f8-edge" />
+  <line x1="664" y1="148" x2="676" y2="148" class="f8-edge" />
+  <line x1="828" y1="148" x2="840" y2="148" class="f8-edge" />
+  <line x1="992" y1="148" x2="1004" y2="148" class="f8-edge" />
+
+  <rect x="22" y="220" width="1134" height="36" rx="8" class="f8-fail" />
+  <text x="36" y="242" class="f8-fail-txt">失败分支：非零退出 / 输入错误 → FAILED；超时 → TIMED_OUT；主动取消 → CANCELLED；节点失联 → LOST，按 policy 与原幂等键重排。</text>
+
+  <!-- Left panel: isolation envelope -->
+  <rect x="22" y="274" width="800" height="446" rx="10" class="f8-panel" />
+  <text x="38" y="298" class="f8-panel-title">单个 SandboxTask 的隔离信封（每任务新建，任务结束销毁）</text>
+
+  <rect x="38" y="314" width="768" height="34" rx="7" class="f8-nodeagent" />
+  <text x="52" y="335" class="f8-box-desc">节点侧：Node Agent + Runtime Shim（create / start / kill / heartbeat）</text>
+  <line x1="754" y1="348" x2="754" y2="362" class="f8-edge-blue" />
+
+  <rect x="38" y="362" width="768" height="340" rx="12" class="f8-boundary" />
+  <text x="52" y="382" class="f8-boundary-label">每任务 Sandbox 实例边界（microVM / runc / runsc / Kata）</text>
+
+  <rect x="52" y="394" width="148" height="86" rx="8" class="f8-box" />
+  <text x="64" y="414" class="f8-box-title">输入卷（只读）</text>
+  <text x="64" y="438" class="f8-box-main">asset 快照</text>
+  <text x="64" y="460" class="f8-box-desc">sidecar 填充 / 只读</text>
+
+  <rect x="218" y="394" width="270" height="86" rx="8" class="f8-box-orange" />
+  <text x="230" y="414" class="f8-box-title">Worker 进程</text>
+  <text x="230" y="438" class="f8-box-main">ffmpeg / MCP 插件</text>
+  <text x="230" y="458" class="f8-box-desc">非 root · argv 模板</text>
+  <text x="230" y="474" class="f8-box-desc">只读 rootfs · tmpfs</text>
+
+  <rect x="646" y="394" width="148" height="86" rx="8" class="f8-box-green" />
+  <text x="658" y="414" class="f8-box-title">输出卷</text>
+  <text x="658" y="438" class="f8-box-main">staging</text>
+  <text x="658" y="460" class="f8-box-desc">task_id 隔离</text>
+  <text x="658" y="474" class="f8-box-desc">失败不登记</text>
+
+  <line x1="200" y1="437" x2="216" y2="437" class="f8-edge-blue" />
+  <line x1="488" y1="437" x2="644" y2="437" class="f8-edge-green" />
+
+  <rect x="52" y="506" width="440" height="62" rx="8" class="f8-box" />
+  <text x="64" y="526" class="f8-box-title">I/O Sidecar（唯一数据入口）</text>
+  <text x="64" y="546" class="f8-box-desc">task-scoped token · 仅本租户前缀</text>
+  <text x="64" y="562" class="f8-box-desc">拉取输入 / 上传 staging / 返回 manifest</text>
+
+  <rect x="520" y="506" width="274" height="62" rx="8" class="f8-box-net" />
+  <text x="532" y="526" class="f8-box-title">netns：deny all</text>
+  <text x="532" y="546" class="f8-box-desc">控制面 / K8s API / 元数据不可达</text>
+  <text x="532" y="562" class="f8-box-desc">tool 仅白名单 EgressService</text>
+
+  <rect x="52" y="572" width="742" height="118" rx="8" class="f8-constraint" />
+  <text x="64" y="592" class="f8-constraint-title">隔离与资源约束</text>
+  <text x="64" y="611" class="f8-constraint-text">seccomp / AppArmor / 最小 capabilities · 非 root</text>
+  <text x="64" y="629" class="f8-constraint-text">cgroup：CPU · 内存 · PIDs · IO · GPU 配额；临时盘限额</text>
+  <text x="64" y="647" class="f8-constraint-text">只读根 / 只读输入 / 独立输出；无宿主路径、无 Docker socket</text>
+  <text x="64" y="665" class="f8-constraint-text">worker 与 sidecar 分容器、分凭据，仅共享任务卷 / socket</text>
+  <text x="64" y="683" class="f8-constraint-text">超时 / OOM 杀进程组；TTL + lease 到期由 Reaper 回收</text>
+
+  <!-- Right panel: failure, idempotency, output -->
+  <rect x="836" y="274" width="320" height="446" rx="10" class="f8-panel" />
+  <text x="852" y="298" class="f8-panel-title">失败、幂等与回收</text>
+
+  <rect x="852" y="312" width="288" height="92" rx="8" class="f8-info" />
+  <text x="864" y="334" class="f8-info-title">幂等键</text>
+  <text x="864" y="354" class="f8-info-text">tenant + tool_call + attempt</text>
+  <text x="864" y="372" class="f8-info-text">→ 唯一 task_id</text>
+  <text x="864" y="388" class="f8-info-text">重复 submit 返回原任务</text>
+
+  <rect x="852" y="414" width="288" height="92" rx="8" class="f8-info" />
+  <text x="864" y="436" class="f8-info-title">失败分类</text>
+  <text x="864" y="456" class="f8-info-text">输入 / 参数错误：不重试</text>
+  <text x="864" y="474" class="f8-info-text">超时 / OOM / 节点故障：</text>
+  <text x="864" y="490" class="f8-info-text">按 policy 与原幂等键重试</text>
+
+  <rect x="852" y="516" width="288" height="92" rx="8" class="f8-info" />
+  <text x="864" y="538" class="f8-info-title">输出隔离</text>
+  <text x="864" y="558" class="f8-info-text">staging 路径含 task_id / attempt</text>
+  <text x="864" y="576" class="f8-info-text">校验 + 内容安全后才登记</text>
+  <text x="864" y="592" class="f8-info-text">失败产物不可见</text>
+
+  <rect x="852" y="618" width="288" height="92" rx="8" class="f8-info" />
+  <text x="864" y="640" class="f8-info-title">回调与回收</text>
+  <text x="864" y="660" class="f8-info-text">事件 at-least-once，带 task_version</text>
+  <text x="864" y="678" class="f8-info-text">Canda 去重，可查询补偿</text>
+  <text x="864" y="694" class="f8-info-text">lease 过期 → LOST + Reaper</text>
+</svg>
