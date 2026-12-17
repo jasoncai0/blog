@@ -1,8 +1,8 @@
 ---
 title: "三端共用的多模态视频 Agent 平台架构：控制编排、双层模型路由与近存储媒体数据面"
 date: "2026-12-16T14:40:00+08:00"
-summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；文末补充视频创作 Agent 常见 Skills/Tools 清单与三段镜头合成的 DAG 编排示例。"
-description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff，以及视频创作 Skills/Tools 清单与视频合成任务编排示例。"
+summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；文末补充视频创作 Agent 常见 Skills/Tools 清单、三段镜头合成的 DAG 编排示例，以及质检三层门禁与人工回路。"
+description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff、视频创作 Skills/Tools 清单与视频合成任务编排示例，以及技术/模型/人工三层质检机制。"
 tags: ["architecture", "harness", "context-engineering", "agent"]
 slug: "libtv-video-agent-platform-architecture"
 ---
@@ -433,8 +433,72 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 1. **接入、预取与规划。** 画布提交 session、3 个镜头句柄、旁白文本、音色句柄和输出规格；API 网关校验 RBAC 与配额后交给 Canda。`AssembleContext` 先激活 `video_compose_v3`，取回该 Skill 的 SOP、工具白名单和 `ComposeSpecV2` schema，再经拦截器批量调 `asset_inspect`，拿到 3 段镜头的 L1 摘要（时长、分辨率、音轨、首尾帧状态）；旁白文本走一次 `content_safety_check` 预检。`PlanAndThink` 把这些上下文与输出约束转成 DAG：每个节点只写 `step_id`、工具名和参数占位符，不携带媒体字节。
 2. **并行准备音频与字幕。** 计划批准后，`tts_synthesize` 与 `bgm_search` 同时派出。旁白经 TGW 选 TTS 模型、AgentKit 归一协议、EgressService 出网，返回音频句柄与字级时间戳；若上游仍在推理就返回 PENDING，Canda 把已返回的 BGM 句柄与批次状态写入 Checkpoint，释放协程。`bgm_search` 从授权曲库按情绪与时码召回候选；`subtitle_align` 依赖 TTS 的字级时间戳，生成 SRT 并检查行长与越长时间。
 3. **收敛时间线并出预览。** 屏障清零后重载快照，Canda 调 `timeline_create` 建一条 15 秒时间线：3 个视频 clip、1 条旁白轨、1 条 BGM 轨、1 条字幕轨；再用 `timeline_apply` 一次写入入出点、转场与音量包络。时间线用版本号加乐观锁提交，若用户同时在画布拖动 clip，旧版本提交会失败并触发重规划，不会覆盖。随后 `render_preview` 由 TOS / AI MediaKit 在存储内网渲染 720p HLS 代理流，返回任务号，Canda 再次写屏障挂起。
-4. **质检与局部回退。** 预览就绪后并行跑 `qc_check`、`content_safety_check` 与 `consistency_check`，检查黑帧、冻帧、响度、音画同步、字幕越界和相邻镜头角色一致性。任一项失败时只重跑受影响区间：9:16 裁切偏了改该画幅的构图参数，某个镜头黑帧只回退该 clip，不重生成已经确认的镜头，也不重跑 16:9 母版。
-5. **双画幅导出与资产回写。** 质检通过后，`platform_export_v2` 触发 `render_export` 分别生成 16:9 与 9:16 母版，`media_transcode` 产出 HLS 与封面，最后由 `asset_register` 把母版、代理流与字幕文件登记成新的 `asset://`，并挂上「3 镜头 + 旁白 + BGM」的父子血缘。三端画布收到完成事件后替换预览链接；之后重剪只引用新的时间线版本，不回调生成模型。
+4. **质检与局部回退。** 预览就绪后并行跑 `qc_check`、`content_safety_check` 与 `consistency_check`，检查黑帧、冻帧、响度、音画同步、字幕越界和相邻镜头角色一致性。任一项失败时只重跑受影响区间：9:16 裁切偏了改该画幅的构图参数，某个镜头黑帧只回退该 clip，不重生成已经确认的镜头，也不重跑 16:9 母版。质检的分层、置信度路由和人工回路见下一小节。
+5. **双画幅导出与资产回写。** 质检通过（高风险项须经人工确认）后，`platform_export_v2` 触发 `render_export` 分别生成 16:9 与 9:16 母版，`media_transcode` 产出 HLS 与封面，最后由 `asset_register` 把母版、代理流与字幕文件登记成新的 `asset://`，并挂上「3 镜头 + 旁白 + BGM」的父子血缘。三端画布收到完成事件后替换预览链接；之后重剪只引用新的时间线版本，不回调生成模型。
+
+### 质检怎么执行：三层门禁、自动修复与人工回路
+
+第 4 步里的 `qc_check` 并不是一次「合格/不合格」的二值判断。实际系统把它拆成三层：确定性技术检查、模型连续性与语义判分、人工复核；每层产出同一种结构化问题单，再由 Canda 按严重级别、置信度和风险路由到自动修复、人工审片或直接拦截。能全自动执行的是可测指标，硬切衔接、表演与审美这类判断只能自动预筛，最终由人确认；所有结论都落成带时码、证据帧和置信度的结构化工单。
+
+| 检查层 | 检查内容 | 实现机制 | 自动化程度 |
+|---|---|---|---|
+| 确定性技术检查 | 时长、帧率、分辨率、编码、黑帧、冻帧、响度、削波、音画同步、字幕越界与重叠、i2v 首尾帧回对 | `ffprobe` 读容器与流元数据；`ffmpeg` 的 `blackdetect` / `freezedetect` / `ebur128` 分别检测黑场、静帧与响度；用词级时间戳核对字幕入出点与音画落点，必要时用 lip-sync 模型给对齐分数；对成片首尾帧与输入关键帧做 SSIM/PSNR、感知哈希与视觉 embedding 相似度 | 全自动，作为硬门禁 |
+| 连续性与语义检查 | 角色/服装/道具一致性、180 度轴线、视线方向、动作承接、镜头运动、表演与情绪、审美与品牌调性 | 视觉语言模型对首尾帧对、抽帧拼图和 3 到 5 秒片段按 rubric 打分；人物/服饰 embedding 与参考资产做相似度；光流与帧差检查动作连续；镜头切分识别硬切/溶解/匹配剪辑 | 半自动，输出证据与置信度，不直接当终审 |
+| 人工复核 | 低置信/高风险项、最终母版、肖像与版权边界、自动分数与人工意见的冲突仲裁 | 画布端加载预览流和问题清单，审片人按时间码区间批注、选替代候选或接受；结果写成结构化 `review_verdict` | 人工为主，模型只做预筛与排序 |
+
+衔接帧要按转场类型分别处理。生成镜头的首尾帧本来就是输入关键帧，成片落盘后抽首帧和尾帧回对关键帧，用 SSIM/PSNR、感知哈希和视觉 embedding 计算相似度，这是确定性最强的一类检查。硬切不要求像素连续：前后镜头可以换景别、换场景，质检关注的是人物身份、服装道具、180 度轴线、视线方向与动作承接，这些交给视觉语言模型在首尾帧对上按 rubric 判断，再用人物 embedding 和光流方向交叉验证。只有溶解、叠化、匹配剪辑这类转场，才去查画面重叠、运动连续与有无闪帧。把硬切也按 SSIM 卡阈值，会把正常剪辑误判成穿帮；只靠视觉语言模型评硬切，又容易得到一段缺少证据的总分。
+
+主观项同样要拆成可验证的条目。以「衔接自然」为例，rubric 可以拆成四个二元项：同一角色、同一服装与手持道具、屏幕方向未翻转、动作与光线连续；再加一个 1 到 5 分的整体项。模型必须为每个子项输出证据帧时码、简短理由和置信度，不能只返回一个总分。评审模型最好与生成模型不同源，至少用多个评审配置投票；同一模型既生成又打分会有自偏好。金标集由人工标注的通过与问题类型构成；阈值、抽样比例和人工复核规则按 Skill 版本管理，每次换模型或调阈值都重测它与人工的一致率，模型分只作为排序信号。
+
+从这条链路看，自动化边界可以分成三档：
+
+1. **全自动。** 黑帧、冻帧、时长、帧率、响度、削波、字幕越界与重叠、i2v 首尾帧回对。这些是可测量的硬指标，失败后直接重跑受影响区间。
+2. **自动预筛、人工确认。** 角色/服装/道具一致性、轴线、动作衔接、表演与情绪、审美与品牌调性。模型给出问题清单、置信度和证据，低置信或高风险项进入人工审片。
+3. **必须人工。** 最终母版签发、肖像/版权/品牌合规边界，以及自动评分与人工意见冲突时的仲裁。主观判断无法证明机器评分与人的判断一致，所以自动化的定位是缩小审片范围，不是替代终审。
+
+人工复核也走异步节点。Canda 在需要人审时生成审片任务并挂起 session，画布端展示问题区间、证据帧和修复建议；审片人接受、按时间码区间批注驳回或改选候选，结果写成一条带时码的 `review_verdict`，不覆盖原质检报告。高风险项和最终母版导出都要等人工确认；低风险的 minor 问题可以批量抽检，不阻塞预览导出。人工节点与 TTS、渲染一样以 PENDING 挂起，因此也共用 Checkpoint 与回调唤醒机制。
+
+三层检查最后汇到一份 `QcReportV2`。Canda 不读模型的自然语言理由，只读结构化的严重级别、时码区间、置信度与 `auto_fixable`：blocker 自动进入局部修复，major 在高置信且可自动修复时重跑对应 clip，否则转人工，minor 只记录并抽检，安全类直接拦截。下面是一条含冻帧和衔接风险的问题单示例：
+
+```json
+{
+  "report_id": "qc_8421",
+  "timeline_version": 1,
+  "items": [
+    {
+      "code": "FRAME_FREEZE",
+      "severity": "blocker",
+      "clip_id": "vid_shot_02",
+      "start_ms": 5200,
+      "end_ms": 5700,
+      "evidence_frames": [
+        "asset://team_8/proj_ep1/qc/shot02_5200",
+        "asset://team_8/proj_ep1/qc/shot02_5700"
+      ],
+      "confidence": 1.0,
+      "auto_fixable": true,
+      "suggested_fix": "rerender_interval"
+    },
+    {
+      "code": "BOUNDARY_AXIS_RISK",
+      "severity": "major",
+      "clip_id": "vid_shot_01->vid_shot_02",
+      "start_ms": 5000,
+      "end_ms": 5000,
+      "evidence_frames": [
+        "asset://team_8/proj_ep1/qc/shot01_last",
+        "asset://team_8/proj_ep1/qc/shot02_first"
+      ],
+      "confidence": 0.61,
+      "auto_fixable": false,
+      "suggested_fix": "human_review"
+    }
+  ],
+  "verdict": "needs_human"
+}
+```
+
+这份报告仍然引用 `timeline_version` 和证据帧句柄，而不是把大图或视频回传进上下文。修完一个 clip 后，`compose_qc_v2` 只需对变更区间重跑技术检查，再对前一镜的尾帧和本镜首帧重算衔接分数；已经通过的镜头保留原有证据和报告，最后合并成新的版本。这样质检本身也有版本、有证据、有局部重跑范围，人工意见才能落到具体帧和具体 clip 上。
 
 ### 模块、Skill 与 Tool 的对应关系
 
@@ -445,7 +509,7 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 | 接入规划 | 三端画布 → API 网关 → Canda → 策略与扩展；模型调用经 TGW / AgentKit | `video_compose_v3` | `asset_inspect`（批量，同步）、`content_safety_check`（同步）；`PlanAndThink` 输出 DAG | 3 段镜头 L1 摘要、`ComposeSpecV2`、可执行 DAG |
 | 并行准备 | Canda → TGW / AgentKit → EgressService；Canda → 时间线服务 | `voiceover_v2`、`bgm_sfx_v1` | `tts_synthesize`（异步，可能 PENDING）、`bgm_search`；`subtitle_align` 依赖 TTS | 旁白音频 + 字级时间戳、SRT、BGM 句柄 |
 | 合成预览 | Canda → 时间线服务 → TOS / AI MediaKit | `rough_cut_v2`、`video_compose_v3` | `timeline_create`、`timeline_apply`、`render_preview`（异步 PENDING） | `timeline_version` v1、720p HLS 预览 |
-| 质检 | Canda → 治理竖线 | `compose_qc_v2` | `qc_check`、`content_safety_check`、`consistency_check` | 质检报告；失败时生成局部重跑计划 |
+| 质检 | Canda → 治理竖线 | `compose_qc_v2` | `qc_check`、`content_safety_check`、`consistency_check`；低置信度转人工审片 | `QcReportV2`；局部重跑计划或 `review_verdict` |
 | 导出回写 | 时间线服务 → TOS / AI MediaKit → 统一对象访问链路 → 三端画布 | `platform_export_v2` | `render_export` ×2、`media_transcode`、`thumbnail_generate`、`asset_register` | 双画幅母版、HLS、封面、`asset://` 与血缘 |
 
 ### 拓扑批次与同步方式
@@ -460,7 +524,8 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 | 字幕 | `subtitle_align` | TTS 的字级时间戳 | 同步 |
 | 时间线 | `timeline_create` → `timeline_apply` | 镜头、旁白、字幕、BGM 全部就绪 | 同步；乐观锁 version |
 | 预览与质检 | `render_preview` → `qc_check` ∥ `content_safety_check` ∥ `consistency_check` | 时间线版本提交成功 | 渲染异步 PENDING；质检在回调唤醒后同步执行 |
-| 交付 | `render_export` 16:9 ∥ `render_export` 9:16 ∥ `thumbnail_generate`；`media_transcode` → `asset_register` | 质检通过 | 渲染异步 PENDING；回调收敛后转入回写 |
+| 人工审片（条件） | 审片任务：按时间码批注、改选候选、接受或驳回 | 质检出现低置信/高风险项，或最终母版需签发 | 异步 PENDING；与 TTS、渲染共用 Checkpoint 与回调 |
+| 交付 | `render_export` 16:9 ∥ `render_export` 9:16 ∥ `thumbnail_generate`；`media_transcode` → `asset_register` | 质检通过，或人工确认 | 渲染异步 PENDING；回调收敛后转入回写 |
 
 这张表里有两类长任务：TTS 与渲染。`tts_synthesize` 返回 PENDING 时，Canda 把 `tgw_task_id`、已完成的素材句柄和当前计划版本一起写入 Checkpoint，然后释放协程；`render_preview` 同样。回调到达时只做原子减计数，减到零再重载快照，把下一批节点送入队列。这个设计让运行时容器在分钟级等待中可以随时重启，也避免了前置预览失败就把整条 15 秒成片从头生成。
 
