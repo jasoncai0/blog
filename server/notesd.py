@@ -178,7 +178,7 @@ def latest_question(thread: list, fallback: str = "") -> str:
 class Store:
     def __init__(self, path: str):
         self.path = path
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
         self.conn = sqlite3.connect(path, check_same_thread=False, timeout=10)
         self.conn.row_factory = sqlite3.Row
         self._subs: dict[str, list[queue.Queue]] = defaultdict(list)
@@ -193,7 +193,8 @@ class Store:
         self.conn.commit()
 
     def close(self) -> None:
-        self.conn.close()
+        with self._lock:
+            self.conn.close()
 
     # ---- users & tokens ----
     def create_user(self, username: str, password: str, role: str = "user") -> dict | None:
@@ -219,13 +220,15 @@ class Store:
         return {"id": cur.lastrowid, "username": username, "role": row["role"]}
 
     def user_by_name(self, username: str) -> sqlite3.Row | None:
-        return self.conn.execute(
-            "SELECT * FROM users WHERE username_lower = ?", ((username or "").lower(),)
-        ).fetchone()
+        with self._lock:
+            return self.conn.execute(
+                "SELECT * FROM users WHERE username_lower = ?", ((username or "").lower(),)
+            ).fetchone()
 
     def user_by_id(self, user_id: int) -> dict | None:
-        row = self.conn.execute("SELECT id, username, role FROM users WHERE id = ?", (user_id,)).fetchone()
-        return dict(row) if row else None
+        with self._lock:
+            row = self.conn.execute("SELECT id, username, role FROM users WHERE id = ?", (user_id,)).fetchone()
+            return dict(row) if row else None
 
     def create_token(self, user_id: int, name: str = "browser", expires: int = 0) -> str:
         token = secrets.token_urlsafe(32)
@@ -239,16 +242,17 @@ class Store:
         return token
 
     def user_for_token(self, token: str) -> dict | None:
-        row = self.conn.execute(
-            "SELECT u.id, u.username, u.role, a.expires FROM auth_tokens a"
-            " JOIN users u ON u.id = a.user_id WHERE a.token_hash = ?",
-            (token_hash(token),),
-        ).fetchone()
-        if row is None:
-            return None
-        if row["expires"] and row["expires"] <= now() // 1000:
-            return None
-        return {"id": row["id"], "username": row["username"], "role": row["role"]}
+        with self._lock:
+            row = self.conn.execute(
+                "SELECT u.id, u.username, u.role, a.expires FROM auth_tokens a"
+                " JOIN users u ON u.id = a.user_id WHERE a.token_hash = ?",
+                (token_hash(token),),
+            ).fetchone()
+            if row is None:
+                return None
+            if row["expires"] and row["expires"] <= now() // 1000:
+                return None
+            return {"id": row["id"], "username": row["username"], "role": row["role"]}
 
     def set_password(self, user_id: int, password: str) -> None:
         with self._lock:
@@ -273,32 +277,36 @@ class Store:
 
     # ---- notes ----
     def note(self, user_id: int, slug: str, note_id: str) -> sqlite3.Row | None:
-        return self.conn.execute(
-            "SELECT * FROM notes WHERE user_id = ? AND slug = ? AND id = ?", (user_id, slug, note_id)
-        ).fetchone()
+        with self._lock:
+            return self.conn.execute(
+                "SELECT * FROM notes WHERE user_id = ? AND slug = ? AND id = ?", (user_id, slug, note_id)
+            ).fetchone()
 
     def notes_for(self, user_id: int, slug: str) -> list[sqlite3.Row]:
-        return self.conn.execute(
-            "SELECT * FROM notes WHERE user_id = ? AND slug = ? AND deleted = 0 ORDER BY t ASC",
-            (user_id, slug),
-        ).fetchall()
+        with self._lock:
+            return self.conn.execute(
+                "SELECT * FROM notes WHERE user_id = ? AND slug = ? AND deleted = 0 ORDER BY t ASC",
+                (user_id, slug),
+            ).fetchall()
 
     def deleted_ids(self, user_id: int, slug: str) -> list[str]:
-        return [
-            row["id"]
-            for row in self.conn.execute(
-                "SELECT id FROM notes WHERE user_id = ? AND slug = ? AND deleted = 1", (user_id, slug)
-            )
-        ]
+        with self._lock:
+            return [
+                row["id"]
+                for row in self.conn.execute(
+                    "SELECT id FROM notes WHERE user_id = ? AND slug = ? AND deleted = 1", (user_id, slug)
+                )
+            ]
 
     def counts(self, user_id: int) -> dict[str, int]:
-        return {
-            row["slug"]: row["n"]
-            for row in self.conn.execute(
-                "SELECT slug, COUNT(*) AS n FROM notes WHERE user_id = ? AND deleted = 0 GROUP BY slug",
-                (user_id,),
-            )
-        }
+        with self._lock:
+            return {
+                row["slug"]: row["n"]
+                for row in self.conn.execute(
+                    "SELECT slug, COUNT(*) AS n FROM notes WHERE user_id = ? AND deleted = 0 GROUP BY slug",
+                    (user_id,),
+                )
+            }
 
     def put_note(self, user_id: int, slug: str, payload: dict) -> bool:
         with self._lock:
@@ -392,10 +400,11 @@ class Store:
 
     # ---- progress ----
     def progress(self, user_id: int) -> dict[str, dict]:
-        return {
-            row["slug"]: {"p": row["p"], "t": row["t"], "d": bool(row["d"])}
-            for row in self.conn.execute("SELECT * FROM progress WHERE user_id = ?", (user_id,))
-        }
+        with self._lock:
+            return {
+                row["slug"]: {"p": row["p"], "t": row["t"], "d": bool(row["d"])}
+                for row in self.conn.execute("SELECT * FROM progress WHERE user_id = ?", (user_id,))
+            }
 
     def put_progress(self, user_id: int, slug: str, p: int, t: int, d: bool) -> dict:
         with self._lock:
@@ -416,10 +425,11 @@ class Store:
 
     # ---- favorites ----
     def favorites(self, user_id: int) -> dict[str, int]:
-        return {
-            row["slug"]: row["t"]
-            for row in self.conn.execute("SELECT slug, t FROM favorites WHERE user_id = ?", (user_id,))
-        }
+        with self._lock:
+            return {
+                row["slug"]: row["t"]
+                for row in self.conn.execute("SELECT slug, t FROM favorites WHERE user_id = ?", (user_id,))
+            }
 
     def put_favorite(self, user_id: int, slug: str, t: int) -> dict:
         with self._lock:
@@ -474,27 +484,31 @@ class Store:
         return job
 
     def job(self, job_id: str) -> dict | None:
-        row = self.conn.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
-        return dict(row) if row else None
+        with self._lock:
+            row = self.conn.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
+            return dict(row) if row else None
 
     def active_job(self, note_id: str) -> dict | None:
-        row = self.conn.execute(
-            "SELECT * FROM jobs WHERE note_id=? AND status IN ('pending','running') ORDER BY created DESC LIMIT 1",
-            (note_id,),
-        ).fetchone()
-        return dict(row) if row else None
+        with self._lock:
+            row = self.conn.execute(
+                "SELECT * FROM jobs WHERE note_id=? AND status IN ('pending','running') ORDER BY created DESC LIMIT 1",
+                (note_id,),
+            ).fetchone()
+            return dict(row) if row else None
 
     def latest_job(self, note_id: str) -> dict | None:
-        row = self.conn.execute(
-            "SELECT * FROM jobs WHERE note_id=? ORDER BY created DESC LIMIT 1", (note_id,)
-        ).fetchone()
-        return dict(row) if row else None
+        with self._lock:
+            row = self.conn.execute(
+                "SELECT * FROM jobs WHERE note_id=? ORDER BY created DESC LIMIT 1", (note_id,)
+            ).fetchone()
+            return dict(row) if row else None
 
     def pending_jobs(self) -> list[dict]:
-        rows = self.conn.execute(
-            "SELECT * FROM jobs WHERE status='pending' ORDER BY created LIMIT 50"
-        ).fetchall()
-        return [dict(r) for r in rows]
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT * FROM jobs WHERE status='pending' ORDER BY created LIMIT 50"
+            ).fetchall()
+            return [dict(r) for r in rows]
 
     def claim_job(self, job_id: str, worker: str) -> dict | None:
         ts = now()
@@ -549,8 +563,9 @@ class Store:
         return self.session_for(slug) or {}
 
     def session_for(self, slug: str) -> dict | None:
-        row = self.conn.execute("SELECT * FROM sessions WHERE slug=?", (slug,)).fetchone()
-        return dict(row) if row else None
+        with self._lock:
+            row = self.conn.execute("SELECT * FROM sessions WHERE slug=?", (slug,)).fetchone()
+            return dict(row) if row else None
 
 
 class Limiter:

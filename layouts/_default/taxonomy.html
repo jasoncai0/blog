@@ -2,11 +2,11 @@
 {{- $pages := where .Pages "Params.private" "ne" true -}}
 <p class="back"><a href="{{ "/" | relURL }}">← 返回首页</a></p>
 <h1>{{ with index hugo.Data.tags .Data.Term }}{{ .name }}{{ else }}{{ .Data.Term }}{{ end }}</h1>
-<p class="tagline">{{ with index hugo.Data.tags .Data.Term }}{{ .description }}{{ end }} · 共 {{ len $pages }} 篇</p>
+<p class="tagline">{{ with index hugo.Data.tags .Data.Term }}{{ .description }}{{ end }} · 共 <span data-tag-count>{{ len $pages }}</span> 篇</p>
 
-<ul class="posts">
+<ul class="posts" data-tag-term="{{ .Data.Term }}">
 {{- range $pages.ByDate.Reverse }}
-<li><time>{{ .Date.Format "2006-01-02" }}</time><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p>{{ partial "tag-chips.html" . }}</div></li>
+<li data-date="{{ .Date.Format "2006-01-02" }}"><time>{{ .Date.Format "2006-01-02" }}</time><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p>{{ partial "tag-chips.html" . }}</div></li>
 {{- end }}
 </ul>
 {{ end }}

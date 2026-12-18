@@ -104,6 +104,12 @@ def main() -> None:
                 assert SECRET_PHRASE not in page.content(), "访客首页泄露私有标题"
                 assert not [u for u in seen_reqs if "/api/private" in u], f"访客不应请求私有接口: {seen_reqs}"
 
+                seen_reqs.clear()
+                page.goto(f"{base}/tags/industry.html")
+                page.wait_for_timeout(600)
+                assert SECRET_PHRASE not in page.content(), "访客标签页泄露私有标题"
+                assert not [u for u in seen_reqs if "/api/private" in u], f"访客标签页不应请求私有接口: {seen_reqs}"
+
                 page.goto(f"{base}/posts/{SLUG}.html")
                 page.wait_for_selector(".private-login-btn:not([hidden])")
                 assert "仅 Root 用户登录后可查看" in page.locator(".private-gate-msg").inner_text()
@@ -117,6 +123,10 @@ def main() -> None:
                 login_as(page_u, base, "Alice", "alice-pass")
                 page_u.wait_for_timeout(600)
                 assert SECRET_PHRASE not in page_u.content(), "普通用户首页不应看到私有文章"
+
+                page_u.goto(f"{base}/tags/industry.html")
+                page_u.wait_for_timeout(600)
+                assert SECRET_PHRASE not in page_u.content(), "普通用户标签页不应看到私有文章"
 
                 page_u.goto(f"{base}/posts/{SLUG}.html")
                 page_u.wait_for_function(
@@ -149,6 +159,20 @@ def main() -> None:
                 page_r.wait_for_selector(f'ul.posts li[data-progress-post="{SLUG}"]', timeout=10000)
                 item_text = page_r.locator(f'ul.posts li[data-progress-post="{SLUG}"]').inner_text()
                 assert SECRET_PHRASE in item_text and "私有" in item_text
+                page_r.wait_for_function(
+                    "() => Number(document.querySelector('nav.tag-cloud a.tag-chip[href=\"/tags/industry.html\"] .count')?.textContent || 0) > 1"
+                )
+
+                page_r.goto(f"{base}/tags/industry.html")
+                page_r.wait_for_selector(f'ul.posts li[data-progress-post="{SLUG}"]', timeout=10000)
+                assert SECRET_PHRASE in page_r.locator("ul.posts").inner_text(), "Root 标签页未注入私有文章"
+                tag_list_count = page_r.locator("ul.posts li").count()
+                assert page_r.locator("[data-tag-count]").inner_text() == str(tag_list_count), "标签页计数未同步"
+
+                page_r.goto(f"{base}/tags/index.html")
+                page_r.wait_for_function(
+                    "() => Number(document.querySelector('nav.tag-cloud a.tag-chip[href=\"/tags/industry.html\"] .count')?.textContent || 0) > 1"
+                )
                 assert not errors, f"页面脚本报错: {errors}"
                 ctx_root.close()
 

@@ -34,6 +34,12 @@
 {{- $auth := resources.Get "js/auth.js" | js.Build (dict "minify" true) | fingerprint }}
 <script type="module" src="{{ $auth.RelPermalink }}"></script>
 {{- end }}
+{{- if or (eq .Kind "term") (eq .Kind "taxonomy") }}
+{{- $priv := resources.Get "js/private-posts.js" | js.Build (dict "minify" true) | fingerprint }}
+<script type="module" src="{{ $priv.RelPermalink }}"></script>
+{{- $auth := resources.Get "js/auth.js" | js.Build (dict "minify" true) | fingerprint }}
+<script type="module" src="{{ $auth.RelPermalink }}"></script>
+{{- end }}
 {{- if or .IsHome .IsPage }}
 {{- $nav := resources.Get "js/site-nav.js" | js.Build (dict "minify" true) | fingerprint }}
 <script type="module" src="{{ $nav.RelPermalink }}"></script>

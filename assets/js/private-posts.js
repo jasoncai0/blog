@@ -129,86 +129,146 @@ async function hydratePrivateArticle(shell) {
   }
 }
 
-async function injectPrivateHomeList(list) {
+let privatePostsPromise = null;
+
+function loadPrivatePosts() {
   const me = current();
   const tk = token();
-  if (!isRootUser(me) || !tk) return;
+  if (!isRootUser(me) || !tk) return Promise.resolve([]);
 
   const api = window.__NOTES_API__ || "/api";
-  try {
-    const res = await fetch(`${api}/private/posts`, {
+  if (!privatePostsPromise) {
+    privatePostsPromise = fetch(`${api}/private/posts`, {
       headers: { Accept: "application/json", Authorization: `Bearer ${tk}` },
-    });
-    if (!res.ok) return;
-    const data = await res.json();
-    const posts = Array.isArray(data?.posts) ? data.posts : [];
-    if (!posts.length) return;
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => (Array.isArray(data?.posts) ? data.posts : []))
+      .catch(() => []);
+  }
+  return privatePostsPromise;
+}
 
-    for (const post of posts) {
-      if (!post.slug || list.querySelector(`li[data-progress-post="${CSS.escape(post.slug)}"]`)) continue;
-      const li = document.createElement("li");
-      li.dataset.date = post.date || "";
-      li.dataset.progressPost = post.slug;
-      li.dataset.private = "1";
+function postTags(post) {
+  if (Array.isArray(post.tags) && post.tags.length) return post.tags.map((tag) => String(tag));
+  const tmp = document.createElement("div");
+  tmp.innerHTML = post.tags_html || "";
+  return [...tmp.querySelectorAll("a.tag-chip")]
+    .map((chip) => {
+      const match = (chip.getAttribute("href") || "").match(/\/tags\/([^/]+)\.html$/);
+      return match ? decodeURIComponent(match[1]) : "";
+    })
+    .filter(Boolean);
+}
 
-      const timeEl = document.createElement("time");
-      timeEl.textContent = post.date || "";
+function makePrivateListItem(post) {
+  const li = document.createElement("li");
+  li.dataset.date = post.date || "";
+  li.dataset.progressPost = post.slug;
+  li.dataset.private = "1";
 
-      const entry = document.createElement("div");
-      entry.className = "entry";
+  const timeEl = document.createElement("time");
+  timeEl.textContent = post.date || "";
 
-      const link = document.createElement("a");
-      link.href = post.rel_permalink || `/posts/${post.slug}.html`;
-      link.textContent = post.title || post.slug;
+  const entry = document.createElement("div");
+  entry.className = "entry";
 
-      const badge = document.createElement("span");
-      badge.className = "private-badge";
-      badge.title = "仅 Root 用户可见";
-      badge.textContent = "私有";
+  const link = document.createElement("a");
+  link.href = post.rel_permalink || `/posts/${post.slug}.html`;
+  link.textContent = post.title || post.slug;
 
-      const summary = document.createElement("p");
-      summary.className = "summary";
-      summary.textContent = post.summary || "";
+  const badge = document.createElement("span");
+  badge.className = "private-badge";
+  badge.title = "仅 Root 用户可见";
+  badge.textContent = "私有";
 
-      const foot = document.createElement("div");
-      foot.className = "post-foot";
-      if (post.tags_html) {
-        const tmp = document.createElement("div");
-        tmp.innerHTML = post.tags_html;
-        if (tmp.firstElementChild) foot.append(tmp.firstElementChild);
-      }
-      const readMark = document.createElement("span");
-      readMark.className = "read-mark";
-      readMark.hidden = true;
-      const noteMark = document.createElement("span");
-      noteMark.className = "note-mark";
-      foot.append(readMark, noteMark);
+  const summary = document.createElement("p");
+  summary.className = "summary";
+  summary.textContent = post.summary || "";
 
-      entry.append(link, " ", badge, summary, foot);
-      li.append(timeEl, entry);
+  const foot = document.createElement("div");
+  foot.className = "post-foot";
+  if (post.tags_html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = post.tags_html;
+    if (tmp.firstElementChild) foot.append(tmp.firstElementChild);
+  }
+  const readMark = document.createElement("span");
+  readMark.className = "read-mark";
+  readMark.hidden = true;
+  const noteMark = document.createElement("span");
+  noteMark.className = "note-mark";
+  foot.append(readMark, noteMark);
 
-      const siblings = [...list.querySelectorAll("li[data-date]")];
-      const before = siblings.find((item) => (item.dataset.date || "") < (post.date || ""));
-      if (before) list.insertBefore(li, before);
-      else list.append(li);
-    }
+  entry.append(link, " ", badge, summary, foot);
+  li.append(timeEl, entry);
+  return li;
+}
 
-    window.dispatchEvent(new CustomEvent("jasoncai:private-list-updated"));
-  } catch {
-    /* 网络异常时静默降级，不影响公开首页 */
+function insertByDate(list, li) {
+  const siblings = [...list.querySelectorAll("li[data-date]")];
+  const before = siblings.find((item) => (item.dataset.date || "") < (li.dataset.date || ""));
+  if (before) list.insertBefore(li, before);
+  else list.append(li);
+}
+
+function injectPrivateHomeList(list, posts) {
+  for (const post of posts) {
+    if (!post.slug || list.querySelector(`li[data-progress-post="${CSS.escape(post.slug)}"]`)) continue;
+    insertByDate(list, makePrivateListItem(post));
+  }
+  window.dispatchEvent(new CustomEvent("jasoncai:private-list-updated"));
+}
+
+function injectPrivateTagList(list, posts) {
+  const term = list.dataset.tagTerm;
+  if (!term) return;
+  let added = 0;
+  for (const post of posts) {
+    if (!postTags(post).includes(term)) continue;
+    if (!post.slug || list.querySelector(`li[data-progress-post="${CSS.escape(post.slug)}"]`)) continue;
+    insertByDate(list, makePrivateListItem(post));
+    added += 1;
+  }
+  const count = document.querySelector("[data-tag-count]");
+  if (count) count.textContent = String(list.querySelectorAll("li").length);
+  if (added) window.dispatchEvent(new CustomEvent("jasoncai:private-list-updated"));
+}
+
+function augmentTagCloudCounts(posts) {
+  if (!posts.length) return;
+  const additions = new Map();
+  for (const post of posts) {
+    for (const tag of postTags(post)) additions.set(tag, (additions.get(tag) || 0) + 1);
+  }
+  for (const chip of document.querySelectorAll("nav.tag-cloud a.tag-chip")) {
+    if (chip.dataset.privateCountApplied) continue;
+    const match = (chip.getAttribute("href") || "").match(/\/tags\/([^/]+)\.html$/);
+    if (!match) continue;
+    const add = additions.get(decodeURIComponent(match[1])) || 0;
+    if (!add) continue;
+    const count = chip.querySelector(".count");
+    if (!count) continue;
+    count.textContent = String((Number(count.textContent) || 0) + add);
+    chip.dataset.privateCountApplied = "1";
   }
 }
 
-function boot() {
+async function boot() {
   const shell = document.querySelector("[data-private-shell]");
   if (shell) {
     hydratePrivateArticle(shell);
     return;
   }
+  const tagList = document.querySelector("ul.posts[data-tag-term]");
   const homeList = document.querySelector("ul.posts");
-  if (homeList && document.querySelector(".read-filter")) {
-    injectPrivateHomeList(homeList);
-  }
+  const isHomeList = Boolean(homeList && document.querySelector(".read-filter"));
+  if (!tagList && !isHomeList && !document.querySelector("nav.tag-cloud")) return;
+
+  const posts = await loadPrivatePosts();
+  if (!posts.length) return;
+  if (tagList) injectPrivateTagList(tagList, posts);
+  if (isHomeList) injectPrivateHomeList(homeList, posts);
+  augmentTagCloudCounts(posts);
 }
 
 if (document.readyState === "loading") {

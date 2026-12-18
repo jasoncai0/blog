@@ -80,6 +80,7 @@ def extract_private(public_dir: Path, out_dir: Path, content_dir: Path | None = 
                     "iso_date": payload.get("iso_date", ""),
                     "summary": payload.get("summary", ""),
                     "rel_permalink": payload.get("rel_permalink", f"/posts/{slug}.html"),
+                    "tags": payload.get("tags") or [],
                     "tags_html": payload.get("tags_html", ""),
                 }
             )
