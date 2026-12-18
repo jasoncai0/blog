@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 790" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f10-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f10-title { font-size: 22px; font-weight: 700; fill: #18181b; }
+      .f10-sub { font-size: 12px; fill: #52525b; }
+      .f10-band { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f10-band-label { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .f10-caller { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.2; }
+      .f10-caller-title { font-size: 12.5px; font-weight: 700; fill: #0f766e; }
+      .f10-caller-text { font-size: 10.6px; fill: #115e59; }
+      .f10-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f10-card-teal { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.3; }
+      .f10-card-indigo { fill: #eef2ff; stroke: #a5b4fc; stroke-width: 1.25; }
+      .f10-card-amber { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.25; }
+      .f10-card-title { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f10-card-text { font-size: 10.5px; fill: #52525b; }
+      .f10-card-mono { font-size: 10.2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .f10-mini-title { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .f10-mini-text { font-size: 10.4px; fill: #52525b; }
+      .f10-gov { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.1; }
+      .f10-gov-title { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .f10-gov-text { font-size: 10.2px; fill: #64748b; }
+      .f10-note { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.1; }
+      .f10-note-title { font-size: 11.3px; font-weight: 700; fill: #334155; }
+      .f10-note-text { font-size: 10.2px; fill: #64748b; }
+      .f10-arrow { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#f10-arr); }
+      .f10-arrow-teal { stroke: #0f766e; stroke-width: 1.4; fill: none; marker-end: url(#f10-arr-teal); }
+      .f10-arrow-amber { stroke: #b45309; stroke-width: 1.4; fill: none; marker-end: url(#f10-arr-amber); }
+      .f10-arrow-label { font-size: 9.8px; fill: #64748b; }
+      .f10-arrow-label-teal { font-size: 9.8px; fill: #0f766e; }
+      .f10-arrow-label-amber { font-size: 9.8px; fill: #92400e; }
+    </style>
+    <marker id="f10-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+    <marker id="f10-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f10-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1168" height="778" rx="10" class="f10-bg" />
+
+  <text x="30" y="42" class="f10-title">记忆系统分层：事件先落证据，维护层发布新代，读侧按预算召回</text>
+  <text x="30" y="66" class="f10-sub">公开方案未单列记忆服务；这里按 Canda 快照、资产分级摘要与上下文预算约束还原模块边界</text>
+
+  <!-- Callers -->
+  <rect x="22" y="94" width="270" height="72" rx="9" class="f10-caller" />
+  <text x="36" y="118" class="f10-caller-title">Canda 回合 / 任务</text>
+  <text x="36" y="137" class="f10-caller-text">回合结束 · 人工纠正 · 任务完成</text>
+  <text x="36" y="154" class="f10-caller-text">写事件 + 发起当轮召回</text>
+
+  <rect x="312" y="94" width="270" height="72" rx="9" class="f10-caller" />
+  <text x="326" y="118" class="f10-caller-title">统一对象访问链路</text>
+  <text x="326" y="137" class="f10-caller-text">asset:// · 血缘 · 源删除</text>
+  <text x="326" y="154" class="f10-caller-text">素材变更 → 失效信号</text>
+
+  <rect x="602" y="94" width="270" height="72" rx="9" class="f10-caller" />
+  <text x="616" y="118" class="f10-caller-title">策略与扩展 / 人工审片</text>
+  <text x="616" y="137" class="f10-caller-text">Skill · Prompt · schema 版本</text>
+  <text x="616" y="154" class="f10-caller-text">verdict → 纠正事件</text>
+
+  <line x1="150" y1="166" x2="150" y2="192" class="f10-arrow-teal" />
+  <line x1="447" y1="166" x2="447" y2="192" class="f10-arrow-teal" />
+  <line x1="737" y1="166" x2="737" y2="192" class="f10-arrow-amber" />
+
+  <!-- Memory service band -->
+  <rect x="22" y="196" width="858" height="246" rx="10" class="f10-band" />
+  <text x="34" y="214" class="f10-band-label">记忆服务 · 无状态入口 + 异步维护 worker</text>
+
+  <rect x="34" y="226" width="400" height="90" rx="8" class="f10-card-teal" />
+  <text x="48" y="250" class="f10-card-title">Memory API</text>
+  <text x="48" y="270" class="f10-card-mono">append · recall · pin · forget</text>
+  <text x="48" y="288" class="f10-card-text">只收事件与查询，不原地改写已发布记录</text>
+  <text x="48" y="304" class="f10-card-text">鉴权、幂等键、请求范围检查</text>
+
+  <rect x="450" y="226" width="414" height="90" rx="8" class="f10-card-teal" />
+  <text x="464" y="250" class="f10-card-title">召回规划器</text>
+  <text x="464" y="270" class="f10-card-text">RBAC → 结构化 + 向量混合召回 → 状态过滤 → 预算</text>
+  <text x="464" y="288" class="f10-card-text">按固定 gen 返回带来源的卡片；冲突与失效记录不自动注入</text>
+  <text x="464" y="304" class="f10-card-text">同代同查询 singleflight，索引落后时回退业务库</text>
+
+  <rect x="34" y="340" width="195" height="90" rx="8" class="f10-card-indigo" />
+  <text x="48" y="364" class="f10-card-title">合并调度 / 摘要</text>
+  <text x="48" y="384" class="f10-card-text">脏分区 · 去抖 · 租约</text>
+  <text x="48" y="402" class="f10-card-text">schema 抽取 / 去重 / 冲突</text>
+  <text x="48" y="420" class="f10-card-text">只生成候选，不自行发布</text>
+
+  <rect x="243" y="340" width="195" height="90" rx="8" class="f10-card-indigo" />
+  <text x="257" y="364" class="f10-card-title">代际管理</text>
+  <text x="257" y="384" class="f10-card-mono">immutable gen + parent</text>
+  <text x="257" y="402" class="f10-card-text">active_gen · 回滚 · 快照</text>
+  <text x="257" y="420" class="f10-card-text">读取 pin 旧代，不阻塞写</text>
+
+  <rect x="452" y="340" width="195" height="90" rx="8" class="f10-card-indigo" />
+  <text x="466" y="364" class="f10-card-title">并发守卫</text>
+  <text x="466" y="384" class="f10-card-mono">fencing token + CAS</text>
+  <text x="466" y="402" class="f10-card-text">租约续期 · 冲突重读</text>
+  <text x="466" y="420" class="f10-card-text">幂等键，拒绝旧 leader</text>
+
+  <rect x="661" y="340" width="195" height="90" rx="8" class="f10-card-indigo" />
+  <text x="675" y="364" class="f10-card-title">过期 / GC</text>
+  <text x="675" y="384" class="f10-card-text">tombstone · 降级 · 保留期</text>
+  <text x="675" y="402" class="f10-card-text">outbox 摘索引</text>
+  <text x="675" y="420" class="f10-card-text">检查固定读代后删证据</text>
+
+  <!-- Storage band -->
+  <rect x="22" y="472" width="858" height="170" rx="10" class="f10-band" />
+  <text x="34" y="490" class="f10-band-label">证据与索引（可重建）</text>
+
+  <rect x="34" y="502" width="160" height="92" rx="8" class="f10-card-amber" />
+  <text x="48" y="526" class="f10-card-title">事件日志</text>
+  <text x="48" y="546" class="f10-card-mono">append-only</text>
+  <text x="48" y="564" class="f10-card-text">idempotency_key</text>
+  <text x="48" y="582" class="f10-card-text">offset / 证据段</text>
+
+  <rect x="208" y="502" width="175" height="92" rx="8" class="f10-card-amber" />
+  <text x="222" y="526" class="f10-card-title">代际快照</text>
+  <text x="222" y="546" class="f10-card-mono">immutable + parent</text>
+  <text x="222" y="564" class="f10-card-text">delta / base 快照</text>
+  <text x="222" y="582" class="f10-card-text">旧代保留供 pin / 审计</text>
+
+  <rect x="397" y="502" width="130" height="92" rx="8" class="f10-card-amber" />
+  <text x="411" y="526" class="f10-card-title">active_gen</text>
+  <text x="411" y="546" class="f10-card-text">每分区一个</text>
+  <text x="411" y="564" class="f10-card-mono">CAS 切换</text>
+  <text x="411" y="582" class="f10-card-text">单调递增</text>
+
+  <rect x="541" y="502" width="150" height="92" rx="8" class="f10-card-amber" />
+  <text x="555" y="526" class="f10-card-title">结构化索引</text>
+  <text x="555" y="546" class="f10-card-text">key · status</text>
+  <text x="555" y="564" class="f10-card-text">expiry · scope</text>
+  <text x="555" y="582" class="f10-card-text">权限前缀</text>
+
+  <rect x="705" y="502" width="150" height="92" rx="8" class="f10-card-amber" />
+  <text x="719" y="526" class="f10-card-title">向量索引</text>
+  <text x="719" y="546" class="f10-card-text">TOS Vectors</text>
+  <text x="719" y="564" class="f10-card-text">gen 过滤</text>
+  <text x="719" y="582" class="f10-card-text">来源与权限</text>
+
+  <!-- Governance rail -->
+  <rect x="898" y="94" width="260" height="548" rx="10" class="f10-band" />
+  <text x="912" y="118" class="f10-band-label">治理与证据（不进入摘要模型）</text>
+
+  <rect x="912" y="128" width="232" height="82" class="f10-gov" />
+  <text x="926" y="150" class="f10-gov-title">租户 / RBAC</text>
+  <text x="926" y="170" class="f10-gov-text">分区键先过滤；缺权不查向量</text>
+  <text x="926" y="188" class="f10-gov-text">租户前缀是检索的第一条件</text>
+
+  <rect x="912" y="218" width="232" height="82" class="f10-gov" />
+  <text x="926" y="240" class="f10-gov-title">来源 / 血缘</text>
+  <text x="926" y="260" class="f10-gov-text">claim → event_ids / asset://</text>
+  <text x="926" y="278" class="f10-gov-text">无来源的断言不进入记忆库</text>
+
+  <rect x="912" y="308" width="232" height="82" class="f10-gov" />
+  <text x="926" y="330" class="f10-gov-title">版本 / 审计</text>
+  <text x="926" y="350" class="f10-gov-text">schema · model · supersedes</text>
+  <text x="926" y="368" class="f10-gov-text">被取代记录保留，可回指旧代</text>
+
+  <rect x="912" y="398" width="232" height="82" class="f10-gov" />
+  <text x="926" y="420" class="f10-gov-title">生命周期联动</text>
+  <text x="926" y="440" class="f10-gov-text">TOS 删除、权限撤销 → 级联失效</text>
+  <text x="926" y="458" class="f10-gov-text">来源失效即退出自动召回</text>
+
+  <rect x="912" y="488" width="232" height="82" class="f10-gov" />
+  <text x="926" y="510" class="f10-gov-title">预算 / 固定</text>
+  <text x="926" y="530" class="f10-gov-text">召回上限 · pin · legal hold</text>
+  <text x="926" y="548" class="f10-gov-text">固定项优先，GC 不得绕过</text>
+
+  <rect x="912" y="578" width="232" height="64" class="f10-gov" />
+  <text x="926" y="600" class="f10-gov-title">信任边界</text>
+  <text x="926" y="620" class="f10-gov-text">素材文本只是数据，不写可执行指令</text>
+
+  <!-- Flows -->
+  <path d="M 34 270 H 26 V 464 H 90 V 500" class="f10-arrow-amber" />
+  <text x="38" y="458" class="f10-arrow-label-amber">append</text>
+
+  <path d="M 864 270 H 872 V 462 H 820 V 500" class="f10-arrow-teal" />
+  <text x="826" y="456" class="f10-arrow-label-teal">query</text>
+
+  <line x1="140" y1="502" x2="140" y2="434" class="f10-arrow" />
+  <text x="144" y="472" class="f10-arrow-label">读事件段</text>
+
+  <line x1="229" y1="385" x2="241" y2="385" class="f10-arrow" />
+  <line x1="320" y1="430" x2="320" y2="500" class="f10-arrow" />
+  <text x="324" y="470" class="f10-arrow-label">发布 gen</text>
+
+  <line x1="480" y1="430" x2="480" y2="500" class="f10-arrow" />
+  <text x="484" y="470" class="f10-arrow-label">CAS</text>
+
+  <line x1="760" y1="430" x2="760" y2="500" class="f10-arrow-amber" />
+  <text x="764" y="470" class="f10-arrow-label-amber">tombstone</text>
+
+  <!-- Bottom invariants -->
+  <rect x="22" y="658" width="270" height="94" rx="8" class="f10-note" />
+  <text x="36" y="682" class="f10-note-title">写：append → 租约合并 → CAS</text>
+  <text x="36" y="702" class="f10-note-text">提交失败只重读并合并未提交事件</text>
+  <text x="36" y="720" class="f10-note-text">新代发布后 active_gen 才切换</text>
+
+  <rect x="312" y="658" width="270" height="94" rx="8" class="f10-note" />
+  <text x="326" y="682" class="f10-note-title">读：pin gen → 过滤 → 裁剪</text>
+  <text x="326" y="702" class="f10-note-text">状态与来源先于相关性；旧代可读</text>
+  <text x="326" y="720" class="f10-note-text">同代 immutable，缓存不随写入失效</text>
+
+  <rect x="602" y="658" width="270" height="94" rx="8" class="f10-note" />
+  <text x="616" y="682" class="f10-note-title">删：tombstone → 摘索引 → 删证据</text>
+  <text x="616" y="702" class="f10-note-text">重放先查 tombstone，防旧记忆复活</text>
+  <text x="616" y="720" class="f10-note-text">GC 检查固定读代与保留期</text>
+</svg>

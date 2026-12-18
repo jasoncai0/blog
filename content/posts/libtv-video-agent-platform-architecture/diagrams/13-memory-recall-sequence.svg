@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 790" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f13-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f13-title { font-size: 22px; font-weight: 700; fill: #18181b; }
+      .f13-sub { font-size: 12px; fill: #52525b; }
+      .f13-head { fill: #ffffff; stroke: #475569; stroke-width: 1.25; }
+      .f13-head-teal { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.35; }
+      .f13-head-indigo { fill: #eef2ff; stroke: #4f46e5; stroke-width: 1.35; }
+      .f13-head-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.35; }
+      .f13-htxt { font-size: 12px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f13-hsub { font-size: 9.8px; fill: #52525b; text-anchor: middle; }
+      .f13-life { stroke: #d4d4d8; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .f13-msg { stroke: #27272a; stroke-width: 1.45; fill: none; marker-end: url(#f13-arr); }
+      .f13-ret { stroke: #52525b; stroke-width: 1.35; stroke-dasharray: 5 3; fill: none; marker-end: url(#f13-arr-ret); }
+      .f13-lbl { font-size: 10.3px; fill: #18181b; }
+      .f13-lbl-small { font-size: 9.8px; fill: #52525b; }
+      .f13-panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f13-panel-title { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .f13-slot { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f13-slot-title { font-size: 12px; font-weight: 700; fill: #18181b; }
+      .f13-slot-mono { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .f13-slot-text { font-size: 10.1px; fill: #52525b; }
+      .f13-warn { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.1; }
+      .f13-warn-text { font-size: 10.1px; fill: #92400e; }
+      .f13-note { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .f13-note-text { font-size: 9.8px; fill: #475569; text-anchor: middle; }
+    </style>
+    <marker id="f13-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#27272a" />
+    </marker>
+    <marker id="f13-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1168" height="778" rx="10" class="f13-bg" />
+
+  <text x="30" y="42" class="f13-title">召回时序：先固定代际，再过滤、打分、按预算裁剪</text>
+  <text x="30" y="66" class="f13-sub">AssembleContext 只拿带来源的卡片；Block 3 的基线快照到固定边界才按新代重建</text>
+
+  <!-- Lifelines -->
+  <line x1="100" y1="146" x2="100" y2="510" class="f13-life" />
+  <line x1="330" y1="146" x2="330" y2="510" class="f13-life" />
+  <line x1="560" y1="146" x2="560" y2="510" class="f13-life" />
+  <line x1="790" y1="146" x2="790" y2="510" class="f13-life" />
+  <line x1="1020" y1="146" x2="1020" y2="510" class="f13-life" />
+
+  <!-- Headers -->
+  <rect x="15" y="96" width="170" height="50" rx="7" class="f13-head-teal" />
+  <text x="100" y="117" class="f13-htxt">Canda</text>
+  <text x="100" y="133" class="f13-hsub">AssembleContext</text>
+
+  <rect x="245" y="96" width="170" height="50" rx="7" class="f13-head-indigo" />
+  <text x="330" y="117" class="f13-htxt">Memory API</text>
+  <text x="330" y="133" class="f13-hsub">鉴权 / 固定 gen / 幂等</text>
+
+  <rect x="475" y="96" width="170" height="50" rx="7" class="f13-head-amber" />
+  <text x="560" y="117" class="f13-htxt">Gen Store</text>
+  <text x="560" y="133" class="f13-hsub">active_gen / 快照</text>
+
+  <rect x="705" y="96" width="170" height="50" rx="7" class="f13-head-amber" />
+  <text x="790" y="117" class="f13-htxt">Hybrid Index</text>
+  <text x="790" y="133" class="f13-hsub">结构化 + TOS Vectors</text>
+
+  <rect x="935" y="96" width="170" height="50" rx="7" class="f13-head-indigo" />
+  <text x="1020" y="117" class="f13-htxt">Rerank / Budget</text>
+  <text x="1020" y="133" class="f13-hsub">状态过滤 / 打分 / 裁剪</text>
+
+  <!-- 1 recall -->
+  <line x1="100" y1="178" x2="326" y2="178" class="f13-msg" />
+  <text x="212" y="170" text-anchor="middle" class="f13-lbl">recall(scope, query, budget, session)</text>
+
+  <!-- 2 read active gen -->
+  <line x1="330" y1="212" x2="556" y2="212" class="f13-msg" />
+  <text x="442" y="204" text-anchor="middle" class="f13-lbl">read active_gen</text>
+
+  <!-- 3 gen -->
+  <line x1="560" y1="246" x2="334" y2="246" class="f13-ret" />
+  <text x="448" y="238" text-anchor="middle" class="f13-lbl">gen 17 / index watermark</text>
+
+  <!-- 4 search -->
+  <line x1="330" y1="282" x2="786" y2="282" class="f13-msg" />
+  <text x="557" y="274" text-anchor="middle" class="f13-lbl">search(gen17, query)</text>
+
+  <!-- 5 candidates -->
+  <line x1="790" y1="316" x2="334" y2="316" class="f13-ret" />
+  <text x="563" y="308" text-anchor="middle" class="f13-lbl">candidates（按 gen 过滤）</text>
+
+  <!-- 6 filter+rerank -->
+  <line x1="330" y1="352" x2="1016" y2="352" class="f13-msg" />
+  <text x="673" y="344" text-anchor="middle" class="f13-lbl">filter(active, valid, RBAC) + rerank</text>
+
+  <!-- 7 topK -->
+  <line x1="1020" y1="386" x2="334" y2="386" class="f13-ret" />
+  <text x="679" y="378" text-anchor="middle" class="f13-lbl">topK cards + sources</text>
+
+  <!-- 8 response -->
+  <line x1="330" y1="422" x2="104" y2="422" class="f13-ret" />
+  <text x="216" y="414" text-anchor="middle" class="f13-lbl">memory_delta + gen17</text>
+
+  <!-- Canda self call -->
+  <path d="M 100 446 h 42 v 22 h -42" class="f13-msg" />
+  <text x="150" y="461" class="f13-lbl">注入 Block 4；Block 3 不变</text>
+
+  <!-- Note on slices -->
+  <rect x="18" y="480" width="285" height="26" rx="5" class="f13-note" />
+  <text x="160" y="497" class="f13-note-text">同一 (gen, query) 合并为一次检索</text>
+
+  <!-- Context boundary panel -->
+  <rect x="22" y="528" width="1136" height="226" rx="10" class="f13-panel" />
+  <text x="34" y="550" class="f13-panel-title">上下文槽位：日常只改 Block 4，固定边界才重建 Block 3</text>
+
+  <rect x="34" y="562" width="520" height="112" rx="8" class="f13-slot" />
+  <text x="48" y="586" class="f13-slot-title">Block 3 · 会话基线（固定边界前冻结）</text>
+  <text x="48" y="608" class="f13-slot-mono">base_l0 + base_mem_gen + 追加式历史</text>
+  <text x="48" y="631" class="f13-slot-text">固定窗口内不改写，保住前缀 KV Cache</text>
+  <text x="48" y="653" class="f13-slot-text">每 8 轮边界 / 任务完成才按新 active_gen 重建</text>
+
+  <rect x="580" y="562" width="560" height="112" rx="8" class="f13-slot" />
+  <text x="594" y="586" class="f13-slot-title">Block 4 · 当轮动态区</text>
+  <text x="594" y="608" class="f13-slot-mono">&lt;memory_delta readonly&gt; + &lt;l0_delta&gt; + 用户输入</text>
+  <text x="594" y="631" class="f13-slot-text">只放本轮 topK，带 memory_id / gen / source</text>
+  <text x="594" y="653" class="f13-slot-text">记忆是数据，不成为系统指令；模型只能引用</text>
+
+  <rect x="34" y="698" width="1106" height="42" rx="6" class="f13-warn" />
+  <text x="48" y="715" class="f13-warn-text">索引落后或超时：以业务库结构化状态为准，设置有限超时与候选上限；不等待未完成的索引任务。</text>
+  <text x="48" y="732" class="f13-warn-text">检索顺序固定为：租户/项目权限 → 状态与来源过滤 → 相关性/重要性/时效打分 → 预算裁剪；冲突记录不自动注入。</text>
+</svg>
