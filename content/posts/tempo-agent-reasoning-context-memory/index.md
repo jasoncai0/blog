@@ -33,6 +33,56 @@ Tempo 将系统拆成「只读推理层」和「确定性执行层」，把语�
 
 确定性代码负责三类必须 100% 可验证的硬边界：`calendarGuard` 的时间区间算术（过期拒绝、同标题同时间去重、重叠冲突确认）、邮件发送前的版本化审批与幂等回执，以及 `replyReview` 对只读回复的防幻觉审查。此前实测中踩过一个典型坑：`replyReview` 未传入真实的 `calendarEvents`、`tasks` 和 `memories`，导致模型基于 `list_calendar` 查出的正确回答被审查器误判为幻觉并改写成「我还没有查询你的日历」。补齐这三类只读快照后，误杀消失。
 
+## Tempo 工具全景：三层 25 个工具的定位与边界
+
+Tempo 没有把所有工具平铺在一个大池子里，而是按**权限边界与执行位置**拆成三层共 25 个工具：主对话意图层只读不写，邮件执行器受版本与审批约束，广义任务助手层走乐观锁与冲突拦截。
+
+### 1. 主对话意图 ReAct 工具（`server/intent-agent.ts`，8 个）
+
+定位：服务全局文字与语音对话入口，负责多步只读感知与结构化写提案，不直接修改数据库。
+
+| 工具名 | 性质 | 定位与作用 |
+|---|---|---|
+| `list_tasks` | 只读 | 读取当前会话的邮件任务（ID、收件人、主题、状态、版本），用于多稿消歧与进度回答 |
+| `list_calendar` | 只读 | 读取合并后的本地日程（对话日程 + 日历面板日程），支撑按人、按周与忙闲语义查询 |
+| `list_pending_questions` | 只读 | 读取当前未决澄清卡与选项，判断用户是在回答旧问题还是提出新需求 |
+| `list_memories` | 只读 | 按 `kind` / `query` / `limit` 按需检索长期偏好、项目约定与情景澄清，避免首轮全量灌入 |
+| `list_contacts` | 只读 | 读取联系人与邮箱映射，用于收件人寻址与未知联系人澄清 |
+| `parse_calendar_request` | 只读 | 调用本地上海时区解析器核对相对日期与钟点，仅作时间校对，不覆盖模型提取的标题 |
+| `find_free_slots` | 只读 | 按日期、时段与会议时长计算避开已有日程的真实空闲槽位 |
+| `submit_intent` | 终态提案 | 仅在写操作或状态机流转时提交结构化路由并做环内参数校验；纯只读问答（路线 A）免调用 |
+
+### 2. 邮件任务执行器工具（`server/engine-skill.ts`，6 个）
+
+定位：运行在后台邮件任务状态机中，强制「先读资料、再冻结草稿、经审批后幂等投递」的顺序约束。
+
+| 工具名 | 性质 | 定位与作用 |
+|---|---|---|
+| `list_sources` | 只读 | 列出项目可用资料清单（ID、来源、日期） |
+| `read_source` | 只读 | 按 ID 逐份读取资料原文与可核验事实，推进实时读取进度 |
+| `save_draft` | 写草稿 | 基于已读依据与用户要求生成冻结版本草稿（递增 `revision`） |
+| `request_approval` | 建预览 | 基于冻结草稿生成带时效的独立发送确认卡（绑定 `operationId`） |
+| `send_mail` | 外发（不可盲重试） | 消费已批准授权与冻结参数向模拟邮箱投递，确保单次幂等 |
+| `lookup_receipt` | 只读对账 | 凭原 `operationId` 查询真实投递回执，用于回执丢失后的核实恢复 |
+
+### 3. Tempo 广义任务与知识库工具（`server/tempo-service.ts`，11 个）
+
+定位：服务 `/api/tempo/assistant` 助手循环，覆盖广义待办、日程、提醒与本地向量知识库的完整读写；写操作默认校验 `expectedRevision` 乐观锁与日程冲突。
+
+| 工具名 | 性质 | 定位与作用 |
+|---|---|---|
+| `search_knowledge` | 只读 | 检索本地 `sqlite-vec` 向量库（不可用时降级关键词），跨任务、日程与文档召回 |
+| `list_tasks` | 只读 | 按状态（`open`/`done`/`cancelled`）和类型（`general`/`calendar_event`）列出广义任务 |
+| `create_task` | 写入 | 创建广义待办任务，支持优先级、截止时间与提醒列表 |
+| `update_task` | 写入（乐观锁） | 校验 `expectedRevision` 后更新任务或日程的标题、时间、地点与描述 |
+| `complete_task` | 写入（乐观锁） | 将指定任务标记为已完成 |
+| `delete_task` | 写入（乐观锁） | 软删除任务或日程，并同步清理工作区生成的 Markdown 草稿 |
+| `list_calendar` | 只读 | 按时间区间查询日历日程 |
+| `create_calendar_event` | 写入（冲突拦截） | 创建日程事件，时间重叠时返回 `409` 冲突列表与空闲时段建议 |
+| `find_free_slots` | 只读 | 按起止时间与工作时段计算可用空档 |
+| `create_reminder` | 写入 | 为指定任务创建定时站内或桌面提醒 |
+| `suggest` | 只读推荐 | 综合任务优先级、临近截止时间与空闲时段生成行动建议 |
+
 ## Context Window 分块编排：为什么不能把时间戳写进 System Prompt
 
 在早期版本里，Tempo 的 `intent-agent.ts` 把 `当前时间：2026年12月21日星期一 15:07（Asia/Shanghai）` 直接拼在了 System Prompt 中间，同时把全部 `calendarEvents`、`memories`（含所有历史澄清）和 `historyContext.preferences` 一次性塞进首轮 `user` 消息。
