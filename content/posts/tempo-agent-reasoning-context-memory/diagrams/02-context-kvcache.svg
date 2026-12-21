@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 472">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e50"/>
+    </marker>
+    <marker id="f2-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+    .f2-sec { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .f2-hit { fill: #dcfce7; stroke: #15803d; stroke-width: 1.5; rx: 6; }
+    .f2-warm { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.5; rx: 6; }
+    .f2-miss { fill: #fee2e2; stroke: #b91c1c; stroke-width: 1.5; rx: 6; }
+    .f2-dyn { fill: #fef3c7; stroke: #b45309; stroke-width: 1.5; rx: 6; }
+    .f2-bt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f2-bs { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #334155; }
+    .f2-tag-ok { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; fill: #15803d; }
+    .f2-tag-bad { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
+    .f2-brace { fill: none; stroke: #15803d; stroke-width: 1.6; }
+    .f2-brace-red { fill: none; stroke: #b91c1c; stroke-width: 1.6; stroke-dasharray: 5 3; }
+    .f2-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+  </style>
+
+  <rect class="f2-bg" x="0" y="0" width="1080" height="472"/>
+  <text class="f2-title" x="28" y="36">Context Window 前缀编排对照：动态时间戳与全量注入如何影响 KV-Cache</text>
+  <text class="f2-sub" x="28" y="56">Prefix Caching 按 Token 前缀严格匹配；任意前缀位变动都会导致其后所有块缓存失效</text>
+
+  <!-- BEFORE -->
+  <text class="f2-sec" x="28" y="96">改造前：时间戳插在 System Prompt 中部 + 首轮全量倾倒数据</text>
+
+  <rect class="f2-hit" x="28" y="110" width="170" height="66"/>
+  <text class="f2-bt" x="113" y="136" text-anchor="middle">Tools + routePrompt</text>
+  <text class="f2-bs" x="113" y="156" text-anchor="middle">静态前缀（命中）</text>
+
+  <rect class="f2-miss" x="206" y="110" width="154" height="66"/>
+  <text class="f2-bt" x="283" y="136" text-anchor="middle">当前时间（分钟）</text>
+  <text class="f2-bs" x="283" y="156" text-anchor="middle">每分钟变化 → 断链</text>
+
+  <rect class="f2-miss" x="368" y="110" width="236" height="66"/>
+  <text class="f2-bt" x="486" y="136" text-anchor="middle">后半段 System Prompt（800+ 字）</text>
+  <text class="f2-bs" x="486" y="156" text-anchor="middle">被迫重算 Prefill（Cache Miss）</text>
+
+  <rect class="f2-miss" x="612" y="110" width="268" height="66"/>
+  <text class="f2-bt" x="746" y="136" text-anchor="middle">全量 calendarEvents + 全部记忆（双重）</text>
+  <text class="f2-bs" x="746" y="156" text-anchor="middle">含全部历史 clarification，线性膨胀</text>
+
+  <rect class="f2-miss" x="888" y="110" width="164" height="66"/>
+  <text class="f2-bt" x="970" y="136" text-anchor="middle">recent + 用户 text</text>
+  <text class="f2-bs" x="970" y="156" text-anchor="middle">全量 Miss</text>
+
+  <path class="f2-brace-red" d="M 206 184 L 206 196 L 1052 196 L 1052 184"/>
+  <text class="f2-tag-bad" x="629" y="214" text-anchor="middle">跨分钟即从第 2 块起整段 KV-Cache 失效，后半段静态规则与历史全部重算</text>
+
+  <!-- AFTER -->
+  <text class="f2-sec" x="28" y="256">改造后：按变化频率由低到高排布（100% 静态 System + 摘要进首轮 + 时间下沉末尾）</text>
+
+  <rect class="f2-hit" x="28" y="270" width="290" height="66"/>
+  <text class="f2-bt" x="173" y="296" text-anchor="middle">Tools + 100% 静态 System Prompt</text>
+  <text class="f2-bs" x="173" y="316" text-anchor="middle">0 动态变量 · 跨天/跨会话永久命中</text>
+
+  <rect class="f2-warm" x="326" y="270" width="234" height="66"/>
+  <text class="f2-bt" x="443" y="296" text-anchor="middle">summary + memorySummary</text>
+  <text class="f2-bs" x="443" y="316" text-anchor="middle">低频变动 · 最多 12 条偏好 + 计数</text>
+
+  <rect class="f2-warm" x="568" y="270" width="200" height="66"/>
+  <text class="f2-bt" x="668" y="296" text-anchor="middle">recent（最近 4 轮）</text>
+  <text class="f2-bs" x="668" y="316" text-anchor="middle">只追加不回改 · 压缩前前缀复用</text>
+
+  <rect class="f2-dyn" x="776" y="270" width="128" height="66"/>
+  <text class="f2-bt" x="840" y="296" text-anchor="middle">openQuestions</text>
+  <text class="f2-bs" x="840" y="316" text-anchor="middle">counts 轻量索引</text>
+
+  <rect class="f2-dyn" x="912" y="270" width="140" height="66"/>
+  <text class="f2-bt" x="982" y="296" text-anchor="middle">currentTime + text</text>
+  <text class="f2-bs" x="982" y="316" text-anchor="middle">每轮必变 · 置最末尾</text>
+
+  <path class="f2-brace" d="M 28 344 L 28 356 L 768 356 L 768 344"/>
+  <text class="f2-tag-ok" x="398" y="374" text-anchor="middle">稳定前缀区：静态 System 100% 命中，压缩前 summary + memorySummary + 前序 recent 连续复用</text>
+
+  <!-- Compaction bar -->
+  <rect class="f2-box" x="28" y="394" width="1024" height="60"/>
+  <text class="f2-bt" x="44" y="418">compact() 触发门禁：</text>
+  <text class="f2-bs" x="190" y="418">未压缩已完成轮次 &gt; 4 且 user + assistant 累计字符 ≥ 3360（contextBudget × 0.7）</text>
+  <text class="f2-bs" x="44" y="440">触发后增量写入 summary.highlights（最多 8 条，严格排除带 memoryId 的偏好消息防回流）并推进单会话 watermark</text>
+</svg>

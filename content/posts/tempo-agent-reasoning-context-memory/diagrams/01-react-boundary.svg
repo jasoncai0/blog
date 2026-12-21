@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520">
+  <defs>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e50"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="f1-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #475569; }
+    .f1-lane { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; rx: 10; }
+    .f1-lane-read { fill: #f0f9f6; stroke: #b7dfd2; stroke-width: 1.2; rx: 10; }
+    .f1-lane-write { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.2; rx: 10; }
+    .f1-lane-lbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .f1-node { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; rx: 8; }
+    .f1-node-teal { fill: #ffffff; stroke: #1b5e50; stroke-width: 1.6; rx: 8; }
+    .f1-node-amber { fill: #ffffff; stroke: #b45309; stroke-width: 1.6; rx: 8; }
+    .f1-node-dark { fill: #1b5e50; stroke: #14493e; stroke-width: 1.4; rx: 8; }
+    .f1-nt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; fill: #0f172a; }
+    .f1-nt-w { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; fill: #ffffff; }
+    .f1-ns { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #475569; }
+    .f1-ns-w { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #d1fae5; }
+    .f1-edge { fill: none; stroke: #475569; stroke-width: 1.6; }
+    .f1-edge-teal { fill: none; stroke: #1b5e50; stroke-width: 1.8; }
+    .f1-edge-amber { fill: none; stroke: #b45309; stroke-width: 1.8; }
+    .f1-edge-dash { fill: none; stroke: #1b5e50; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .f1-elbl { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+  </style>
+
+  <rect class="f1-bg" x="0" y="0" width="1080" height="520"/>
+  <text class="f1-title" x="28" y="36">Tempo 意图推理与执行边界（只读 ReAct + 路线 A 直出 + 确定性写门禁）</text>
+  <text class="f1-sub" x="28" y="56">LLM 负责多步只读感知与推理；写操作与状态机流转必须经 submit_intent 交由引擎护栏校验后落库</text>
+
+  <!-- Swimlanes -->
+  <rect class="f1-lane-read" x="24" y="76" width="1032" height="176"/>
+  <text class="f1-lane-lbl" x="40" y="100">只读推理层 · server/intent-agent.ts（ReAct Loop，最多 6 轮）</text>
+
+  <rect class="f1-lane-write" x="24" y="268" width="1032" height="132"/>
+  <text class="f1-lane-lbl" x="40" y="292">确定性执行与护栏层（engine.ts）</text>
+
+  <rect class="f1-lane" x="24" y="414" width="1032" height="90"/>
+  <text class="f1-lane-lbl" x="40" y="436">持久化与回复审查层 · SQLite（viki_records）+ 语音合成</text>
+
+  <!-- Lane 1 Nodes -->
+  <rect class="f1-node" x="44" y="122" width="150" height="72"/>
+  <text class="f1-nt" x="119" y="150" text-anchor="middle">用户输入</text>
+  <text class="f1-ns" x="119" y="170" text-anchor="middle">文字 / 火山 STT 2.0</text>
+  <text class="f1-ns" x="119" y="185" text-anchor="middle">附静态前缀 + 摘要</text>
+
+  <rect class="f1-node-teal" x="242" y="114" width="212" height="90"/>
+  <text class="f1-nt" x="348" y="140" text-anchor="middle">ReAct LLM 推理核心</text>
+  <text class="f1-ns" x="348" y="160" text-anchor="middle">自主决定调用只读工具</text>
+  <text class="f1-ns" x="348" y="177" text-anchor="middle">校验失败时在环内自我修正</text>
+  <text class="f1-ns" x="348" y="194" text-anchor="middle">静态 System Prompt 零时间戳</text>
+
+  <rect class="f1-node" x="504" y="106" width="246" height="58"/>
+  <text class="f1-nt" x="627" y="129" text-anchor="middle">只读工具集（Function Calling）</text>
+  <text class="f1-ns" x="627" y="149" text-anchor="middle">list_calendar / find_free_slots / list_memories</text>
+
+  <rect class="f1-node-dark" x="812" y="120" width="220" height="76"/>
+  <text class="f1-nt-w" x="922" y="147" text-anchor="middle">路线 A：纯只读问答直出</text>
+  <text class="f1-ns-w" x="922" y="167" text-anchor="middle">直接输出自然语言 content</text>
+  <text class="f1-ns-w" x="922" y="184" text-anchor="middle">免调 submit_intent，包装为 chat</text>
+
+  <!-- Lane 2 Nodes -->
+  <rect class="f1-node-amber" x="242" y="308" width="212" height="72"/>
+  <text class="f1-nt" x="348" y="334" text-anchor="middle">submit_intent 终态提案</text>
+  <text class="f1-ns" x="348" y="354" text-anchor="middle">Schema + 业务规则校验</text>
+  <text class="f1-ns" x="348" y="370" text-anchor="middle">缺 date / 缺时段退回模型重填</text>
+
+  <rect class="f1-node-amber" x="504" y="308" width="246" height="72"/>
+  <text class="f1-nt" x="627" y="334" text-anchor="middle">确定性护栏与状态机</text>
+  <text class="f1-ns" x="627" y="354" text-anchor="middle">calendarGuard（过期/去重/冲突）</text>
+  <text class="f1-ns" x="627" y="370" text-anchor="middle">重复展开 · 澄清卡 · 发送审批</text>
+
+  <rect class="f1-node" x="812" y="308" width="220" height="72"/>
+  <text class="f1-nt" x="922" y="334" text-anchor="middle">replyReview 语义防幻觉</text>
+  <text class="f1-ns" x="922" y="354" text-anchor="middle">对照 calendarEvents/tasks/memories</text>
+  <text class="f1-ns" x="922" y="370" text-anchor="middle">放行只读转述，拦截越权写声明</text>
+
+  <!-- Lane 3 Nodes -->
+  <rect class="f1-node" x="242" y="448" width="508" height="44"/>
+  <text class="f1-nt" x="496" y="475" text-anchor="middle">SQLite 事务落库（日程 · 任务 · 澄清卡 · 分代记忆 · Trace Span）</text>
+
+  <rect class="f1-node-teal" x="812" y="448" width="220" height="44"/>
+  <text class="f1-nt" x="922" y="475" text-anchor="middle">返回自然语言 + 火山 TTS 2.0</text>
+
+  <!-- Arrows -->
+  <path class="f1-edge" d="M 194 158 L 240 158" marker-end="url(#f1-arr-slate)"/>
+  <path class="f1-edge-teal" d="M 454 135 L 502 135" marker-end="url(#f1-arr-teal)"/>
+  <path class="f1-edge-dash" d="M 504 150 L 456 150" marker-end="url(#f1-arr-teal)"/>
+  <text class="f1-elbl" x="478" y="126" text-anchor="middle">查</text>
+  <text class="f1-elbl" x="478" y="166" text-anchor="middle">回传</text>
+
+  <!-- Route A path -->
+  <path class="f1-edge-teal" d="M 454 182 L 775 182 L 775 158 L 810 158" marker-end="url(#f1-arr-teal)"/>
+  <text class="f1-elbl" x="627" y="198" text-anchor="middle">闲聊 / 人物查询 / 忙闲问答（无写操作）</text>
+
+  <!-- Route A down to replyReview -->
+  <path class="f1-edge-teal" d="M 922 196 L 922 306" marker-end="url(#f1-arr-teal)"/>
+  <text class="f1-elbl" x="974" y="256" text-anchor="middle">防幻觉审查</text>
+
+  <!-- Write path down to submit_intent -->
+  <path class="f1-edge-amber" d="M 348 204 L 348 306" marker-end="url(#f1-arr-amber)"/>
+  <text class="f1-elbl" x="275" y="256" text-anchor="middle">写操作 / 状态机流转</text>
+
+  <!-- submit_intent -> guard -->
+  <path class="f1-edge-amber" d="M 454 344 L 502 344" marker-end="url(#f1-arr-amber)"/>
+  <!-- guard -> sqlite -->
+  <path class="f1-edge-amber" d="M 627 380 L 627 446" marker-end="url(#f1-arr-amber)"/>
+  <!-- sqlite -> output -->
+  <path class="f1-edge" d="M 750 470 L 810 470" marker-end="url(#f1-arr-slate)"/>
+  <!-- replyReview -> output -->
+  <path class="f1-edge-teal" d="M 922 380 L 922 446" marker-end="url(#f1-arr-teal)"/>
+</svg>
