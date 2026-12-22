@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 656" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="f1-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .f1-bg { fill: #fbfbfa; }
+      .f1-title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .f1-sub { font-size: 13px; fill: #475569; }
+      .f1-col-label { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+      .f1-card-base { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.4; }
+      .f1-card-p0 { fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; }
+      .f1-card-p1 { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.5; }
+      .f1-bridge { fill: #ffffff; stroke: #334155; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .f1-h { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .f1-hs { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .f1-p { font-size: 12px; fill: #334155; }
+      .f1-badge-p0 { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+      .f1-badge-p1 { fill: #ccfbf1; stroke: #0d9488; stroke-width: 1; }
+      .f1-badge-t0 { font-size: 11px; font-weight: 700; fill: #92400e; }
+      .f1-badge-t1 { font-size: 11px; font-weight: 700; fill: #115e59; }
+      .f1-line-reuse { stroke: #0f766e; stroke-width: 1.6; fill: none; }
+      .f1-line-gap { stroke: #b45309; stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+      .f1-legend { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1220" height="656" rx="12" class="f1-bg"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="f1-title">能力底座 → AI Native 内部提效专家七维知识体系</text>
+  <text x="36" y="64" class="f1-sub">左侧为简历已验证技术资产，右侧按「三条业务主线 + 三个支撑底座」拆解 P0 / P1 补齐重点</text>
+
+  <!-- Legend top right -->
+  <line x1="820" y1="42" x2="856" y2="42" class="f1-line-reuse" marker-end="url(#f1-arrow-teal)"/>
+  <text x="864" y="46" class="f1-legend">直接复用</text>
+  <line x1="936" y1="42" x2="972" y2="42" class="f1-line-gap" marker-end="url(#f1-arrow-amber)"/>
+  <text x="980" y="46" class="f1-legend">核心跃迁 / 补齐</text>
+  <rect x="1092" y="31" width="32" height="18" rx="4" class="f1-badge-p0"/>
+  <text x="1101" y="44" class="f1-badge-t0">P0</text>
+  <rect x="1134" y="31" width="32" height="18" rx="4" class="f1-badge-p1"/>
+  <text x="1143" y="44" class="f1-badge-t1">P1</text>
+
+  <!-- Left Column: Existing Base -->
+  <text x="36" y="102" class="f1-col-label" fill="#334155">已有能力底座（简历事实）</text>
+
+  <rect x="36" y="118" width="276" height="104" rx="10" class="f1-card-base"/>
+  <text x="54" y="144" class="f1-h">Agent 前台与运行时</text>
+  <text x="54" y="166" class="f1-p">• 租户/资产与权限树、渐进加载</text>
+  <text x="54" y="185" class="f1-p">• Skill / Memory / MCP / LLM Gateway</text>
+  <text x="54" y="204" class="f1-p">• CRDT 协同画布与状态收敛</text>
+
+  <rect x="36" y="242" width="276" height="104" rx="10" class="f1-card-base"/>
+  <text x="54" y="268" class="f1-h">8+ 年 Java 高并发与商业化</text>
+  <text x="54" y="290" class="f1-p">• Java / Spring / MySQL / Redis / ES</text>
+  <text x="54" y="309" class="f1-p">• 认证风控、规则引擎、高并发调度</text>
+  <text x="54" y="328" class="f1-p">• ClickHouse 资产中心与降本增效</text>
+
+  <rect x="36" y="366" width="276" height="96" rx="10" class="f1-card-base"/>
+  <text x="54" y="392" class="f1-h">多模态数字人与 AI Coding 实践</text>
+  <text x="54" y="414" class="f1-p">• 百度曦灵数字人流式驱动（10+场景）</text>
+  <text x="54" y="433" class="f1-p">• Claude Code + spec-driven 编码</text>
+  <text x="54" y="452" class="f1-p">• 0-1 主导落地与中长期技术规划</text>
+
+  <!-- Center Transition Spine -->
+  <rect x="358" y="156" width="168" height="270" rx="12" class="f1-bridge"/>
+  <text x="442" y="188" text-anchor="middle" class="f1-h">范式跃迁桥梁</text>
+  <line x1="378" y1="202" x2="506" y2="202" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="378" y="228" class="f1-p">单点 Agent 产品</text>
+  <text x="442" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">↓ 升级为</text>
+  <text x="378" y="268" class="f1-p">企业级内部提效体系</text>
+  <line x1="378" y1="286" x2="506" y2="286" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="376" y="310" class="f1-p">1. 静态检索 → 持续生长</text>
+  <text x="376" y="332" class="f1-p">2. 个人提效 → 全栈流水线</text>
+  <text x="376" y="354" class="f1-p">3. 播报数字人 → 专家分身</text>
+  <text x="376" y="376" class="f1-p">4. 体感好用 → ROI 硬度量</text>
+  <text x="376" y="398" class="f1-p">5. 资深 IC → 5 人团队治理</text>
+
+  <!-- Connectors Left to Center -->
+  <path d="M 312 170 C 334 170, 336 220, 358 220" class="f1-line-reuse" marker-end="url(#f1-arrow-teal)"/>
+  <path d="M 312 294 L 358 294" class="f1-line-reuse" marker-end="url(#f1-arrow-teal)"/>
+  <path d="M 312 414 C 334 414, 336 370, 358 370" class="f1-line-gap" marker-end="url(#f1-arrow-amber)"/>
+
+  <!-- Right Column: 7 Knowledge Domains -->
+  <text x="580" y="102" class="f1-col-label" fill="#92400e">目标知识域：三条业务主线</text>
+
+  <!-- Domain 1: RAG -->
+  <rect x="580" y="116" width="604" height="68" rx="9" class="f1-card-p0"/>
+  <rect x="594" y="128" width="32" height="18" rx="4" class="f1-badge-p0"/>
+  <text x="603" y="141" class="f1-badge-t0">P0</text>
+  <text x="636" y="142" class="f1-h">1. 研发知识库 RAG 底座（组织记得住 · 新人找得到 · Agent 用得上）</text>
+  <text x="594" y="166" class="f1-p">多源元数据 · AST 代码+文档混合召回 · 变更自动生长与漂移巡检 · ACL 前置过滤 · 解耦评测</text>
+
+  <!-- Domain 2: Digital Twin -->
+  <rect x="580" y="196" width="604" height="68" rx="9" class="f1-card-p0"/>
+  <rect x="594" y="208" width="32" height="18" rx="4" class="f1-badge-p0"/>
+  <text x="603" y="221" class="f1-badge-t0">P0</text>
+  <text x="636" y="222" class="f1-h">2. 专家数字分身与数字员工（高频咨询 · 方案初评 · Oncall 值守）</text>
+  <text x="594" y="246" class="f1-p">隐性经验萃取 · 规则+Rubric 两阶段初评 · 只读日志/监控排障 · 置信度门控与群聊防死循环</text>
+
+  <!-- Domain 3: Fullstack & Agile -->
+  <rect x="580" y="276" width="604" height="68" rx="9" class="f1-card-p0"/>
+  <rect x="594" y="288" width="32" height="18" rx="4" class="f1-badge-p0"/>
+  <text x="603" y="301" class="f1-badge-t0">P0</text>
+  <text x="636" y="302" class="f1-h">3. 全栈效率优化与敏捷融合（需求 → 编码 → 测试 → 发布端到端提效）</text>
+  <text x="594" y="326" class="f1-p">PRD-to-Spec 协议化 · 仓库规范与全栈脚手架分发 · Diff 单测与 AI Review · CI 自愈与风险门禁</text>
+
+  <!-- Domain 4: Org & OKR -->
+  <rect x="580" y="356" width="604" height="68" rx="9" class="f1-card-p1"/>
+  <rect x="594" y="368" width="32" height="18" rx="4" class="f1-badge-p1"/>
+  <text x="603" y="381" class="f1-badge-t1">P1</text>
+  <text x="636" y="382" class="f1-h">4. 组织全生命周期与目标管理（选育用留 + 事件驱动 OKR 治理）</text>
+  <text x="594" y="406" class="f1-p">招聘初筛与新人导师 · 制度/IT 自动办结 · Git/Jira/BI 自动采集 OKR 进度 · ABAC 隐私脱敏</text>
+
+  <!-- Bottom Row: 3 Support Foundations -->
+  <text x="580" y="454" class="f1-col-label" fill="#115e59">目标知识域：工程、度量与管理支撑底座</text>
+
+  <!-- Domain 5: Java/Spring AI -->
+  <rect x="580" y="468" width="194" height="152" rx="9" class="f1-card-p1"/>
+  <rect x="592" y="480" width="30" height="18" rx="4" class="f1-badge-p1"/>
+  <text x="600" y="493" class="f1-badge-t1">P1</text>
+  <text x="628" y="494" class="f1-hs">5. Java / Spring AI</text>
+  <text x="592" y="518" class="f1-p">• Spring AI Advisor 拦截</text>
+  <text x="592" y="538" class="f1-p">• MCP 接入内网微服务</text>
+  <text x="592" y="558" class="f1-p">• MySQL + Outbox 同步</text>
+  <text x="592" y="578" class="f1-p">• 大小模型路由与分账</text>
+  <text x="592" y="598" class="f1-p">• Prompt Cache 命中</text>
+
+  <!-- Domain 6: Metrics -->
+  <rect x="785" y="468" width="194" height="152" rx="9" class="f1-card-p0"/>
+  <rect x="797" y="480" width="30" height="18" rx="4" class="f1-badge-p0"/>
+  <text x="805" y="493" class="f1-badge-t0">P0</text>
+  <text x="833" y="494" class="f1-hs">6. 量化度量与护栏</text>
+  <text x="797" y="518" class="f1-p">• DORA 交付周期 / CFR</text>
+  <text x="797" y="538" class="f1-p">• SPACE 开发者体验</text>
+  <text x="797" y="558" class="f1-p">• AI 14 天代码留存率</text>
+  <text x="797" y="578" class="f1-p">• 返工率与故障反向约束</text>
+  <text x="797" y="598" class="f1-p">• 防刷行数虚假提效</text>
+
+  <!-- Domain 7: Team & Change -->
+  <rect x="990" y="468" width="194" height="152" rx="9" class="f1-card-p1"/>
+  <rect x="1002" y="480" width="30" height="18" rx="4" class="f1-badge-p1"/>
+  <text x="1010" y="493" class="f1-badge-t1">P1</text>
+  <text x="1038" y="494" class="f1-hs">7. 5 人团队与变革</text>
+  <text x="1002" y="518" class="f1-p">• 底座 + 场景闭环阵型</text>
+  <text x="1002" y="538" class="f1-p">• 痛点标杆 90 天节奏</text>
+  <text x="1002" y="558" class="f1-p">• 嵌入 IDE/IM 零切换</text>
+  <text x="1002" y="578" class="f1-p">• 骨干样板间口碑拉动</text>
+  <text x="1002" y="598" class="f1-p">• 双周复盘向上对齐</text>
+
+  <!-- Connectors Center to Right -->
+  <path d="M 526 210 C 552 210, 552 150, 580 150" class="f1-line-gap" marker-end="url(#f1-arrow-amber)"/>
+  <path d="M 526 250 C 554 250, 554 230, 580 230" class="f1-line-gap" marker-end="url(#f1-arrow-amber)"/>
+  <path d="M 526 298 C 554 298, 554 310, 580 310" class="f1-line-gap" marker-end="url(#f1-arrow-amber)"/>
+  <path d="M 526 346 C 554 346, 554 390, 580 390" class="f1-line-reuse" marker-end="url(#f1-arrow-teal)"/>
+  <path d="M 442 426 L 442 544 L 580 544" class="f1-line-reuse" marker-end="url(#f1-arrow-teal)"/>
+
+  <!-- Bottom note left -->
+  <rect x="36" y="494" width="380" height="126" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="54" y="520" class="f1-h">面试与上岗优先级判断</text>
+  <text x="54" y="544" class="f1-p">1. P0 四域决定核心产出（知识、分身、工具链、度量）。</text>
+  <text x="54" y="568" class="f1-p">2. P1 三域依托 Java 与架构功底快速补齐工程细节。</text>
+  <text x="54" y="592" class="f1-p">3. 所有场景共享同一套权限模型、记忆底座与指标口径。</text>
+</svg>
