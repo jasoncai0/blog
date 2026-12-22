@@ -81,24 +81,24 @@
   <text x="310" y="140" class="f1-h-blue">HTTP / SSE 网关与语音接入（http.ts · tempo-api.ts · voice.ts）</text>
   <text x="310" y="160" class="f1-p">同源校验 · /api/message · /api/events(SSE) · /api/tempo/* · /api/voice/* · /api/traces</text>
 
-  <!-- Dual Engines -->
+  <!-- Plan A: Single Agent Brain + Unified Deterministic Service -->
   <rect x="294" y="196" width="276" height="148" class="f1-card-blue"/>
-  <text x="308" y="218" class="f1-h-blue">主对话引擎（对话态）</text>
+  <text x="308" y="218" class="f1-h-blue">主对话单 Agent 核（方案 A）</text>
   <text x="308" y="236" class="f1-code">engine · intent-agent · agent-loop</text>
   <text x="308" y="256" class="f1-p">• 6 轮只读 ReAct + 静态前缀 KV-Cache</text>
-  <text x="308" y="274" class="f1-p">• load_skill 按需加载域 SOP（agent-skills）</text>
-  <text x="308" y="292" class="f1-p">• 写提案拆分：propose_calendar/mail/memory</text>
-  <text x="308" y="310" class="f1-p">• 确定性门禁：冲突拦截 / 审批 / 防幻觉</text>
+  <text x="308" y="274" class="f1-p">• load_skill（calendar/mail/memory/task）</text>
+  <text x="308" y="292" class="f1-p">• 写提案：calendar(含改删)/mail/memory/task</text>
+  <text x="308" y="310" class="f1-p">• 确定性门禁：冲突/多条消歧/审批/防幻觉</text>
   <text x="308" y="328" class="f1-p">• 邮件状态机（engine-skill.ts，6 工具）</text>
 
-  <rect x="586" y="196" width="260" height="148" class="f1-card-blue"/>
-  <text x="600" y="218" class="f1-h-blue">广义任务引擎（工作台态）</text>
-  <text x="600" y="236" class="f1-code">tempo-service.ts · tempo-indexer.ts</text>
-  <text x="600" y="256" class="f1-p">• 11 个 CRUD + 提醒 + 建议工具</text>
-  <text x="600" y="274" class="f1-p">• expectedRevision 乐观锁防并发覆写</text>
-  <text x="600" y="292" class="f1-p">• 409 日程冲突检测 + 空闲槽建议</text>
-  <text x="600" y="310" class="f1-p">• 写入后增量更新 sqlite-vec 向量索引</text>
-  <text x="600" y="328" class="f1-p">• 服务日历面板与 /api/tempo/assistant</text>
+  <rect x="586" y="196" width="260" height="148" class="f1-card-teal"/>
+  <text x="600" y="218" class="f1-h-teal">纯确定性统一服务层</text>
+  <text x="600" y="236" class="f1-code">tempo-service · tempo-indexer</text>
+  <text x="600" y="256" class="f1-p">• 彻底剥离 runAgentLoop，纯业务底座</text>
+  <text x="600" y="274" class="f1-p">• 统一承接日程改删、待办与定时提醒</text>
+  <text x="600" y="292" class="f1-p">• expectedRevision 乐观锁 + SAVEPOINT</text>
+  <text x="600" y="310" class="f1-p">• 写入增量更新 sqlite-vec 向量索引</text>
+  <text x="600" y="328" class="f1-p">• 面板助手独立上浮至 tempo-assistant.ts</text>
 
   <!-- Shared Layer + Background Daemons inside Core -->
   <rect x="294" y="362" width="176" height="112" class="f1-card-teal"/>
@@ -138,7 +138,7 @@
   <rect x="896" y="336" width="236" height="154" class="f1-card-slate"/>
   <text x="910" y="360" class="f1-h">独立评测后台（:4318）</text>
   <text x="910" y="378" class="f1-code">eval-main.ts · evaluation.ts</text>
-  <text x="910" y="400" class="f1-p">• 47 个端到端评测 Case</text>
+  <text x="910" y="400" class="f1-p">• 48 个端到端评测 Case</text>
   <text x="910" y="418" class="f1-p">• baseline（替身）/ live（真模型）</text>
   <text x="910" y="436" class="f1-p">• 每 Case 独立临时 SQLite 隔离</text>
   <text x="910" y="454" class="f1-p">• 零污染主库，输出 Run ID 与分数</text>
@@ -172,6 +172,9 @@
   <!-- Gateway -> Dual Engines -->
   <path d="M 432 176 L 432 194" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
   <path d="M 716 176 L 716 194" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Single Agent -> Unified Service -->
+  <path d="M 570 270 L 584 270" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
 
   <!-- Dual Engines -> Shared Tools -->
   <path d="M 382 344 L 382 360" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
