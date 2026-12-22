@@ -25,11 +25,11 @@
     .f1-card-teal { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.4; rx: 8; }
     .f1-card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; rx: 8; }
     .f1-card-slate { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.3; rx: 8; }
-    .f1-h { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .f1-h { font-size: 13px; font-weight: 700; fill: #0f172a; }
     .f1-h-blue { font-size: 13.5px; font-weight: 700; fill: #1e40af; }
-    .f1-h-teal { font-size: 13.5px; font-weight: 700; fill: #115e59; }
+    .f1-h-teal { font-size: 13px; font-weight: 700; fill: #115e59; }
     .f1-h-amber { font-size: 13.5px; font-weight: 700; fill: #92400e; }
-    .f1-p { font-size: 11.5px; fill: #334155; }
+    .f1-p { font-size: 11.2px; fill: #334155; }
     .f1-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
     .f1-edge { fill: none; stroke-width: 1.6; }
     .f1-edge-blue { stroke: #1d4ed8; }
@@ -44,153 +44,151 @@
   <rect class="f1-bg" width="1160" height="660" rx="10"/>
 
   <!-- Header -->
-  <text x="32" y="36" class="f1-title">Tempo（时伴）整体系统拓扑：本地单进程核、双端口服务与可插拔边界</text>
+  <text x="32" y="36" class="f1-title">Tempo（时伴）整体系统架构：单 Agent 编排核、平级领域服务与单文件底座</text>
   <text x="32" y="57" class="f1-subtitle">实线表示同步调用或写入；虚线表示 SSE 推送、定时轮询或异步同步；所有端口仅监听 127.0.0.1 回环地址</text>
 
   <!-- LEFT COLUMN: Entry & Client Layer -->
-  <rect x="28" y="80" width="216" height="410" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" rx="10"/>
-  <text x="44" y="104" class="f1-zone-label">交互与入口层（浏览器 / 本机）</text>
+  <rect x="28" y="80" width="212" height="414" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" rx="10"/>
+  <text x="42" y="104" class="f1-zone-label">交互与入口层（浏览器 / 本机）</text>
 
-  <rect x="42" y="118" width="188" height="122" class="f1-card-white"/>
-  <text x="54" y="140" class="f1-h">浏览器工作台</text>
-  <text x="54" y="158" class="f1-code">public/app.js · index.html</text>
-  <text x="54" y="178" class="f1-p">• 多会话对话 + 澄清/审批卡</text>
-  <text x="54" y="196" class="f1-p">• 月视图日历 + 任务面板</text>
-  <text x="54" y="214" class="f1-p">• 三栏执行记录（Trace）</text>
-  <text x="54" y="232" class="f1-p">• 实时 SSE 增量订阅</text>
+  <rect x="40" y="118" width="188" height="122" class="f1-card-white"/>
+  <text x="52" y="140" class="f1-h">浏览器工作台</text>
+  <text x="52" y="157" class="f1-code">public/app.js · index.html</text>
+  <text x="52" y="177" class="f1-p">• 多会话对话 + 澄清/审批卡</text>
+  <text x="52" y="195" class="f1-p">• 月视图日历 + 待办面板</text>
+  <text x="52" y="213" class="f1-p">• 三栏执行记录（Trace）</text>
+  <text x="52" y="231" class="f1-p">• 实时 SSE 状态订阅</text>
 
-  <rect x="42" y="256" width="188" height="106" class="f1-card-white"/>
-  <text x="54" y="278" class="f1-h">语音采集与播报链路</text>
-  <text x="54" y="296" class="f1-code">voice.js · worklet.js</text>
-  <text x="54" y="316" class="f1-p">• AudioWorklet 采集 PCM</text>
-  <text x="54" y="334" class="f1-p">• PCM Player 播放 TTS 音频</text>
-  <text x="54" y="352" class="f1-p">• 语音收件箱与通话记录</text>
+  <rect x="40" y="256" width="188" height="106" class="f1-card-white"/>
+  <text x="52" y="278" class="f1-h">语音采集与播报</text>
+  <text x="52" y="295" class="f1-code">voice.js · worklet.js</text>
+  <text x="52" y="315" class="f1-p">• AudioWorklet 采集 PCM</text>
+  <text x="52" y="333" class="f1-p">• PCM Player 播放 TTS</text>
+  <text x="52" y="351" class="f1-p">• 语音收件箱与通话记录</text>
 
-  <rect x="42" y="378" width="188" height="96" class="f1-card-slate"/>
-  <text x="54" y="400" class="f1-h">macOS 系统快捷键</text>
-  <text x="54" y="418" class="f1-code">fn-hotkey.ts</text>
-  <text x="54" y="438" class="f1-p">• Fn 键按住说话 / 松开发送</text>
-  <text x="54" y="456" class="f1-p">• 通过本地事件驱动浏览器</text>
+  <rect x="40" y="378" width="188" height="100" class="f1-card-slate"/>
+  <text x="52" y="400" class="f1-h">macOS 全局快捷键</text>
+  <text x="52" y="417" class="f1-code">fn-hotkey.ts</text>
+  <text x="52" y="437" class="f1-p">• Fn 键按住说话 / 松开发送</text>
+  <text x="52" y="455" class="f1-p">• 驱动浏览器本地语音流</text>
 
-  <!-- CENTER: Node.js Core Process (:4317) -->
-  <rect x="278" y="80" width="584" height="410" class="f1-zone-proc"/>
-  <text x="294" y="104" class="f1-zone-label">Node.js 单进程应用核（server/main.ts · 127.0.0.1:4317）</text>
+  <!-- CENTER: Node.js Core Process (:4317) - Clean 3-Layer Stack -->
+  <rect x="274" y="80" width="592" height="414" class="f1-zone-proc"/>
+  <text x="290" y="104" class="f1-zone-label">Node.js 单进程应用核（server/main.ts · 127.0.0.1:4317）</text>
 
-  <!-- HTTP / SSE Gateway -->
-  <rect x="294" y="118" width="552" height="58" class="f1-card-blue"/>
-  <text x="310" y="140" class="f1-h-blue">HTTP / SSE 网关与语音接入（http.ts · tempo-api.ts · voice.ts）</text>
-  <text x="310" y="160" class="f1-p">同源校验 · /api/message · /api/events(SSE) · /api/tempo/* · /api/voice/* · /api/traces</text>
+  <!-- Layer 1: HTTP / SSE Gateway -->
+  <rect x="290" y="118" width="560" height="54" class="f1-card-white"/>
+  <text x="306" y="139" class="f1-h">接入网关层（http.ts · tempo-api.ts · voice.ts）</text>
+  <text x="306" y="158" class="f1-p">同源校验 · /api/message · /api/events(SSE) · /api/tempo/* · /api/voice/* · /api/traces</text>
 
-  <!-- Plan A: Single Agent Brain + Unified Deterministic Service -->
-  <rect x="294" y="196" width="276" height="148" class="f1-card-blue"/>
-  <text x="308" y="218" class="f1-h-blue">主对话单 Agent 核（方案 A）</text>
-  <text x="308" y="236" class="f1-code">engine · intent-agent · agent-loop</text>
-  <text x="308" y="256" class="f1-p">• 6 轮只读 ReAct + 静态前缀 KV-Cache</text>
-  <text x="308" y="274" class="f1-p">• load_skill（calendar/mail/memory/task）</text>
-  <text x="308" y="292" class="f1-p">• 写提案：calendar(含改删)/mail/memory/task</text>
-  <text x="308" y="310" class="f1-p">• 确定性门禁：冲突/多条消歧/审批/防幻觉</text>
-  <text x="308" y="328" class="f1-p">• 邮件状态机（engine-skill.ts，6 工具）</text>
+  <!-- Layer 2: Single Agent Orchestration Layer -->
+  <rect x="290" y="190" width="560" height="114" class="f1-card-blue"/>
+  <text x="306" y="212" class="f1-h-blue">单 Agent 编排层（agent-loop.ts · intent-agent.ts · agent-skills.ts）</text>
+  <text x="306" y="232" class="f1-p">• 通用 ReAct 循环（最多 6 轮）+ 100% 静态 System Prompt 守住 Prefix KV-Cache</text>
+  <text x="306" y="250" class="f1-p">• 只读感知工具（日历 / 任务 / 记忆 / 联系人 / 空档）+ load_skill 按需加载四域 SOP</text>
+  <text x="306" y="268" class="f1-p">• 路线 A 纯问答直出（经 reviewReply 防幻觉）；写操作按域提案：calendar / mail / memory / task</text>
+  <text x="306" y="286" class="f1-p">• 面板兼容编排入口独立上浮至 tempo-assistant.ts，与主对话复用同一 agent-loop.ts</text>
 
-  <rect x="586" y="196" width="260" height="148" class="f1-card-teal"/>
-  <text x="600" y="218" class="f1-h-teal">纯确定性统一服务层</text>
-  <text x="600" y="236" class="f1-code">tempo-service · tempo-indexer</text>
-  <text x="600" y="256" class="f1-p">• 彻底剥离 runAgentLoop，纯业务底座</text>
-  <text x="600" y="274" class="f1-p">• 统一承接日程改删、待办与定时提醒</text>
-  <text x="600" y="292" class="f1-p">• expectedRevision 乐观锁 + SAVEPOINT</text>
-  <text x="600" y="310" class="f1-p">• 写入增量更新 sqlite-vec 向量索引</text>
-  <text x="600" y="328" class="f1-p">• 面板助手独立上浮至 tempo-assistant.ts</text>
+  <!-- Layer 3: Equal-level Deterministic Domain & Runtime Layer (4 peer cards) -->
+  <rect x="290" y="324" width="132" height="154" class="f1-card-teal"/>
+  <text x="301" y="346" class="f1-h-teal">日程与空档域</text>
+  <text x="301" y="363" class="f1-code">calendar · tools</text>
+  <text x="301" y="384" class="f1-p">• 增查改删 + 重复</text>
+  <text x="301" y="402" class="f1-p">• 冲突拦截/确认卡</text>
+  <text x="301" y="420" class="f1-p">• 多条目标消歧卡</text>
+  <text x="301" y="438" class="f1-p">• 空闲槽位计算</text>
 
-  <!-- Shared Layer + Background Daemons inside Core -->
-  <rect x="294" y="362" width="176" height="112" class="f1-card-teal"/>
-  <text x="306" y="384" class="f1-h-teal">共享只读工具层</text>
-  <text x="306" y="402" class="f1-code">tempo-tools.ts</text>
-  <text x="306" y="422" class="f1-p">• find_free_slots 双模式</text>
-  <text x="306" y="440" class="f1-p">• filterCalendar / Tasks</text>
-  <text x="306" y="458" class="f1-p">• 双引擎复用同一逻辑</text>
+  <rect x="432" y="324" width="132" height="154" class="f1-card-teal"/>
+  <text x="443" y="346" class="f1-h-teal">待办提醒与检索</text>
+  <text x="443" y="363" class="f1-code">service · indexer</text>
+  <text x="443" y="384" class="f1-p">• 广义待办 CRUD</text>
+  <text x="443" y="402" class="f1-p">• 定时提醒落库</text>
+  <text x="443" y="420" class="f1-p">• 向量/关键词检索</text>
+  <text x="443" y="438" class="f1-p">• 乐观锁+Savepoint</text>
 
-  <rect x="484" y="362" width="176" height="112" class="f1-card-slate"/>
-  <text x="496" y="384" class="f1-h">提醒调度与草稿同步</text>
-  <text x="496" y="402" class="f1-code">scheduler · drafts-sync</text>
-  <text x="496" y="422" class="f1-p">• 15s 轮询触发站内/桌面提醒</text>
-  <text x="496" y="440" class="f1-p">• 状态变更防抖落盘 Markdown</text>
-  <text x="496" y="458" class="f1-p">• 启动恢复未完成轮次</text>
+  <rect x="574" y="324" width="132" height="154" class="f1-card-teal"/>
+  <text x="585" y="346" class="f1-h-teal">邮件与记忆域</text>
+  <text x="585" y="363" class="f1-code">engine · skill</text>
+  <text x="585" y="384" class="f1-p">• 资料读取与草稿</text>
+  <text x="585" y="402" class="f1-p">• 冻结审批与回执</text>
+  <text x="585" y="420" class="f1-p">• 语义/情景记忆</text>
+  <text x="585" y="438" class="f1-p">• 上下文摘要压缩</text>
 
-  <rect x="674" y="362" width="172" height="112" class="f1-card-amber"/>
-  <text x="686" y="384" class="f1-h-amber">全链路 Trace 记录器</text>
-  <text x="686" y="402" class="f1-code">trace.ts</text>
-  <text x="686" y="422" class="f1-p">• 按轮次记录 ReAct 调用树</text>
-  <text x="686" y="440" class="f1-p">• 拦截 LLM/STT/TTS 耗时</text>
-  <text x="686" y="458" class="f1-p">• 实时推送前端三栏面板</text>
+  <rect x="716" y="324" width="134" height="154" class="f1-card-slate"/>
+  <text x="727" y="346" class="f1-h">调度与可观测</text>
+  <text x="727" y="363" class="f1-code">scheduler · trace</text>
+  <text x="727" y="384" class="f1-p">• 15s 提醒轮询</text>
+  <text x="727" y="402" class="f1-p">• 草稿防抖落盘</text>
+  <text x="727" y="420" class="f1-p">• 全链路 Span 树</text>
+  <text x="727" y="438" class="f1-p">• 启动状态恢复</text>
 
   <!-- RIGHT COLUMN: Providers + Independent Eval Server -->
-  <rect x="896" y="80" width="236" height="236" class="f1-card-amber"/>
-  <text x="910" y="104" class="f1-h-amber">可插拔 Provider 注册表</text>
-  <text x="910" y="122" class="f1-code">tempo-providers.ts（traced 包装）</text>
-  <text x="910" y="146" class="f1-p">• LLM：DeepSeek / OpenAI / 火山方舟</text>
-  <text x="910" y="166" class="f1-p">• Embedding：本地 Ollama / 兼容接口</text>
-  <text x="910" y="186" class="f1-p">• STT：火山 SAUC 2.0 WebSocket</text>
-  <text x="910" y="206" class="f1-p">• TTS：火山 Seed-TTS 2.0 HTTP</text>
-  <text x="910" y="232" class="f1-p">缺密钥或超时自动降级至</text>
-  <text x="910" y="250" class="f1-p">确定性规则路由与关键词检索，</text>
-  <text x="910" y="268" class="f1-p">密钥仅存服务端 .env 不进浏览器</text>
-  <text x="910" y="294" class="f1-code">env → ProviderRegistry → traced*</text>
+  <rect x="898" y="80" width="234" height="236" class="f1-card-amber"/>
+  <text x="912" y="104" class="f1-h-amber">可插拔 Provider 注册表</text>
+  <text x="912" y="121" class="f1-code">tempo-providers.ts（traced 包装）</text>
+  <text x="912" y="146" class="f1-p">• LLM：DeepSeek / OpenAI / 火山</text>
+  <text x="912" y="166" class="f1-p">• Embedding：Ollama / 兼容接口</text>
+  <text x="912" y="186" class="f1-p">• STT：火山 SAUC 2.0 WebSocket</text>
+  <text x="912" y="206" class="f1-p">• TTS：火山 Seed-TTS 2.0 HTTP</text>
+  <text x="912" y="232" class="f1-p">缺密钥或超时自动降级至</text>
+  <text x="912" y="250" class="f1-p">确定性规则路由与关键词检索，</text>
+  <text x="912" y="268" class="f1-p">密钥仅存服务端 .env 不进浏览器</text>
+  <text x="912" y="294" class="f1-code">env → ProviderRegistry → traced*</text>
 
-  <rect x="896" y="336" width="236" height="154" class="f1-card-slate"/>
-  <text x="910" y="360" class="f1-h">独立评测后台（:4318）</text>
-  <text x="910" y="378" class="f1-code">eval-main.ts · evaluation.ts</text>
-  <text x="910" y="400" class="f1-p">• 48 个端到端评测 Case</text>
-  <text x="910" y="418" class="f1-p">• baseline（替身）/ live（真模型）</text>
-  <text x="910" y="436" class="f1-p">• 每 Case 独立临时 SQLite 隔离</text>
-  <text x="910" y="454" class="f1-p">• 零污染主库，输出 Run ID 与分数</text>
-  <text x="910" y="472" class="f1-code">http://127.0.0.1:4318/eval</text>
+  <rect x="898" y="336" width="234" height="158" class="f1-card-slate"/>
+  <text x="912" y="360" class="f1-h">独立评测后台（:4318）</text>
+  <text x="912" y="377" class="f1-code">eval-main.ts · evaluation.ts</text>
+  <text x="912" y="400" class="f1-p">• 48 个端到端评测 Case</text>
+  <text x="912" y="418" class="f1-p">• baseline（替身）/ live（真模型）</text>
+  <text x="912" y="436" class="f1-p">• 每 Case 独立临时 SQLite 隔离</text>
+  <text x="912" y="454" class="f1-p">• 零污染主库，输出 Run ID 与分数</text>
+  <text x="912" y="474" class="f1-code">http://127.0.0.1:4318/eval</text>
 
   <!-- BOTTOM LAYER: Local Persistence -->
-  <rect x="28" y="522" width="1104" height="114" class="f1-card-teal"/>
-  <text x="46" y="546" class="f1-h-teal">本地单文件持久化与工作区底座（零外部数据库服务）</text>
+  <rect x="28" y="524" width="1104" height="112" class="f1-card-teal"/>
+  <text x="46" y="548" class="f1-h-teal">本地单文件持久化与工作区底座（零外部数据库服务）</text>
 
-  <rect x="46" y="560" width="460" height="60" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
-  <text x="60" y="582" class="f1-h">SQLite 主库（data/viki.sqlite · WAL + FK）</text>
-  <text x="60" y="602" class="f1-p">会话 / 消息 / 澄清卡 / 邮件任务 / 日历 / 记忆版本链 / 提醒 / Trace Span</text>
+  <rect x="46" y="562" width="460" height="58" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
+  <text x="60" y="583" class="f1-h">SQLite 主库（data/viki.sqlite · WAL + FK）</text>
+  <text x="60" y="603" class="f1-p">会话 / 消息 / 澄清卡 / 邮件任务 / 日历 / 待办提醒 / 记忆版本链 / Trace</text>
 
-  <rect x="526" y="560" width="276" height="60" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
-  <text x="540" y="582" class="f1-h">sqlite-vec 本地向量扩展</text>
-  <text x="540" y="602" class="f1-p">任务、日程、文档向量表（不可用降级关键词）</text>
+  <rect x="526" y="562" width="276" height="58" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
+  <text x="540" y="583" class="f1-h">sqlite-vec 本地向量扩展</text>
+  <text x="540" y="603" class="f1-p">任务、日程、文档向量表（不可用降级关键词）</text>
 
-  <rect x="822" y="560" width="292" height="60" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
-  <text x="836" y="582" class="f1-h">~/Documents/时伴工作区</text>
-  <text x="836" y="602" class="f1-p">历史邮件草稿与日程摘要 Markdown 自动同步</text>
+  <rect x="822" y="562" width="292" height="58" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
+  <text x="836" y="583" class="f1-h">~/Documents/时伴工作区</text>
+  <text x="836" y="603" class="f1-p">历史邮件草稿与日程摘要 Markdown 单向同步</text>
 
   <!-- ARROWS -->
   <!-- Client <-> Gateway -->
-  <path d="M 244 146 L 292 146" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
-  <path d="M 292 162 L 244 162" class="f1-edge f1-edge-blue f1-dash" marker-end="url(#f1-arr-blue)"/>
-  <rect x="247" y="123" width="42" height="16" class="f1-pill"/>
-  <text x="268" y="134" text-anchor="middle" class="f1-badge">HTTP</text>
-  <rect x="249" y="167" width="38" height="16" class="f1-pill"/>
-  <text x="268" y="178" text-anchor="middle" class="f1-badge">SSE</text>
+  <path d="M 240 138 L 288 138" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 288 156 L 240 156" class="f1-edge f1-edge-blue f1-dash" marker-end="url(#f1-arr-blue)"/>
+  <rect x="243" y="115" width="42" height="16" class="f1-pill"/>
+  <text x="264" y="126" text-anchor="middle" class="f1-badge">HTTP</text>
+  <rect x="245" y="161" width="38" height="16" class="f1-pill"/>
+  <text x="264" y="172" text-anchor="middle" class="f1-badge">SSE</text>
 
-  <!-- Gateway -> Dual Engines -->
-  <path d="M 432 176 L 432 194" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
-  <path d="M 716 176 L 716 194" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
+  <!-- Gateway -> Single Agent Layer -->
+  <path d="M 570 172 L 570 188" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
 
-  <!-- Single Agent -> Unified Service -->
-  <path d="M 570 270 L 584 270" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <!-- Single Agent -> 4 Peer Domain Cards -->
+  <path d="M 356 304 L 356 322" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 498 304 L 498 322" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 640 304 L 640 322" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 783 304 L 783 322" class="f1-edge f1-edge-slate f1-dash" marker-end="url(#f1-arr-slate)"/>
 
-  <!-- Dual Engines -> Shared Tools -->
-  <path d="M 382 344 L 382 360" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
-  <path d="M 620 344 L 442 360" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <!-- Single Agent -> Providers -->
+  <path d="M 850 236 L 896 236" class="f1-edge f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
+  <rect x="853" y="214" width="40" height="16" class="f1-pill"/>
+  <text x="873" y="225" text-anchor="middle" class="f1-badge">调用</text>
 
-  <!-- Dual Engines -> Providers -->
-  <path d="M 846 232 L 894 232" class="f1-edge f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
-  <rect x="850" y="210" width="42" height="16" class="f1-pill"/>
-  <text x="871" y="221" text-anchor="middle" class="f1-badge">调用</text>
+  <!-- Eval -> Core -->
+  <path d="M 898 414 L 868 414" class="f1-edge f1-edge-slate f1-dash" marker-end="url(#f1-arr-slate)"/>
 
-  <!-- Eval -> Core Engine (isolated) -->
-  <path d="M 896 412 L 862 412" class="f1-edge f1-edge-slate f1-dash" marker-end="url(#f1-arr-slate)"/>
-
-  <!-- Core -> Persistence -->
-  <path d="M 382 474 L 382 520" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
-  <path d="M 572 474 L 572 520" class="f1-edge f1-edge-teal f1-dash" marker-end="url(#f1-arr-teal)"/>
-  <path d="M 760 474 L 760 520" class="f1-edge f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
-  <path d="M 620 474 L 940 520" class="f1-edge f1-edge-teal f1-dash" marker-end="url(#f1-arr-teal)"/>
+  <!-- 4 Peer Domain Cards -> Persistence (non-crossing) -->
+  <path d="M 356 478 L 356 522" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 498 478 L 498 522" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 640 478 L 640 522" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 783 478 L 910 522" class="f1-edge f1-edge-slate f1-dash" marker-end="url(#f1-arr-slate)"/>
 </svg>
