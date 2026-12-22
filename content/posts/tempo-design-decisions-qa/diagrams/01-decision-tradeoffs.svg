@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f1-bg { fill: #fcfcfd; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12.5px; fill: #475569; }
+    .f1-col-h { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .f1-hdr-dim { fill: #334155; rx: 6; }
+    .f1-hdr-llm { fill: #1d4ed8; rx: 6; }
+    .f1-hdr-code { fill: #0f766e; rx: 6; }
+    .f1-hdr-ev { fill: #b45309; rx: 6; }
+    .f1-row-dim { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; rx: 6; }
+    .f1-row-llm { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; rx: 6; }
+    .f1-row-code { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; rx: 6; }
+    .f1-row-ev { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.2; rx: 6; }
+    .f1-dh { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f1-ds { font-size: 10.5px; fill: #475569; }
+    .f1-p { font-size: 11.5px; fill: #1e293b; }
+    .f1-code { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #92400e; }
+    .f1-edge { fill: none; stroke-width: 1.5; }
+    .f1-blue { stroke: #1d4ed8; }
+    .f1-teal { stroke: #0f766e; }
+  </style>
+
+  <rect class="f1-bg" width="1160" height="540" rx="10"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f1-title">日程 Agent 五大留白考察点：LLM 语义推理与确定性代码的职责分工矩阵</text>
+  <text x="32" y="57" class="f1-sub">核心原则：模糊语义、多步规划与自然表达交给 LLM 推理；时间算术、并发冲突、权限确认与持久化收口在确定性代码</text>
+
+  <!-- Column Headers -->
+  <rect x="32" y="76" width="166" height="32" class="f1-hdr-dim"/>
+  <text x="115" y="97" text-anchor="middle" class="f1-col-h">留白考察维度</text>
+
+  <rect x="214" y="76" width="320" height="32" class="f1-hdr-llm"/>
+  <text x="374" y="97" text-anchor="middle" class="f1-col-h">LLM 推理负责（用模型思考）</text>
+
+  <rect x="556" y="76" width="330" height="32" class="f1-hdr-code"/>
+  <text x="721" y="97" text-anchor="middle" class="f1-col-h">确定性代码负责（100% 可验证护栏）</text>
+
+  <rect x="902" y="76" width="226" height="32" class="f1-hdr-ev"/>
+  <text x="1015" y="97" text-anchor="middle" class="f1-col-h">落地模块与回归用例</text>
+
+  <!-- Row 1: 6.1 -->
+  <rect x="32" y="120" width="166" height="72" class="f1-row-dim"/>
+  <text x="44" y="144" class="f1-dh">6.1 Agent 推理设计</text>
+  <text x="44" y="164" class="f1-ds">ReAct · 工具 · 追问</text>
+  <text x="44" y="180" class="f1-ds">路线 A 与按域提案</text>
+
+  <rect x="214" y="120" width="320" height="72" class="f1-row-llm"/>
+  <text x="226" y="142" class="f1-p">• 自主决定调只读工具与 load_skill 四域 SOP</text>
+  <text x="226" y="161" class="f1-p">• 理解无动词口语、拆分标题与备注、决定追问</text>
+  <text x="226" y="180" class="f1-p">• 纯只读问答直接输出自然语言（免调提案工具）</text>
+
+  <rect x="556" y="120" width="330" height="72" class="f1-row-code"/>
+  <text x="568" y="142" class="f1-p">• 限制 6 轮循环、环内参数校验退回自纠错</text>
+  <text x="568" y="161" class="f1-p">• 缺日期/缺时间挂起 SQLite 持久化澄清卡</text>
+  <text x="568" y="180" class="f1-p">• replyReview 防幻觉 + 超时回退规则路由</text>
+
+  <rect x="902" y="120" width="226" height="72" class="f1-row-ev"/>
+  <text x="914" y="142" class="f1-code">agent-loop · intent-agent</text>
+  <text x="914" y="161" class="f1-code">tools-intent-react</text>
+  <text x="914" y="180" class="f1-code">tools-intent-fallback</text>
+
+  <path d="M 534 156 L 554 156" class="f1-edge f1-blue" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Row 2: 6.2 -->
+  <rect x="32" y="204" width="166" height="72" class="f1-row-dim"/>
+  <text x="44" y="228" class="f1-dh">6.2 目标匹配策略</text>
+  <text x="44" y="248" class="f1-ds">改期 · 取消 · 消歧</text>
+  <text x="44" y="264" class="f1-ds">多条 / 空命中处理</text>
+
+  <rect x="214" y="204" width="320" height="72" class="f1-row-llm"/>
+  <text x="226" y="226" class="f1-p">• 先调 list_calendar 读取真实候选日程列表</text>
+  <text x="226" y="245" class="f1-p">• 结合人物/主题/相对时间推理目标 eventId</text>
+  <text x="226" y="264" class="f1-p">• 提交 propose_calendar(update/delete)</text>
+
+  <rect x="556" y="204" width="330" height="72" class="f1-row-code"/>
+  <text x="568" y="226" class="f1-p">• 按 eventId 或 targetDate+Query 精确核验</text>
+  <text x="568" y="245" class="f1-p">• 命中多条自动挂 pickTarget 消歧卡防误删</text>
+  <text x="568" y="264" class="f1-p">• 0 命中礼貌提示不编造；跨表同步改删</text>
+
+  <rect x="902" y="204" width="226" height="72" class="f1-row-ev"/>
+  <text x="914" y="226" class="f1-code">engine.ts · calendar.ts</text>
+  <text x="914" y="245" class="f1-code">tools-calendar-reschedule</text>
+  <text x="914" y="264" class="f1-code">agent-loop.test.ts</text>
+
+  <path d="M 534 240 L 554 240" class="f1-edge f1-blue" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Row 3: 6.3 -->
+  <rect x="32" y="288" width="166" height="72" class="f1-row-dim"/>
+  <text x="44" y="312" class="f1-dh">6.3 冲突处理策略</text>
+  <text x="44" y="332" class="f1-ds">跨天基准推进冲突</text>
+  <text x="44" y="348" class="f1-ds">改期排除自身重叠</text>
+
+  <rect x="214" y="288" width="320" height="72" class="f1-row-llm"/>
+  <text x="226" y="310" class="f1-p">• 按动态基准时间换算“明天/今天”为绝对日期</text>
+  <text x="226" y="329" class="f1-p">• 排期前可先调 find_free_slots 主动避开冲突</text>
+  <text x="226" y="348" class="f1-p">• 理解用户“仍然添加/修改/取消”的自然回复</text>
+
+  <rect x="556" y="288" width="330" height="72" class="f1-row-code"/>
+  <text x="568" y="310" class="f1-p">• calendarGuard 区间算术 100% 检出重叠/过期</text>
+  <text x="568" y="329" class="f1-p">• 同标题同槽幂等去重；改期自动排除自身 ID</text>
+  <text x="568" y="348" class="f1-p">• 冲突挂确认卡（不静默覆盖），确认后方并存</text>
+
+  <rect x="902" y="288" width="226" height="72" class="f1-row-ev"/>
+  <text x="914" y="310" class="f1-code">calendarGuard (calendar.ts)</text>
+  <text x="914" y="329" class="f1-code">tools-calendar-crossday</text>
+  <text x="914" y="348" class="f1-code">tools-calendar-conflict</text>
+
+  <path d="M 534 324 L 554 324" class="f1-edge f1-blue" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Row 4: 6.4 -->
+  <rect x="32" y="372" width="166" height="72" class="f1-row-dim"/>
+  <text x="44" y="396" class="f1-dh">6.4 查询检索策略</text>
+  <text x="44" y="416" class="f1-ds">模糊按人 / 忙闲</text>
+  <text x="44" y="432" class="f1-ds">向量检索与排序</text>
+
+  <rect x="214" y="372" width="320" height="72" class="f1-row-llm"/>
+  <text x="226" y="394" class="f1-p">• 把“这周我和谁有约/忙不忙”转成范围拉取</text>
+  <text x="226" y="413" class="f1-p">• 对拉回的日程在语义层按人物、主题过滤汇总</text>
+  <text x="226" y="432" class="f1-p">• 结合空档与已有会议生成自然中文建议</text>
+
+  <rect x="556" y="372" width="330" height="72" class="f1-row-code"/>
+  <text x="568" y="394" class="f1-p">• 合并对话与面板日程，按 id 去重 + startAt 升序</text>
+  <text x="568" y="413" class="f1-p">• 共享 tempo-tools.ts 统一过滤与空档口径</text>
+  <text x="568" y="432" class="f1-p">• sqlite-vec 向量召回（不可用降级关键词）</text>
+
+  <rect x="902" y="372" width="226" height="72" class="f1-row-ev"/>
+  <text x="914" y="394" class="f1-code">tempo-tools · vector-store</text>
+  <text x="914" y="413" class="f1-code">tools-calendar-weekly-query</text>
+  <text x="914" y="432" class="f1-code">tools-vector-search</text>
+
+  <path d="M 534 408 L 554 408" class="f1-edge f1-blue" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Row 5: 6.5 -->
+  <rect x="32" y="456" width="166" height="72" class="f1-row-dim"/>
+  <text x="44" y="480" class="f1-dh">6.5 多轮交互与记忆</text>
+  <text x="44" y="500" class="f1-ds">会话隔离 · KV-Cache</text>
+  <text x="44" y="516" class="f1-ds">压缩与分代淘汰</text>
+
+  <rect x="214" y="456" width="320" height="72" class="f1-row-llm"/>
+  <text x="226" y="478" class="f1-p">• 基于 recent 4 轮 + summary 接住跨轮指代</text>
+  <text x="226" y="497" class="f1-p">• 需要历史细节时按需调 list_memories 检索</text>
+  <text x="226" y="516" class="f1-p">• 提炼长期偏好调用 propose_memory 沉淀</text>
+
+  <rect x="556" y="456" width="330" height="72" class="f1-row-code"/>
+  <text x="568" y="478" class="f1-p">• 5 段按变化频率排布守住 Prefix KV-Cache</text>
+  <text x="568" y="497" class="f1-p">• 达 3360 字触发 compact，排除 memoryId 防回流</text>
+  <text x="568" y="516" class="f1-p">• 语义/情景分代（30天归档）+ SQLite 持久化</text>
+
+  <rect x="902" y="456" width="226" height="72" class="f1-row-ev"/>
+  <text x="914" y="478" class="f1-code">engine.ts · intent-agent.ts</text>
+  <text x="914" y="497" class="f1-code">tools-intent-kvcache-direct</text>
+  <text x="914" y="516" class="f1-code">memory-context-compact</text>
+
+  <path d="M 534 492 L 554 492" class="f1-edge f1-blue" marker-end="url(#f1-arr-blue)"/>
+</svg>
