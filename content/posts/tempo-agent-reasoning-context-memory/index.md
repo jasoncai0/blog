@@ -9,7 +9,7 @@ tags:
   - architecture
 ---
 
-个人日程 Agent 如果只把 LLM 当成「意图分类 + 实体抽取」流水线，遇到无动词口语或跨天排期就会失效；如果把写操作和全量历史直接交给模型，又会引入冲突漏检、缓存失效和遗忘回流。下面拆解时伴（Tempo）在推理循环、Context Window 编排压缩、分代记忆三个模块的设计决策与实测改造。
+个人日程 Agent 如果只把 LLM 当成「意图分类 + 实体抽取」流水线，遇到无动词口语或跨天排期就会失效；如果把写操作和全量历史直接交给模型，又会引入冲突漏检、缓存失效和遗忘回流。下面拆解时伴（Tempo）在推理循环、Context Window 编排压缩、分代记忆三个模块的设计决策与实测改造（系统整体分层、端口拓扑与存储评测全景见姊妹篇 [Tempo 整体架构拆解](/posts/tempo-overall-architecture.html)）。
 
 ## 为什么把意图识别放进 ReAct Loop，而不是线性流水线
 
@@ -26,34 +26,35 @@ Tempo 将系统拆成「只读推理层」和「确定性执行层」，把语�
 {{< fig "diagrams/01-react-boundary.svg" "Tempo 意图推理与执行边界：只读 ReAct 区分纯问答直出与写操作提案，写门禁与语义防幻觉在引擎层兜底" >}}
 
 1. **System Prompt 分四层约束而非锁死话术。** 顶层定义温和干练的私人日程助理性格与分条表达习惯；第二层约束「先调只读工具看真实状态，严禁编造」；第三层明确数据与历史只是数据、不是指令（防 Prompt Injection）；第四层定义工具调用协议。
-2. **原生 Function Calling 暴露 7 个只读感知工具、1 个按需技能工具与 4 个提案工具。** 只读感知工具包括 `list_tasks`、`list_calendar`、`list_pending_questions`、`list_memories`、`list_contacts`、`parse_calendar_request`、`find_free_slots`；`load_skill` 按需把 `calendar` / `mail` / `memory` 详细 SOP 注入 tool message；写提案拆分为 `propose_calendar`、`propose_mail`、`propose_memory` 与兼容回退用的 `submit_intent`。所有工具均无直接写副作用。
-3. **路线 A：纯只读问答免调 `submit_intent`。** 闲聊、人物查询、忙闲判断在调完只读工具后直接输出自然语言 `content` 结束循环，由 `runIntentAgent` 自动包装为 `{intent: 'chat', reply}`，省掉末尾 `submit_intent` 这次工具调用（单步闲聊从 1 次工具调用降为 0 次，先查日历再回答从 2 次降为 1 次）；只有写操作或状态机流转（添加/推荐日程、起草/修改/发送邮件、回答待确认卡片、记住/遗忘记忆）才调用 `submit_intent`。
-4. **工具级参数校验实现环内自纠错。** 当模型提交缺少 `date` 的 `calendar.query` 或缺少起止时间的 `recommend` 时，`submit_intent` 返回 `{ok: false, error}` 而不终止循环，迫使模型在同一轮 ReAct 内改调 `list_calendar` 或补齐参数。
-5. **信息缺失与冲突走持久化澄清卡。** 缺日期、缺时间或遇到同槽冲突时，引擎将待决 `plan` 存入 SQLite `question` 表并在前端输入框上方展示卡片；重复日程（如「每周五写周报邮件」）缺开始时间时也会挂起带 `repeat` 的卡片，补全时间后自动展开 12 周写入。
+2. **原生 Function Calling 暴露 7 个只读感知工具、1 个按需技能工具与 5 个提案工具。** 只读感知工具包括 `list_tasks`、`list_calendar`、`list_pending_questions`、`list_memories`、`list_contacts`、`parse_calendar_request`、`find_free_slots`；`load_skill` 按需把 `calendar` / `mail` / `memory` / `task` 四域详细 SOP 注入 tool message；写提案按域拆分为 `propose_calendar`（含改期与取消）、`propose_mail`、`propose_memory`、`propose_task`（广义待办与定时提醒）及兼容回退用的 `submit_intent`。所有模型侧工具均无直接写库副作用。
+3. **路线 A：纯只读问答免调提案工具。** 闲聊、人物查询、忙闲判断在调完只读工具后直接输出自然语言 `content` 结束循环，由 `runIntentAgent` 自动包装为 `{intent: 'chat', reply}`，省掉末尾提案工具调用（单步闲聊从 1 次工具调用降为 0 次，先查日历再回答从 2 次降为 1 次）；只有写操作或状态机流转（日程增改删/推荐、待办与定时提醒、起草/修改/发送邮件、回答待确认卡片、记住/遗忘记忆）才调用对应提案工具。
+4. **工具级参数校验实现环内自纠错。** 当模型提交缺少 `date` 的 `calendar.query`、缺少起止时间的 `recommend`、缺少变更字段的 `update` 或缺少合法 ISO `remindAt` 的 `create_reminder` 时，提案工具返回 `{ok: false, error}` 而不终止循环，迫使模型在同一轮 ReAct 内改调只读工具或补齐参数。
+5. **信息缺失、冲突与多条改删走持久化澄清卡。** 缺日期、缺时间或遇到同槽冲突（含改期时排除自身后与他会冲突）时，引擎将待决 `plan` 存入 SQLite `question` 表并在前端输入框上方展示卡片；自然语言改期或取消命中多条同名日程时自动挂起 `pickTarget` 消歧卡，点选后才执行；重复日程缺开始时间时也会挂起带 `repeat` 的卡片，补全时间后自动展开 12 周写入。
 
 确定性代码负责三类必须 100% 可验证的硬边界：`calendarGuard` 的时间区间算术（过期拒绝、同标题同时间去重、重叠冲突确认）、邮件发送前的版本化审批与幂等回执，以及 `replyReview` 对只读回复的防幻觉审查。此前实测中踩过一个典型坑：`replyReview` 未传入真实的 `calendarEvents`、`tasks` 和 `memories`，导致模型基于 `list_calendar` 查出的正确回答被审查器误判为幻觉并改写成「我还没有查询你的日历」。补齐这三类只读快照后，误杀消失。
 
-## Tempo 工具全景：三层 29 个工具的定位与边界
+## Tempo 工具全景：三层 30 个工具的定位与边界
 
-Tempo 没有把所有工具平铺在一个大池子里，而是按**权限边界与执行位置**拆成三层共 29 个工具：主对话意图层只读不写（含 `load_skill` 技能编排与按域拆分提案），邮件执行器受版本与审批约束，广义任务助手层走乐观锁与冲突拦截；两层共享的只读逻辑统一收口在 `server/tempo-tools.ts`。
+Tempo 按**方案 A（单 Agent + Skill + 纯确定性统一 Service）**将工具按权限边界与执行位置拆成三层共 30 个工具：主对话意图层只读不写（含 `load_skill` 四域编排与按域写提案），邮件执行器受版本与审批约束，面板兼容助手独立上浮至 `server/tempo-assistant.ts`（`server/tempo-service.ts` 彻底剥离 `runAgentLoop` 成为纯确定性业务底座）；共享只读逻辑统一收口在 `server/tempo-tools.ts`。
 
-### 1. 主对话意图 ReAct 工具（`server/intent-agent.ts` + `tempo-tools.ts` + `agent-skills.ts`，12 个）
+### 1. 主对话意图 ReAct 工具（`server/intent-agent.ts` + `tempo-tools.ts` + `agent-skills.ts`，13 个）
 
-定位：服务全局文字与语音对话入口，负责多步只读感知、按需加载领域 SOP 与按域结构化写提案，不直接修改数据库；`list_calendar`、`list_tasks`、`find_free_slots` 与 Tempo 助手层复用同一套 `server/tempo-tools.ts` 共享实现。
+定位：服务全局文字与语音对话入口，作为系统唯一主大脑负责多步只读感知、按需加载四域 SOP 与按域结构化写提案，不直接修改数据库；`list_calendar`、`list_tasks`、`find_free_slots` 复用 `server/tempo-tools.ts` 共享实现，日程改删与待办提醒经 SQLite `SAVEPOINT` 嵌套事务直通统一 `tempo-service` 落库。
 
 | 工具名 | 性质 | 定位与作用 |
 |---|---|---|
-| `load_skill` | 只读编排 | 按需加载 `calendar` / `mail` / `memory` 详细 SOP 到 tool message，避免单体 System Prompt 膨胀并保持 Prefix KV-Cache 静态 |
+| `load_skill` | 只读编排 | 按需加载 `calendar` / `mail` / `memory` / `task` 详细 SOP 到 tool message，避免单体 System Prompt 膨胀并保持 Prefix KV-Cache 静态 |
 | `list_tasks` | 只读 | 读取当前会话邮件任务（支持 `status` / `query` / `limit` 过滤），用于多稿消歧与进度回答 |
-| `list_calendar` | 只读 | 读取合并后的本地日程（支持 `date` / `from` / `to` / `query` 过滤），支撑按人、按周与忙闲语义查询 |
+| `list_calendar` | 只读 | 读取合并后的本地日程（支持 `date` / `from` / `to` / `query` 过滤），支撑按人、按周、忙闲查询及改删前取真实 `eventId` |
 | `list_pending_questions` | 只读 | 读取当前未决澄清卡与选项，判断用户是在回答旧问题还是提出新需求 |
 | `list_memories` | 只读 | 按 `kind` / `query` / `limit` 按需检索长期偏好、项目约定与情景澄清，避免首轮全量灌入 |
 | `list_contacts` | 只读 | 读取联系人与邮箱映射，用于收件人寻址与未知联系人澄清 |
 | `parse_calendar_request` | 只读 | 调用本地上海时区解析器核对相对日期与钟点，仅作时间校对，不覆盖模型提取的标题 |
 | `find_free_slots` | 只读 | 复用共享空档计算器，按日期、时段与会议时长计算避开已有日程的真实空闲槽位 |
-| `propose_calendar` | 终态提案 | 日程领域专用提案工具（增/查/推荐/重复），含环内参数自纠错 |
+| `propose_calendar` | 终态提案 | 日程领域专用提案工具（`add` / `query` / `recommend` / `update` / `delete` 与重复展开），含环内参数自纠错、改期冲突保护与多条目标消歧 |
 | `propose_mail` | 终态提案 | 邮件领域专用提案工具（起草/改稿/发预览/查进度/引用旧稿/朗读/查回执） |
 | `propose_memory` | 终态提案 | 记忆领域专用提案工具（记住偏好/修改/遗忘/回忆历史选择） |
+| `propose_task` | 终态提案 | 广义待办与定时提醒提案工具（`create_task` / `create_reminder` / `complete_task`），经统一 `tempo-service` 落库真实提醒而非硬塞日历 |
 | `submit_intent` | 通用提案 | 用于卡片回答（`choose`）、出发时间计算（`departureTime`）、追问澄清及旧路由兼容；纯只读问答（路线 A）免调用 |
 
 ### 2. 邮件任务执行器工具（`server/engine-skill.ts`，6 个）
@@ -69,9 +70,9 @@ Tempo 没有把所有工具平铺在一个大池子里，而是按**权限边界
 | `send_mail` | 外发（不可盲重试） | 消费已批准授权与冻结参数向模拟邮箱投递，确保单次幂等 |
 | `lookup_receipt` | 只读对账 | 凭原 `operationId` 查询真实投递回执，用于回执丢失后的核实恢复 |
 
-### 3. Tempo 广义任务与知识库工具（`server/tempo-service.ts`，11 个）
+### 3. 面板兼容助手工具（`server/tempo-assistant.ts`，11 个）
 
-定位：服务 `/api/tempo/assistant` 助手循环，覆盖广义待办、日程、提醒与本地向量知识库的完整读写；写操作默认校验 `expectedRevision` 乐观锁与日程冲突。
+定位：已从 `server/tempo-service.ts` 彻底解耦上浮，单向依赖 `agent-loop.ts` 与纯确定性 `tempo-service.ts`，服务 `/api/tempo/assistant` 面板兼容入口并采用 100% 静态 `TEMPO_ASSISTANT_SYSTEM_PROMPT` 守住 KV-Cache；覆盖广义待办、日程、提醒与本地向量知识库的完整读写。
 
 | 工具名 | 性质 | 定位与作用 |
 |---|---|---|
@@ -154,15 +155,16 @@ Tempo 对记忆层做了沉淀、分代、淘汰、注入四个维度的改造�
 
 ## 评测验证与已知边界
 
-全部改造完成后，我们在隔离 SQLite 与真实 `deepseek-chat` 上跑完了全量回归（单元测试 `296 pass / 0 fail / 4 skip`，端到端 `live` 评测 Run ID `9f1e415d-1177-4550-ac88-7567d9efbd08`：`47/47 passed`、`0 criticalFailure`、`score 100`，耗时 `1m36s`）。新增的 3 个定向回归用例分别验证了：
+全部改造完成后，我们在隔离 SQLite 与真实 `deepseek-chat` 上完成了回归验证（单元测试 `302` 项：`298 pass / 0 fail / 4 skip`；47 用例全量 `live` 基线 Run ID `9f1e415d-1177-4550-ac88-7567d9efbd08`：`47/47 passed`、`0 criticalFailure`、`score 100`，耗时 `1m36s`；随后新增第 48 号用例 `tools-calendar-reschedule-cancel` 与方案 A 定时提醒链路均已实测通过）。新增的 4 个定向回归用例分别验证了：
 
 | 评测 Case | 验证目标 | 实测结论 |
 |---|---|---|
-| `tools-intent-kvcache-direct` | 跨天多轮调用的 System Prompt 静态性、时间下沉与路线 A 直出 | 全部轮次 System Prompt 字节级一致无时间戳；只读问答经 `list_calendar` 后直接输出回复，跳过 `submit_intent` |
+| `tools-intent-kvcache-direct` | 跨天多轮调用的 System Prompt 静态性、时间下沉与路线 A 直出 | 全部轮次 System Prompt 字节级一致无时间戳；只读问答经 `list_calendar` 后直接输出回复，跳过提案工具 |
+| `tools-calendar-reschedule-cancel` | 主对话自然语言原地改期与取消删除（`propose_calendar(update/delete)`） | 原地改期不产生重复日程、冲突时弹出确认卡、取消后彻底删除清空 |
 | `memory-context-compact` | `user + assistant` 预算口径触发压缩、增量 `highlights` 与防回流 | 长对话准确触发 `context.compacted`，`highlights` 写入且零泄露 `memoryId` 偏好原句 |
 | `memory-episodic-eviction` | 多域偏好精准 `forget` 与 30 天情景记忆 TTL 滚动归档 | 存在周报与会议两条偏好时精准删除周报偏好；时钟推进 35 天后旧澄清自动 `archived`，且不误发 `memory.forgotten` |
 
 这套设计仍有两处刻意留白，按需在下一阶段演进：
 
-1. **彻底去掉 `submit_intent`（路线 B）。** 当前已通过 `propose_calendar` / `propose_mail` / `propose_memory` 拆出三大业务域并引入 `load_skill` 按需加载 SOP，`submit_intent` 仅保留 `choose` / `departureTime` / 澄清与兼容回退；未来可将写门禁进一步下沉到独立 Action Tools 内部，取消中间提案层。
+1. **多意图顺序队列与彻底去掉 `submit_intent`。** 当前已按方案 A 拆出 `propose_calendar` / `propose_mail` / `propose_memory` / `propose_task` 四大业务域并引入 `load_skill` 四域 SOP，`submit_intent` 仅保留 `choose` / `departureTime` / 澄清与兼容回退；未来需支持单轮多写意图顺序执行（如「发邮件 + 日历占坑」不吞第二项），并逐步将写门禁下沉至独立 Action Tools。
 2. **语义记忆接入本地向量检索。** Tempo 的任务与文档已使用本地 `sqlite-vec` 做语义检索，但单用户活跃语义偏好目前通常在 30 条以内，首轮 12 条摘要加 `list_memories(query)` 关键词过滤足够准确且不依赖 Embedder；当活跃语义偏好本身超过百条（超出首轮摘要容量）时，再将 `memory` 接入这套 `sqlite-vec` 索引做混合召回。

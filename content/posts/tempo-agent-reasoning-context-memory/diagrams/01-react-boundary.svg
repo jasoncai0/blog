@@ -35,7 +35,7 @@
 
   <rect class="f1-bg" x="0" y="0" width="1080" height="520"/>
   <text class="f1-title" x="28" y="36">Tempo 意图推理与执行边界（只读 ReAct + 路线 A 直出 + 确定性写门禁）</text>
-  <text class="f1-sub" x="28" y="56">LLM 负责多步只读感知与推理；写操作与状态机流转必须经 submit_intent 交由引擎护栏校验后落库</text>
+  <text class="f1-sub" x="28" y="56">LLM 负责多步只读感知与按需加载 Skill；写操作经按域提案（propose_calendar/mail/memory/task）交由引擎护栏校验落库</text>
 
   <!-- Swimlanes -->
   <rect class="f1-lane-read" x="24" y="76" width="1032" height="176"/>
@@ -60,24 +60,24 @@
   <text class="f1-ns" x="348" y="194" text-anchor="middle">静态 System Prompt 零时间戳</text>
 
   <rect class="f1-node" x="504" y="106" width="246" height="58"/>
-  <text class="f1-nt" x="627" y="129" text-anchor="middle">只读工具集（Function Calling）</text>
-  <text class="f1-ns" x="627" y="149" text-anchor="middle">list_calendar / find_free_slots / list_memories</text>
+  <text class="f1-nt" x="627" y="129" text-anchor="middle">只读感知 + 按需技能（load_skill）</text>
+  <text class="f1-ns" x="627" y="149" text-anchor="middle">list_calendar / find_free_slots / load_skill</text>
 
   <rect class="f1-node-dark" x="812" y="120" width="220" height="76"/>
   <text class="f1-nt-w" x="922" y="147" text-anchor="middle">路线 A：纯只读问答直出</text>
   <text class="f1-ns-w" x="922" y="167" text-anchor="middle">直接输出自然语言 content</text>
-  <text class="f1-ns-w" x="922" y="184" text-anchor="middle">免调 submit_intent，包装为 chat</text>
+  <text class="f1-ns-w" x="922" y="184" text-anchor="middle">免调提案工具，包装为 chat</text>
 
   <!-- Lane 2 Nodes -->
   <rect class="f1-node-amber" x="242" y="308" width="212" height="72"/>
-  <text class="f1-nt" x="348" y="334" text-anchor="middle">submit_intent 终态提案</text>
-  <text class="f1-ns" x="348" y="354" text-anchor="middle">Schema + 业务规则校验</text>
-  <text class="f1-ns" x="348" y="370" text-anchor="middle">缺 date / 缺时段退回模型重填</text>
+  <text class="f1-nt" x="348" y="334" text-anchor="middle">按域终态提案（propose_*）</text>
+  <text class="f1-ns" x="348" y="354" text-anchor="middle">calendar(含改删) / mail / memory / task</text>
+  <text class="f1-ns" x="348" y="370" text-anchor="middle">参数校验失败退回环内自纠错</text>
 
   <rect class="f1-node-amber" x="504" y="308" width="246" height="72"/>
-  <text class="f1-nt" x="627" y="334" text-anchor="middle">确定性护栏与状态机</text>
-  <text class="f1-ns" x="627" y="354" text-anchor="middle">calendarGuard（过期/去重/冲突）</text>
-  <text class="f1-ns" x="627" y="370" text-anchor="middle">重复展开 · 澄清卡 · 发送审批</text>
+  <text class="f1-nt" x="627" y="334" text-anchor="middle">确定性护栏与统一服务</text>
+  <text class="f1-ns" x="627" y="354" text-anchor="middle">calendarGuard（过期/去重/冲突/消歧）</text>
+  <text class="f1-ns" x="627" y="370" text-anchor="middle">重复展开 · 定时提醒 · 发送审批</text>
 
   <rect class="f1-node" x="812" y="308" width="220" height="72"/>
   <text class="f1-nt" x="922" y="334" text-anchor="middle">replyReview 语义防幻觉</text>
@@ -86,7 +86,7 @@
 
   <!-- Lane 3 Nodes -->
   <rect class="f1-node" x="242" y="448" width="508" height="44"/>
-  <text class="f1-nt" x="496" y="475" text-anchor="middle">SQLite 事务落库（日程 · 任务 · 澄清卡 · 分代记忆 · Trace Span）</text>
+  <text class="f1-nt" x="496" y="475" text-anchor="middle">SQLite 事务落库（WAL + SAVEPOINT：日程 · 待办提醒 · 澄清卡 · 分代记忆 · Trace）</text>
 
   <rect class="f1-node-teal" x="812" y="448" width="220" height="44"/>
   <text class="f1-nt" x="922" y="475" text-anchor="middle">返回自然语言 + 火山 TTS 2.0</text>
