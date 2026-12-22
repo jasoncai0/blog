@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <marker id="f1-arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .f1-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .f1-sub { font-size: 12.5px; fill: #64748b; }
+      .f1-badge { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .f1-h { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .f1-b { font-size: 12px; fill: #334155; }
+      .f1-m { font-size: 11px; fill: #64748b; }
+      .f1-tag { font-size: 11px; font-weight: 600; fill: #991b1b; }
+      .f1-loop { font-size: 12px; font-weight: 600; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <g class="f1-root">
+    <rect x="0" y="0" width="1120" height="460" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text x="32" y="38" class="f1-title">AssetWiki OS 防知识腐化五道防线全景</text>
+    <text x="32" y="59" class="f1-sub">沿「摄入 → 编译 → 血缘传播 → 在线消费 → 定时巡检」全链路拦截 5 类腐化源</text>
+
+    <!-- 顶层基础底座：防线 1 -->
+    <rect x="32" y="76" width="1056" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="46" y="88" width="66" height="22" rx="4" fill="#1e293b"/>
+    <text x="79" y="103" text-anchor="middle" class="f1-badge">防线 1</text>
+    <text x="124" y="104" class="f1-h">权威分层与正交生命周期（底座状态模型）</text>
+    <text x="46" y="129" class="f1-b">authority_tier：CANONICAL(1) / VERIFIED_DERIVED(2) / DRAFT_ARTIFACT(3) / SUPERSEDED_ARCHIVE(4)</text>
+    <text x="46" y="149" class="f1-b">freshness_status：FRESH(1) / DUE_FOR_REVIEW(2) / EXPIRED(3) / SUPERSEDED(4) / QUARANTINED(5)</text>
+
+    <!-- 中层四阶段主链路：防线 2、3、4、5 -->
+    <!-- 防线 2 -->
+    <rect x="32" y="182" width="236" height="176" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="46" y="196" width="66" height="22" rx="4" fill="#2563eb"/>
+    <text x="79" y="211" text-anchor="middle" class="f1-badge">防线 2</text>
+    <text x="122" y="212" class="f1-h">写入与编译门禁</text>
+    <text x="46" y="240" class="f1-b">• 回写前校验上游健康状态</text>
+    <text x="46" y="261" class="f1-b">• Agent 产物默认落隔离草稿</text>
+    <text x="46" y="282" class="f1-b">• 编译 Peer 剔除草稿/过期节点</text>
+    <text x="46" y="303" class="f1-b">• Grounding 校验 + 事实指纹</text>
+    <rect x="46" y="320" width="208" height="24" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+    <text x="150" y="336" text-anchor="middle" class="f1-tag">拦截：回声室污染、编译幻觉</text>
+
+    <!-- 防线 3 -->
+    <rect x="305" y="182" width="236" height="176" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+    <rect x="319" y="196" width="66" height="22" rx="4" fill="#0f766e"/>
+    <text x="352" y="211" text-anchor="middle" class="f1-badge">防线 3</text>
+    <text x="395" y="212" class="f1-h">多跳传播与自愈</text>
+    <text x="319" y="240" class="f1-b">• 仅事实指纹变更时触发传播</text>
+    <text x="319" y="261" class="f1-b">• 有界 BFS 最多 5 跳（≤5 SQL）</text>
+    <text x="319" y="282" class="f1-b">• 工单记录震源与传导跳数</text>
+    <text x="319" y="303" class="f1-b">• Outbox 限速自愈 + 30m 冷却</text>
+    <rect x="319" y="320" width="208" height="24" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+    <text x="423" y="336" text-anchor="middle" class="f1-tag">拦截：2-N 跳隐形级联陈旧</text>
+
+    <!-- 防线 4 -->
+    <rect x="578" y="182" width="236" height="176" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="592" y="196" width="66" height="22" rx="4" fill="#b45309"/>
+    <text x="625" y="211" text-anchor="middle" class="f1-badge">防线 4</text>
+    <text x="668" y="212" class="f1-h">消费侧防火墙</text>
+    <text x="592" y="240" class="f1-b">• 硬过滤已替代与已隔离节点</text>
+    <text x="592" y="261" class="f1-b">• STALE/CONFLICT 显式降权</text>
+    <text x="592" y="282" class="f1-b">• 返回 supersededBy 重定向</text>
+    <text x="592" y="303" class="f1-b">• 内存聚合 + 定时写访问热度</text>
+    <rect x="592" y="320" width="208" height="24" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+    <text x="696" y="336" text-anchor="middle" class="f1-tag">拦截：腐化知识直通 LLM</text>
+
+    <!-- 防线 5 -->
+    <rect x="851" y="182" width="237" height="176" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <rect x="865" y="196" width="66" height="22" rx="4" fill="#6d28d9"/>
+    <text x="898" y="211" text-anchor="middle" class="f1-badge">防线 5</text>
+    <text x="941" y="212" class="f1-h">定时巡检与大盘</text>
+    <text x="865" y="240" class="f1-b">• Keyset 全量分页（无 500 上限）</text>
+    <text x="865" y="261" class="f1-b">• 到期/复核/编译漂移自动扫描</text>
+    <text x="865" y="282" class="f1-b">• 冲突超 7 天自动隔离封禁</text>
+    <text x="865" y="303" class="f1-b">• 沉淀 0-100 租户健康度快照</text>
+    <rect x="865" y="320" width="209" height="24" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+    <text x="969" y="336" text-anchor="middle" class="f1-tag">拦截：过期、漂移、僵尸堆积</text>
+
+    <!-- 横向流转箭头 -->
+    <line x1="268" y1="270" x2="303" y2="270" stroke="#334155" stroke-width="2" marker-end="url(#f1-arrow-dark)"/>
+    <line x1="541" y1="270" x2="576" y2="270" stroke="#334155" stroke-width="2" marker-end="url(#f1-arrow-dark)"/>
+    <line x1="814" y1="270" x2="849" y2="270" stroke="#334155" stroke-width="2" marker-end="url(#f1-arrow-dark)"/>
+
+    <!-- 防线 1 向下支撑虚线 -->
+    <line x1="150" y1="160" x2="150" y2="180" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f1-arrow-blue)"/>
+    <line x1="423" y1="160" x2="423" y2="180" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f1-arrow-blue)"/>
+    <line x1="696" y1="160" x2="696" y2="180" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f1-arrow-blue)"/>
+    <line x1="969" y1="160" x2="969" y2="180" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f1-arrow-blue)"/>
+
+    <!-- 底部自治愈回流闭环 -->
+    <path d="M 969 358 L 969 406 L 150 406 L 150 361" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f1-arrow-teal)"/>
+    <rect x="380" y="391" width="360" height="30" rx="15" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="560" y="410" text-anchor="middle" class="f1-loop">自治愈回流：巡检发现漂移/陈旧 → 投递 Outbox 异步重编</text>
+
+    <!-- 底部注记 -->
+    <text x="32" y="444" class="f1-m">工程约束：所有在线路径保持 O(1) 固定批量 SQL；LLM 编译与重编全部位于事务外；缓存失效延迟到 afterCommit。</text>
+  </g>
+</svg>

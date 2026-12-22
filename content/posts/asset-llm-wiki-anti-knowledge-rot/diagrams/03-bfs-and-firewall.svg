@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430">
+  <defs>
+    <marker id="f3-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f3-arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+    <style>
+      .f3-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f3-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .f3-sub { font-size: 12.5px; fill: #64748b; }
+      .f3-h { font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .f3-b { font-size: 12px; fill: #334155; }
+      .f3-k { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .f3-m { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <g class="f3-root">
+    <rect x="0" y="0" width="1120" height="430" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="32" y="38" class="f3-title">写侧多跳级联传播 vs 读侧腐化防火墙</text>
+    <text x="32" y="59" class="f3-sub">写侧保证「上游变、下游知且不风暴」；读侧保证「腐化内容默认不进 LLM 上下文」</text>
+
+    <!-- 左侧面板：写侧多跳 BFS 与限速自愈 -->
+    <rect x="32" y="80" width="516" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="52" y="108" class="f3-h">A. 写侧：事实指纹 + 有界 5 跳 BFS 传播</text>
+
+    <!-- 震源节点 -->
+    <rect x="52" y="128" width="136" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="120" y="151" text-anchor="middle" class="f3-k">震源节点 U</text>
+    <text x="120" y="170" text-anchor="middle" class="f3-m">fact_fingerprint 变更</text>
+
+    <!-- 1 跳 -->
+    <rect x="224" y="128" width="132" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="290" y="151" text-anchor="middle" class="f3-k">Hop 1 直接下游</text>
+    <text x="290" y="170" text-anchor="middle" class="f3-m">批量 IN 查 1 条 SQL</text>
+
+    <!-- 2-5 跳 -->
+    <rect x="392" y="128" width="136" height="58" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="460" y="151" text-anchor="middle" class="f3-k">Hop 2–5 间接下游</text>
+    <text x="460" y="170" text-anchor="middle" class="f3-m">visited 防环 · 上限 500</text>
+
+    <line x1="188" y1="157" x2="221" y2="157" stroke="#d97706" stroke-width="1.8" marker-end="url(#f3-arrow-amber)"/>
+    <line x1="356" y1="157" x2="389" y2="157" stroke="#d97706" stroke-width="1.8" marker-end="url(#f3-arrow-amber)"/>
+
+    <!-- 下游分流动作 -->
+    <rect x="52" y="218" width="224" height="74" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="66" y="240" class="f3-k">有 latest_raw_id 且无冲突</text>
+    <text x="66" y="260" class="f3-b">→ 标 STALE + 写入自愈 Outbox</text>
+    <text x="66" y="279" class="f3-m">冷却 30 分钟 · 限速 20 次/分钟</text>
+
+    <rect x="304" y="218" width="224" height="74" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="318" y="240" class="f3-k">无 raw（如 AGENT_ARTIFACT）</text>
+    <text x="318" y="260" class="f3-b">→ 标 STALE + DUE_FOR_REVIEW</text>
+    <text x="318" y="279" class="f3-m">工单记录 root_cause 与 hop 数</text>
+
+    <line x1="290" y1="186" x2="164" y2="215" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arrow)"/>
+    <line x1="460" y1="186" x2="416" y2="215" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arrow)"/>
+
+    <rect x="52" y="314" width="476" height="68" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="68" y="338" class="f3-k">防震荡与红线保障</text>
+    <text x="68" y="358" class="f3-b">• 纯排版微调（指纹未变）不触发任何下游传播</text>
+    <text x="68" y="374" class="f3-b">• 事务内仅做本地批量 SQL，LLM 重编完全异步化</text>
+
+    <!-- 右侧面板：读侧防火墙与异步热度 -->
+    <rect x="572" y="80" width="516" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="592" y="108" class="f3-h">B. 读侧：腐化防火墙 + 无锁热度采集</text>
+
+    <rect x="592" y="128" width="476" height="52" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="608" y="150" class="f3-k">1. 在线召回入口（search / progressiveQuery / MCP）</text>
+    <text x="608" y="169" class="f3-b">携带 freshnessPolicy：STRICT_FRESH | WARN_STALE | INCLUDE_ALL</text>
+
+    <rect x="592" y="198" width="228" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+    <text x="606" y="220" class="f3-k">2a. 硬过滤隔离</text>
+    <text x="606" y="240" class="f3-b">• 剔除 SUPERSEDED / QUARANTINED</text>
+    <text x="606" y="259" class="f3-b">• 严格模式同时剔除 EXPIRED</text>
+    <text x="606" y="274" class="f3-m">被替代节点返回新版 ID 重定向</text>
+
+    <rect x="840" y="198" width="228" height="84" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+    <text x="854" y="220" class="f3-k">2b. 降权与权威置顶</text>
+    <text x="854" y="240" class="f3-b">• STALE ×0.5 / CONFLICT ×0.3</text>
+    <text x="854" y="259" class="f3-b">• DRAFT_ARTIFACT ×0.7</text>
+    <text x="854" y="274" class="f3-m">CANONICAL 优先占领预算</text>
+
+    <line x1="710" y1="180" x2="710" y2="195" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arrow)"/>
+    <line x1="950" y1="180" x2="950" y2="195" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arrow)"/>
+
+    <rect x="592" y="302" width="476" height="80" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+    <text x="608" y="324" class="f3-k">3. 异步热度落盘（识别僵尸草稿，零读路径写放大）</text>
+    <text x="608" y="344" class="f3-b">• 读请求仅递增内存 ConcurrentHashMap&lt;nodeId, LongAdder&gt;</text>
+    <text x="608" y="364" class="f3-b">• 后台每 60s 批量 UPSERT asset_node_usage_stat（batch ≤ 500）</text>
+
+    <line x1="830" y1="282" x2="830" y2="299" stroke="#334155" stroke-width="1.5" marker-end="url(#f3-arrow)"/>
+  </g>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <marker id="f2-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f2-arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f2-arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <style>
+      .f2-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .f2-sub { font-size: 12.5px; fill: #64748b; }
+      .f2-node-en { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .f2-node-zh { font-size: 12px; fill: #334155; }
+      .f2-edge { font-size: 11px; fill: #475569; }
+      .f2-edge-red { font-size: 11px; fill: #b91c1c; font-weight: 600; }
+      .f2-edge-green { font-size: 11px; fill: #047857; font-weight: 600; }
+      .f2-panel-h { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .f2-panel-t { font-size: 11.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <g class="f2-root">
+    <rect x="0" y="0" width="1120" height="460" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="32" y="38" class="f2-title">正交双维度生命周期：新鲜度状态机与权威分层</text>
+    <text x="32" y="59" class="f2-sub">保留原有 compile_status（编译技术态），叠加 freshness_status（新鲜度态）与 authority_tier（权威分层）</text>
+
+    <!-- 左侧主区：freshness_status 状态机 -->
+    <rect x="32" y="78" width="772" height="354" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="50" y="103" class="f2-panel-h">新鲜度状态流转（freshness_status）</text>
+
+    <!-- 起点实心圆 -->
+    <circle cx="62" cy="176" r="7" fill="#0f172a"/>
+    <line x1="69" y1="176" x2="112" y2="176" stroke="#475569" stroke-width="1.8" marker-end="url(#f2-arrow)"/>
+    <text x="90" y="164" text-anchor="middle" class="f2-edge">编译通过</text>
+
+    <!-- 状态 1：FRESH -->
+    <rect x="116" y="144" width="152" height="64" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="192" y="170" text-anchor="middle" class="f2-node-en">FRESH (1)</text>
+    <text x="192" y="191" text-anchor="middle" class="f2-node-zh">新鲜有效 · 正常检索</text>
+
+    <!-- 状态 2：DUE_FOR_REVIEW -->
+    <rect x="404" y="144" width="168" height="64" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="488" y="170" text-anchor="middle" class="f2-node-en">DUE_FOR_REVIEW (2)</text>
+    <text x="488" y="191" text-anchor="middle" class="f2-node-zh">待复核 · 黄标告警降权</text>
+
+    <!-- 状态 3：EXPIRED -->
+    <rect x="116" y="330" width="152" height="64" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="192" y="356" text-anchor="middle" class="f2-node-en">EXPIRED (3)</text>
+    <text x="192" y="377" text-anchor="middle" class="f2-node-zh">已过期 · 严格模式剔除</text>
+
+    <!-- 状态 4：QUARANTINED -->
+    <rect x="404" y="330" width="168" height="64" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="488" y="356" text-anchor="middle" class="f2-node-en">QUARANTINED (5)</text>
+    <text x="488" y="377" text-anchor="middle" class="f2-node-zh">已隔离封禁 · 阻断消费</text>
+
+    <!-- 状态 5：SUPERSEDED（终态双描边） -->
+    <rect x="634" y="232" width="154" height="72" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <rect x="639" y="237" width="144" height="62" rx="7" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <text x="711" y="262" text-anchor="middle" class="f2-node-en">SUPERSEDED (4)</text>
+    <text x="711" y="283" text-anchor="middle" class="f2-node-zh">已被新版替代（终态）</text>
+
+    <!-- FRESH <-> DUE_FOR_REVIEW -->
+    <path d="M 268 164 L 401 164" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+    <text x="335" y="154" text-anchor="middle" class="f2-edge">到达复核期 / 上游波及</text>
+
+    <path d="M 404 190 L 271 190" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#f2-arrow-green)"/>
+    <text x="336" y="207" text-anchor="middle" class="f2-edge-green">人工复核 Verify</text>
+
+    <!-- FRESH <-> EXPIRED -->
+    <path d="M 164 208 L 164 327" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+    <text x="104" y="272" text-anchor="middle" class="f2-edge">now &gt; valid_until</text>
+
+    <path d="M 218 330 L 218 211" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#f2-arrow-green)"/>
+    <text x="256" y="302" text-anchor="middle" class="f2-edge-green">延期并复核</text>
+
+    <!-- DUE_FOR_REVIEW -> QUARANTINED -->
+    <path d="M 488 208 L 488 327" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#f2-arrow-red)"/>
+    <text x="546" y="272" text-anchor="middle" class="f2-edge-red">冲突超 7 天 SLA</text>
+
+    <!-- QUARANTINED -> FRESH（从左上方拐弯，彻底避开文字） -->
+    <path d="M 444 330 L 444 252 L 248 252 L 248 211" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f2-arrow-green)"/>
+    <text x="348" y="244" text-anchor="middle" class="f2-edge-green">解冲突或人工核验解封</text>
+
+    <!-- -> SUPERSEDED -->
+    <path d="M 572 176 L 711 176 L 711 229" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+    <text x="650" y="167" text-anchor="middle" class="f2-edge">新版 SUPERSEDES</text>
+
+    <path d="M 572 362 L 711 362 L 711 307" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arrow)"/>
+    <text x="650" y="380" text-anchor="middle" class="f2-edge">采纳新版归档</text>
+
+    <!-- 右侧独立面板：权威分层 authority_tier -->
+    <rect x="822" y="78" width="266" height="354" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="840" y="104" class="f2-panel-h">权威分层（authority_tier）</text>
+    <text x="840" y="122" class="f2-edge">决定编译上下文与检索排序权重</text>
+
+    <rect x="840" y="138" width="230" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="852" y="161" class="f2-node-en">1. CANONICAL（权威源）</text>
+    <text x="852" y="182" class="f2-panel-t">核心品牌规范/角色，最高权重</text>
+
+    <rect x="840" y="210" width="230" height="60" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="852" y="233" class="f2-node-en">2. VERIFIED_DERIVED</text>
+    <text x="852" y="254" class="f2-panel-t">已核验派生资产与晋升产物</text>
+
+    <rect x="840" y="282" width="230" height="60" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="852" y="305" class="f2-node-en">3. DRAFT_ARTIFACT</text>
+    <text x="852" y="326" class="f2-panel-t">Agent 默认落点，不入编译 Peer</text>
+
+    <rect x="840" y="354" width="230" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="852" y="377" class="f2-node-en">4. SUPERSEDED_ARCHIVE</text>
+    <text x="852" y="398" class="f2-panel-t">历史归档，默认从检索剔除</text>
+  </g>
+</svg>
