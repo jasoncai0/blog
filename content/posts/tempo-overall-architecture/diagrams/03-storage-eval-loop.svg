@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f3-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f3-bg { fill: #fcfcfd; }
+    .f3-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12.5px; fill: #475569; }
+    .f3-panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; rx: 10; }
+    .f3-ph { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .f3-ps { font-size: 11.5px; fill: #64748b; }
+    .f3-slice { stroke-width: 1.3; rx: 6; }
+    .f3-s1 { fill: #eff6ff; stroke: #3b82f6; }
+    .f3-s2 { fill: #f0fdfa; stroke: #14b8a6; }
+    .f3-s3 { fill: #fffbeb; stroke: #f59e0b; }
+    .f3-s4 { fill: #f8fafc; stroke: #64748b; }
+    .f3-sh { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f3-sp { font-size: 11px; fill: #334155; }
+    .f3-loop-node { fill: #ffffff; stroke: #2563eb; stroke-width: 1.5; rx: 8; }
+    .f3-loop-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 8; }
+    .f3-loop-teal { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.5; rx: 8; }
+    .f3-edge { fill: none; stroke-width: 1.7; }
+    .f3-blue { stroke: #1d4ed8; }
+    .f3-teal { stroke: #0f766e; }
+    .f3-amber { stroke: #b45309; }
+    .f3-dash { stroke-dasharray: 5 4; }
+    .f3-badge { font-size: 11px; font-weight: 600; fill: #334155; }
+  </style>
+
+  <rect class="f3-bg" width="1160" height="520" rx="10"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f3-title">单文件 SQLite 逻辑分区与 47 用例隔离评测闭环</text>
+  <text x="32" y="57" class="f3-sub">左侧展示主库 5 类逻辑分区及工作区同步；右侧展示评测后台如何用临时库零污染跑完 baseline / live 回归</text>
+
+  <!-- LEFT PANEL: Single-file SQLite Slices -->
+  <rect x="28" y="78" width="540" height="414" class="f3-panel"/>
+  <text x="48" y="106" class="f3-ph">data/viki.sqlite 逻辑分区（WAL + Foreign Keys）</text>
+  <text x="48" y="124" class="f3-ps">单文件同时承担事务状态、语义向量与执行追踪，避免外置 DB 运维</text>
+
+  <!-- 5 Slices stacked cleanly -->
+  <rect x="48" y="140" width="500" height="54" class="f3-slice f3-s1"/>
+  <text x="64" y="162" class="f3-sh">1. 会话与状态机区</text>
+  <text x="64" y="182" class="f3-sp">sessions · messages · questions（待确认卡）· tasks · approvals · receipts</text>
+
+  <rect x="48" y="204" width="500" height="54" class="f3-slice f3-s2"/>
+  <text x="64" y="226" class="f3-sh">2. 日程、广义任务与提醒区</text>
+  <text x="64" y="246" class="f3-sp">calendar_events · tempo_tasks（乐观锁 revision）· reminders · notifications</text>
+
+  <rect x="48" y="268" width="500" height="54" class="f3-slice f3-s2"/>
+  <text x="64" y="290" class="f3-sh">3. sqlite-vec 本地向量索引区</text>
+  <text x="64" y="310" class="f3-sp">任务、日程、上传文档的本地向量表（Embedding 不可用时自动回退关键词）</text>
+
+  <rect x="48" y="332" width="500" height="54" class="f3-slice f3-s3"/>
+  <text x="64" y="354" class="f3-sh">4. 分代记忆与版本链区</text>
+  <text x="64" y="374" class="f3-sp">memories（semantic 偏好 + 30天 episodic 澄清）· memory_versions（上限 10 版）</text>
+
+  <rect x="48" y="396" width="500" height="78" class="f3-slice f3-s4"/>
+  <text x="64" y="418" class="f3-sh">5. 可观测 Trace 与本地工作区投影</text>
+  <text x="64" y="438" class="f3-sp">trace_spans（每轮 ReAct/工具/LLM/语音耗时与载荷）</text>
+  <text x="64" y="458" class="f3-sp">同步投影 → ~/Documents/时伴工作区（Markdown 历史草稿，防抖写盘）</text>
+
+  <!-- RIGHT PANEL: Isolated Evaluation Loop -->
+  <rect x="592" y="78" width="540" height="414" class="f3-panel"/>
+  <text x="612" y="106" class="f3-ph">隔离评测与准出门禁闭环（:4318 · 47 Cases）</text>
+  <text x="612" y="124" class="f3-ps">每次运行独立建临时目录与 SQLite，验证回复文本与真实落库状态</text>
+
+  <!-- Step A: Trigger -->
+  <rect x="616" y="144" width="224" height="76" class="f3-loop-node"/>
+  <text x="632" y="168" class="f3-sh">① 触发评测任务</text>
+  <text x="632" y="188" class="f3-sp">baseline（确定性替身）</text>
+  <text x="632" y="206" class="f3-sp">或 live（真实 deepseek-chat）</text>
+
+  <!-- Step B: Fixture -->
+  <rect x="884" y="144" width="224" height="76" class="f3-loop-teal"/>
+  <text x="900" y="168" class="f3-sh">② 独立夹具隔离执行</text>
+  <text x="900" y="188" class="f3-sp">mkdtemp + 独立 case.sqlite</text>
+  <text x="900" y="206" class="f3-sp">可控时钟（支持跨天/35天推进）</text>
+
+  <!-- Step C: Assertions -->
+  <rect x="884" y="264" width="224" height="84" class="f3-loop-amber"/>
+  <text x="900" y="288" class="f3-sh">③ 多维证据断言</text>
+  <text x="900" y="308" class="f3-sp">• 回复文案与防幻觉校验</text>
+  <text x="900" y="324" class="f3-sp">• 真实落库日程/任务/回执</text>
+  <text x="900" y="340" class="f3-sp">• 工具调用链与缓存前缀一致性</text>
+
+  <!-- Step D: Report & Gate -->
+  <rect x="616" y="264" width="224" height="84" class="f3-loop-node"/>
+  <text x="632" y="288" class="f3-sh">④ 准出门禁与归档</text>
+  <text x="632" y="308" class="f3-sp">• 47/47 通过且 0 criticalFailure</text>
+  <text x="632" y="324" class="f3-sp">• 留存 Run ID、build 与耗时</text>
+  <text x="632" y="340" class="f3-sp">• 失败 Case 沉淀为回归断言</text>
+
+  <!-- Bottom Metrics Strip inside Right Panel -->
+  <rect x="616" y="388" width="492" height="86" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+  <text x="634" y="412" class="f3-sh">当前基线实测指标（build e569c21e80c3）</text>
+  <text x="634" y="434" class="f3-sp">• 单元测试（npm test）：296 pass / 0 fail / 4 skip</text>
+  <text x="634" y="454" class="f3-sp">• 全量 live 评测（47 Cases）：47/47 passed · score 100 · 耗时 1m36s</text>
+
+  <!-- Loop Arrows -->
+  <path d="M 840 182 L 882 182" class="f3-edge f3-blue" marker-end="url(#f3-arr-blue)"/>
+  <path d="M 996 220 L 996 262" class="f3-edge f3-teal" marker-end="url(#f3-arr-teal)"/>
+  <path d="M 884 306 L 842 306" class="f3-edge f3-amber" marker-end="url(#f3-arr-amber)"/>
+  <path d="M 728 264 L 728 222" class="f3-edge f3-blue f3-dash" marker-end="url(#f3-arr-blue)"/>
+  <text x="742" y="246" class="f3-badge">修完回跑</text>
+</svg>

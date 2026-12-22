@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="f1-arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f1-bg { fill: #fcfcfd; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-subtitle { font-size: 12.5px; fill: #475569; }
+    .f1-zone-proc { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 12; }
+    .f1-zone-label { font-size: 12px; font-weight: 700; fill: #334155; letter-spacing: 0.3px; }
+    .f1-card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.4; rx: 8; }
+    .f1-card-white { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+    .f1-card-teal { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.4; rx: 8; }
+    .f1-card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; rx: 8; }
+    .f1-card-slate { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.3; rx: 8; }
+    .f1-h { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .f1-h-blue { font-size: 13.5px; font-weight: 700; fill: #1e40af; }
+    .f1-h-teal { font-size: 13.5px; font-weight: 700; fill: #115e59; }
+    .f1-h-amber { font-size: 13.5px; font-weight: 700; fill: #92400e; }
+    .f1-p { font-size: 11.5px; fill: #334155; }
+    .f1-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+    .f1-edge { fill: none; stroke-width: 1.6; }
+    .f1-edge-blue { stroke: #1d4ed8; }
+    .f1-edge-teal { stroke: #0f766e; }
+    .f1-edge-amber { stroke: #b45309; }
+    .f1-edge-slate { stroke: #64748b; }
+    .f1-dash { stroke-dasharray: 5 4; }
+    .f1-badge { font-size: 10.5px; font-weight: 600; fill: #475569; }
+    .f1-pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+  </style>
+
+  <rect class="f1-bg" width="1160" height="660" rx="10"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f1-title">Tempo（时伴）整体系统拓扑：本地单进程核、双端口服务与可插拔边界</text>
+  <text x="32" y="57" class="f1-subtitle">实线表示同步调用或写入；虚线表示 SSE 推送、定时轮询或异步同步；所有端口仅监听 127.0.0.1 回环地址</text>
+
+  <!-- LEFT COLUMN: Entry & Client Layer -->
+  <rect x="28" y="80" width="216" height="410" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" rx="10"/>
+  <text x="44" y="104" class="f1-zone-label">交互与入口层（浏览器 / 本机）</text>
+
+  <rect x="42" y="118" width="188" height="122" class="f1-card-white"/>
+  <text x="54" y="140" class="f1-h">浏览器工作台</text>
+  <text x="54" y="158" class="f1-code">public/app.js · index.html</text>
+  <text x="54" y="178" class="f1-p">• 多会话对话 + 澄清/审批卡</text>
+  <text x="54" y="196" class="f1-p">• 月视图日历 + 任务面板</text>
+  <text x="54" y="214" class="f1-p">• 三栏执行记录（Trace）</text>
+  <text x="54" y="232" class="f1-p">• 实时 SSE 增量订阅</text>
+
+  <rect x="42" y="256" width="188" height="106" class="f1-card-white"/>
+  <text x="54" y="278" class="f1-h">语音采集与播报链路</text>
+  <text x="54" y="296" class="f1-code">voice.js · worklet.js</text>
+  <text x="54" y="316" class="f1-p">• AudioWorklet 采集 PCM</text>
+  <text x="54" y="334" class="f1-p">• PCM Player 播放 TTS 音频</text>
+  <text x="54" y="352" class="f1-p">• 语音收件箱与通话记录</text>
+
+  <rect x="42" y="378" width="188" height="96" class="f1-card-slate"/>
+  <text x="54" y="400" class="f1-h">macOS 系统快捷键</text>
+  <text x="54" y="418" class="f1-code">fn-hotkey.ts</text>
+  <text x="54" y="438" class="f1-p">• Fn 键按住说话 / 松开发送</text>
+  <text x="54" y="456" class="f1-p">• 通过本地事件驱动浏览器</text>
+
+  <!-- CENTER: Node.js Core Process (:4317) -->
+  <rect x="278" y="80" width="584" height="410" class="f1-zone-proc"/>
+  <text x="294" y="104" class="f1-zone-label">Node.js 单进程应用核（server/main.ts · 127.0.0.1:4317）</text>
+
+  <!-- HTTP / SSE Gateway -->
+  <rect x="294" y="118" width="552" height="58" class="f1-card-blue"/>
+  <text x="310" y="140" class="f1-h-blue">HTTP / SSE 网关与语音接入（http.ts · tempo-api.ts · voice.ts）</text>
+  <text x="310" y="160" class="f1-p">同源校验 · /api/message · /api/events(SSE) · /api/tempo/* · /api/voice/* · /api/traces</text>
+
+  <!-- Dual Engines -->
+  <rect x="294" y="196" width="276" height="148" class="f1-card-blue"/>
+  <text x="308" y="218" class="f1-h-blue">主对话引擎（对话态）</text>
+  <text x="308" y="236" class="f1-code">engine · intent-agent · agent-loop</text>
+  <text x="308" y="256" class="f1-p">• 6 轮只读 ReAct + 静态前缀 KV-Cache</text>
+  <text x="308" y="274" class="f1-p">• load_skill 按需加载域 SOP（agent-skills）</text>
+  <text x="308" y="292" class="f1-p">• 写提案拆分：propose_calendar/mail/memory</text>
+  <text x="308" y="310" class="f1-p">• 确定性门禁：冲突拦截 / 审批 / 防幻觉</text>
+  <text x="308" y="328" class="f1-p">• 邮件状态机（engine-skill.ts，6 工具）</text>
+
+  <rect x="586" y="196" width="260" height="148" class="f1-card-blue"/>
+  <text x="600" y="218" class="f1-h-blue">广义任务引擎（工作台态）</text>
+  <text x="600" y="236" class="f1-code">tempo-service.ts · tempo-indexer.ts</text>
+  <text x="600" y="256" class="f1-p">• 11 个 CRUD + 提醒 + 建议工具</text>
+  <text x="600" y="274" class="f1-p">• expectedRevision 乐观锁防并发覆写</text>
+  <text x="600" y="292" class="f1-p">• 409 日程冲突检测 + 空闲槽建议</text>
+  <text x="600" y="310" class="f1-p">• 写入后增量更新 sqlite-vec 向量索引</text>
+  <text x="600" y="328" class="f1-p">• 服务日历面板与 /api/tempo/assistant</text>
+
+  <!-- Shared Layer + Background Daemons inside Core -->
+  <rect x="294" y="362" width="176" height="112" class="f1-card-teal"/>
+  <text x="306" y="384" class="f1-h-teal">共享只读工具层</text>
+  <text x="306" y="402" class="f1-code">tempo-tools.ts</text>
+  <text x="306" y="422" class="f1-p">• find_free_slots 双模式</text>
+  <text x="306" y="440" class="f1-p">• filterCalendar / Tasks</text>
+  <text x="306" y="458" class="f1-p">• 双引擎复用同一逻辑</text>
+
+  <rect x="484" y="362" width="176" height="112" class="f1-card-slate"/>
+  <text x="496" y="384" class="f1-h">提醒调度与草稿同步</text>
+  <text x="496" y="402" class="f1-code">scheduler · drafts-sync</text>
+  <text x="496" y="422" class="f1-p">• 15s 轮询触发站内/桌面提醒</text>
+  <text x="496" y="440" class="f1-p">• 状态变更防抖落盘 Markdown</text>
+  <text x="496" y="458" class="f1-p">• 启动恢复未完成轮次</text>
+
+  <rect x="674" y="362" width="172" height="112" class="f1-card-amber"/>
+  <text x="686" y="384" class="f1-h-amber">全链路 Trace 记录器</text>
+  <text x="686" y="402" class="f1-code">trace.ts</text>
+  <text x="686" y="422" class="f1-p">• 按轮次记录 ReAct 调用树</text>
+  <text x="686" y="440" class="f1-p">• 拦截 LLM/STT/TTS 耗时</text>
+  <text x="686" y="458" class="f1-p">• 实时推送前端三栏面板</text>
+
+  <!-- RIGHT COLUMN: Providers + Independent Eval Server -->
+  <rect x="896" y="80" width="236" height="236" class="f1-card-amber"/>
+  <text x="910" y="104" class="f1-h-amber">可插拔 Provider 注册表</text>
+  <text x="910" y="122" class="f1-code">tempo-providers.ts（traced 包装）</text>
+  <text x="910" y="146" class="f1-p">• LLM：DeepSeek / OpenAI / 火山方舟</text>
+  <text x="910" y="166" class="f1-p">• Embedding：本地 Ollama / 兼容接口</text>
+  <text x="910" y="186" class="f1-p">• STT：火山 SAUC 2.0 WebSocket</text>
+  <text x="910" y="206" class="f1-p">• TTS：火山 Seed-TTS 2.0 HTTP</text>
+  <text x="910" y="232" class="f1-p">缺密钥或超时自动降级至</text>
+  <text x="910" y="250" class="f1-p">确定性规则路由与关键词检索，</text>
+  <text x="910" y="268" class="f1-p">密钥仅存服务端 .env 不进浏览器</text>
+  <text x="910" y="294" class="f1-code">env → ProviderRegistry → traced*</text>
+
+  <rect x="896" y="336" width="236" height="154" class="f1-card-slate"/>
+  <text x="910" y="360" class="f1-h">独立评测后台（:4318）</text>
+  <text x="910" y="378" class="f1-code">eval-main.ts · evaluation.ts</text>
+  <text x="910" y="400" class="f1-p">• 47 个端到端评测 Case</text>
+  <text x="910" y="418" class="f1-p">• baseline（替身）/ live（真模型）</text>
+  <text x="910" y="436" class="f1-p">• 每 Case 独立临时 SQLite 隔离</text>
+  <text x="910" y="454" class="f1-p">• 零污染主库，输出 Run ID 与分数</text>
+  <text x="910" y="472" class="f1-code">http://127.0.0.1:4318/eval</text>
+
+  <!-- BOTTOM LAYER: Local Persistence -->
+  <rect x="28" y="522" width="1104" height="114" class="f1-card-teal"/>
+  <text x="46" y="546" class="f1-h-teal">本地单文件持久化与工作区底座（零外部数据库服务）</text>
+
+  <rect x="46" y="560" width="460" height="60" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
+  <text x="60" y="582" class="f1-h">SQLite 主库（data/viki.sqlite · WAL + FK）</text>
+  <text x="60" y="602" class="f1-p">会话 / 消息 / 澄清卡 / 邮件任务 / 日历 / 记忆版本链 / 提醒 / Trace Span</text>
+
+  <rect x="526" y="560" width="276" height="60" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
+  <text x="540" y="582" class="f1-h">sqlite-vec 本地向量扩展</text>
+  <text x="540" y="602" class="f1-p">任务、日程、文档向量表（不可用降级关键词）</text>
+
+  <rect x="822" y="560" width="292" height="60" fill="#ffffff" stroke="#14b8a6" stroke-width="1.2" rx="6"/>
+  <text x="836" y="582" class="f1-h">~/Documents/时伴工作区</text>
+  <text x="836" y="602" class="f1-p">历史邮件草稿与日程摘要 Markdown 自动同步</text>
+
+  <!-- ARROWS -->
+  <!-- Client <-> Gateway -->
+  <path d="M 244 146 L 292 146" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 292 162 L 244 162" class="f1-edge f1-edge-blue f1-dash" marker-end="url(#f1-arr-blue)"/>
+  <rect x="247" y="123" width="42" height="16" class="f1-pill"/>
+  <text x="268" y="134" text-anchor="middle" class="f1-badge">HTTP</text>
+  <rect x="249" y="167" width="38" height="16" class="f1-pill"/>
+  <text x="268" y="178" text-anchor="middle" class="f1-badge">SSE</text>
+
+  <!-- Gateway -> Dual Engines -->
+  <path d="M 432 176 L 432 194" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 716 176 L 716 194" class="f1-edge f1-edge-blue" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Dual Engines -> Shared Tools -->
+  <path d="M 382 344 L 382 360" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 620 344 L 442 360" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+
+  <!-- Dual Engines -> Providers -->
+  <path d="M 846 232 L 894 232" class="f1-edge f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
+  <rect x="850" y="210" width="42" height="16" class="f1-pill"/>
+  <text x="871" y="221" text-anchor="middle" class="f1-badge">调用</text>
+
+  <!-- Eval -> Core Engine (isolated) -->
+  <path d="M 896 412 L 862 412" class="f1-edge f1-edge-slate f1-dash" marker-end="url(#f1-arr-slate)"/>
+
+  <!-- Core -> Persistence -->
+  <path d="M 382 474 L 382 520" class="f1-edge f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 572 474 L 572 520" class="f1-edge f1-edge-teal f1-dash" marker-end="url(#f1-arr-teal)"/>
+  <path d="M 760 474 L 760 520" class="f1-edge f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
+  <path d="M 620 474 L 940 520" class="f1-edge f1-edge-teal f1-dash" marker-end="url(#f1-arr-teal)"/>
+</svg>

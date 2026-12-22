@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="f2-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="f2-arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f2-bg { fill: #fcfcfd; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12.5px; fill: #475569; }
+    .f2-actor { fill: #ffffff; stroke: #334155; stroke-width: 1.4; rx: 7; }
+    .f2-actor-blue { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.4; rx: 7; }
+    .f2-actor-teal { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.4; rx: 7; }
+    .f2-actor-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; rx: 7; }
+    .f2-ah { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f2-as { font-size: 10.5px; fill: #475569; }
+    .f2-life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 5; }
+    .f2-msg { fill: none; stroke-width: 1.6; }
+    .f2-blue { stroke: #1d4ed8; }
+    .f2-teal { stroke: #0f766e; }
+    .f2-amber { stroke: #b45309; }
+    .f2-slate { stroke: #475569; }
+    .f2-dash { stroke-dasharray: 5 4; }
+    .f2-lbl { font-size: 11.5px; fill: #1e293b; font-weight: 500; }
+    .f2-lbl-muted { font-size: 11px; fill: #475569; }
+    .f2-num { fill: #1d4ed8; font-size: 11px; font-weight: 700; }
+    .f2-box-opt { fill: #fffbeb; fill-opacity: 0.55; stroke: #f59e0b; stroke-width: 1.1; stroke-dasharray: 4 3; rx: 6; }
+    .f2-box-branch { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; rx: 6; }
+    .f2-tag { font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    .f2-tag-slate { font-size: 10.5px; font-weight: 700; fill: #334155; }
+  </style>
+
+  <rect class="f2-bg" width="1160" height="640" rx="10"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f2-title">一次交互请求的端到端时序：从语音/文字输入到门禁落库与 SSE 回写</text>
+  <text x="32" y="57" class="f2-sub">虚线框标示可选语音链路；中间分支区分纯只读问答（路线 A 直出）与写操作提案（确定性门禁校验）</text>
+
+  <!-- 6 Lifelines: x = 105, 295, 485, 675, 865, 1055 -->
+  <line x1="105" y1="126" x2="105" y2="615" class="f2-life"/>
+  <line x1="295" y1="126" x2="295" y2="615" class="f2-life"/>
+  <line x1="485" y1="126" x2="485" y2="615" class="f2-life"/>
+  <line x1="675" y1="126" x2="675" y2="615" class="f2-life"/>
+  <line x1="865" y1="126" x2="865" y2="615" class="f2-life"/>
+  <line x1="1055" y1="126" x2="1055" y2="615" class="f2-life"/>
+
+  <!-- Actor boxes -->
+  <rect x="35" y="76" width="140" height="48" class="f2-actor"/>
+  <text x="105" y="97" text-anchor="middle" class="f2-ah">浏览器工作台</text>
+  <text x="105" y="114" text-anchor="middle" class="f2-as">对话 / 日历 / 音频</text>
+
+  <rect x="225" y="76" width="140" height="48" class="f2-actor-amber"/>
+  <text x="295" y="97" text-anchor="middle" class="f2-ah">语音 Provider</text>
+  <text x="295" y="114" text-anchor="middle" class="f2-as">火山 STT / TTS 2.0</text>
+
+  <rect x="415" y="76" width="140" height="48" class="f2-actor-blue"/>
+  <text x="485" y="97" text-anchor="middle" class="f2-ah">HTTP / SSE 网关</text>
+  <text x="485" y="114" text-anchor="middle" class="f2-as">http.ts · voice.ts</text>
+
+  <rect x="605" y="76" width="140" height="48" class="f2-actor-blue"/>
+  <text x="675" y="97" text-anchor="middle" class="f2-ah">意图 ReAct 层</text>
+  <text x="675" y="114" text-anchor="middle" class="f2-as">intent-agent · skills</text>
+
+  <rect x="795" y="76" width="140" height="48" class="f2-actor-blue"/>
+  <text x="865" y="97" text-anchor="middle" class="f2-ah">引擎与确定性门禁</text>
+  <text x="865" y="114" text-anchor="middle" class="f2-as">engine · calendarGuard</text>
+
+  <rect x="985" y="76" width="140" height="48" class="f2-actor-teal"/>
+  <text x="1055" y="97" text-anchor="middle" class="f2-ah">SQLite + Trace</text>
+  <text x="1055" y="114" text-anchor="middle" class="f2-as">WAL · vec · 工作区</text>
+
+  <!-- Optional Voice STT frame -->
+  <rect x="48" y="140" width="470" height="58" class="f2-box-opt"/>
+  <text x="58" y="156" class="f2-tag">可选 · 语音输入（未配语音时直接从步骤 ② 进入）</text>
+  <path d="M 105 174 L 293 174" class="f2-msg f2-amber" marker-end="url(#f2-arr-amber)"/>
+  <text x="199" y="169" text-anchor="middle" class="f2-lbl">① PCM 音频流 → SAUC 2.0 WebSocket</text>
+  <path d="M 295 190 L 107 190" class="f2-msg f2-amber f2-dash" marker-end="url(#f2-arr-amber)"/>
+  <text x="199" y="186" text-anchor="middle" class="f2-lbl-muted">返回实时转写文本</text>
+
+  <!-- Step 2: POST /api/message -->
+  <path d="M 105 224 L 483 224" class="f2-msg f2-blue" marker-end="url(#f2-arr-blue)"/>
+  <text x="294" y="218" text-anchor="middle" class="f2-lbl">② POST /api/message（sessionId, text）</text>
+
+  <!-- Step 3: Persist user turn + open Trace span -->
+  <path d="M 485 248 L 1053 248" class="f2-msg f2-teal" marker-end="url(#f2-arr-teal)"/>
+  <text x="770" y="242" text-anchor="middle" class="f2-lbl">③ 持久化用户消息并创建本轮 Trace 根 Span</text>
+
+  <!-- Step 4: Enter ReAct loop -->
+  <path d="M 485 276 L 673 276" class="f2-msg f2-blue" marker-end="url(#f2-arr-blue)"/>
+  <text x="579" y="270" text-anchor="middle" class="f2-lbl">④ 进入只读 ReAct 循环</text>
+
+  <!-- Step 5: Tool reads + load_skill -->
+  <path d="M 675 304 L 1053 304" class="f2-msg f2-teal" marker-end="url(#f2-arr-teal)"/>
+  <text x="864" y="298" text-anchor="middle" class="f2-lbl">⑤ 按需 load_skill + 只读工具查询（list_calendar / find_free_slots / list_memories）</text>
+  <path d="M 1055 324 L 677 324" class="f2-msg f2-teal f2-dash" marker-end="url(#f2-arr-teal)"/>
+  <text x="864" y="319" text-anchor="middle" class="f2-lbl-muted">返回真实日程、空档与记忆快照（同时记录 tool span）</text>
+
+  <!-- Branch Box: Read-only vs Write Proposal -->
+  <rect x="614" y="340" width="522" height="106" class="f2-box-branch"/>
+  <text x="628" y="357" class="f2-tag-slate">⑥ 终态分流：只读直出 vs 写提案校验</text>
+
+  <path d="M 675 379 L 863 379" class="f2-msg f2-blue" marker-end="url(#f2-arr-blue)"/>
+  <text x="874" y="383" class="f2-lbl">分支 A（只读）：直出 → reviewReply 防幻觉</text>
+
+  <line x1="628" y1="395" x2="1122" y2="395" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <path d="M 675 416 L 863 416" class="f2-msg f2-blue" marker-end="url(#f2-arr-blue)"/>
+  <text x="874" y="420" class="f2-lbl">分支 B：propose_calendar / mail / memory</text>
+  <text x="675" y="438" class="f2-lbl-muted">门禁校验：calendarGuard 冲突检查 / 挂起澄清卡 / 邮件审批授权</text>
+
+  <!-- Step 7: Commit to SQLite + async workspace sync -->
+  <path d="M 865 470 L 1053 470" class="f2-msg f2-teal" marker-end="url(#f2-arr-teal)"/>
+  <text x="959" y="464" text-anchor="middle" class="f2-lbl">⑦ 事务写库 + 异步更新 vec 与草稿</text>
+
+  <!-- Step 8: SSE push to browser -->
+  <path d="M 865 504 L 487 504" class="f2-msg f2-blue f2-dash" marker-end="url(#f2-arr-blue)"/>
+  <text x="676" y="498" text-anchor="middle" class="f2-lbl">⑧ emit() 触发状态快照发布</text>
+  <path d="M 485 524 L 107 524" class="f2-msg f2-blue f2-dash" marker-end="url(#f2-arr-blue)"/>
+  <text x="296" y="518" text-anchor="middle" class="f2-lbl">SSE 推送对话回复、更新月历与三栏 Trace</text>
+
+  <!-- Optional Voice TTS frame -->
+  <rect x="48" y="544" width="470" height="58" class="f2-box-opt"/>
+  <text x="58" y="560" class="f2-tag">可选 · 语音播报（开启朗读或语音模式时触发）</text>
+  <path d="M 105 578 L 293 578" class="f2-msg f2-amber" marker-end="url(#f2-arr-amber)"/>
+  <text x="199" y="573" text-anchor="middle" class="f2-lbl">⑨ POST /api/voice/speech → Seed-TTS 2.0</text>
+  <path d="M 295 594 L 107 594" class="f2-msg f2-amber f2-dash" marker-end="url(#f2-arr-amber)"/>
+  <text x="199" y="590" text-anchor="middle" class="f2-lbl-muted">返回音频流并在浏览器播放</text>
+</svg>
