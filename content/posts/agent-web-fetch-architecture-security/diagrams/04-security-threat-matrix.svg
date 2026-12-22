@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f4-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f4-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <style>
+    .f4-bg { fill: #ffffff; }
+    .f4-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f4-sub { font-size: 12.5px; fill: #64748b; }
+    .f4-hdr { font-size: 13px; font-weight: 700; fill: #334155; }
+    .f4-atk { fill: #fef2f2; stroke: #f87171; stroke-width: 1.4; rx: 7; }
+    .f4-def { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; rx: 7; }
+    .f4-res { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.4; stroke-dasharray: 5 3; rx: 7; }
+    .f4-t { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f4-d { font-size: 11px; fill: #475569; }
+    .f4-line-r { fill: none; stroke: #dc2626; stroke-width: 1.5; }
+    .f4-line-t { fill: none; stroke: #0d9488; stroke-width: 1.5; }
+  </style>
+
+  <rect class="f4-bg" width="1120" height="520"/>
+  <text x="32" y="36" class="f4-title">web_fetch 五类典型安全威胁、拦截点与残余风险</text>
+  <text x="32" y="56" class="f4-sub">应用层工具守卫负责挡住前四类；工具级白名单无法替代 OS / 容器网络沙箱</text>
+
+  <!-- Column headers -->
+  <text x="32" y="88" class="f4-hdr">攻击面 / 威胁向量</text>
+  <text x="376" y="88" class="f4-hdr">工具层硬性拦截控制</text>
+  <text x="804" y="88" class="f4-hdr">残余风险 / 需底层兜底</text>
+
+  <!-- Row 1: SSRF & Rebinding -->
+  <g transform="translate(0, 102)">
+    <rect x="32" y="0" width="296" height="68" class="f4-atk"/>
+    <text x="48" y="24" class="f4-t">1. SSRF / DNS Rebinding / IPv6 映射</text>
+    <text x="48" y="42" class="f4-d">探测 169.254.169.254 元数据或 127.0.0.1；</text>
+    <text x="48" y="58" class="f4-d">二次解析切私网，或用 ::ffff:7f00:1 绕过</text>
+
+    <line x1="328" y1="34" x2="372" y2="34" class="f4-line-r" marker-end="url(#f4-arr-red)"/>
+
+    <rect x="376" y="0" width="380" height="68" class="f4-def"/>
+    <text x="392" y="24" class="f4-t">DNS 预解析 + IP 规范化 + Socket 钉住</text>
+    <text x="392" y="42" class="f4-d">二进制 CIDR 拦截私网/回环/链路本地/IPv4 映射 IPv6；</text>
+    <text x="392" y="58" class="f4-d">Fake-IP 代理（198.18/15）显式走受信任上游代理</text>
+
+    <line x1="756" y1="34" x2="800" y2="34" class="f4-line-t" marker-end="url(#f4-arr-teal)"/>
+
+    <rect x="804" y="0" width="284" height="68" class="f4-res"/>
+    <text x="820" y="24" class="f4-t">代理模式下本地钉住降级</text>
+    <text x="820" y="42" class="f4-d">HTTP 代理自行解析 DNS 时，</text>
+    <text x="820" y="58" class="f4-d">必须在代理侧同步配置 SSRF 策略</text>
+  </g>
+
+  <!-- Row 2: Redirect & URL Ambiguity -->
+  <g transform="translate(0, 184)">
+    <rect x="32" y="0" width="296" height="68" class="f4-atk"/>
+    <text x="48" y="24" class="f4-t">2. 开放重定向与 URL 解析歧义</text>
+    <text x="48" y="42" class="f4-d">白名单域名 302 跳转至内网或恶意站点；</text>
+    <text x="48" y="58" class="f4-d">https://user@evil.com 与 #hash 绕过规则</text>
+
+    <line x1="328" y1="34" x2="372" y2="34" class="f4-line-r" marker-end="url(#f4-arr-red)"/>
+
+    <rect x="376" y="0" width="380" height="68" class="f4-def"/>
+    <text x="392" y="24" class="f4-t">禁用自动重定向 + 逐跳重检 + 禁凭据</text>
+    <text x="392" y="42" class="f4-d">reject username/password，剥离 #fragment；</text>
+    <text x="392" y="58" class="f4-d">跨站 302 中止并返回新 URL，或逐跳重跑权限与 SSRF</text>
+
+    <line x1="756" y1="34" x2="800" y2="34" class="f4-line-t" marker-end="url(#f4-arr-teal)"/>
+
+    <rect x="804" y="0" width="284" height="68" class="f4-res"/>
+    <text x="820" y="24" class="f4-t">同域名子路径权限过宽</text>
+    <text x="820" y="42" class="f4-d">托管平台（如 github/hf）同域内</text>
+    <text x="820" y="58" class="f4-d">仍可能托管恶意用户上传内容</text>
+  </g>
+
+  <!-- Row 3: Prompt Injection & Exfiltration -->
+  <g transform="translate(0, 266)">
+    <rect x="32" y="0" width="296" height="68" class="f4-atk"/>
+    <text x="48" y="24" class="f4-t">3. 间接提示注入与凭据外泄</text>
+    <text x="48" y="42" class="f4-d">隐藏文本诱导 Agent 读 .env，拼进 URL</text>
+    <text x="48" y="58" class="f4-d">query 参数发往外部或白名单隐蔽通道</text>
+
+    <line x1="328" y1="34" x2="372" y2="34" class="f4-line-r" marker-end="url(#f4-arr-red)"/>
+
+    <rect x="376" y="0" width="380" height="68" class="f4-def"/>
+    <text x="392" y="24" class="f4-t">无工具子模型隔离 + 隐藏 DOM 剥离</text>
+    <text x="392" y="42" class="f4-d">过滤 hidden / aria-hidden；外包小模型摘要；</text>
+    <text x="392" y="58" class="f4-d">输出包裹来源域名与 untrusted 数据边界</text>
+
+    <line x1="756" y1="34" x2="800" y2="34" class="f4-line-t" marker-end="url(#f4-arr-teal)"/>
+
+    <rect x="804" y="0" width="284" height="68" class="f4-res"/>
+    <text x="820" y="24" class="f4-t">语义层注入无法 100% 根除</text>
+    <text x="820" y="42" class="f4-d">敏感写操作与外发工具仍需</text>
+    <text x="820" y="58" class="f4-d">独立人工确认（HITL）兜底</text>
+  </g>
+
+  <!-- Row 4: Resource Exhaustion & Parser DoS -->
+  <g transform="translate(0, 348)">
+    <rect x="32" y="0" width="296" height="68" class="f4-atk"/>
+    <text x="48" y="24" class="f4-t">4. 压缩炸弹 / 慢速滴流 / 深层 DOM</text>
+    <text x="48" y="42" class="f4-d">br/zstd 几 KB 解压数 GB；慢速发包拖死</text>
+    <text x="48" y="58" class="f4-d">连接；万层嵌套 HTML 打爆递归栈</text>
+
+    <line x1="328" y1="34" x2="372" y2="34" class="f4-line-r" marker-end="url(#f4-arr-red)"/>
+
+    <rect x="376" y="0" width="380" height="68" class="f4-def"/>
+    <text x="392" y="24" class="f4-t">四重传输上限 + 流式有界解析</text>
+    <text x="392" y="42" class="f4-d">禁 br/zstd、流式计字节 ≤ 5 MB、设总 deadline；</text>
+    <text x="392" y="58" class="f4-d">事件流解析 HTML 并限制嵌套深度 ≤ 10000</text>
+
+    <line x1="756" y1="34" x2="800" y2="34" class="f4-line-t" marker-end="url(#f4-arr-teal)"/>
+
+    <rect x="804" y="0" width="284" height="68" class="f4-res"/>
+    <text x="820" y="24" class="f4-t">并发放大与配额消耗</text>
+    <text x="820" y="42" class="f4-d">高频并发 fetch 需配全局并发数、</text>
+    <text x="820" y="58" class="f4-d">域名限速与会话级调用配额</text>
+  </g>
+
+  <!-- Row 5: Tool Bypass via Bash -->
+  <g transform="translate(0, 430)">
+    <rect x="32" y="0" width="296" height="68" class="f4-atk"/>
+    <text x="48" y="24" class="f4-t">5. 工具旁路（Bash / curl 绕过）</text>
+    <text x="48" y="42" class="f4-d">web_fetch 域名白名单被拒后，Agent 改调</text>
+    <text x="48" y="58" class="f4-d">Bash 执行 curl/python 直接访问任意地址</text>
+
+    <line x1="328" y1="34" x2="372" y2="34" class="f4-line-r" marker-end="url(#f4-arr-red)"/>
+
+    <rect x="376" y="0" width="380" height="68" class="f4-def"/>
+    <text x="392" y="24" class="f4-t">显式声明边界：工具策略 ≠ 网络隔离</text>
+    <text x="392" y="42" class="f4-d">高敏环境收紧 Bash 网络权限，</text>
+    <text x="392" y="58" class="f4-d">所有工具统一走受控出口代理</text>
+
+    <line x1="756" y1="34" x2="800" y2="34" class="f4-line-t" marker-end="url(#f4-arr-teal)"/>
+
+    <rect x="804" y="0" width="284" height="68" class="f4-res"/>
+    <text x="820" y="24" class="f4-t">最终防线：容器网络 / 防火墙</text>
+    <text x="820" y="42" class="f4-d">必须依赖 OS Sandbox、容器 netns</text>
+    <text x="820" y="58" class="f4-d">或企业级出口网关强制执行</text>
+  </g>
+</svg>

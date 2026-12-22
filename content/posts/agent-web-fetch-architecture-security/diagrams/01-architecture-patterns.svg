@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12.5px; fill: #64748b; }
+    .f1-col-title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .f1-col-tag { font-size: 11.5px; font-weight: 600; }
+    .f1-zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+    .f1-zone-cloud { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.5; stroke-dasharray: 5 4; rx: 10; }
+    .f1-zone-label { font-size: 11px; font-weight: 600; fill: #64748b; }
+    .f1-node { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; rx: 7; }
+    .f1-node-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 7; }
+    .f1-node-teal { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.5; rx: 7; }
+    .f1-node-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 7; }
+    .f1-node-t { font-size: 13px; font-weight: 600; fill: #0f172a; }
+    .f1-node-d { font-size: 11px; fill: #475569; }
+    .f1-edge { fill: none; stroke: #475569; stroke-width: 1.5; }
+    .f1-edge-blue { fill: none; stroke: #2563eb; stroke-width: 1.6; }
+    .f1-edge-teal { fill: none; stroke: #0d9488; stroke-width: 1.6; }
+    .f1-edge-amber { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f1-elabel { font-size: 11px; fill: #334155; font-weight: 500; }
+    .f1-foot { font-size: 11.5px; fill: #475569; }
+  </style>
+
+  <rect class="f1-bg" width="1120" height="560"/>
+  <text x="32" y="36" class="f1-title">Agent 框架中 web_fetch 的三种主流架构形态</text>
+  <text x="32" y="56" class="f1-sub">核心差异在「谁发 HTTP 请求」与「原始网页是否直接进入主模型上下文」</text>
+
+  <!-- Column 1: Local Direct -->
+  <g transform="translate(28, 76)">
+    <rect x="0" y="0" width="336" height="456" class="f1-zone"/>
+    <text x="16" y="28" class="f1-col-title">A. 本地直连型</text>
+    <text x="16" y="46" class="f1-col-tag" fill="#2563eb">代表：OpenCode / MCP Fetch / OpenClaw</text>
+
+    <rect x="28" y="68" width="280" height="52" class="f1-node-blue"/>
+    <text x="168" y="90" text-anchor="middle" class="f1-node-t">主模型上下文（Main LLM）</text>
+    <text x="168" y="108" text-anchor="middle" class="f1-node-d">直接读取 Markdown / 截断分片</text>
+
+    <line x1="168" y1="120" x2="168" y2="154" class="f1-edge-blue" marker-end="url(#f1-arr-blue)" marker-start="url(#f1-arr-blue)"/>
+    <text x="178" y="141" class="f1-elabel">URL + 原始/截断文本</text>
+
+    <rect x="28" y="158" width="280" height="56" class="f1-node"/>
+    <text x="168" y="181" text-anchor="middle" class="f1-node-t">权限闸门 + 协议/SSRF 守卫</text>
+    <text x="168" y="199" text-anchor="middle" class="f1-node-d">白名单 / robots.txt / DNS 钉住 / 逐跳校验</text>
+
+    <line x1="168" y1="214" x2="168" y2="246" class="f1-edge" marker-end="url(#f1-arr-slate)"/>
+
+    <rect x="28" y="250" width="280" height="56" class="f1-node"/>
+    <text x="168" y="273" text-anchor="middle" class="f1-node-t">流式 HTTP 客户端 + 转写器</text>
+    <text x="168" y="291" text-anchor="middle" class="f1-node-d">5 MB 上限 / 30s 超时 / HTML→Markdown</text>
+
+    <line x1="168" y1="306" x2="168" y2="338" class="f1-edge" marker-end="url(#f1-arr-slate)"/>
+    <text x="178" y="326" class="f1-elabel">本机出口 IP 直连</text>
+
+    <rect x="28" y="342" width="280" height="44" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3" rx="7"/>
+    <text x="168" y="369" text-anchor="middle" class="f1-node-t">目标网页（不可信外部源）</text>
+
+    <line x1="16" y1="402" x2="320" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="16" y="422" class="f1-foot">优点：零额外推理延迟、保真度高、无数据出境</text>
+    <text x="16" y="441" class="f1-foot">代价：大页面占上下文；注入文本直达主模型</text>
+  </g>
+
+  <!-- Column 2: Local + Sub-model Isolation -->
+  <g transform="translate(392, 76)">
+    <rect x="0" y="0" width="336" height="456" class="f1-zone"/>
+    <text x="16" y="28" class="f1-col-title">B. 本地抓取 + 子模型隔离型</text>
+    <text x="16" y="46" class="f1-col-tag" fill="#d97706">代表：Claude Code WebFetch</text>
+
+    <rect x="28" y="68" width="280" height="52" class="f1-node-blue"/>
+    <text x="168" y="90" text-anchor="middle" class="f1-node-t">主模型上下文（Main LLM）</text>
+    <text x="168" y="108" text-anchor="middle" class="f1-node-d">仅接收子模型按 prompt 提取的答案</text>
+
+    <line x1="168" y1="120" x2="168" y2="154" class="f1-edge-amber" marker-end="url(#f1-arr-amber)" marker-start="url(#f1-arr-amber)"/>
+    <text x="178" y="141" class="f1-elabel">URL + prompt / 摘要答复</text>
+
+    <rect x="28" y="158" width="280" height="60" class="f1-node-amber"/>
+    <text x="168" y="182" text-anchor="middle" class="f1-node-t">隔离摘要子模型（如 Haiku）</text>
+    <text x="168" y="201" text-anchor="middle" class="f1-node-d">无工具调用权，消费前 10 万字符后作答</text>
+
+    <line x1="168" y1="218" x2="168" y2="246" class="f1-edge" marker-end="url(#f1-arr-slate)"/>
+    <text x="178" y="236" class="f1-elabel">纯数据上下文（无工具）</text>
+
+    <rect x="28" y="250" width="280" height="56" class="f1-node"/>
+    <text x="168" y="273" text-anchor="middle" class="f1-node-t">本地守卫 + 15 分钟缓存 + 抓取</text>
+    <text x="168" y="291" text-anchor="middle" class="f1-node-d">跨站 302 不自动跟，返回新 URL 待确认</text>
+
+    <line x1="168" y1="306" x2="168" y2="338" class="f1-edge" marker-end="url(#f1-arr-slate)"/>
+
+    <rect x="28" y="342" width="280" height="44" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3" rx="7"/>
+    <text x="168" y="369" text-anchor="middle" class="f1-node-t">目标网页（不可信外部源）</text>
+
+    <line x1="16" y1="402" x2="320" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="16" y="422" class="f1-foot">优点：主上下文极省；阻断大部分间接注入</text>
+    <text x="16" y="441" class="f1-foot">代价：多一次小模型推理；换问题需重跑摘要</text>
+  </g>
+
+  <!-- Column 3: Cloud Grounding + Local Fallback -->
+  <g transform="translate(756, 76)">
+    <rect x="0" y="0" width="336" height="456" class="f1-zone"/>
+    <text x="16" y="28" class="f1-col-title">C. 云端优先 + 本地兜底型</text>
+    <text x="16" y="46" class="f1-col-tag" fill="#0d9488">代表：Gemini CLI web_fetch</text>
+
+    <rect x="28" y="68" width="280" height="52" class="f1-node-blue"/>
+    <text x="168" y="90" text-anchor="middle" class="f1-node-t">主模型 / 调度器</text>
+    <text x="168" y="108" text-anchor="middle" class="f1-node-d">单次可传入多达 20 个 URL 与问题</text>
+
+    <!-- Branch to Cloud (left) and Fallback (right) -->
+    <path d="M 110 120 L 110 156" class="f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+    <text x="48" y="143" class="f1-elabel" fill="#0f766e">主路径</text>
+
+    <path d="M 244 120 L 244 246" class="f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
+    <text x="252" y="190" class="f1-elabel" fill="#b45309">云端失败</text>
+    <text x="252" y="206" class="f1-elabel" fill="#b45309">降级回退</text>
+
+    <rect x="18" y="160" width="194" height="66" class="f1-zone-cloud"/>
+    <text x="115" y="185" text-anchor="middle" class="f1-node-t" fill="#0f766e">云端 urlContext 节点</text>
+    <text x="115" y="203" text-anchor="middle" class="f1-node-d">独立云端出口抓取与清洗</text>
+    <text x="115" y="218" text-anchor="middle" class="f1-node-d">天然隔离宿主机内网</text>
+
+    <rect x="162" y="250" width="156" height="56" class="f1-node-amber"/>
+    <text x="240" y="273" text-anchor="middle" class="f1-node-t">本地受限直连</text>
+    <text x="240" y="291" text-anchor="middle" class="f1-node-d">SSRF 预检 + IP 钉住</text>
+
+    <path d="M 115 226 L 115 338" class="f1-edge-teal" marker-end="url(#f1-arr-teal)"/>
+    <path d="M 240 306 L 240 338" class="f1-edge-amber" marker-end="url(#f1-arr-amber)"/>
+
+    <rect x="28" y="342" width="280" height="44" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3" rx="7"/>
+    <text x="168" y="369" text-anchor="middle" class="f1-node-t">目标网页（公网 / 需回退源）</text>
+
+    <line x1="16" y1="402" x2="320" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="16" y="422" class="f1-foot">优点：主路径物理隔离本机内网，抗 SSRF 强</text>
+    <text x="16" y="441" class="f1-foot">代价：依赖云端服务；内网文档仍需本地兜底</text>
+  </g>
+</svg>

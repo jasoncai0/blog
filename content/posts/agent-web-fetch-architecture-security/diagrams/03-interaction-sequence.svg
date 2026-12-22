@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="f3-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-bg { fill: #ffffff; }
+    .f3-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12.5px; fill: #64748b; }
+    .f3-actor { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; rx: 6; }
+    .f3-actor-sec { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; rx: 6; }
+    .f3-actor-llm { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .f3-actor-t { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f3-life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .f3-msg { fill: none; stroke: #1e293b; stroke-width: 1.5; }
+    .f3-ret { fill: none; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f3-err { fill: none; stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .f3-lbl { font-size: 11.5px; fill: #1e293b; font-weight: 500; }
+    .f3-lbl-blue { font-size: 11.5px; fill: #1d4ed8; font-weight: 600; }
+    .f3-lbl-red { font-size: 11.5px; fill: #b91c1c; font-weight: 600; }
+    .f3-loop { fill: #fffbeb; fill-opacity: 0.45; stroke: #f59e0b; stroke-width: 1.4; stroke-dasharray: 6 3; rx: 6; }
+    .f3-loop-tag { fill: #f59e0b; rx: 4; }
+    .f3-loop-t { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .f3-num { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+    .f3-badge { fill: #334155; }
+  </style>
+
+  <rect class="f3-bg" width="1120" height="640"/>
+  <text x="32" y="36" class="f3-title">一次受控 web_fetch 调用的端到端交互时序</text>
+  <text x="32" y="56" class="f3-sub">覆盖权限校验、DNS 钉住、手动重定向逐跳重检、流式截断与隔离回注</text>
+
+  <!-- 6 Lifelines at x = 95, 275, 465, 655, 845, 1025 -->
+  <g>
+    <rect x="30" y="76" width="130" height="38" class="f3-actor-llm"/>
+    <text x="95" y="100" text-anchor="middle" class="f3-actor-t">主模型 (LLM)</text>
+    <line x1="95" y1="114" x2="95" y2="612" class="f3-life"/>
+
+    <rect x="200" y="76" width="150" height="38" class="f3-actor"/>
+    <text x="275" y="100" text-anchor="middle" class="f3-actor-t">权限闸门 / 缓存</text>
+    <line x1="275" y1="114" x2="275" y2="612" class="f3-life"/>
+
+    <rect x="390" y="76" width="150" height="38" class="f3-actor-sec"/>
+    <text x="465" y="100" text-anchor="middle" class="f3-actor-t">SSRF 守卫 / HTTP</text>
+    <line x1="465" y1="114" x2="465" y2="612" class="f3-life"/>
+
+    <rect x="595" y="76" width="120" height="38" class="f3-actor"/>
+    <text x="655" y="100" text-anchor="middle" class="f3-actor-t">DNS 解析器</text>
+    <line x1="655" y1="114" x2="655" y2="612" class="f3-life"/>
+
+    <rect x="780" y="76" width="130" height="38" class="f3-actor"/>
+    <text x="845" y="100" text-anchor="middle" class="f3-actor-t">目标服务器</text>
+    <line x1="845" y1="114" x2="845" y2="612" class="f3-life"/>
+
+    <rect x="950" y="76" width="140" height="38" class="f3-actor-llm"/>
+    <text x="1020" y="100" text-anchor="middle" class="f3-actor-t">解析 / 子模型隔离</text>
+    <line x1="1020" y1="114" x2="1020" y2="612" class="f3-life"/>
+  </g>
+
+  <!-- Step 1 -->
+  <line x1="95" y1="146" x2="271" y2="146" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="106" y="139" class="f3-lbl">1. web_fetch(url, prompt)</text>
+
+  <!-- Step 2: Self check -->
+  <path d="M 275 162 L 315 162 L 315 186 L 279 186" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="322" y="178" class="f3-lbl">2. 剥离 #fragment、禁 user@host、查白名单与缓存</text>
+
+  <!-- Step 3: Cache miss -> SSRF Guard -->
+  <line x1="275" y1="212" x2="461" y2="212" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="288" y="205" class="f3-lbl">3. 缓存未命中，启动总 deadline</text>
+
+  <!-- Redirect Loop Frame -->
+  <rect x="242" y="232" width="635" height="212" class="f3-loop"/>
+  <rect x="242" y="232" width="194" height="22" class="f3-loop-tag"/>
+  <text x="252" y="247" class="f3-loop-t">loop 手动重定向（跳数 ≤ 上限）</text>
+
+  <!-- Step 4: DNS resolve -->
+  <line x1="465" y1="276" x2="651" y2="276" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="478" y="269" class="f3-lbl">4. 解析 A/AAAA 并检查非私网/非元数据 IP</text>
+
+  <line x1="655" y1="302" x2="469" y2="302" class="f3-ret" marker-end="url(#f3-arr-ret)"/>
+  <text x="478" y="295" class="f3-lbl-blue">5. 返回安全 IP 并钉住连接 (IP Pinning)</text>
+
+  <!-- Step 6: HTTP GET -->
+  <line x1="465" y1="334" x2="841" y2="334" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="478" y="327" class="f3-lbl">6. GET (redirect: manual, Accept: text/markdown, gzip/deflate)</text>
+
+  <!-- Step 7: 302 Redirect -->
+  <line x1="845" y1="364" x2="469" y2="364" class="f3-err" marker-end="url(#f3-arr-red)"/>
+  <text x="530" y="357" class="f3-lbl-red">7a. 若 302 Location: next_url（立即关闭本跳响应体）</text>
+
+  <!-- Step 7b: Re-validate with permission gate -->
+  <line x1="465" y1="392" x2="279" y2="392" class="f3-err" marker-end="url(#f3-arr-red)"/>
+  <text x="282" y="385" class="f3-lbl-red">7b. 逐跳重检白名单（跨站可中止）</text>
+
+  <!-- Step 8: 200 OK stream -->
+  <line x1="845" y1="428" x2="469" y2="428" class="f3-ret" marker-end="url(#f3-arr-ret)"/>
+  <text x="498" y="421" class="f3-lbl-blue">8. 200 OK：校验文本 MIME，流式读取 ≤ 5 MB</text>
+
+  <!-- Step 9: Send to Parser / Sub-model -->
+  <line x1="465" y1="476" x2="1016" y2="476" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="480" y="469" class="f3-lbl">9. 移交受控字节流（同时写回 TTL 缓存）</text>
+
+  <!-- Step 10: Parse / Sub-model self -->
+  <path d="M 1020 492 L 1066 492 L 1066 520 L 1024 520" class="f3-msg" marker-end="url(#f3-arr)"/>
+  <text x="720" y="512" class="f3-lbl">10. 剥离 hidden/script、HTML→MD、截断或子模型摘要</text>
+
+  <!-- Step 11: Return wrapped result -->
+  <line x1="1020" y1="556" x2="99" y2="556" class="f3-ret" marker-end="url(#f3-arr-ret)"/>
+  <text x="340" y="549" class="f3-lbl-blue">11. 返回带来源 URL + untrusted 边界标记的结果（或续读 start_index）</text>
+
+  <!-- Footer note -->
+  <rect x="30" y="580" width="1060" height="42" fill="#f8fafc" stroke="#e2e8f0" rx="6"/>
+  <text x="48" y="605" class="f3-sub">关键不变式：DNS 校验与连接建立共用同一次解析结果（防 Rebinding）；重定向不交给底层 HTTP 库自动跟踪（防开放重定向绕过白名单与 SSRF）。</text>
+</svg>
