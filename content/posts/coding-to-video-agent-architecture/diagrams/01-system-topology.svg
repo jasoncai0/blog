@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="f1-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+    .f1-zone-core { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.5; rx: 12; }
+    .f1-zone-infra { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.5; rx: 12; }
+    .f1-zone-title { font-size: 13px; font-weight: 700; fill: #334155; }
+    .f1-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.4; rx: 8; }
+    .f1-box-accent { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; rx: 8; }
+    .f1-box-blue { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 8; }
+    .f1-box-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 8; }
+    .f1-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 11px; fill: #475569; }
+    .f1-edge { stroke: #475569; stroke-width: 1.6; fill: none; }
+    .f1-edge-dash { stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+    .f1-edge-green { stroke: #059669; stroke-width: 1.6; fill: none; }
+    .f1-label { font-size: 10.5px; fill: #475569; font-weight: 600; }
+  </style>
+
+  <rect class="f1-bg" width="1040" height="540" rx="12"/>
+
+  <!-- Top Zone: Dual-Entry -->
+  <rect class="f1-zone" x="24" y="20" width="992" height="92"/>
+  <text class="f1-zone-title" x="42" y="42">双入口层（Dual-Entry）：嵌入设计主 Agent 与独立交互工作台</text>
+
+  <rect class="f1-box-blue" x="44" y="54" width="290" height="46"/>
+  <text class="f1-title" x="189" y="74" text-anchor="middle">多轮 Chatbox + CRDT 实时画布 (:4177)</text>
+  <text class="f1-sub" x="189" y="91" text-anchor="middle">SSE 实时进度流 · 版本回看 · 零成本改参</text>
+
+  <rect class="f1-box-blue" x="374" y="54" width="290" height="46"/>
+  <text class="f1-title" x="519" y="74" text-anchor="middle">标准 MCP Server (JSON-RPC 2.0 stdio)</text>
+  <text class="f1-sub" x="519" y="91" text-anchor="middle">5 个异步工具 · 供主 Agent / IDE 嵌入调用</text>
+
+  <rect class="f1-box" x="704" y="54" width="290" height="46"/>
+  <text class="f1-title" x="849" y="74" text-anchor="middle">Langfuse 风格 Trace 检查器 + 评测台</text>
+  <text class="f1-sub" x="849" y="91" text-anchor="middle">Session → Turn → Step → LLM Prompt</text>
+
+  <!-- Middle Zone: Sub-Agent M1-M6 Core -->
+  <rect class="f1-zone-core" x="24" y="138" width="992" height="236"/>
+  <text class="f1-zone-title" x="200" y="160">Coding-to-Video 子 Agent 核心流水线（隔离上下文 · 状态机驱动）</text>
+
+  <!-- Row 1 of Core: M1 -> M2.5 -> M2 -> M3 -->
+  <rect class="f1-box" x="44" y="176" width="184" height="68"/>
+  <text class="f1-title" x="136" y="198" text-anchor="middle">M1 协议与上下文装配</text>
+  <text class="f1-sub" x="136" y="216" text-anchor="middle">租户资产鉴权 · 额度预冻结</text>
+  <text class="f1-sub" x="136" y="232" text-anchor="middle">读取 CRDT HumanEditDiff</text>
+
+  <rect class="f1-box" x="256" y="176" width="184" height="68"/>
+  <text class="f1-title" x="348" y="198" text-anchor="middle">M2.5 Audio-First 管线</text>
+  <text class="f1-sub" x="348" y="216" text-anchor="middle">本地 TTS 合成 + loudnorm</text>
+  <text class="f1-sub" x="348" y="232" text-anchor="middle">词级时间戳 + 120BPM 拍点</text>
+
+  <rect class="f1-box-accent" x="468" y="176" width="210" height="68"/>
+  <text class="f1-title" x="573" y="198" text-anchor="middle">M2 双模式分流与规划器</text>
+  <text class="f1-sub" x="573" y="216" text-anchor="middle">visual_scene vs template_deck</text>
+  <text class="f1-sub" x="573" y="232" text-anchor="middle">思考分档 (fast / std / pro)</text>
+
+  <rect class="f1-box-accent" x="708" y="176" width="286" height="68"/>
+  <text class="f1-title" x="851" y="198" text-anchor="middle">M3 多引擎确定性代码生成</text>
+  <text class="f1-sub" x="851" y="216" text-anchor="middle">Canvas 2D 自由动画 / 增量改码 (8K)</text>
+  <text class="f1-sub" x="851" y="232" text-anchor="middle">11 模板组件 / WebGL3D · __seekTo(t)</text>
+
+  <!-- Row 2 of Core: M6 <- M4 -->
+  <rect class="f1-box-green" x="44" y="286" width="440" height="70"/>
+  <text class="f1-title" x="264" y="308" text-anchor="middle">M6 CRDT 双向画布桥 &amp; AssetWiki 血缘桥</text>
+  <text class="f1-sub" x="264" y="326" text-anchor="middle">挂载 VideoCompositionNode (editableVars 零成本直改)</text>
+  <text class="f1-sub" x="264" y="342" text-anchor="middle">入库 AGENT_ARTIFACT 并写 DERIVED_FROM → 原子切 PREVIEW_READY</text>
+
+  <rect class="f1-box" x="536" y="286" width="458" height="70"/>
+  <text class="f1-title" x="765" y="308" text-anchor="middle">M4 三级校验与有界自愈闭环（最多 3 轮）</text>
+  <text class="f1-sub" x="765" y="326" text-anchor="middle">L1 AST/禁用 API + new Function 语法门禁 (&lt;5ms)</text>
+  <text class="f1-sub" x="765" y="342" text-anchor="middle">L2 Headless 像素活跃度/运动检测/安全区 · L3 VLM 视觉评分</text>
+
+  <!-- Bottom Zone: Infra & Storage -->
+  <rect class="f1-zone-infra" x="24" y="400" width="992" height="118"/>
+  <text class="f1-zone-title" x="42" y="422">底座与外部协同系统</text>
+
+  <rect class="f1-box" x="44" y="436" width="218" height="66"/>
+  <text class="f1-title" x="153" y="458" text-anchor="middle">LlmProvider 抽象层</text>
+  <text class="f1-sub" x="153" y="476" text-anchor="middle">DeepSeek / OpenAI / 规则基线</text>
+  <text class="f1-sub" x="153" y="492" text-anchor="middle">KV Cache 亲和 + Trace 透明拦截</text>
+
+  <rect class="f1-box" x="284" y="436" width="222" height="66"/>
+  <text class="f1-title" x="395" y="458" text-anchor="middle">M5 并行分片渲染器</text>
+  <text class="f1-sub" x="395" y="476" text-anchor="middle">多 Chromium Page 分片截帧</text>
+  <text class="f1-sub" x="395" y="492" text-anchor="middle">FFmpeg MP4(AAC) / 透明 WebM</text>
+
+  <rect class="f1-box" x="528" y="436" width="218" height="66"/>
+  <text class="f1-title" x="637" y="458" text-anchor="middle">SQLite 可观测与评测库</text>
+  <text class="f1-sub" x="637" y="476" text-anchor="middle">c2v-traces.sqlite（脱敏落库）</text>
+  <text class="f1-sub" x="637" y="492" text-anchor="middle">c2v-evaluations.sqlite（8 题基准）</text>
+
+  <rect class="f1-box-green" x="768" y="436" width="226" height="66"/>
+  <text class="f1-title" x="881" y="458" text-anchor="middle">asset-llm-wiki (:18080)</text>
+  <text class="f1-sub" x="881" y="476" text-anchor="middle">MySQL 资产树 · AGENT_ARTIFACT</text>
+  <text class="f1-sub" x="881" y="492" text-anchor="middle">DERIVED_FROM 血缘边 · X-Trace-Id</text>
+
+  <!-- Edges (clean orthogonal routing, zero text overlap) -->
+  <path class="f1-edge" d="M 136 100 L 136 176" marker-end="url(#f1-arrow)"/>
+  <path class="f1-edge" d="M 519 100 L 519 124 L 160 124 L 160 176" marker-end="url(#f1-arrow)"/>
+
+  <line class="f1-edge" x1="228" y1="210" x2="256" y2="210" marker-end="url(#f1-arrow)"/>
+  <line class="f1-edge" x1="440" y1="210" x2="468" y2="210" marker-end="url(#f1-arrow)"/>
+  <line class="f1-edge" x1="678" y1="210" x2="708" y2="210" marker-end="url(#f1-arrow)"/>
+
+  <!-- M3 <-> M4 loop -->
+  <line class="f1-edge" x1="880" y1="244" x2="880" y2="286" marker-end="url(#f1-arrow)"/>
+  <text class="f1-label" x="890" y="270">校验</text>
+  <path class="f1-edge-dash" d="M 740 286 L 740 244" marker-end="url(#f1-arrow-accent)"/>
+  <text class="f1-label" x="646" y="270" fill="#b45309">失败自愈 (&lt;=3 轮)</text>
+
+  <!-- M4 -> M6 -->
+  <line class="f1-edge-green" x1="536" y1="321" x2="484" y2="321" marker-end="url(#f1-arrow-green)"/>
+  <text class="f1-label" x="492" y="313" fill="#059669">通过</text>
+
+  <!-- Core -> Infra connectors (orthogonal in gap y=386) -->
+  <line class="f1-edge" x1="210" y1="374" x2="210" y2="436" marker-end="url(#f1-arrow)"/>
+  <line class="f1-edge" x1="395" y1="356" x2="395" y2="436" marker-end="url(#f1-arrow)"/>
+  <text class="f1-label" x="403" y="394">导出成片</text>
+  <line class="f1-edge" x1="637" y1="374" x2="637" y2="436" marker-end="url(#f1-arrow)"/>
+  <path class="f1-edge-green" d="M 290 356 L 290 386 L 881 386 L 881 436" marker-end="url(#f1-arrow-green)"/>
+  <text class="f1-label" x="720" y="381" fill="#059669">入库 + DERIVED_FROM 血缘</text>
+</svg>

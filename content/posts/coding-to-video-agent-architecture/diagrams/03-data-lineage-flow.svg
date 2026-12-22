@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f3-arrow-lineage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="f3-arrow-crdt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-bg { fill: #ffffff; }
+    .f3-lane { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; rx: 10; }
+    .f3-lane-title { font-size: 12px; font-weight: 700; fill: #475569; }
+    .f3-node { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; rx: 8; }
+    .f3-node-brand { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; rx: 8; }
+    .f3-node-art { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; rx: 8; }
+    .f3-node-crdt { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.6; rx: 8; }
+    .f3-node-exp { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; rx: 8; }
+    .f3-title { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 11px; fill: #475569; }
+    .f3-edge { stroke: #475569; stroke-width: 1.6; fill: none; }
+    .f3-edge-lineage { stroke: #059669; stroke-width: 1.8; stroke-dasharray: 5 3; fill: none; }
+    .f3-edge-crdt { stroke: #7c3aed; stroke-width: 1.6; fill: none; }
+    .f3-tag { font-size: 9.5px; font-weight: 700; fill: #059669; }
+    .f3-tag-crdt { font-size: 9.5px; font-weight: 700; fill: #6d28d9; }
+  </style>
+
+  <rect class="f3-bg" width="1040" height="440" rx="12"/>
+
+  <!-- Top Lane: Code & CRDT Evolution -->
+  <rect class="f3-lane" x="20" y="18" width="1000" height="162"/>
+  <text class="f3-lane-title" x="36" y="40">代码快照与 CRDT 协同演化链路（编辑态 iframe 60fps 零服务端算力预览）</text>
+
+  <rect class="f3-node" x="36" y="64" width="184" height="74"/>
+  <text class="f3-title" x="128" y="88" text-anchor="middle">Turn 1 首次生成</text>
+  <text class="f3-sub" x="128" y="106" text-anchor="middle">外滩鹈鹕骑车 Canvas JS</text>
+  <text class="f3-sub" x="128" y="122" text-anchor="middle">snap_t1 · 3 槽位变量</text>
+
+  <rect class="f3-node-crdt" x="284" y="64" width="192" height="74"/>
+  <text class="f3-title" x="380" y="88" text-anchor="middle">人工 CRDT 画布微调</text>
+  <text class="f3-sub" x="380" y="106" text-anchor="middle">改 headline / accentColor</text>
+  <text class="f3-sub" x="380" y="122" text-anchor="middle">产出 HumanEditDiff (0 LLM)</text>
+
+  <rect class="f3-node" x="554" y="64" width="194" height="74"/>
+  <text class="f3-title" x="651" y="88" text-anchor="middle">Turn 2 增量局部改码</text>
+  <text class="f3-sub" x="651" y="106" text-anchor="middle">基于 snap_t1.renderBody</text>
+  <text class="f3-sub" x="651" y="122" text-anchor="middle">改日落+灯光 · 保留 Diff</text>
+
+  <rect class="f3-node-exp" x="816" y="64" width="188" height="74"/>
+  <text class="f3-title" x="910" y="88" text-anchor="middle">M5 分片并行导出</text>
+  <text class="f3-sub" x="910" y="106" text-anchor="middle">3 Chromium 分片截帧</text>
+  <text class="f3-sub" x="910" y="122" text-anchor="middle">MP4(AAC) + 透明 WebM</text>
+
+  <line class="f3-edge" x1="220" y1="101" x2="284" y2="101" marker-end="url(#f3-arrow)"/>
+  <line class="f3-edge-crdt" x1="476" y1="101" x2="554" y2="101" marker-end="url(#f3-arrow-crdt)"/>
+  <text class="f3-tag-crdt" x="515" y="92" text-anchor="middle">Catch-up</text>
+  <line class="f3-edge" x1="748" y1="101" x2="816" y2="101" marker-end="url(#f3-arrow)"/>
+
+  <!-- Bottom Lane: AssetWiki OS Lineage DAG -->
+  <rect class="f3-lane" x="20" y="220" width="1000" height="200"/>
+  <text class="f3-lane-title" x="36" y="242">AssetWiki OS 持久化血缘有向无环图（MySQL asset_node + asset_wiki_link）</text>
+
+  <!-- 4 boxes with generous 84px gaps for centered DERIVED_FROM labels -->
+  <rect class="f3-node-brand" x="36" y="276" width="176" height="76"/>
+  <text class="f3-title" x="124" y="300" text-anchor="middle">BRAND_SPEC #5</text>
+  <text class="f3-sub" x="124" y="318" text-anchor="middle">上游品牌视觉规范</text>
+  <text class="f3-sub" x="124" y="334" text-anchor="middle">色值 / 字体 / 约束</text>
+
+  <rect class="f3-node-art" x="300" y="276" width="180" height="76"/>
+  <text class="f3-title" x="390" y="300" text-anchor="middle">AGENT_ARTIFACT #38</text>
+  <text class="f3-sub" x="390" y="318" text-anchor="middle">Turn 1 产物 (代码+Trace)</text>
+  <text class="f3-sub" x="390" y="334" text-anchor="middle">slug: artifact-63949531</text>
+
+  <rect class="f3-node-art" x="568" y="276" width="180" height="76"/>
+  <text class="f3-title" x="658" y="300" text-anchor="middle">AGENT_ARTIFACT #39</text>
+  <text class="f3-sub" x="658" y="318" text-anchor="middle">Turn 2 增量版产物</text>
+  <text class="f3-sub" x="658" y="334" text-anchor="middle">slug: artifact-63954980</text>
+
+  <rect class="f3-node-art" x="836" y="276" width="168" height="76"/>
+  <text class="f3-title" x="920" y="300" text-anchor="middle">AGENT_ARTIFACT #40</text>
+  <text class="f3-sub" x="920" y="318" text-anchor="middle">成片归档 (MP4/WebM)</text>
+  <text class="f3-sub" x="920" y="334" text-anchor="middle">幂等键防重复写入</text>
+
+  <!-- Centered DERIVED_FROM arrows in 88px gaps -->
+  <line class="f3-edge-lineage" x1="300" y1="314" x2="212" y2="314" marker-end="url(#f3-arrow-lineage)"/>
+  <text class="f3-tag" x="256" y="304" text-anchor="middle">DERIVED_FROM</text>
+
+  <line class="f3-edge-lineage" x1="568" y1="314" x2="480" y2="314" marker-end="url(#f3-arrow-lineage)"/>
+  <text class="f3-tag" x="524" y="304" text-anchor="middle">DERIVED_FROM</text>
+
+  <line class="f3-edge-lineage" x1="836" y1="314" x2="748" y2="314" marker-end="url(#f3-arrow-lineage)"/>
+  <text class="f3-tag" x="792" y="304" text-anchor="middle">DERIVED_FROM</text>
+
+  <!-- Orthogonal writeback connectors in gap y=200 (zero text crossing) -->
+  <path class="f3-edge" d="M 128 138 L 128 200 L 390 200 L 390 276" marker-end="url(#f3-arrow)"/>
+  <path class="f3-edge" d="M 651 138 L 651 200 L 658 200 L 658 276" marker-end="url(#f3-arrow)"/>
+  <path class="f3-edge" d="M 910 138 L 910 200 L 920 200 L 920 276" marker-end="url(#f3-arrow)"/>
+
+  <text class="f3-sub" x="36" y="394">上游品牌规范更新时，AssetWiki OS 可沿 DERIVED_FROM 反向边将 #38 / #39 / #40 标记为 STALE，实现全链路影响溯源。</text>
+</svg>

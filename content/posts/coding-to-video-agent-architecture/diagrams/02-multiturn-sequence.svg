@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f2-arrow-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f2-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-actor { fill: #f8fafc; stroke: #475569; stroke-width: 1.5; rx: 8; }
+    .f2-actor-accent { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; rx: 8; }
+    .f2-actor-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 8; }
+    .f2-actor-text { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f2-life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 5; }
+    .f2-msg { stroke: #334155; stroke-width: 1.6; fill: none; }
+    .f2-ret { stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    .f2-green { stroke: #059669; stroke-width: 1.6; fill: none; }
+    .f2-label { font-size: 11.5px; fill: #1e293b; font-weight: 500; }
+    .f2-band { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; rx: 6; }
+    .f2-band-title { font-size: 11px; font-weight: 700; fill: #64748b; }
+    .f2-badge { fill: #fef3c7; stroke: #d97706; stroke-width: 1; rx: 4; }
+    .f2-badge-text { font-size: 10.5px; font-weight: 700; fill: #92400e; }
+  </style>
+
+  <rect class="f2-bg" width="1040" height="610" rx="12"/>
+
+  <!-- Lifelines (6 actors) -->
+  <!-- X coords: 95, 275, 455, 635, 815, 965 -->
+  <line class="f2-life" x1="95" y1="68" x2="95" y2="585"/>
+  <line class="f2-life" x1="275" y1="68" x2="275" y2="585"/>
+  <line class="f2-life" x1="455" y1="68" x2="455" y2="585"/>
+  <line class="f2-life" x1="635" y1="68" x2="635" y2="585"/>
+  <line class="f2-life" x1="815" y1="68" x2="815" y2="585"/>
+  <line class="f2-life" x1="965" y1="68" x2="965" y2="585"/>
+
+  <!-- Actor Headers -->
+  <rect class="f2-actor" x="25" y="20" width="140" height="44"/>
+  <text class="f2-actor-text" x="95" y="46" text-anchor="middle">Chatbox / 画布</text>
+
+  <rect class="f2-actor-accent" x="200" y="20" width="150" height="44"/>
+  <text class="f2-actor-text" x="275" y="46" text-anchor="middle">SubAgent (M1-M6)</text>
+
+  <rect class="f2-actor" x="385" y="20" width="140" height="44"/>
+  <text class="f2-actor-text" x="455" y="46" text-anchor="middle">DeepSeek LLM</text>
+
+  <rect class="f2-actor" x="565" y="20" width="140" height="44"/>
+  <text class="f2-actor-text" x="635" y="46" text-anchor="middle">M4 校验器 (L1/L2)</text>
+
+  <rect class="f2-actor" x="745" y="20" width="140" height="44"/>
+  <text class="f2-actor-text" x="815" y="46" text-anchor="middle">SQLite TraceStore</text>
+
+  <rect class="f2-actor-green" x="892" y="20" width="138" height="44"/>
+  <text class="f2-actor-text" x="961" y="46" text-anchor="middle">AssetWiki (:18080)</text>
+
+  <!-- Phase 1 Band -->
+  <rect class="f2-band" x="18" y="84" width="1004" height="114"/>
+  <text class="f2-band-title" x="30" y="101">阶段 1 · 多轮提交与实时进度订阅</text>
+
+  <line class="f2-msg" x1="95" y1="122" x2="270" y2="122" marker-end="url(#f2-arrow)"/>
+  <text class="f2-label" x="110" y="116">1. POST /api/threads/:id/messages (Turn #2)</text>
+
+  <line class="f2-ret" x1="270" y1="150" x2="99" y2="150" marker-end="url(#f2-arrow-ret)"/>
+  <text class="f2-label" x="110" y="144" fill="#1d4ed8">2. 202 Accepted + 订阅 SSE /events</text>
+
+  <line class="f2-msg" x1="275" y1="178" x2="810" y2="178" marker-end="url(#f2-arrow)"/>
+  <text class="f2-label" x="292" y="172">3. runTurn(sessionId, turnId) · 读上一轮 renderBody + CRDT Diff</text>
+
+  <!-- Phase 2 Band -->
+  <rect class="f2-band" x="18" y="212" width="1004" height="172"/>
+  <text class="f2-band-title" x="30" y="229">阶段 2 · 增量改码与有界自愈循环（&lt;= 3 轮）</text>
+
+  <line class="f2-msg" x1="275" y1="252" x2="450" y2="252" marker-end="url(#f2-arrow)"/>
+  <text class="f2-label" x="288" y="246">4. 携带旧代码 + 修改指令 (8K)</text>
+
+  <line class="f2-ret" x1="450" y1="280" x2="280" y2="280" marker-end="url(#f2-arrow-ret)"/>
+  <text class="f2-label" x="288" y="274" fill="#1d4ed8">5. 返回增量 Canvas JS + 自动记 LLM Span</text>
+
+  <line class="f2-msg" x1="275" y1="312" x2="630" y2="312" marker-end="url(#f2-arrow)"/>
+  <text class="f2-label" x="288" y="306">6. L1 语法/禁用API (&lt;5ms) → L2 像素活跃度与帧间运动检测</text>
+
+  <line class="f2-ret" x1="630" y1="342" x2="280" y2="342" marker-end="url(#f2-arrow-ret)"/>
+  <text class="f2-label" x="288" y="336" fill="#1d4ed8">7. DiagnosticReport (若报错则带诊断回灌 DeepSeek 自愈)</text>
+
+  <rect class="f2-badge" x="290" y="354" width="330" height="22"/>
+  <text class="f2-badge-text" x="455" y="369" text-anchor="middle">注：L1/L2 失败返回结构化诊断，绝不抛未捕获异常</text>
+
+  <!-- Phase 3 Band -->
+  <rect class="f2-band" x="18" y="398" width="1004" height="186"/>
+  <text class="f2-band-title" x="30" y="415">阶段 3 · 资产血缘入库与原子发布（先入库，再切 PREVIEW_READY）</text>
+
+  <line class="f2-green" x1="275" y1="440" x2="960" y2="440" marker-end="url(#f2-arrow-green)"/>
+  <text class="f2-label" x="292" y="434" fill="#047857">8. POST /api/v1/wiki/artifacts (X-Trace-Id + derivedFromSlugs=[Turn1])</text>
+
+  <line class="f2-ret" x1="960" y1="472" x2="280" y2="472" marker-end="url(#f2-arrow-ret)"/>
+  <text class="f2-label" x="292" y="466" fill="#1d4ed8">9. 返回 artifactNodeId (#39) + 持久化 DERIVED_FROM 血缘边</text>
+
+  <line class="f2-msg" x1="275" y1="504" x2="810" y2="504" marker-end="url(#f2-arrow)"/>
+  <text class="f2-label" x="292" y="498">10. 写 session.delivery + 原子跃迁 fsm → PREVIEW_READY + 闭环 Turn Span</text>
+
+  <line class="f2-green" x1="270" y1="540" x2="99" y2="540" marker-end="url(#f2-arrow-green)"/>
+  <text class="f2-label" x="108" y="534" fill="#047857">11. SSE 推送 100% · 画布刷新 iframe · 气泡展示 #39 血缘</text>
+
+  <rect class="f2-badge" x="290" y="554" width="440" height="22"/>
+  <text class="f2-badge-text" x="510" y="569" text-anchor="middle">后续用户拖动右侧 CRDT 面板直改参数：前端 iframe 实时重绘，0 次 LLM 调用</text>
+</svg>
