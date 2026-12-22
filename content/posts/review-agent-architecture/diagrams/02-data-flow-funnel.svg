@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Review Agent 数据流向与三级短路漏斗图">
+  <defs>
+    <marker id="f2-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f2-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#be123c"/>
+    </marker>
+    <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f2-h1 { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-sec { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .f2-key { font-size: 11px; font-weight: 700; fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .f2-val { font-size: 11px; fill: #475569; }
+    .f2-pct { font-size: 12px; font-weight: 700; }
+    .f2-box-snap { fill: #f8fafc; stroke: #475569; stroke-width: 1.4; rx: 8; }
+    .f2-row { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; rx: 4; }
+    .f2-s1 { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; }
+    .f2-s2 { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .f2-s3 { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+    .f2-verdict { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.6; rx: 8; }
+    .f2-sink { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+    .f2-flow { fill: none; stroke: #334155; stroke-width: 1.8; }
+    .f2-cut { fill: none; stroke: #be123c; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f2-out { fill: none; stroke: #0f766e; stroke-width: 1.6; }
+  </style>
+
+  <rect class="f2-bg" width="1160" height="560" rx="8"/>
+
+  <!-- Header -->
+  <text class="f2-font f2-h1" x="28" y="34">数据流向与三级短路漏斗：早筛早退、统一契约、双路汇聚</text>
+  <text class="f2-font f2-sub" x="28" y="54">100% 冻结快照先过零 Token 结构与帧探针，约 60% 劣质候选在前两关短路退出，仅约 40% 消费异源 VLM 推理预算</text>
+
+  <!-- LEFT: Frozen Input Packet Slice -->
+  <rect class="f2-box-snap" x="24" y="84" width="224" height="310"/>
+  <text class="f2-font f2-sec" x="38" y="108">冻结输入包（只读）</text>
+  <text class="f2-font f2-val" x="38" y="125">ReviewTaskSnapshot</text>
+
+  <rect class="f2-row" x="36" y="138" width="200" height="34"/>
+  <text class="f2-key" x="44" y="153">artifactHash</text>
+  <text class="f2-font f2-val" x="44" y="167">sha256 不可变产物指纹</text>
+
+  <rect class="f2-row" x="36" y="178" width="200" height="34"/>
+  <text class="f2-key" x="44" y="193">crdtDocRev + Tree</text>
+  <text class="f2-font f2-val" x="44" y="207">画布版本号与节点树指针</text>
+
+  <rect class="f2-row" x="36" y="218" width="200" height="34"/>
+  <text class="f2-key" x="44" y="233">brandContractRev</text>
+  <text class="f2-font f2-val" x="44" y="247">租户色板/字体/安全区版本</text>
+
+  <rect class="f2-row" x="36" y="258" width="200" height="34"/>
+  <text class="f2-key" x="44" y="273">rubricVersion</text>
+  <text class="f2-font f2-val" x="44" y="287">线上线下对齐的判分版本</text>
+
+  <rect class="f2-row" x="36" y="298" width="200" height="34"/>
+  <text class="f2-key" x="44" y="313">mode / retryCount</text>
+  <text class="f2-font f2-val" x="44" y="327">online_guard | offline_eval</text>
+
+  <rect class="f2-row" x="36" y="338" width="200" height="44"/>
+  <text class="f2-key" x="44" y="354">tenant / authToken</text>
+  <text class="f2-font f2-val" x="44" y="370">租户/资源树/权限树只读票据</text>
+
+  <!-- CENTER: Tapered 3-Stage Funnel -->
+  <!-- Stage 1 Trapezoid (100% -> 55%) -->
+  <polygon class="f2-s1" points="292,88 468,108 468,312 292,332"/>
+  <text class="f2-font f2-sec" x="380" y="138" text-anchor="middle" fill="#065f46">Stage 1</text>
+  <text class="f2-font f2-sec" x="380" y="157" text-anchor="middle" fill="#065f46">静态规则探针</text>
+  <text class="f2-font f2-pct" x="380" y="180" text-anchor="middle" fill="#047857">0 Token · &lt; 50ms</text>
+  <text class="f2-font f2-val" x="380" y="204" text-anchor="middle">CRDT / DOM / CSS AST</text>
+  <text class="f2-font f2-val" x="380" y="222" text-anchor="middle">品牌色 · 字体 · 对比度</text>
+  <text class="f2-font f2-val" x="380" y="240" text-anchor="middle">溢出裁切 · 禁用套路</text>
+  <rect x="326" y="256" width="108" height="24" rx="12" fill="#059669"/>
+  <text class="f2-font f2-pct" x="380" y="272" text-anchor="middle" fill="#ffffff">输入 100%</text>
+
+  <!-- Stage 2 Trapezoid (55% -> 40%) -->
+  <polygon class="f2-s2" points="512,110 684,126 684,294 512,310"/>
+  <text class="f2-font f2-sec" x="598" y="148" text-anchor="middle" fill="#1e40af">Stage 2</text>
+  <text class="f2-font f2-sec" x="598" y="167" text-anchor="middle" fill="#1e40af">时间轴/视觉探针</text>
+  <text class="f2-font f2-pct" x="598" y="190" text-anchor="middle" fill="#1d4ed8">0 LLM Token · 0.5–2s</text>
+  <text class="f2-font f2-val" x="598" y="214" text-anchor="middle">__seek(t) 关键拍点抽帧</text>
+  <text class="f2-font f2-val" x="598" y="232" text-anchor="middle">黑帧 / 断层 / OCR / Logo</text>
+  <rect x="544" y="248" width="108" height="24" rx="12" fill="#2563eb"/>
+  <text class="f2-font f2-pct" x="598" y="264" text-anchor="middle" fill="#ffffff">进入 ~55%</text>
+
+  <!-- Stage 3 Trapezoid (40% -> pass/fail) -->
+  <polygon class="f2-s3" points="728,128 892,138 892,282 728,292"/>
+  <text class="f2-font f2-sec" x="810" y="156" text-anchor="middle" fill="#92400e">Stage 3</text>
+  <text class="f2-font f2-sec" x="810" y="175" text-anchor="middle" fill="#92400e">异源 VLM 裁判</text>
+  <text class="f2-font f2-pct" x="810" y="198" text-anchor="middle" fill="#b45309">KV 前缀缓存 · 3–8s</text>
+  <text class="f2-font f2-val" x="810" y="220" text-anchor="middle">Brief 覆盖 · 最小改动</text>
+  <text class="f2-font f2-val" x="810" y="238" text-anchor="middle">图文语义 · 信息层级</text>
+  <rect x="756" y="250" width="108" height="24" rx="12" fill="#d97706"/>
+  <text class="f2-font f2-pct" x="810" y="266" text-anchor="middle" fill="#ffffff">进入 ~40%</text>
+
+  <!-- Horizontal Funnel Arrows -->
+  <path class="f2-flow" d="M 248 210 L 290 210" marker-end="url(#f2-arr-slate)"/>
+  <path class="f2-flow" d="M 468 210 L 510 210" marker-end="url(#f2-arr-slate)"/>
+  <text class="f2-font f2-val" x="489" y="201" text-anchor="middle" font-weight="700">通过</text>
+  <path class="f2-flow" d="M 684 210 L 726 210" marker-end="url(#f2-arr-slate)"/>
+  <text class="f2-font f2-val" x="705" y="201" text-anchor="middle" font-weight="700">通过</text>
+
+  <!-- Bottom Unified ReviewVerdict Bus -->
+  <rect class="f2-verdict" x="292" y="420" width="600" height="114"/>
+  <text class="f2-font f2-sec" x="310" y="446" fill="#0f766e">统一诊断契约收敛层：ReviewVerdict（无论短路还是全过，输出结构完全一致）</text>
+
+  <rect class="f2-row" x="310" y="460" width="176" height="58"/>
+  <text class="f2-key" x="320" y="478">passed / stage</text>
+  <text class="f2-font f2-val" x="320" y="495">通过标志 + 短路阶段</text>
+  <text class="f2-font f2-val" x="320" y="510">escalateHuman 熔断标记</text>
+
+  <rect class="f2-row" x="500" y="460" width="192" height="58"/>
+  <text class="f2-key" x="510" y="478">issues[] 锚点列表</text>
+  <text class="f2-font f2-val" x="510" y="495">crdtNodeId / timestampMs</text>
+  <text class="f2-font f2-val" x="510" y="510">severity / ruleId / fixHint</text>
+
+  <rect class="f2-row" x="706" y="460" width="170" height="58"/>
+  <text class="f2-key" x="716" y="478">costMeta &amp; traceId</text>
+  <text class="f2-font f2-val" x="716" y="495">各阶段耗时 / Token 用量</text>
+  <text class="f2-font f2-val" x="716" y="510">artifactHash / docRev</text>
+
+  <!-- Short-circuit drops into ReviewVerdict -->
+  <path class="f2-cut" d="M 380 322 L 380 418" marker-end="url(#f2-arr-rose)"/>
+  <rect x="318" y="352" width="124" height="36" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text class="f2-font f2-pct" x="380" y="368" text-anchor="middle" fill="#be123c">~45% 短路拦截</text>
+  <text class="f2-font f2-val" x="380" y="383" text-anchor="middle" fill="#9f1239">P0 硬缺陷直接退回</text>
+
+  <path class="f2-cut" d="M 598 302 L 598 418" marker-end="url(#f2-arr-rose)"/>
+  <rect x="534" y="352" width="128" height="36" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text class="f2-font f2-pct" x="598" y="368" text-anchor="middle" fill="#be123c">~15% 短路拦截</text>
+  <text class="f2-font f2-val" x="598" y="383" text-anchor="middle" fill="#9f1239">黑帧/断层/漏字阻断</text>
+
+  <path class="f2-out" d="M 810 288 L 810 418" marker-end="url(#f2-arr-teal)"/>
+  <rect x="744" y="352" width="132" height="36" rx="6" fill="#f0fdfa" stroke="#5eead4"/>
+  <text class="f2-font f2-pct" x="810" y="368" text-anchor="middle" fill="#0f766e">VLM 综合裁决</text>
+  <text class="f2-font f2-val" x="810" y="383" text-anchor="middle" fill="#115e59">≥0.80 放行 / 否则退回</text>
+
+  <!-- RIGHT: Dual Downstream Sinks -->
+  <rect class="f2-sink" x="932" y="138" width="204" height="148"/>
+  <text class="f2-font f2-sec" x="946" y="164" fill="#0f766e">出口 A：线上实时消费</text>
+  <text class="f2-font f2-val" x="946" y="186">1. P0/P1 → 主 Agent 局部 Patch</text>
+  <text class="f2-font f2-val" x="946" y="205">2. 通过/P2 → 画布只读批注层</text>
+  <text class="f2-font f2-val" x="946" y="224">3. retry ≥ 2 → 人工复核卡片</text>
+  <text class="f2-font f2-val" x="946" y="246" fill="#0f766e" font-weight="600">Stage 1 同步阻断 · 2/3 异步回写</text>
+  <text class="f2-font f2-val" x="946" y="266">按 crdtDocRev 防过时覆盖</text>
+
+  <rect class="f2-sink" x="932" y="360" width="204" height="174"/>
+  <text class="f2-font f2-sec" x="946" y="386" fill="#b45309">出口 B：离线分析与自调优</text>
+  <text class="f2-font f2-val" x="946" y="408">1. 不可变 Trace 异步落盘</text>
+  <text class="f2-font f2-val" x="946" y="427">   聚合规则误报与返工热区</text>
+  <text class="f2-font f2-val" x="946" y="448">2. Confirmed 失败样本归因</text>
+  <text class="f2-font f2-val" x="946" y="467">   回流自调优器（只改配置）</text>
+  <text class="f2-font f2-val" x="946" y="490" fill="#b45309" font-weight="600">离线评测模式（offline_eval）</text>
+  <text class="f2-font f2-val" x="946" y="510">复用同一执行器产出 L0/L1/L2</text>
+
+  <!-- Verdict -> Sinks -->
+  <path class="f2-out" d="M 892 456 L 914 456 L 914 212 L 930 212" marker-end="url(#f2-arr-teal)"/>
+  <path class="f2-out" d="M 892 486 L 930 486" marker-end="url(#f2-arr-teal)"/>
+</svg>

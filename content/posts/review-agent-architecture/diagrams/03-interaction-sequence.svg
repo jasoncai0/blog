@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" role="img" aria-label="Review Agent 实时拦截、局部自愈与人工兜底交互时序图">
+  <defs>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="f3-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#047857"/>
+    </marker>
+    <marker id="f3-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#be123c"/>
+    </marker>
+    <marker id="f3-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f3-bg { fill: #ffffff; }
+    .f3-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f3-h1 { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12px; fill: #64748b; }
+    .f3-actor-box { fill: #f8fafc; stroke: #475569; stroke-width: 1.3; rx: 7; }
+    .f3-actor-core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.6; rx: 7; }
+    .f3-actor-txt { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f3-actor-sub { font-size: 10.5px; fill: #64748b; }
+    .f3-life { stroke: #cbd5e1; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .f3-phase { fill: #f8fafc; fill-opacity: 0.7; stroke: #cbd5e1; stroke-width: 1.1; rx: 8; }
+    .f3-phase-warn { fill: #fff1f2; fill-opacity: 0.55; stroke: #fda4af; stroke-width: 1.2; rx: 8; }
+    .f3-phase-lbl { font-size: 11.5px; font-weight: 700; }
+    .f3-msg { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    .f3-note { font-size: 10.5px; fill: #475569; }
+    .f3-sync-blue { fill: none; stroke: #1d4ed8; stroke-width: 1.5; }
+    .f3-sync-rose { fill: none; stroke: #be123c; stroke-width: 1.5; }
+    .f3-sync-slate { fill: none; stroke: #475569; stroke-width: 1.4; }
+    .f3-async-green { fill: none; stroke: #047857; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f3-async-rose { fill: none; stroke: #be123c; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f3-act { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; rx: 2; }
+  </style>
+
+  <rect class="f3-bg" width="1160" height="720" rx="8"/>
+
+  <!-- Header -->
+  <text class="f3-font f3-h1" x="28" y="34">线上实时评审、Point-to-Edit 局部自愈与熔断兜底时序</text>
+  <text class="f3-font f3-sub" x="28" y="54">实线为同步调用，虚线为异步通知 / 回写 · 用 crdtDocRev 节点级脏检测防过时建议覆盖新编辑，用 retryCount ≤ 2 防自愈死循环</text>
+
+  <!-- 6 Actor Headers (Centers: 106, 294, 488, 682, 874, 1058) -->
+  <rect class="f3-actor-box" x="30" y="72" width="152" height="44"/>
+  <text class="f3-font f3-actor-txt" x="106" y="92" text-anchor="middle">协同画布前端</text>
+  <text class="f3-font f3-actor-sub" x="106" y="108" text-anchor="middle">CRDT 只读批注层</text>
+
+  <rect class="f3-actor-box" x="218" y="72" width="152" height="44"/>
+  <text class="f3-font f3-actor-txt" x="294" y="92" text-anchor="middle">主 Agent Loop</text>
+  <text class="f3-font f3-actor-sub" x="294" y="108" text-anchor="middle">唯一写权限</text>
+
+  <rect class="f3-actor-core" x="410" y="72" width="156" height="44"/>
+  <text class="f3-font f3-actor-txt" x="488" y="92" text-anchor="middle" fill="#1e3a8a">Review Agent</text>
+  <text class="f3-font f3-actor-sub" x="488" y="108" text-anchor="middle">只读质检引擎</text>
+
+  <rect class="f3-actor-box" x="606" y="72" width="152" height="44"/>
+  <text class="f3-font f3-actor-txt" x="682" y="92" text-anchor="middle">资产与权限树</text>
+  <text class="f3-font f3-actor-sub" x="682" y="108" text-anchor="middle">BrandContract</text>
+
+  <rect class="f3-actor-box" x="798" y="72" width="152" height="44"/>
+  <text class="f3-font f3-actor-txt" x="874" y="92" text-anchor="middle">异源 LLM Gateway</text>
+  <text class="f3-font f3-actor-sub" x="874" y="108" text-anchor="middle">跨家族 VLM</text>
+
+  <rect class="f3-actor-box" x="982" y="72" width="152" height="44"/>
+  <text class="f3-font f3-actor-txt" x="1058" y="92" text-anchor="middle">Trace / 归因存储</text>
+  <text class="f3-font f3-actor-sub" x="1058" y="108" text-anchor="middle">评测回放与标签</text>
+
+  <!-- Lifelines -->
+  <line class="f3-life" x1="106" y1="116" x2="106" y2="696"/>
+  <line class="f3-life" x1="294" y1="116" x2="294" y2="696"/>
+  <line class="f3-life" x1="488" y1="116" x2="488" y2="696"/>
+  <line class="f3-life" x1="682" y1="116" x2="682" y2="696"/>
+  <line class="f3-life" x1="874" y1="116" x2="874" y2="696"/>
+  <line class="f3-life" x1="1058" y1="116" x2="1058" y2="696"/>
+
+  <!-- PHASE A: Stage 1 Short-Circuit & Local Patch Self-Healing -->
+  <rect class="f3-phase" x="20" y="132" width="1120" height="226"/>
+  <text class="f3-font f3-phase-lbl" x="34" y="152" fill="#1d4ed8">阶段 A：Stage 1 上屏前同步护栏（&lt; 50ms）+ Point-to-Edit 局部自愈</text>
+
+  <!-- Step 1 -->
+  <path class="f3-sync-blue" d="M 294 176 L 108 176" marker-end="url(#f3-arr-blue)"/>
+  <text class="f3-font f3-msg" x="200" y="170" text-anchor="middle">1. 推送「校准中」占位态</text>
+
+  <!-- Step 2 -->
+  <path class="f3-sync-blue" d="M 294 204 L 486 204" marker-end="url(#f3-arr-blue)"/>
+  <text class="f3-font f3-msg" x="390" y="198" text-anchor="middle">2. 上屏前 Stage 1 校验(retry=0)</text>
+
+  <!-- Activation on Review Agent -->
+  <rect class="f3-act" x="483" y="204" width="10" height="142"/>
+
+  <!-- Step 3 -->
+  <path class="f3-sync-slate" d="M 493 228 L 680 228" marker-end="url(#f3-arr-slate)"/>
+  <text class="f3-font f3-msg" x="586" y="222" text-anchor="middle">3. 三层鉴权读 BrandContract</text>
+
+  <!-- Step 4: Stage 1 fail -->
+  <rect x="498" y="240" width="170" height="24" rx="4" fill="#fff1f2" stroke="#fda4af"/>
+  <text class="f3-font f3-note" x="583" y="256" text-anchor="middle" fill="#be123c" font-weight="600">Stage 1 AST 命中 P0 对比度/字体</text>
+
+  <path class="f3-sync-rose" d="M 483 278 L 296 278" marker-end="url(#f3-arr-rose)"/>
+  <text class="f3-font f3-msg" x="388" y="272" text-anchor="middle" fill="#be123c">4. 短路退回(n_02, fixHint)</text>
+
+  <!-- Step 5: Main Agent Local Patch -->
+  <rect x="218" y="288" width="152" height="24" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="f3-font f3-note" x="294" y="304" text-anchor="middle" fill="#1e40af" font-weight="600">局部 Patch 节点 n_02 → rev=13</text>
+
+  <path class="f3-sync-blue" d="M 294 334 L 486 334" marker-end="url(#f3-arr-blue)"/>
+  <text class="f3-font f3-msg" x="390" y="328" text-anchor="middle">5. 二次重审(docRev=13, retry=1)</text>
+
+  <!-- PHASE B: Stage 2/3 Async Callback + Optimistic docRev Check -->
+  <rect class="f3-phase" x="20" y="372" width="1120" height="174"/>
+  <text class="f3-font f3-phase-lbl" x="34" y="392" fill="#047857">阶段 B：Stage 1 通过上屏 → 后台异步跑 Stage 2/3 异源 VLM → 节点级 docRev 脏检测回写</text>
+
+  <rect class="f3-act" x="483" y="402" width="10" height="132"/>
+
+  <!-- Step 6 -->
+  <path class="f3-async-green" d="M 483 418 L 108 418" marker-end="url(#f3-arr-green)"/>
+  <text class="f3-font f3-msg" x="296" y="412" text-anchor="middle" fill="#047857">6. Stage 1 通过 → 放行合法首帧上屏(docRev=13)</text>
+
+  <!-- Step 7 -->
+  <path class="f3-sync-blue" d="M 493 448 L 872 448" marker-end="url(#f3-arr-blue)"/>
+  <text class="f3-font f3-msg" x="682" y="442" text-anchor="middle">7. 后台异步调异源 VLM（固定 BrandContract 前缀命中 KV Cache）</text>
+
+  <!-- Step 8 -->
+  <path class="f3-async-green" d="M 872 478 L 495 478" marker-end="url(#f3-arr-green)"/>
+  <text class="f3-font f3-msg" x="682" y="472" text-anchor="middle" fill="#047857">8. 返回 L2 语义分(0.86) + P2 构图优化建议（3–8s）</text>
+
+  <!-- Step 9 -->
+  <path class="f3-async-green" d="M 483 508 L 108 508" marker-end="url(#f3-arr-green)"/>
+  <text class="f3-font f3-msg" x="296" y="502" text-anchor="middle" fill="#047857">9. 异步回写批注层（比对 docRev=13，丢弃用户已手改节点建议）</text>
+
+  <!-- Step 10 async to Trace Store -->
+  <path class="f3-async-green" d="M 493 530 L 1056 530" marker-end="url(#f3-arr-green)"/>
+  <text class="f3-font f3-note" x="774" y="524" text-anchor="middle" fill="#047857" font-weight="600">10. 异步落不可变 Trace / 耗时 / Token 成本至归因存储</text>
+
+  <!-- PHASE C: Circuit Breaker & Human Fallback -->
+  <rect class="f3-phase-warn" x="20" y="560" width="1120" height="132"/>
+  <text class="f3-font f3-phase-lbl" x="34" y="580" fill="#be123c">阶段 C（异常分支）：连续 2 轮自愈未收敛或触发预算/歧义红线 → 熔断转人工兜底</text>
+
+  <!-- Step 11 -->
+  <path class="f3-sync-rose" d="M 294 606 L 486 606" marker-end="url(#f3-arr-rose)"/>
+  <text class="f3-font f3-msg" x="390" y="600" text-anchor="middle" fill="#be123c">11. 重审(retry=2 仍命中 P0)</text>
+
+  <!-- Step 12 -->
+  <path class="f3-async-rose" d="M 483 636 L 108 636" marker-end="url(#f3-arr-rose)"/>
+  <text class="f3-font f3-msg" x="296" y="630" text-anchor="middle" fill="#be123c">12. 熔断停止自动修稿 → 推送 escalateHuman 人工复核卡片（高亮问题节点）</text>
+
+  <!-- Step 13 -->
+  <path class="f3-async-green" d="M 106 672 L 1056 672" marker-end="url(#f3-arr-green)"/>
+  <text class="f3-font f3-msg" x="580" y="666" text-anchor="middle" fill="#047857">13. 用户采纳 / 手动修复 / 忽略误报 → 回流归因存储形成真实人工标签</text>
+</svg>

@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" role="img" aria-label="Review Agent 整体架构拓扑图">
+  <defs>
+    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="f1-arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3730a3"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f1-h1 { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone-title { font-size: 13px; font-weight: 700; fill: #1e293b; letter-spacing: 0.3px; }
+    .f1-card-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f1-card-desc { font-size: 11px; fill: #475569; }
+    .f1-badge { font-size: 10.5px; font-weight: 600; }
+    .f1-edge-lbl { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    .f1-zone-left { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 10; }
+    .f1-zone-core { fill: #eef2ff; fill-opacity: 0.45; stroke: #4f46e5; stroke-width: 1.6; rx: 12; }
+    .f1-zone-right { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 10; }
+    .f1-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+    .f1-card-core { fill: #ffffff; stroke: #818cf8; stroke-width: 1.3; rx: 8; }
+    .f1-card-teal { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.3; rx: 8; }
+    .f1-card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 8; }
+    .f1-stage { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.1; rx: 6; }
+    .f1-stage-s1 { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.2; rx: 6; }
+    .f1-stage-s2 { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; rx: 6; }
+    .f1-stage-s3 { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+    .f1-wall { stroke: #0f766e; stroke-width: 2; stroke-dasharray: 6 4; }
+    .f1-edge { fill: none; stroke: #334155; stroke-width: 1.4; }
+    .f1-edge-teal { fill: none; stroke: #0f766e; stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .f1-edge-indigo { fill: none; stroke: #3730a3; stroke-width: 1.5; }
+    .f1-edge-amber { fill: none; stroke: #b45309; stroke-width: 1.4; }
+  </style>
+
+  <rect class="f1-bg" width="1160" height="660" rx="8"/>
+
+  <!-- Header -->
+  <text class="f1-font f1-h1" x="28" y="34">Review Agent 整体系统拓扑与三条隔离边界</text>
+  <text class="f1-font f1-sub" x="28" y="54">独立无状态只读质检服务 · 复用租户资产/权限树、CRDT 画布与 LLM Gateway · 线上实时拦截与离线评测回放同构</text>
+
+  <!-- Legend -->
+  <g transform="translate(760, 22)">
+    <line x1="0" y1="8" x2="22" y2="8" class="f1-edge-indigo"/>
+    <text class="f1-font f1-card-desc" x="28" y="12">主评审链路</text>
+    <line x1="106" y1="8" x2="128" y2="8" class="f1-edge-teal"/>
+    <text class="f1-font f1-card-desc" x="134" y="12">只读拉取</text>
+    <line x1="204" y1="8" x2="226" y2="8" class="f1-edge-amber"/>
+    <text class="f1-font f1-card-desc" x="232" y="12">异源推理/回流</text>
+  </g>
+
+  <!-- LEFT COLUMN: Triggers + Read-only Data Plane -->
+  <rect class="f1-zone-left" x="24" y="76" width="236" height="214"/>
+  <text class="f1-font f1-zone-title" x="40" y="100">调用入口（双模触发）</text>
+
+  <rect class="f1-card" x="38" y="114" width="208" height="48"/>
+  <text class="f1-font f1-card-title" x="50" y="134">主 Agent Loop 实时触发</text>
+  <text class="f1-font f1-card-desc" x="50" y="152">生成完成 / Point-to-Edit 改稿后</text>
+
+  <rect class="f1-card" x="38" y="172" width="208" height="48"/>
+  <text class="f1-font f1-card-title" x="50" y="192">协同画布主动质检</text>
+  <text class="f1-font f1-card-desc" x="50" y="210">用户点击体检 / 导出前强校验</text>
+
+  <rect class="f1-card" x="38" y="230" width="208" height="48"/>
+  <text class="f1-font f1-card-title" x="50" y="250">离线评测 Runner 批次</text>
+  <text class="f1-font f1-card-desc" x="50" y="268">mode=offline_eval · 冻结 task@rev</text>
+
+  <!-- Bottom-Left: Read-Only Data Plane -->
+  <rect class="f1-zone-left" x="24" y="314" width="236" height="316"/>
+  <text class="f1-font f1-zone-title" x="40" y="338">复用的只读数据底座</text>
+
+  <rect class="f1-card-teal" x="38" y="352" width="208" height="76"/>
+  <text class="f1-font f1-card-title" x="50" y="372">租户资产树与权限树</text>
+  <text class="f1-font f1-card-desc" x="50" y="390">BrandContract（色板/字体/Logo）</text>
+  <text class="f1-font f1-card-desc" x="50" y="407">租户 → 资源树 → 权限树三层校验</text>
+
+  <rect class="f1-card-teal" x="38" y="440" width="208" height="76"/>
+  <text class="f1-font f1-card-title" x="50" y="460">CRDT 画布不可变快照</text>
+  <text class="f1-font f1-card-desc" x="50" y="478">节点树 JSON + crdtNodeId 索引</text>
+  <text class="f1-font f1-card-desc" x="50" y="495">绑定 docRev 与渲染对象指针</text>
+
+  <rect class="f1-card-teal" x="38" y="528" width="208" height="86"/>
+  <text class="f1-font f1-card-title" x="50" y="548">Review Skill 与 Rubric 库</text>
+  <text class="f1-font f1-card-desc" x="50" y="566">按海报 / UI / 动效渐进激活</text>
+  <text class="f1-font f1-card-desc" x="50" y="583">60+ 静态 AST 规则 · 版本化管理</text>
+  <text class="f1-font f1-card-desc" x="50" y="600">30 条季度校准锚点集</text>
+
+  <!-- Vertical Boundary Wall: READ-ONLY -->
+  <line class="f1-wall" x1="280" y1="76" x2="280" y2="630"/>
+  <rect x="255" y="290" width="50" height="22" rx="4" fill="#0f766e"/>
+  <text class="f1-font f1-badge" x="280" y="305" text-anchor="middle" fill="#ffffff">只读边界</text>
+
+  <!-- CENTER COLUMN: Review Agent Core Service -->
+  <rect class="f1-zone-core" x="304" y="76" width="548" height="554"/>
+  <text class="f1-font f1-zone-title" x="322" y="102" fill="#312e81">Review Agent 服务核心（无状态 · 零写权限）</text>
+
+  <!-- Row 1: M1 & M2 -->
+  <rect class="f1-card-core" x="322" y="118" width="248" height="82"/>
+  <text class="f1-font f1-card-title" x="336" y="140">1. 触发与快照冻结器</text>
+  <text class="f1-font f1-card-desc" x="336" y="159">冻结 artifactHash / crdtDocRev</text>
+  <text class="f1-font f1-card-desc" x="336" y="176">锁定 brandContractRev / rubricVer</text>
+  <text class="f1-font f1-badge" x="336" y="192" fill="#4f46e5">输出不可变 ReviewTaskSnapshot</text>
+
+  <rect class="f1-card-core" x="588" y="118" width="246" height="82"/>
+  <text class="f1-font f1-card-title" x="602" y="140">2. 规则与契约渐进装配器</text>
+  <text class="f1-font f1-card-desc" x="602" y="159">按类目激活 Review Skill（策略缓存）</text>
+  <text class="f1-font f1-card-desc" x="602" y="176">固定前缀槽位：System + BrandContract</text>
+  <text class="f1-font f1-badge" x="602" y="192" fill="#0f766e">保 KV Cache 命中 · 过三层权限校验</text>
+
+  <!-- Arrow M1 -> M2 -->
+  <path class="f1-edge-indigo" d="M 570 159 L 586 159" marker-end="url(#f1-arr-indigo)"/>
+
+  <!-- Row 2: M3 3-Stage Short-Circuit Pipeline -->
+  <rect class="f1-card-core" x="322" y="224" width="512" height="176"/>
+  <text class="f1-font f1-card-title" x="336" y="248">3. 三级短路评审引擎（3-Stage Short-Circuit Pipeline）</text>
+  <text class="f1-font f1-badge" x="692" y="248" fill="#b45309">前两关拦截 ~60% 劣质稿</text>
+
+  <!-- Stage 1 -->
+  <rect class="f1-stage-s1" x="336" y="262" width="150" height="122"/>
+  <text class="f1-font f1-card-title" x="348" y="282" fill="#065f46">Stage 1 静态探针</text>
+  <text class="f1-font f1-badge" x="348" y="300" fill="#047857">0 Token · &lt; 50ms</text>
+  <text class="f1-font f1-card-desc" x="348" y="320">CRDT / DOM / CSS AST</text>
+  <text class="f1-font f1-card-desc" x="348" y="337">品牌色 / 字体 / 对比度</text>
+  <text class="f1-font f1-card-desc" x="348" y="354">套娃深度 / 溢出裁切</text>
+  <text class="f1-font f1-badge" x="348" y="373" fill="#be123c">命中 P0 → 立即短路</text>
+
+  <!-- Stage 2 -->
+  <rect class="f1-stage-s2" x="504" y="262" width="150" height="122"/>
+  <text class="f1-font f1-card-title" x="516" y="282" fill="#1e40af">Stage 2 帧探针</text>
+  <text class="f1-font f1-badge" x="516" y="300" fill="#1d4ed8">0 LLM Token · 0.5–2s</text>
+  <text class="f1-font f1-card-desc" x="516" y="320">无头沙箱 __seek(t)</text>
+  <text class="f1-font f1-card-desc" x="516" y="337">黑帧 / 帧间突变断层</text>
+  <text class="f1-font f1-card-desc" x="516" y="354">OCR 文案 / Logo 完整</text>
+  <text class="f1-font f1-badge" x="516" y="373" fill="#be123c">通过率 &lt;95% → 短路</text>
+
+  <!-- Stage 3 -->
+  <rect class="f1-stage-s3" x="672" y="262" width="148" height="122"/>
+  <text class="f1-font f1-card-title" x="684" y="282" fill="#92400e">Stage 3 VLM 裁判</text>
+  <text class="f1-font f1-badge" x="684" y="300" fill="#b45309">异源 VLM · 3–8s</text>
+  <text class="f1-font f1-card-desc" x="684" y="320">Brief 覆盖度 (0.4)</text>
+  <text class="f1-font f1-card-desc" x="684" y="337">最小改动 (0.3)</text>
+  <text class="f1-font f1-card-desc" x="684" y="354">语义 (0.2) / 层级 (0.1)</text>
+  <text class="f1-font f1-badge" x="684" y="373" fill="#92400e">加权 ≥ 0.80 放行</text>
+
+  <!-- Arrows between Stages -->
+  <path class="f1-edge" d="M 486 322 L 502 322" marker-end="url(#f1-arr-dark)"/>
+  <path class="f1-edge" d="M 654 322 L 670 322" marker-end="url(#f1-arr-dark)"/>
+
+  <!-- Arrow M2 -> M3 -->
+  <path class="f1-edge-indigo" d="M 711 200 L 711 212 L 578 212 L 578 222" marker-end="url(#f1-arr-indigo)"/>
+
+  <!-- Row 3: M4 & M5 -->
+  <rect class="f1-card-core" x="322" y="424" width="250" height="90"/>
+  <text class="f1-font f1-card-title" x="336" y="446">4. 时空锚点诊断生成器</text>
+  <text class="f1-font f1-card-desc" x="336" y="465">反查 crdtNodeId / timestampMs</text>
+  <text class="f1-font f1-card-desc" x="336" y="482">按 P0/P1/P2 去重合并 + 生成 fixHint</text>
+  <text class="f1-font f1-badge" x="336" y="501" fill="#4f46e5">输出统一 ReviewVerdict 契约</text>
+
+  <rect class="f1-card-core" x="588" y="424" width="246" height="90"/>
+  <text class="f1-font f1-card-title" x="602" y="446">5. 裁判校准与成本护栏</text>
+  <text class="f1-font f1-card-desc" x="602" y="465">κ ≥ 0.6 · 人机 ≥ 85% · 位置对调</text>
+  <text class="f1-font f1-card-desc" x="602" y="482">重审上限 ≤ 2 轮 · Token / 8s 熔断</text>
+  <text class="f1-font f1-badge" x="602" y="501" fill="#b45309">超限触发 escalateHuman 转人工</text>
+
+  <!-- Arrow M3 -> M4 & M5 <-> M3 -->
+  <path class="f1-edge-indigo" d="M 447 400 L 447 422" marker-end="url(#f1-arr-indigo)"/>
+  <path class="f1-edge-amber" d="M 711 424 L 711 402" marker-end="url(#f1-arr-amber)"/>
+
+  <!-- Row 4: M6 -->
+  <rect class="f1-card-core" x="322" y="534" width="512" height="78"/>
+  <text class="f1-font f1-card-title" x="336" y="556">6. Trace 归因与离线复用适配器（双模出口统一收口）</text>
+  <text class="f1-font f1-card-desc" x="336" y="576">记录 traceId / 短路阶段 / ruleId / 返工热区 crdtNodeId / Token 成本</text>
+  <text class="f1-font f1-card-desc" x="336" y="595">按 mode=online_guard | offline_eval 分发至实时画布通道或离线自调优归因库</text>
+
+  <!-- Arrow M4 -> M6 -->
+  <path class="f1-edge-indigo" d="M 447 514 L 447 532" marker-end="url(#f1-arr-indigo)"/>
+  <path class="f1-edge" d="M 572 469 L 586 469" marker-end="url(#f1-arr-dark)"/>
+
+  <!-- RIGHT COLUMN: Heterogeneous LLM Gateway + Dual Sinks -->
+  <rect class="f1-zone-right" x="880" y="76" width="256" height="170"/>
+  <text class="f1-font f1-zone-title" x="896" y="100">异源模型调度边界</text>
+
+  <rect class="f1-card-amber" x="894" y="116" width="228" height="116"/>
+  <text class="f1-font f1-card-title" x="906" y="138">LLM Gateway（跨家族路由）</text>
+  <text class="f1-font f1-card-desc" x="906" y="158">Header: x-caller-role=reviewer</text>
+  <text class="f1-font f1-card-desc" x="906" y="176">强制与主生成模型跨家族防偏置</text>
+  <text class="f1-font f1-card-desc" x="906" y="194">亲和路由命中 BrandContract 前缀</text>
+  <text class="f1-font f1-badge" x="906" y="216" fill="#b45309">独立配额池 · 不挤占主创作链路</text>
+
+  <!-- Right Bottom: Dual Outputs -->
+  <rect class="f1-zone-right" x="880" y="268" width="256" height="362"/>
+  <text class="f1-font f1-zone-title" x="896" y="292">双路业务出口</text>
+
+  <rect class="f1-card" x="894" y="308" width="228" height="92"/>
+  <text class="f1-font f1-card-title" x="906" y="328">主 Agent 局部自愈（写侧）</text>
+  <text class="f1-font f1-card-desc" x="906" y="347">接收 P0/P1 + crdtNodeId + fixHint</text>
+  <text class="f1-font f1-card-desc" x="906" y="364">Point-to-Edit 局部 Patch（省70%Token）</text>
+  <text class="f1-font f1-badge" x="906" y="384" fill="#3730a3">≤ 2 轮自动闭环</text>
+
+  <rect class="f1-card" x="894" y="414" width="228" height="86"/>
+  <text class="f1-font f1-card-title" x="906" y="434">画布只读批注与人工复核</text>
+  <text class="f1-font f1-card-desc" x="906" y="453">Stage 2/3 异步回写只读批注图层</text>
+  <text class="f1-font f1-card-desc" x="906" y="470">校验 docRev 防过时建议覆盖新稿</text>
+  <text class="f1-font f1-badge" x="906" y="489" fill="#0f766e">超 2 轮或歧义 → 人工卡片兜底</text>
+
+  <rect class="f1-card" x="894" y="514" width="228" height="100"/>
+  <text class="f1-font f1-card-title" x="906" y="534">Trace 存储 &amp; 离线自调优归因</text>
+  <text class="f1-font f1-card-desc" x="906" y="553">聚合规则误报与节点返工热区</text>
+  <text class="f1-font f1-card-desc" x="906" y="570">监控 VLM 占比 / 延迟 / 成本护栏</text>
+  <text class="f1-font f1-card-desc" x="906" y="587">Confirmed 失败样本进离线回放</text>
+  <text class="f1-font f1-badge" x="906" y="604" fill="#b45309">只调声明式配置，不改业务代码</text>
+
+  <!-- Cross-zone Arrows -->
+  <!-- Triggers -> M1 -->
+  <path class="f1-edge-indigo" d="M 246 138 L 292 138 L 292 150 L 320 150" marker-end="url(#f1-arr-indigo)"/>
+  <path class="f1-edge-indigo" d="M 246 196 L 292 196 L 292 162 L 320 162" marker-end="url(#f1-arr-indigo)"/>
+  <path class="f1-edge-indigo" d="M 246 254 L 292 254 L 292 174 L 320 174" marker-end="url(#f1-arr-indigo)"/>
+
+  <!-- Read-only Data -> Core -->
+  <path class="f1-edge-teal" d="M 246 390 L 294 390 L 294 188 L 320 188" marker-end="url(#f1-arr-teal)"/>
+  <path class="f1-edge-teal" d="M 246 478 L 310 478 L 310 322 L 334 322" marker-end="url(#f1-arr-teal)"/>
+  <path class="f1-edge-teal" d="M 246 570 L 298 570 L 298 206 L 640 206 L 640 200" marker-end="url(#f1-arr-teal)"/>
+
+  <!-- Stage 3 <-> LLM Gateway -->
+  <path class="f1-edge-amber" d="M 820 310 L 866 310 L 866 174 L 892 174" marker-end="url(#f1-arr-amber)"/>
+  <text class="f1-font f1-edge-lbl" x="857" y="246" text-anchor="middle" fill="#b45309" transform="rotate(-90 857 246)">异源 VLM 推理</text>
+
+  <!-- Core -> Outputs -->
+  <path class="f1-edge-indigo" d="M 834 456 L 864 456 L 864 354 L 892 354" marker-end="url(#f1-arr-indigo)"/>
+  <path class="f1-edge-indigo" d="M 834 472 L 892 472" marker-end="url(#f1-arr-indigo)"/>
+  <path class="f1-edge-amber" d="M 834 573 L 892 573" marker-end="url(#f1-arr-amber)"/>
+</svg>
