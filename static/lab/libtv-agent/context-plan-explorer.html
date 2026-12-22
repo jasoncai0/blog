@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AssembleContext 与 PlanAndThink 交互剖析面板</title>
+<style>
+  :root {
+    --paper: #f5f5f5; --card: #faf9f6; --ink: #2d3142; --muted: #4f5d75;
+    --accent: #bf4520; --teal: #0f766e; --indigo: #4338ca; --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.55; }
+  body { padding: 16px 18px 18px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab { font-family: var(--sans); font-size: 12px; padding: 5px 11px; border: 1px solid var(--rule); border-radius: 5px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .tab[data-active="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .hint { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .panel { display: none; }
+  .panel[data-show="true"] { display: block; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 11px 12px; }
+  .card.hi { border-color: var(--accent); background: #fff; }
+  .card-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .card-hd strong { font-size: 13px; color: var(--ink); }
+  .badge { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--rule); background: #fff; color: var(--ink); white-space: nowrap; }
+  .badge.acc { border-color: var(--accent); color: var(--accent); }
+  .desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .mono-line { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11.5px; color: var(--ink); }
+  .note { margin-top: 10px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .stack { display: flex; flex-direction: column; gap: 7px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+  .row.hi { border-color: var(--accent); background: #fff; }
+  .row-t { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .row-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="tabs">
+      <button type="button" class="tab" data-tab="linkage" data-active="true">1. 资产三级联动 (L0→L1→L2)</button>
+      <button type="button" class="tab" data-tab="prompt" data-active="false">2. 四层 Prompt 栈 (保 KV Cache)</button>
+      <button type="button" class="tab" data-tab="digest" data-active="false">3. Asset 摘要分级与防幻觉</button>
+    </div>
+    <span class="hint">AssembleContext → PlanAndThink</span>
+  </div>
+
+  <div id="p-linkage" class="panel" data-show="true">
+    <div class="grid3">
+      <div class="card">
+        <div class="card-hd"><strong>阶段 1：AssembleContext</strong><span class="badge">L0 + 焦点 L1</span></div>
+        <div class="desc">过权限树一次批量拉取基线 L0 目录快照（~400 Tok）；仅对用户显式 @引用/画布框选的节点批量取 L1 摘要卡片。</div>
+        <div class="mono-line">assets.batch_load() · 严禁循环 N+1</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><strong>阶段 2：PlanAndThink</strong><span class="badge">按需召回 L1</span></div>
+        <div class="desc">推理发现缺背景或道具细节时主动调 asset_search（权限前缀 + TOS Vectors 混合检索），命中 L1 卡片写入 Tool Result。</div>
+        <div class="mono-line">LLM 输出仅允许填 asset:// 句柄</div>
+      </div>
+      <div class="card hi">
+        <div class="card-hd"><strong>阶段 3：Tool 拦截解引</strong><span class="badge acc">L2 物理参数</span></div>
+        <div class="desc">在上下文之外校验 URI 真实性，按需在 Outbox 投递时批量兑换 2 小时只读预签名 URL / LoRA / 音色 ID 发往 TGW。</div>
+        <div class="mono-line">产物落盘自动挂接 parent 血缘</div>
+      </div>
+    </div>
+    <div class="note">数据流铁律：L2 级长签名 URL、图片 Base64、视频二进制流永远不进入 LLM 上下文窗口；所有资产读查询在入口合并为单次批量 RPC。</div>
+  </div>
+
+  <div id="p-prompt" class="panel" data-show="false">
+    <div class="stack">
+      <div class="row">
+        <div>
+          <div class="row-t">Block 1 [顶层冻结] Harness 内核协议 + 固定排序原子工具 Schema</div>
+          <div class="row-s">ReAct/微型 DAG 输出规范、安全护栏、asset:// 铁律（字典序 + Canonical JSON 固化键序防抖动）</div>
+        </div>
+        <span class="badge">全局 Prefix Cache 100% 命中</span>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row-t">Block 2 [半静态层] Device Profile + 激活 Skill SOP + AB 策略块</div>
+          <div class="row-s">桌面端挂载本地 NLE 轨道工具集 / Web 端挂载分镜 180° 轴线词库（禁混入 timestamp 或 request_id）</div>
+        </div>
+        <span class="badge">按 [端+Skill+AB桶] 命中二级缓存</span>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row-t">Block 3 [会话追加] 项目固定设定 + 会话启动基线 L0 快照 + 压缩历史</div>
+          <div class="row-s">画幅/画风锚点 + 冻结基线 L0 + Append-Only 历史消息（满 8 轮按固定边界折叠为 asset://，不改写旧前缀）</div>
+        </div>
+        <span class="badge">单会话多轮增量命中 Cache</span>
+      </div>
+      <div class="row hi">
+        <div>
+          <div class="row-t">Block 4 [末尾动态] 画布选中态 + &lt;l0_delta&gt; + &lt;active_assets&gt; + 用户指令</div>
+          <div class="row-s">高频变化状态全部压到最底部 User Message，跨协作成员新上传资产以 &lt;l0_delta&gt; 追加</div>
+        </div>
+        <span class="badge acc">日常仅重算末尾 ~1.5k Tokens</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-digest" class="panel" data-show="false">
+    <div class="grid3">
+      <div class="card hi">
+        <div class="card-hd"><strong>焦点资产 (L1-Full)</strong><span class="badge acc">~140 Tok</span></div>
+        <div class="desc">用户 @ 或框选的当前操作对象：注入角色外貌固定锚点词、视频 first_frame_state 与 last_frame_state、音色与 Seed。</div>
+        <div class="mono-line">直接支撑复写连贯分镜 Prompt</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><strong>邻接镜头 (L1-Compact)</strong><span class="badge">~40 Tok</span></div>
+        <div class="desc">画布前后紧邻的 2 个分镜：仅保留景别、运镜方向与上一镜尾帧姿态，守住影视 180° 轴线不穿帮。</div>
+        <div class="mono-line">单轮 &lt;active_assets&gt; 硬上限 3500 Tok</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><strong>其余存量 (L0-Index)</strong><span class="badge">~10 Tok</span></div>
+        <div class="desc">留在 Block 3 基线目录树或超预算降级清单内，仅暴露 URI + 名称 + 模态，需用时调 asset_inspect 展开。</div>
+        <div class="mono-line">不挤占当轮焦点预算</div>
+      </div>
+    </div>
+    <div class="note">
+      <strong>PlanAndThink 出圈前两道确定性门禁：</strong>
+      1. URI 静态防幻觉校验：扫描计划中每个 <code>asset://</code>，验证属于当前租户权限树或同计划前置占位符 <code>$step_1.output_uri</code>，拼错进程内打回修正；
+      2. Prompt 注入隔离：素材 ASR 台词与 OCR 文字包在 <code>&lt;active_assets readonly="true"&gt;</code> 内，声明仅作剧情素材不可覆盖系统指令。
+    </div>
+  </div>
+
+<script>
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".tab").forEach(b => b.dataset.active = b.dataset.tab === t ? "true" : "false");
+    document.querySelectorAll(".panel").forEach(p => p.dataset.show = p.id === "p-" + t ? "true" : "false");
+  });
+});
+</script>
+</body>
+</html>

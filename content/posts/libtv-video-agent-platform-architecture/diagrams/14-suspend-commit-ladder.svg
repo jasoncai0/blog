@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f14-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f14-h { font-size: 15px; font-weight: 700; fill: #18181b; }
+      .f14-step { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .f14-step-key { fill: #f0fdfa; stroke: #0f766e; stroke-width: 2; }
+      .f14-st { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f14-sd { font-size: 12px; fill: #3f3f46; }
+      .f14-badge { fill: #ea580c; }
+      .f14-badge-t { font-size: 11.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .f14-flow { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .f14-crash { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; }
+      .f14-crash-t { font-size: 12px; font-weight: 700; fill: #b91c1c; text-anchor: middle; }
+      .f14-card { fill: #ffffff; stroke: #fca5a5; stroke-width: 1.3; }
+      .f14-ct { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+      .f14-cd { font-size: 12px; fill: #3f3f46; }
+      .f14-link { stroke: #dc2626; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+      .f14-inv { fill: #f4f4f5; stroke: #a1a1aa; stroke-width: 1.2; }
+      .f14-inv-t { font-size: 13px; font-weight: 700; fill: #27272a; text-anchor: middle; }
+    </style>
+    <marker id="f14-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="568" rx="10" class="f14-bg" />
+
+  <text x="40" y="36" class="f14-h">挂起提交顺序（自上而下执行）</text>
+  <text x="600" y="36" class="f14-h">崩溃点与恢复动作</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="52" width="480" height="70" rx="7" class="f14-step" />
+  <text x="56" y="76" class="f14-st">① PlanAndThink 决策落事件</text>
+  <text x="56" y="96" class="f14-sd">LLM 输出的 DAG 原样写入 agent_event（PlanDecided）</text>
+  <text x="56" y="112" class="f14-sd">重放时直接读事件，不再调用模型</text>
+
+  <!-- Step 2 -->
+  <rect x="40" y="142" width="480" height="70" rx="7" class="f14-step-key" />
+  <text x="56" y="166" class="f14-st">② 本地事务 T1（事务内零远程调用）</text>
+  <rect x="396" y="151" width="114" height="20" rx="4" class="f14-badge" />
+  <text x="453" y="165" class="f14-badge-t">提交即销毁协程</text>
+  <text x="56" y="186" class="f14-sd">批量写 StepScheduled 事件 + 屏障明细 + Outbox 行</text>
+  <text x="56" y="202" class="f14-sd">CAS 改会话 SUSPENDED、remaining=n、ver+1、清租约</text>
+
+  <!-- Step 3 -->
+  <rect x="40" y="232" width="480" height="70" rx="7" class="f14-step" />
+  <text x="56" y="256" class="f14-st">③ Outbox Relay 投递</text>
+  <text x="56" y="276" class="f14-sd">afterCommit 触发 + 每秒 keyset 补扫，按 idem_key 调 TGW</text>
+  <text x="56" y="292" class="f14-sd">此刻才做 L2 解引，Outbox 只存 asset:// 句柄</text>
+
+  <!-- Step 4 -->
+  <rect x="40" y="322" width="480" height="70" rx="7" class="f14-step" />
+  <text x="56" y="346" class="f14-st">④ TGW 落任务再提交厂商</text>
+  <text x="56" y="366" class="f14-sd">uk(task_key) 去重 → 写 SUBMITTING → 经 Egress 提交</text>
+  <text x="56" y="382" class="f14-sd">回写 vendor_task_id 转 PENDING，同事务冻结预扣积分</text>
+
+  <!-- Step 5 -->
+  <rect x="40" y="412" width="480" height="70" rx="7" class="f14-step" />
+  <text x="56" y="436" class="f14-st">⑤ 注册 POLL / DEADLINE 定时器</text>
+  <text x="56" y="456" class="f14-sd">POLL 首次 = 预计耗时；DEADLINE = max(3×预计, 10 min)</text>
+  <text x="56" y="472" class="f14-sd">此后会话不占任何 Worker，等完成事件唤醒</text>
+
+  <!-- Flow arrows -->
+  <path d="M 280 122 L 280 138" class="f14-flow" marker-end="url(#f14-arr)" />
+  <path d="M 280 212 L 280 228" class="f14-flow" marker-end="url(#f14-arr)" />
+  <path d="M 280 302 L 280 318" class="f14-flow" marker-end="url(#f14-arr)" />
+  <path d="M 280 392 L 280 408" class="f14-flow" marker-end="url(#f14-arr)" />
+
+  <!-- Crash markers -->
+  <circle cx="545" cy="132" r="14" class="f14-crash" />
+  <text x="545" y="136" class="f14-crash-t">✕1</text>
+  <circle cx="545" cy="222" r="14" class="f14-crash" />
+  <text x="545" y="226" class="f14-crash-t">✕2</text>
+  <circle cx="545" cy="312" r="14" class="f14-crash" />
+  <text x="545" y="316" class="f14-crash-t">✕3</text>
+  <circle cx="545" cy="380" r="14" class="f14-crash" />
+  <text x="545" y="384" class="f14-crash-t">✕4</text>
+
+  <path d="M 559 132 L 596 132" class="f14-link" />
+  <path d="M 559 222 L 596 222" class="f14-link" />
+  <path d="M 559 312 L 596 312" class="f14-link" />
+  <path d="M 559 380 L 596 380" class="f14-link" />
+
+  <!-- Recovery cards -->
+  <rect x="600" y="100" width="450" height="64" rx="7" class="f14-card" />
+  <text x="616" y="122" class="f14-ct">✕1 T1 提交前崩溃</text>
+  <text x="616" y="140" class="f14-cd">事务整体回滚，没有任何副作用；租约过期后其他 Worker</text>
+  <text x="616" y="156" class="f14-cd">重放事件，PlanDecided 已落盘则直接复用</text>
+
+  <rect x="600" y="190" width="450" height="64" rx="7" class="f14-card" />
+  <text x="616" y="212" class="f14-ct">✕2 T1 已提交、Outbox 未投递</text>
+  <text x="616" y="230" class="f14-cd">Outbox 行仍为 PENDING，Relay 重启后补投</text>
+  <text x="616" y="246" class="f14-cd">会话已是 SUSPENDED，内存早已释放，无需恢复执行</text>
+
+  <rect x="600" y="280" width="450" height="64" rx="7" class="f14-card" />
+  <text x="616" y="302" class="f14-ct">✕3 已调 TGW、未标 SENT</text>
+  <text x="616" y="320" class="f14-cd">Relay 重投同一 idem_key，TGW 命中唯一键</text>
+  <text x="616" y="336" class="f14-cd">返回已有任务，不会二次提交厂商</text>
+
+  <rect x="600" y="356" width="450" height="86" rx="7" class="f14-card" />
+  <text x="616" y="378" class="f14-ct">✕4 厂商已受理、vendor_task_id 未回写</text>
+  <text x="616" y="396" class="f14-cd">SUBMITTING 超 60 s 触发对账：按 task_key 查厂商</text>
+  <text x="616" y="412" class="f14-cd">（task_key 即 client_request_id）。查不到才重提，</text>
+  <text x="616" y="428" class="f14-cd">重复产物进废片桶，计费按 task_key 只结算一次</text>
+
+  <!-- Invariants -->
+  <rect x="40" y="508" width="1010" height="44" rx="7" class="f14-inv" />
+  <text x="545" y="535" class="f14-inv-t">三条不变式：先记账后动手 · 副作用按 session:step:idx 确定性幂等 · 单写者租约 + ver 乐观锁</text>
+</svg>

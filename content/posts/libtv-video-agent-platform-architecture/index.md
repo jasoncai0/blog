@@ -1,11 +1,43 @@
 ---
 title: "三端共用的多模态视频 Agent 平台架构：控制编排、双层模型路由与近存储媒体数据面"
 date: "2026-12-16T14:40:00+08:00"
-summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；文末补充视频创作 Agent 常见 Skills/Tools 清单、三段镜头合成的 DAG 编排示例、质检三层门禁与人工回路、FFmpeg 与整套执行环境的沙箱隔离边界、沙箱执行器（Sandbox Executor）的模块设计，并推断记忆子系统的分层、摘要、并发防踩踏、分代维护与过期淘汰方案。"
-description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大平台与 Infra 模块内部 28 个子组件与接口契约、Canda 异步挂起恢复状态机、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff、视频创作 Skills/Tools 清单与视频合成任务编排示例、技术/模型/人工三层质检机制、FFmpeg 与 LibTV 执行环境的沙箱隔离边界、Sandbox Executor 的架构与交互时序，以及记忆系统的 M0–M3 分层、schema 摘要、fencing token/CAS 并发控制、代际快照和 tombstone 淘汰流程。"
+summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；并补充视频创作 Skills/Tools 清单、三段镜头合成编排、质检三层门禁与人工回路、沙箱隔离与 Sandbox Executor、记忆子系统，以及分钟级异步挂起与崩溃恢复实现机制与 4 个交互剖析面板。"
+description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大模块 28 项子组件与交互架构图、Canda 异步挂起与崩溃恢复机制、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff、视频创作 Skills/Tools 与合成编排、三层质检、Sandbox Executor 及记忆系统。"
 tags: ["architecture", "harness", "context-engineering", "agent"]
 slug: "libtv-video-agent-platform-architecture"
 ---
+
+<style>
+.lab-embed { margin: 22px 0 26px; }
+.lab-embed iframe {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  display: block;
+}
+.lab-embed.lab-arch iframe { height: 420px; }
+.lab-embed.lab-ctx iframe { height: 350px; }
+.lab-embed.lab-susp iframe { height: 355px; }
+.lab-embed.lab-handoff iframe { height: 375px; }
+.lab-embed .lab-link {
+  margin-top: 6px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.lab-embed .lab-link a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(191, 69, 32, 0.35);
+}
+@media (max-width: 720px) {
+  .lab-embed.lab-arch iframe { height: 640px; }
+  .lab-embed.lab-ctx iframe { height: 540px; }
+  .lab-embed.lab-susp iframe { height: 540px; }
+  .lab-embed.lab-handoff iframe { height: 520px; }
+}
+</style>
 
 多模态视频 Agent 平台要同时支撑 Web 画布、移动 App 与桌面剪辑客户端，前提是在基础设施层把「百字节控制编排」「异构模型路由与域名级安全出网」「百 MB 至 GB 级音视频数据流」拆进三条物理隔离的链路。任何一条链路混用，都会在并发上升时引发运行时容器内存溢出（OOM）、大模型前缀缓存（Prefix KV Cache）失效率飙升或跨洋模型调用超时。
 
@@ -51,6 +83,13 @@ slug: "libtv-video-agent-platform-architecture"
 | AI Infra | AgentKit 模型网关 | OpenAI 协议归一化适配器、KMS 原始 AK/SK 凭证保险箱、TPM/RPM 令牌桶与跨厂商故障回退器、SSE 流式 Token/TTFT 计量器 | `OpenAI 标准请求 + ConsumerKey` → `异构供应商流式响应 + 计费遥测事件` |
 | AI Infra | EgressService | HTTP Host/TLS SNI 域名嗅探器、私网/国内固定 EIP/跨境专线三路路由器、沙箱 SSRF 内网网段防火墙、外部域名可用性熔断审计器 | `容器出网 HTTP/TLS 连接` → `按域名绑定的物理网络通道或白名单阻断` |
 | AI Infra | TOS / AI MediaKit | TOS 冷热多级存储桶、TOS Vectors 原生多模态向量库、AI MediaKit 100+ 近存储音视频算子集群、AI MediaKit CLI/Skill 编排接口 | `tos://bucket/key + 算子流水线` → `原地 4K 母片 + 720p HLS 代理流 + 关键帧向量` |
+
+下方交互架构面板可按控制编排面、模型出网面或媒体数据面筛选链路，点击任意模块高亮其上下游连线并查看内部子组件与契约：
+
+<div class="lab-embed lab-arch">
+<iframe src="/lab/libtv-agent/platform-infra-explorer.html" title="LibTV 平台与 AI Infra 七大模块交互架构图" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/libtv-agent/platform-infra-explorer.html" target="_blank" rel="noopener">在新窗口打开交互架构面板 ↗</a></div>
+</div>
 
 ## 2. Canda 编排系统、策略扩展与上下文工程细节
 
@@ -197,6 +236,13 @@ for batch in plan.topological_batches():             # 同层无依赖子任务�
 
 关键在第 5 行按拓扑层整批并发派发（如 4 张分镜首帧一次全部发出后再进第 11 行挂起），以及 `save_checkpoint_cas` 写入的乐观锁版本号 `ver` 与 `join_barrier` 集合，确保多路异步回调并发抵达时不丢状态、不重复唤醒。
 
+下方交互面板整合了「资产三级联动」「四层保缓存 Prompt 栈」「Asset 摘要分级与防幻觉门禁」三个视图，点击顶部标签可快速切换对照：
+
+<div class="lab-embed lab-ctx">
+<iframe src="/lab/libtv-agent/context-plan-explorer.html" title="AssembleContext 与 PlanAndThink 交互剖析面板" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/libtv-agent/context-plan-explorer.html" target="_blank" rel="noopener">在新窗口打开上下文剖析面板 ↗</a></div>
+</div>
+
 ## 3. 双层模型路由与分域名安全出网：TGW、AgentKit 与 EgressService
 
 不少早期系统把「业务选哪个模型」和「协议层调通模型」揉在同一个网关里。在多模态视频平台上，这两层的迭代节奏与协议形态完全不同：大语言模型与视觉理解走同步或 SSE 流式的类 OpenAI 接口；而平台聚合的国内外数十款视频与图像生成模型（如字节 Seedance、阿里 Wan、快手可灵、MiniMax、MAGI-2 及海外视频模型）能力高度不对称（是否支持首尾帧控制、运动笔刷、角色参考图、原生音画同步、最大时长各不相同），且绝大多数采用厂商私有的 `Submit -> Poll / Webhook` 异步协议。
@@ -248,6 +294,13 @@ for batch in plan.topological_batches():             # 同层无依赖子任务�
 3. **显式标出三次载荷变形（Payload Mutation）与异步挂起断裂带。** 标清「入圈压缩（MB 原图变 140 Tokens 姿态摘要）」「出圈解引（逻辑句柄换 2 小时只读预签名 URL）」「落盘收敛（临时外链转存加工后变回新 `asset://`）」三个边界点，并在分钟级生视频等待处画出协程销毁挂起的断开区间。
 
 {{< fig "diagrams/03-video-handoff-sequence.svg" "首尾帧异步生视频跨七条生命线的完整移交时序：中间断裂带释放运行时内存，三次载荷变形隔离逻辑句柄与物理字节。" >}}
+
+下方交互步进浏览器支持在「场景 A：视频生成 + 原地后处理」与「场景 B：分镜生成链路」之间切换，点击步骤 `1–6` 可在七条泳道上实时高亮本跳发送方与接收方并查看 JSON 载荷：
+
+<div class="lab-embed lab-handoff">
+<iframe src="/lab/libtv-agent/handoff-stepper.html" title="双场景跨模块数据 Handoff 步进浏览器" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/libtv-agent/handoff-stepper.html" target="_blank" rel="noopener">在新窗口打开 Handoff 步进浏览器 ↗</a></div>
+</div>
 
 ### 场景一：分镜生成链路（剧本 + 团队角色资产 -> 四镜分镜表 + 并发首帧图）
 
@@ -783,3 +836,76 @@ M0 工作记忆就是事件日志中当前会话的活跃切片，和后面的�
 | 外部素材中的指令被写进记忆 | 来源类型、schema 是否允许祈使句 | 把素材文本标为不可信数据，只抽取事实字段，禁止存可执行指令 |
 
 这套记忆设计把成本放在三个位置：写时只在固定边界做 schema 抽取，读时只做有限候选的排序与裁剪，维护时用代际快照和 tombstone 避免全量重建。它与第 2 节的 8 轮归档、第 4 节的 TOS 生命周期、第 10 节的幂等事件语义可以对齐：记忆只保留事件日志上的一层版本化投影，不复制全量历史；并发安全来自追加写、单写者租约和提交点 CAS，过期处理则分成先失活、再摘索引、最后删证据三段。
+
+## 12. 分钟级异步挂起与异常恢复：状态机持久化、租约与崩溃对账
+
+把一段 90 到 180 秒的异步生视频任务放进 Agent Loop，核心工程难点不在发 HTTP 请求，而在发出去之后任何一行代码、任何一个容器随时崩溃，恢复后如何既不丢进度，又不重复花钱生成两遍。把挂起与恢复做扎实，靠的是把运行态彻底迁出进程内存、落进五张关系型状态表，并守住三条不变式：先记账后动手、所有外部副作用绑定确定性幂等键 `session:step:idx`、任意时刻仅由单写者租约加乐观锁版本号 `ver` 推进状态机。
+
+### 最小持久化数据模型（零 JSON 业务查询）
+
+为了支持无状态 Worker 随时接管与高并发回调幂等，业务状态、路由键与计数全部落独立列并建唯一索引，仅把只写不查的完整 DAG 参数快照放入带 `schema_version` 的 JSON 扩展列：
+
+| 表名 | 核心独立列与索引 | 承担的一致性职责 |
+|---|---|---|
+| `agent_session` | `session_id` (PK), `status`, `ver`, `lease_owner`, `lease_expires_at`, `resume_attempts`, `last_event_seq` | 维护会话生命周期、单写者租约（90 秒超时、每 30 秒续约）与乐观锁 CAS 写校验 |
+| `agent_event` | `session_id`, `seq` (UK), `event_type` (`PlanDecided` / `StepScheduled` / `TaskTerminal` / `FinalReply`), `payload_json` | 追加式事件流；崩溃重放时若 `PlanDecided` 已落盘，直接复用原 DAG 不二次调大模型 |
+| `session_barrier` / `session_barrier_item` | `barrier_id` (PK), `session_id`, `batch_id`, `remaining`, `task_key` (UK), `terminal_status` | 记录同批并发子任务的汇聚屏障计数；每个子任务终态只扣减一次 `remaining` |
+| `outbox_dispatch` | `outbox_id` (PK), `idem_key` (UK = `session:step:idx`), `status` (`PENDING` / `SENT`), `asset_uris_json` | 与本地事务 T1 同库原子提交；仅存 `asset://` 句柄，严禁把远程调用放进 DB 事务 |
+| `tgw_task` | `tgw_task_id` (PK), `task_key` (UK), `status`, `vendor_task_id`, `attempt`, `credit_freeze_id` | 对接外部厂商的幂等闸门；按 `task_key` 防止重复提交生视频与重复扣减积分 |
+
+### 挂起提交阶梯与四处崩溃点的确定性恢复
+
+一次完整的异步挂起分为五步串行推进，图 14 把正常提交顺序和四个高危崩溃点（`✕1` 至 `✕4`）的自动恢复动作并排对应。
+
+{{< fig "diagrams/14-suspend-commit-ladder.svg" "挂起提交严格按先记账后动手的五步阶梯推进，四个任意位置崩溃均可由事务回滚、Outbox 补扫、唯一键拦截或 60 秒对账自动收敛。" >}}
+
+五个提交步骤与对应崩溃恢复机制如下：
+
+1. **决策先行落事件（步骤 ① 与崩溃点 `✕1`）。** `PlanAndThink` 产出的微型 DAG 先原样追加进 `agent_event`（`PlanDecided`）。若在进入本地事务 T1 前进程崩溃，事务尚未开启无任何外部副作用；原 Worker 租约满 90 秒过期后，新 Worker 重放事件流看到 `PlanDecided` 已落盘，直接复用原计划继续，避免重复花大模型推理 Token。
+2. **本地事务 T1 原子挂起并销毁协程（步骤 ② 与崩溃点 `✕2`）。** 开启短事务 T1（事务内严禁任何 HTTP/RPC/MQ/对象存储调用）：批量插入 `StepScheduled` 事件、`session_barrier`（`remaining = n`）及 `outbox_dispatch` 行，最后用 `WHERE session_id = ? AND ver = ?` 乐观锁把 `agent_session` 改为 `SUSPENDED`、`ver + 1` 并清空租约。事务一提交立即销毁执行协程；即便在 `✕2` 崩溃、Outbox 尚未投递，会话内存早已释放，独立 Outbox Relay 重启后每秒按 keyset 分页补扫 `PENDING` 行即可续传。
+3. **Outbox Relay 异步解引并按幂等键投递（步骤 ③ 与崩溃点 `✕3`）。** Relay 监听事务提交回调加定时补扫，此刻才批量调统一对象链路把 `asset://` 解引为 2 小时只读预签名 URL，携带 `idem_key = session:step:idx` 调用 TGW。若在 `✕3`（已调 TGW 但未把 Outbox 标为 `SENT`）崩溃，Relay 重试同一 `idem_key` 会命中 `tgw_task` 的唯一键 `uk(task_key)`，TGW 直接返回已有任务号，绝不二次提交厂商。
+4. **TGW 先落 `SUBMITTING` 再出网与 60 秒对账（步骤 ④ 与崩溃点 `✕4`）。** TGW 插入 `tgw_task(status=SUBMITTING)` 后再经 `EgressService` 提交外部厂商，把 `task_key` 作为厂商请求里的 `client_request_id`，拿到 `vendor_task_id` 后回写转入 `PENDING` 并同事务冻结预扣积分。若在 `✕4`（厂商已受理但响应丢在半路）崩溃，对账协程扫描停留在 `SUBMITTING` 超过 60 秒的记录，按 `task_key` 主动向厂商查单补全 `vendor_task_id`；查不到才重提，极端情况下多余产物落入废片桶，计费层按 `task_key` 唯一约束只结算一次。
+5. **注册双定时器兜底长尾等待（步骤 ⑤）。** 进入 `PENDING` 同时挂起两个持久化定时器：`POLL` 首次触发设为模型预计耗时（如 110 秒），后续按指数退避主动拉取厂商状态以兜底 Webhook 丢失；`DEADLINE` 设为 `max(3 × 预计耗时, 10 分钟)`，超限强制转入超时重试或失败收敛，杜绝僵尸任务无限挂起。
+
+### 双层生命周期、屏障原子唤醒与部分失败处理
+
+挂起之后，会话状态机与底层子任务状态机通过汇聚屏障松耦合联动。图 15 展示两层状态机的完整流转与异常分支。
+
+{{< fig "diagrams/15-resume-recovery-state.svg" "上层会话由租约与乐观锁驱动单写者接管，下层子任务在三种终态下统一通过 T2 事务扣减屏障计数，清零后推进会话进入可唤醒态。" >}}
+
+唤醒与异常收敛依赖四个确定性机制：
+
+1. **三种子任务终态统一推动屏障归零。** 无论厂商回调还是后台轮询命中完成，TGW 先以 `PENDING -> COMPLETED` 原子流转去重，再驱动近存储转存与「先抽帧审核、后 4K 超分」流水线。子任务最终只落入三种终态：`READY`（过审并产出新句柄）、`REJECTED`（抽帧审核拦截，直接解冻预扣积分跳过超分）、`FAILED`（重试超过 2 次仍超时或报错）。三种终态都会触发本地事务 T2 扣减屏障 `remaining - 1`，确保单镜失败或审核被拒不会让整批 4 路并发会话永久卡死。
+2. **屏障清零触发 CAS 抢占与租约心跳。** 当最后一个子任务在事务 T2 中把 `remaining` 扣减为 0 时，同事务将 `agent_session` 从 `SUSPENDED` 推进至 `RESUMABLE`。无状态 Worker 池监听事件并以 `CAS` 抢占 90 秒租约进入 `RUNNING`，执行期间每 30 秒后台续约。如果正在恢复执行的 Worker 突然宕机，Sweeper 协程每 10 秒扫描 `status = RUNNING AND lease_expires_at < NOW()` 的记录将其退回 `RESUMABLE` 交由其他节点接管；即便旧 Worker 假死恢复，持有的旧 `ver` 写入也会被数据库乐观锁直接拒绝。
+3. **毒丸隔离与用户中途取消。** 每次租约超时接管都会递增 `resume_attempts`，若同一会话因脏数据连续崩溃超过 3 次，自动转入 `FAILED_NEEDS_ATTENTION` 触发死信告警并完整保留检查点快照供人工排查，防止单个坏会话把整个 Worker 池拖入死循环重启。若用户在挂起期间点击取消，会话直接转入 `CANCELLED`，后续迟到的厂商视频产物自动归入 7 天废片桶并解冻或按规则结算积分，不再唤醒状态机。
+4. **部分失败交回 PlanAndThink 局部自愈。** 4 路并发分镜首帧里若出现「3 路 `READY` + 1 路 `REJECTED`」，屏障清零唤醒后，Canda 会把 3 个成功 `asset://` 句柄与第 4 镜的违规原因一起送进下一轮 `PlanAndThink`，由模型决定仅改写第 4 镜提示词单独重跑，保留前 3 镜成果而不整批作废。
+
+下面这段伪代码给出挂起（本地事务 T1）与唤醒（本地事务 T2）两个无远程调用的原子边界：
+
+```text
+# T1: 原子挂起（事务内零 HTTP/RPC/MQ 调用）
+with db.tx():
+  events.append(sid, seq+1, "StepScheduled", batch.plan_ref)
+  barrier.create(sid, batch.id, remaining=len(batch), keys=batch.task_keys)
+  outbox.insert_batch([(k, step.asset_uris) for k, step in batch])
+  assert session.cas_update(sid, ver, status="SUSPENDED", lease=None, ver=ver+1)
+return RELEASE_COROUTINE  # 协程退出；afterCommit 触发 Outbox Relay 异步解引投递
+
+# T2: 终态事件原子扣减屏障（Webhook/轮询去重后触发）
+with db.tx():
+  if not barrier.mark_terminal_once(task_key, status, result_uri):
+    return                # 重复终态事件直接幂等忽略
+  rem = barrier.decrement_remaining(barrier_id)
+  events.append(sid, next_seq, "TaskTerminal", task_key, status, result_uri)
+  if rem == 0:
+    session.cas_update(sid, expect_status="SUSPENDED", status="RESUMABLE")
+```
+
+关键在 T1 与 T2 两个数据库事务块内都不出现任何网络调用：T1 提交完协程即销毁，T2 靠 `mark_terminal_once` 保证并发到达的重复终态最多扣减一次屏障，且只在 `rem == 0` 的唯一一笔事务里将状态推向 `RESUMABLE`。
+
+下方交互模拟器可点击 4 个崩溃点（`✕1` 至 `✕4`）以及「4 路并发 1 路审核拒」「恢复期 Worker 宕机」场景，对照观察故障瞬间五张表的状态与自动恢复步骤：
+
+<div class="lab-embed lab-susp">
+<iframe src="/lab/libtv-agent/suspend-recovery-lab.html" title="Agent Loop 异步挂起与异常恢复故障模拟器" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/libtv-agent/suspend-recovery-lab.html" target="_blank" rel="noopener">在新窗口打开挂起与恢复故障模拟器 ↗</a></div>
+</div>

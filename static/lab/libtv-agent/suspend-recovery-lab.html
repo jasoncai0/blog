@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Loop 异步挂起与异常恢复故障模拟器</title>
+<style>
+  :root {
+    --paper: #f5f5f5; --card: #faf9f6; --ink: #2d3142; --muted: #4f5d75;
+    --accent: #bf4520; --teal: #0f766e; --danger: #b91c1c; --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.55; }
+  body { padding: 16px 18px 18px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-family: var(--sans); font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 5px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .pill[data-active="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .box { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 11px 12px; }
+  .box-t { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+  .kv { display: grid; grid-template-columns: 118px 1fr; gap: 5px 8px; font-size: 12px; }
+  .k { font-family: var(--mono); color: var(--muted); }
+  .v { font-family: var(--mono); color: var(--ink); word-break: break-word; }
+  .v.bad { color: var(--danger); font-weight: 700; }
+  .v.ok { color: var(--teal); font-weight: 700; }
+  .steps { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .steps li { margin-bottom: 4px; }
+  .steps strong { color: var(--ink); }
+  .inv { margin-top: 10px; padding: 8px 11px; border-radius: 5px; border: 1px solid var(--rule); background: #fff; font-size: 12px; color: var(--ink); }
+  .inv span { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="pills" id="fault-bar">
+      <button type="button" class="pill" data-f="c1" data-active="true">✕1 T1 提交前宕机</button>
+      <button type="button" class="pill" data-f="c2">✕2 T1 后 Outbox 未投</button>
+      <button type="button" class="pill" data-f="c3">✕3 调 TGW 后未标 SENT</button>
+      <button type="button" class="pill" data-f="c4">✕4 厂商受理未回写 ID</button>
+      <button type="button" class="pill" data-f="partial">4 路并发 1 路审核拒</button>
+      <button type="button" class="pill" data-f="lease">恢复期 Worker 宕机</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <div class="box-t"><span>故障瞬间持久化表状态</span><span id="f-badge" style="font-family:var(--mono);font-size:11px;color:var(--danger)"></span></div>
+      <div class="kv" id="kv"></div>
+    </div>
+    <div class="box">
+      <div class="box-t"><span>自动恢复路径与幂等保障</span><span style="font-family:var(--mono);font-size:11px;color:var(--teal)">零人工干预</span></div>
+      <ol class="steps" id="rec"></ol>
+    </div>
+  </div>
+
+  <div class="inv" id="inv"></div>
+
+<script>
+const FAULTS = {
+  c1: {
+    badge: "事务回滚 · 零副作用",
+    kv: [
+      ["agent_session", "RUNNING (旧租约过期中)", "bad"],
+      ["agent_event", "已含 PlanDecided (seq=12)", "ok"],
+      ["session_barrier", "未写入 (已回滚)", ""],
+      ["outbox_dispatch", "未写入 (已回滚)", ""],
+      ["tgw_task", "无记录 · 未扣积分", "ok"]
+    ],
+    rec: [
+      "<strong>租约超时回收：</strong>原 Worker 宕机满 90 s 后 Sweeper 将会话重置为 RESUMABLE。",
+      "<strong>事件重放免调 LLM：</strong>新 Worker 抢占租约后重放 agent_event，发现 PlanDecided 已落盘，直接复用原 DAG。",
+      "<strong>重新执行 T1：</strong>本地事务写入屏障与 Outbox，推进挂起流程。"
+    ],
+    inv: "<span>守住的不变式：</span>先记账后动手 + PlanDecided 落盘，宕机不重复花推理 Token、不产生孤儿视频任务。"
+  },
+  c2: {
+    badge: "协程已释放 · Outbox 补投",
+    kv: [
+      ["agent_session", "SUSPENDED (ver=8, 租约已清)", "ok"],
+      ["session_barrier", "remaining = 4", "ok"],
+      ["outbox_dispatch", "4 行 PENDING", "bad"],
+      ["tgw_task", "尚未创建", ""],
+      ["Canda 内存", "0 协程驻留", "ok"]
+    ],
+    rec: [
+      "<strong>无需恢复 Canda：</strong>会话已经安全落入 SUSPENDED，内存早已释放。",
+      "<strong>Outbox Relay 补扫：</strong>独立 Relay 每秒按 keyset 扫描 PENDING 行，此刻才批量解引 L2 预签名 URL。",
+      "<strong>按 idem_key 投递：</strong>以 session:step:idx 投递 TGW，成功后标 SENT。"
+    ],
+    inv: "<span>守住的不变式：</span>T1 事务内零远程调用，彻底切断「数据库提交了但下游请求丢了」的双写裂痕。"
+  },
+  c3: {
+    badge: "重复投递 · 唯一键拦截",
+    kv: [
+      ["agent_session", "SUSPENDED (ver=8)", "ok"],
+      ["outbox_dispatch", "仍为 PENDING (未标 SENT)", "bad"],
+      ["tgw_task", "已有记录 uk(s_101:7:0)", "ok"],
+      ["外部厂商", "已提交 1 次", "ok"],
+      ["积分冻结", "已按 task_key 冻结 1 份", "ok"]
+    ],
+    rec: [
+      "<strong>Relay 超时重投：</strong>Outbox Relay 重试发送同一条 idem_key = s_101:7:0 给 TGW。",
+      "<strong>TGW 唯一键去重：</strong>插入 tgw_task 命中 uk(task_key)，直接查出已有 tgw_task_id 返回幂等成功。",
+      "<strong>标记 SENT：</strong>Relay 收到响应将 Outbox 标为 SENT，零二次提交、零重复扣费。"
+    ],
+    inv: "<span>守住的不变式：</span>所有外部副作用绑定确定性幂等键 session:step:idx，支持至少一次投递下的精确一次生效。"
+  },
+  c4: {
+    badge: "SUBMITTING 超 60 s 对账",
+    kv: [
+      ["tgw_task", "SUBMITTING (vendor_id=NULL)", "bad"],
+      ["外部厂商", "实际已受理并生成中", "bad"],
+      ["POLL 定时器", "尚未注册", ""],
+      ["积分账户", "按 task_key 唯一约束保护", "ok"],
+      ["对账任务", "扫描 SUBMITTING > 60 s", "ok"]
+    ],
+    rec: [
+      "<strong>触发主动对账：</strong>对账 Worker 用 task_key 作为 client_request_id 向厂商查询任务状态。",
+      "<strong>查到则补全：</strong>回填 vendor_task_id 转入 PENDING 并补挂 POLL/DEADLINE 定时器。",
+      "<strong>查不到才重提：</strong>即便极少数厂商不支持查询导致重提，多余产物入废片桶，计费按 task_key 仅结算一次。"
+    ],
+    inv: "<span>守住的不变式：</span>把「请求已发出但响应丢在半路」的灰区收敛为可对账状态 SUBMITTING，杜绝无限僵尸任务。"
+  },
+  partial: {
+    badge: "3 READY + 1 REJECTED → 正常唤醒",
+    kv: [
+      ["task_0..2", "READY (3 张首帧已落 TOS)", "ok"],
+      ["task_3", "REJECTED (抽帧审核拦截)", "bad"],
+      ["session_barrier", "remaining: 4 → 0", "ok"],
+      ["agent_session", "SUSPENDED → RESUMABLE", "ok"],
+      ["积分结算", "task_0..2 实扣 / task_3 解冻", "ok"]
+    ],
+    rec: [
+      "<strong>先审后超分省算力：</strong>task_3 在抽帧审核即被拦截，跳过 4K 超分并立即解冻该镜预扣积分。",
+      "<strong>三种终态均扣屏障：</strong>T2 本地事务将 task_3 记为终态并把 remaining 减至 0，会话立即进入 RESUMABLE。",
+      "<strong>局部自愈规划：</strong>Canda 唤醒后将 3 个成功句柄 + task_3 违规原因喂给 PlanAndThink，自动改写第 4 镜提示词重跑，不废弃前 3 镜。"
+    ],
+    inv: "<span>守住的不变式：</span>READY / FAILED / REJECTED 三种终态统一推动屏障归零，杜绝单镜失败导致整批会话永久卡死。"
+  },
+  lease: {
+    badge: "心跳断连 → 90 s 租约接管",
+    kv: [
+      ["agent_session", "RUNNING (Worker_A 宕机)", "bad"],
+      ["lease_expires_at", "已过期 (超过 90 s 无续约)", "bad"],
+      ["resume_attempts", "1 (上限 3 次)", "ok"],
+      ["Sweeper", "每 10 s 扫过期租约", "ok"],
+      ["Worker_B", "CAS 抢占新租约", "ok"]
+    ],
+    rec: [
+      "<strong>防脑裂单写者：</strong>Worker_A 挂掉后每 30 s 心跳中断，90 s 后租约自然失效；就算它假死恢复，旧 ver 写库也会被 CAS 拒绝。",
+      "<strong>Sweeper 回收重投：</strong>Sweeper 将会话退回 RESUMABLE 并使 resume_attempts + 1，Worker_B 抢占接管。",
+      "<strong>毒丸隔离：</strong>若因脏数据连续崩溃超过 3 次，转入 FAILED_NEEDS_ATTENTION 告警并保留完整快照供人工排查，不拖垮集群。"
+    ],
+    inv: "<span>守住的不变式：</span>单写者租约 + 乐观锁 ver 保证任意时刻最多一个 Worker 推进状态机，同时设置毒丸上限防止死循环重启。"
+  }
+};
+let cur = "c1";
+function render() {
+  const f = FAULTS[cur];
+  document.getElementById("f-badge").textContent = f.badge;
+  const kv = document.getElementById("kv"); kv.innerHTML = "";
+  f.kv.forEach(([k, v, cls]) => {
+    const dk = document.createElement("div"); dk.className = "k"; dk.textContent = k;
+    const dv = document.createElement("div"); dv.className = "v " + (cls || ""); dv.textContent = v;
+    kv.appendChild(dk); kv.appendChild(dv);
+  });
+  const rec = document.getElementById("rec"); rec.innerHTML = "";
+  f.rec.forEach(html => { const li = document.createElement("li"); li.innerHTML = html; rec.appendChild(li); });
+  document.getElementById("inv").innerHTML = f.inv;
+  document.querySelectorAll(".pill").forEach(p => p.dataset.active = p.dataset.f === cur ? "true" : "false");
+}
+document.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => { cur = p.dataset.f; render(); }));
+render();
+</script>
+</body>
+</html>

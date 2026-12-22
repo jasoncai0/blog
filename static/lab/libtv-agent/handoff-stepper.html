@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>双场景跨模块数据 Handoff 步进浏览器</title>
+<style>
+  :root {
+    --paper: #f5f5f5; --card: #faf9f6; --ink: #2d3142; --muted: #4f5d75;
+    --accent: #bf4520; --teal: #0f766e; --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.55; }
+  body { padding: 16px 18px 18px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .btn { font-family: var(--sans); font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 5px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn[data-active="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .dot { width: 24px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); }
+  .lanes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  @media (max-width: 720px) { .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lane { padding: 7px 8px; border: 1.5px solid var(--rule); border-radius: 6px; background: var(--card); transition: all .15s; min-width: 0; }
+  .lane[data-role="from"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #fff; }
+  .lane[data-role="to"] { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); background: #fff; }
+  .lane[data-role="idle"] { opacity: 0.38; }
+  .lt { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ls { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; margin-bottom: 8px; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--accent); color: var(--accent); }
+  .hop-t { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .note { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  pre { margin: 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); font-family: var(--mono); font-size: 11.5px; overflow-x: auto; line-height: 1.55; color: var(--ink); }
+  .legend { font-size: 11.5px; color: var(--muted); display: flex; gap: 12px; margin-top: 8px; }
+  .sw-f { color: var(--accent); font-weight: 700; }
+  .sw-t { color: var(--teal); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="grp">
+      <button type="button" id="b-vid" class="btn" data-active="true">场景 A：视频生成 + 原地后处理</button>
+      <button type="button" id="b-sty" class="btn" data-active="false">场景 B：分镜生成链路</button>
+    </div>
+    <div class="grp" id="step-bar"></div>
+  </div>
+
+  <div class="lanes" id="lanes">
+    <div class="lane" data-node="ui"><div class="lt">1. 三端画布</div><div class="ls">Web/App/桌面</div></div>
+    <div class="lane" data-node="canda"><div class="lt">2. Canda 编排</div><div class="ls">Loop &amp; 挂起</div></div>
+    <div class="lane" data-node="strat"><div class="lt">3. 策略与扩展</div><div class="ls">Prompt/AB/Skill</div></div>
+    <div class="lane" data-node="tgw"><div class="lt">4. TGW 调度</div><div class="ls">能力/权益路由</div></div>
+    <div class="lane" data-node="net"><div class="lt">5. AgentKit/Egress</div><div class="ls">网关与专线出口</div></div>
+    <div class="lane" data-node="uoa"><div class="lt">6. 统一对象链路</div><div class="ls">asset:// &amp; 血缘</div></div>
+    <div class="lane" data-node="media"><div class="lt">7. TOS/MediaKit</div><div class="ls">存储与原地算子</div></div>
+  </div>
+
+  <div class="banner">
+    <div class="grp">
+      <span id="p-tag" class="tag"></span>
+      <span id="h-title" class="hop-t"></span>
+    </div>
+    <div class="grp">
+      <button type="button" id="prev" class="btn">上一步</button>
+      <button type="button" id="next" class="btn">下一步</button>
+    </div>
+  </div>
+
+  <p id="h-note" class="note"></p>
+  <pre id="h-json"></pre>
+  <div class="legend">
+    <span><span class="sw-f">■ 橙红框</span> = 本跳发送方（From）</span>
+    <span><span class="sw-t">■ 青绿框</span> = 本跳接收方（To）</span>
+  </div>
+
+<script>
+const DATA = {
+  video: [
+    { from:"ui", to:"canda", plane:"控制信令", title:"Step 1：画布发起首尾帧生视频（只传三段式 asset:// 句柄）", note:"桌面或 Web 画布只提交首尾帧逻辑 URI 与镜头描述，不上传任何图片二进制字节。", json:`{"session_id":"s_101", "action":"gen_video", "first":"asset://team_8/proj_ep1/shot_img_01", "last":"asset://team_8/proj_ep1/shot_img_02", "dur":5}` },
+    { from:"canda", to:"uoa", plane:"变形 ② 出圈解引", title:"Step 2：Outbox Relay 投递前将 asset:// 兑换为 2 小时只读预签名 URL", note:"外部生视频厂商不识别内部 asset://；Outbox 仅存句柄，投递 TGW 前才校验权限并兑换 7200 秒只读预签名地址。", json:`{"uris":["asset://team_8/proj_ep1/shot_img_01",".../shot_img_02"]} -> {"urls":["https://tos-presigned.volces.com/shot_img_01?X-Tos-Expires=7200"]}` },
+    { from:"canda", to:"tgw", plane:"模型路由", title:"Step 3：向 TGW 提交业务级多模态任务契约（带确定性幂等键）", note:"TGW 按能力标签 [image_to_video, first_last_frame_control]、VIP 等级与当前排队水位选定主备模型。", json:`{"idem_key":"s_101:step_7:0", "caps":["image_to_video","first_last_frame_control"], "tier":"studio_pro", "aspect_ratio":"16:9", "dur":5}` },
+    { from:"tgw", to:"net", plane:"专线出网 & 协程挂起", title:"Step 4：经 EgressService 跨境专线提交，Canda 已销毁协程释放内存", note:"T1 本地事务提交瞬间 Canda 已转入 SUSPENDED；TGW 按 SNI 走固定专线提交厂商并注册 POLL/DEADLINE 定时器。", json:`{"Host":"api.video-vendor.com"} -> {"tgw_task_id":"tgw_552", "status":"PENDING", "estimated_wait_sec":110, "canda_state":"SUSPENDED"}` },
+    { from:"uoa", to:"media", plane:"物理媒体流 (零容器搬运)", title:"Step 5：回调直写 TOS 原片桶，触发 AI MediaKit 先审后超分原地 DAG", note:"先毫秒级抽帧送审（未过审直接拦截解冻积分），过审后就近原地执行去水印、4K60 超分、720p HLS 代理流与向量索引。", json:`{"dest":"tos://prod-master/team_8/proj_ep1/vid_552.mp4", "ops":["extract_audit_frames","clean_artifact","super_resolution_4k60","transcode_proxy_720p","index_vectors"]}` },
+    { from:"uoa", to:"canda", plane:"变形 ③ 落盘收敛", title:"Step 6：屏障清零唤醒 Canda，三端按需消费 720p 代理流或 4K 母片", note:"T2 事务扣减屏障 remaining=0 将会话推入 RESUMABLE；返回自带新首尾帧姿态摘要，供下一镜连贯规划。", json:`{"asset_uri":"asset://team_8/proj_ep1/vid_552", "proxy_hls":"https://cdn.../index.m3u8", "master_tos":"tos://.../vid_552_4k60.mp4", "last_frame_state":"少年滑步收刀站定，面向左前方"}` }
+  ],
+  story: [
+    { from:"ui", to:"canda", plane:"控制信令", title:"Step 1：提交剧本段落与团队角色资产引用", note:"创作者输入雨夜巷战剧本并 @团队角色库资产，携带当前终端标识接入 Canda。", json:`{"session_id":"s_101", "device":"web", "script":"雨夜霓虹巷口，少年拔刀转身...", "refs":["asset://team_8/proj_ep1/role_01"]}` },
+    { from:"strat", to:"canda", plane:"策略装配", title:"Step 2：策略与扩展注入分镜 Prompt 模板、Skill 与 AB 实验桶", note:"按 Web Profile 与分桶拼入 Block 2 景别/运镜词库和 JSON Schema 强约束，保持二级缓存命中。", json:`{"skill_id":"storyboard_v4", "exp_id":"ab_shot_b2", "schema_ref":"ShotListV2", "max_shots":4}` },
+    { from:"uoa", to:"canda", plane:"变形 ① 入圈压缩", title:"Step 3：统一对象链路查 TOS Vectors，返回 ~140 Tokens 角色外观锚点", note:"渐进式上下文激活：几 MB 角色设定图不进入 LLM，仅提取结构化外貌锚点进入 Block 4。", json:`{"asset_uri":"asset://team_8/proj_ep1/role_01", "visual_anchors":"黑衣短发少年，左脸斜疤，银色长刀", "style_tag":"赛博国风"}` },
+    { from:"tgw", to:"net", plane:"LLM 网关推理", title:"Step 4：TGW 选定推理模型 → AgentKit 协议归一 → VPC 私网直连方舟", note:"AgentKit 托管真实密钥并对齐 Structured Output；EgressService 命中 *.volces.com 走内网返回 4 镜 JSON。", json:`{"consumer_key":"ck_canda", "model":"doubao-pro-32k", "response_format":"ShotListV2"} -> {"shots":[{"id":1,"scale":"中景","cam":"推近"}]}` },
+    { from:"tgw", to:"uoa", plane:"并发落盘 & 血缘回写", title:"Step 5：并发生成 4 张分镜首帧图，转存 TOS 并绑定角色父血缘", note:"4 路结果全部转存过审、汇聚屏障清零后返回 4 个永久句柄，增量推回协同画布。", json:`{"new_assets":["asset://team_8/proj_ep1/shot_img_01..04"], "lineage":{"parent":"asset://team_8/proj_ep1/role_01", "exp_id":"ab_shot_b2"}}` }
+  ]
+};
+let mode = "video", idx = 0;
+function render() {
+  const steps = DATA[mode], cur = steps[idx];
+  document.getElementById("b-vid").dataset.active = mode === "video" ? "true" : "false";
+  document.getElementById("b-sty").dataset.active = mode === "story" ? "true" : "false";
+  const bar = document.getElementById("step-bar"); bar.innerHTML = "";
+  steps.forEach((_, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = i + 1;
+    b.className = "btn dot"; b.dataset.active = i === idx ? "true" : "false";
+    b.addEventListener("click", () => { idx = i; render(); });
+    bar.appendChild(b);
+  });
+  document.querySelectorAll(".lane").forEach(el => {
+    const id = el.dataset.node;
+    el.dataset.role = id === cur.from ? "from" : (id === cur.to ? "to" : "idle");
+  });
+  document.getElementById("p-tag").textContent = cur.plane;
+  document.getElementById("h-title").textContent = cur.title;
+  document.getElementById("h-note").textContent = cur.note;
+  document.getElementById("h-json").textContent = cur.json;
+  const p = document.getElementById("prev"), n = document.getElementById("next");
+  p.disabled = idx === 0; p.style.opacity = idx === 0 ? "0.4" : "1";
+  n.disabled = idx === steps.length - 1; n.style.opacity = idx === steps.length - 1 ? "0.4" : "1";
+}
+document.getElementById("b-vid").addEventListener("click", () => { mode = "video"; idx = 0; render(); });
+document.getElementById("b-sty").addEventListener("click", () => { mode = "story"; idx = 0; render(); });
+document.getElementById("prev").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+document.getElementById("next").addEventListener("click", () => { if (idx < DATA[mode].length - 1) { idx++; render(); } });
+render();
+</script>
+</body>
+</html>

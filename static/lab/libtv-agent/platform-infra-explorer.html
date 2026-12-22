@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LibTV 平台与 AI Infra 七大模块交互架构图</title>
+<style>
+  :root {
+    --paper: #f5f5f5; --paper2: #ececec; --card: #faf9f6;
+    --ink: #2d3142; --muted: #4f5d75; --muted2: #5a6580;
+    --accent: #bf4520; --teal: #0f766e; --indigo: #4338ca; --amber: #b45309;
+    --rule: rgba(45,49,66,.15); --rule-soft: rgba(45,49,66,.08);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.55; }
+  body { padding: 16px 18px 18px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .pill { font-family: var(--sans); font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 5px; background: var(--card); color: var(--ink); cursor: pointer; transition: all .15s; }
+  .pill:hover { border-color: var(--ink); }
+  .pill[data-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .layer-hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; margin-bottom: 6px; }
+  .layer-hd strong { font-weight: 700; color: var(--ink); }
+  .layer-hd span { color: var(--muted); }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid3 { grid-template-columns: 1fr; } .conn { display: none; } }
+  .mod { text-align: left; padding: 9px 11px; border: 1.5px solid var(--rule); border-radius: 6px; background: var(--card); cursor: pointer; transition: border-color .15s, opacity .15s, box-shadow .15s; width: 100%; font-family: var(--sans); }
+  .mod:hover { border-color: var(--muted); }
+  .mod[data-active="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #fff; }
+  .mod[data-dim="true"] { opacity: 0.35; }
+  .mod-t { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mod-s { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .conn { width: 100%; height: 34px; display: block; margin: 4px 0; }
+  .ins { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .ins-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 7px; }
+  .ins-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .ins-contract { font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+  .subs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .sub-tag { font-size: 12px; padding: 2px 8px; border-radius: 4px; background: #fff; border: 1px solid var(--rule); color: var(--ink); }
+  .ins-desc { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="pills">
+      <span class="hint">链路视图：</span>
+      <button type="button" class="pill" data-plane="all" data-selected="true">全部架构</button>
+      <button type="button" class="pill" data-plane="control">控制与编排面</button>
+      <button type="button" class="pill" data-plane="model">模型与出网面</button>
+      <button type="button" class="pill" data-plane="media">媒体数据面</button>
+    </div>
+    <span class="hint">点击任意模块查看内部子组件与契约</span>
+  </div>
+
+  <div class="layer-hd"><strong>Agent Platform 能力层（三端共用 Harness）</strong><span>Web / App / 桌面 调用入口 ↓</span></div>
+  <div class="grid4">
+    <button type="button" class="mod" data-mod="canda" data-planes="control,model,media" data-active="true">
+      <div class="mod-t">Canda 编排系统</div>
+      <div class="mod-s">Agent Loop 运行时</div>
+    </button>
+    <button type="button" class="mod" data-mod="tgw" data-planes="model">
+      <div class="mod-t">TGW 模型调度</div>
+      <div class="mod-s">任务与配置路由</div>
+    </button>
+    <button type="button" class="mod" data-mod="strategy" data-planes="control,model">
+      <div class="mod-t">策略与扩展</div>
+      <div class="mod-s">Prompt / AB / MCP / Skills</div>
+    </button>
+    <button type="button" class="mod" data-mod="object" data-planes="media,control">
+      <div class="mod-t">统一对象访问链路</div>
+      <div class="mod-s">asset:// 入库·检索·复用</div>
+    </button>
+  </div>
+
+  <svg class="conn" viewBox="0 0 800 34" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#5a6580"/></marker>
+      <marker id="arr-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#bf4520"/></marker>
+    </defs>
+    <line id="e-canda-ak" x1="100" y1="2" x2="130" y2="30" stroke="#5a6580" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line id="e-tgw-ak" x1="285" y1="2" x2="210" y2="30" stroke="#5a6580" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line id="e-tgw-eg" x1="315" y1="2" x2="375" y2="30" stroke="#5a6580" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line id="e-st-eg" x1="500" y1="2" x2="435" y2="30" stroke="#5a6580" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line id="e-obj-tos" x1="700" y1="2" x2="675" y2="30" stroke="#5a6580" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="148" y="20" fill="#4f5d75" font-size="11.5">LLM 推理</text>
+    <text x="348" y="20" fill="#4f5d75" font-size="11.5">多模态 API / MCP 出网</text>
+    <text x="706" y="20" fill="#4f5d75" font-size="11.5">直传/原地加工</text>
+  </svg>
+
+  <div class="layer-hd"><strong>AI Infra 层（通信网关与存算媒体底座）</strong><span>云资源层 K8s / VPC / 存储 承载</span></div>
+  <div class="grid3">
+    <button type="button" class="mod" data-mod="agentkit" data-planes="model,control">
+      <div class="mod-t">AgentKit 模型网关</div>
+      <div class="mod-s">协议归一 · 凭证托管 · 熔断计量</div>
+    </button>
+    <button type="button" class="mod" data-mod="egress" data-planes="model">
+      <div class="mod-t">EgressService</div>
+      <div class="mod-s">SNI 域名分流 · 跨境专线 · SSRF 防护</div>
+    </button>
+    <button type="button" class="mod" data-mod="mediakit" data-planes="media">
+      <div class="mod-t">TOS / AI MediaKit</div>
+      <div class="mod-s">对象存储 · 向量检索 · 100+ 音视频算子</div>
+    </button>
+  </div>
+
+  <div class="ins">
+    <div class="ins-top">
+      <span id="ins-title" class="ins-title"></span>
+      <span id="ins-contract" class="ins-contract"></span>
+    </div>
+    <div id="ins-subs" class="subs"></div>
+    <p id="ins-desc" class="ins-desc"></p>
+  </div>
+
+<script>
+const MODS = {
+  canda: {
+    title: "Canda 编排系统（Agent Loop 运行时）",
+    contract: "SessionState + asset:// → Plan DAG / 异步挂起凭证",
+    subs: ["Session & Checkpoint 状态库", "ReAct / DAG 混合状态机", "异步长任务挂起与屏障唤醒", "Context 引用压缩与拦截器"],
+    desc: "承载三端共用的执行循环。生视频耗时数分钟时通过本地事务 T1 写检查点与 Outbox 后销毁协程；上下文只存 asset:// 句柄与关键帧摘要，不驻留媒体二进制流。",
+    edges: ["e-canda-ak"]
+  },
+  tgw: {
+    title: "TGW 模型调度（业务级任务路由层）",
+    contract: "TaskSpec(工序/能力/画幅/档位) → ModelEndpoint + tgw_task_id",
+    subs: ["多模态能力矩阵匹配", "会员等级与成本路由引擎", "异构异步提交与轮询适配器", "实时排队水位/成功率反馈"],
+    desc: "解决业务选型与异构协议问题：按工序（分镜推理/首尾帧生视频/配音）、用户权益、AB 分桶与厂商实时排队延迟动态路由，并通过唯一键 task_key 幂等托管提交与回调。",
+    edges: ["e-tgw-ak", "e-tgw-eg"]
+  },
+  strategy: {
+    title: "策略与扩展（端侧差异与插件隔离层）",
+    contract: "DeviceProfile + ExpBucket → 确定性 Prompt 块 + Skills + MCP",
+    subs: ["三端 Device Profile 注入", "版本化 Prompt 与工序模板", "AB 实验流量染色 (exp_id)", "Skills 运行时与端/云 MCP Host"],
+    desc: "把易变策略和终端差异从 Canda 内核剥离：桌面端桥接本地 NLE 轨道剪辑 MCP，App 端加载轻量成片 Skill；云端沙箱工具统一经 EgressService 受控出网。",
+    edges: ["e-st-eg"]
+  },
+  object: {
+    title: "统一对象访问链路（端云一体虚拟资产层）",
+    contract: "本地文件 / 生成外链 → asset://team/proj/id + L0/L1 摘要",
+    subs: ["全局三段式句柄与 15min STS", "内容哈希秒传与代理片协同", "父子生成血缘图谱", "多模态混合检索与分级摘要"],
+    desc: "打通个人三端与团队云空间的逻辑资产视图：桌面端拉 720p 代理片流畅粗剪、导出套回 4K 母片；入库离线抽帧提炼首尾帧姿态与角色外貌锚点供上下文召回。",
+    edges: ["e-obj-tos"]
+  },
+  agentkit: {
+    title: "AgentKit 模型网关（南向统一模型反向代理）",
+    contract: "OpenAI 标准请求 + ConsumerKey → 异构 Provider 流式响应",
+    subs: ["OpenAI 协议与 Tool/JSON 归一", "KMS 原始 AK/SK 凭证保险箱", "TPM/RPM 限流与跨区故障回退", "SSE 级 Token / Cached / TTFT 计量"],
+    desc: "基于火山引擎 AgentKit Model Gateway 收口方舟及第三方推理 API。业务零原始密钥接触，429/首字超时自动无感切备，精确上报缓存命中与计费遥测。",
+    edges: ["e-canda-ak", "e-tgw-ak"]
+  },
+  egress: {
+    title: "EgressService（按域名匹配网络出口网关）",
+    contract: "Outbound HTTP/TLS(SNI/Host) → VPC 私网 / 固定 EIP / 跨境专线",
+    subs: ["HTTP Host / TLS SNI 域名嗅探", "私网 / 国内固定IP / 海外专线三路分流", "沙箱 SSRF 内网与元数据网段封禁", "按域名连接错误率熔断审计"],
+    desc: "聚合海内外模型与外部 MCP 的网络底座：*.volces.com 走 VPC PrivateLink 免公网费，海外模型走跨境专线，同时封死容器直连 10.0.0.0/8 与 169.254.169.254。",
+    edges: ["e-tgw-eg", "e-st-eg"]
+  },
+  mediakit: {
+    title: "TOS / AI MediaKit（存算一体智能媒体底座）",
+    contract: "tos://bucket/key + 算子 DAG → 原地 4K 母片 + 720p 代理流",
+    subs: ["TOS 四类分层存储池(含7-30天废片桶)", "TOS Vectors 原生多模态向量库", "AI MediaKit 100+ 近存储音视频算子", "AI MediaKit CLI / Skill 编排"],
+    desc: "视频大文件零业务容器搬运中心：先抽帧送审通过，再在存储内网原地执行去水印、4K60 超分、720p HLS 代理切片与向量化索引。",
+    edges: ["e-obj-tos"]
+  }
+};
+let curMod = "canda", curPlane = "all";
+function render() {
+  const m = MODS[curMod];
+  document.getElementById("ins-title").textContent = m.title;
+  document.getElementById("ins-contract").textContent = m.contract;
+  document.getElementById("ins-desc").textContent = m.desc;
+  const subs = document.getElementById("ins-subs");
+  subs.innerHTML = "";
+  m.subs.forEach(s => { const el = document.createElement("span"); el.className = "sub-tag"; el.textContent = s; subs.appendChild(el); });
+  document.querySelectorAll(".mod").forEach(b => {
+    b.dataset.active = b.dataset.mod === curMod ? "true" : "false";
+    const ps = b.dataset.planes.split(",");
+    b.dataset.dim = (curPlane !== "all" && !ps.includes(curPlane)) ? "true" : "false";
+  });
+  document.querySelectorAll(".pill").forEach(p => { p.dataset.selected = p.dataset.plane === curPlane ? "true" : "false"; });
+  ["e-canda-ak","e-tgw-ak","e-tgw-eg","e-st-eg","e-obj-tos"].forEach(id => {
+    const l = document.getElementById(id); if (!l) return;
+    const on = m.edges.includes(id);
+    l.setAttribute("stroke", on ? "#bf4520" : "#5a6580");
+    l.setAttribute("stroke-width", on ? "2.3" : "1.3");
+    l.setAttribute("marker-end", on ? "url(#arr-a)" : "url(#arr)");
+    l.setAttribute("opacity", on ? "1" : "0.42");
+  });
+}
+document.querySelectorAll(".mod").forEach(b => b.addEventListener("click", () => { curMod = b.dataset.mod; render(); }));
+document.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
+  curPlane = p.dataset.plane;
+  if (curPlane === "media" && !["object","mediakit"].includes(curMod)) curMod = "object";
+  if (curPlane === "model" && ["object","mediakit"].includes(curMod)) curMod = "tgw";
+  if (curPlane === "control" && !["canda","strategy","object","agentkit"].includes(curMod)) curMod = "canda";
+  render();
+}));
+render();
+</script>
+</body>
+</html>
