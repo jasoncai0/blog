@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f3-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-bg { fill: #ffffff; }
+    .f3-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12px; fill: #64748b; }
+    .f3-lane { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+    .f3-h { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f3-p { font-size: 11px; fill: #475569; }
+    .f3-pill { font-size: 10px; font-weight: 700; }
+    .f3-lbl { font-size: 11px; fill: #334155; font-weight: 600; }
+  </style>
+
+  <rect class="f3-bg" x="0" y="0" width="1120" height="620" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="619" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="f3-title">渐进式上下文读取与复利回写数据流</text>
+  <text x="32" y="58" class="f3-sub">读侧两条路径（品牌鉴定缩圈 / 三级渐进披露）统一过腐化防火墙与预算裁剪；写侧过上游健康门禁落入隔离草稿层</text>
+
+  <!-- Path A: Brand Identification Recall -->
+  <rect x="28" y="80" width="1064" height="140" rx="10" fill="#eff6ff" fill-opacity="0.55" stroke="#bfdbfe"/>
+  <text x="44" y="102" class="f3-lane" fill="#1d4ed8">路径 A：品牌鉴定式召回（解决多品牌同名消歧，避免整棵品牌树进上下文）</text>
+
+  <rect x="44" y="114" width="236" height="90" rx="8" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="58" y="136" class="f3-h">1. 指称解析 (identify)</text>
+  <text x="58" y="155" class="f3-p">POST /brands/identify</text>
+  <text x="58" y="172" class="f3-p">AliasNormalizer 生成探针查 asset_alias</text>
+  <text x="58" y="189" class="f3-p">输出 LOCKED / AMBIGUOUS / UNRESOLVED</text>
+
+  <line x1="280" y1="159" x2="328" y2="159" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f3-arr-blue)"/>
+  <text x="284" y="151" class="f3-pill" fill="#1d4ed8">scope</text>
+
+  <rect x="334" y="114" width="248" height="90" rx="8" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="348" y="136" class="f3-h">2. 锁定品牌卡 + 硬边界</text>
+  <text x="348" y="155" class="f3-p">注入 ≤90 token 品牌身份卡</text>
+  <text x="348" y="172" class="f3-p">scope = asset://brand/{nodeId}</text>
+  <text x="348" y="189" class="f3-p">未锁定则回退 asset://tenant 宽召回</text>
+
+  <line x1="582" y1="159" x2="630" y2="159" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f3-arr-blue)"/>
+
+  <rect x="636" y="114" width="244" height="90" rx="8" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="650" y="136" class="f3-h">3. 子树内检索 (search)</text>
+  <text x="650" y="155" class="f3-p">POST /assets/search (上限 2000 候选)</text>
+  <text x="650" y="172" class="f3-p">按 title/slug/L0/L1 打分 × 防火墙乘数</text>
+  <text x="650" y="189" class="f3-p">二分截断装入 tokenBudget (≤1500)</text>
+
+  <line x1="880" y1="159" x2="928" y2="159" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f3-arr-blue)"/>
+
+  <rect x="934" y="114" width="142" height="90" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="948" y="136" class="f3-h">腐化防火墙</text>
+  <text x="948" y="155" class="f3-p">剔除替代/隔离节点</text>
+  <text x="948" y="172" class="f3-p">CANONICAL ×1.15</text>
+  <text x="948" y="189" class="f3-p">STALE ×0.50 告警</text>
+
+  <!-- Path B: Progressive L0 -> L1 -> L2 -->
+  <rect x="28" y="236" width="1064" height="196" rx="10" fill="#f0fdfa" fill-opacity="0.55" stroke="#99f6e4"/>
+  <text x="44" y="258" class="f3-lane" fill="#0f766e">路径 B：三级渐进上下文披露（L0 → L1 → L2，常量级 SQL，按需下钻大文本）</text>
+
+  <!-- L0 -->
+  <rect x="44" y="274" width="214" height="140" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="44" y="274" width="214" height="24" rx="8" fill="#0d9488"/>
+  <text x="56" y="290" class="f3-pill" fill="#ffffff">L0 Discovery · 发现层</text>
+  <text x="56" y="316" class="f3-p">数据源：asset_node 主表</text>
+  <text x="56" y="334" class="f3-p">字段：一句话摘要 + Token 预估</text>
+  <text x="56" y="352" class="f3-p">缓存：Caffeine (300s ± 30s)</text>
+  <text x="56" y="370" class="f3-p">SQL：命中 0 条 / 未命中 2 条</text>
+  <text x="56" y="394" class="f3-pill" fill="#0f766e">权限位：DISCOVER_L0_L1 (1)</text>
+
+  <line x1="258" y1="344" x2="298" y2="344" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f3-arr-teal)"/>
+
+  <!-- L1 -->
+  <rect x="304" y="274" width="234" height="140" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="304" y="274" width="234" height="24" rx="8" fill="#0d9488"/>
+  <text x="316" y="290" class="f3-pill" fill="#ffffff">L1 Activation · 激活层 (1~50 节点)</text>
+  <text x="316" y="316" class="f3-p">数据源：content.l1_outline + wiki_link</text>
+  <text x="316" y="334" class="f3-p">物理不读 MEDIUMTEXT l2_compiled_md</text>
+  <text x="316" y="352" class="f3-p">UNION 查 1 跳双向边（保索引）</text>
+  <text x="316" y="370" class="f3-p">SQL：严格固定 4 条（零 N+1）</text>
+  <text x="316" y="394" class="f3-pill" fill="#0f766e">同时记录内存热度 UsageStatBuffer</text>
+
+  <line x1="538" y1="344" x2="578" y2="344" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f3-arr-teal)"/>
+
+  <!-- L2 -->
+  <rect x="584" y="274" width="228" height="140" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="584" y="274" width="228" height="24" rx="8" fill="#0d9488"/>
+  <text x="596" y="290" class="f3-pill" fill="#ffffff">L2 Execution · 执行层 (Top 1~2)</text>
+  <text x="596" y="316" class="f3-p">数据源：l2_compiled_md + raw_source</text>
+  <text x="596" y="334" class="f3-p">仅在 tokenBudget 余量充足时下钻</text>
+  <text x="596" y="352" class="f3-p">按主键 IN 一次批量取回，不入循环</text>
+  <text x="596" y="370" class="f3-p">附带开放 Lint 冲突告警注入 Prompt</text>
+  <text x="596" y="394" class="f3-pill" fill="#0f766e">权限位：READ_L2_RAW (2)</text>
+
+  <line x1="812" y1="344" x2="852" y2="344" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f3-arr-teal)"/>
+
+  <!-- Synthesis -->
+  <rect x="858" y="274" width="218" height="140" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="858" y="274" width="218" height="24" rx="8" fill="#1e293b"/>
+  <text x="870" y="290" class="f3-pill" fill="#ffffff">事务外 LLM 综合推理</text>
+  <text x="870" y="316" class="f3-p">输入：L1/L2 切片 + 冲突告警</text>
+  <text x="870" y="334" class="f3-p">输出：Markdown 回答 + citedSlugs</text>
+  <text x="870" y="352" class="f3-p">返回 ContextBudgetBreakdown</text>
+  <text x="870" y="370" class="f3-p">（全库 L2 vs 实际注入节省比）</text>
+  <text x="870" y="394" class="f3-pill" fill="#334155">不持数据库连接</text>
+
+  <!-- Connector from Synthesis down to Writeback -->
+  <path d="M 967 414 L 967 458 L 280 458 L 280 482" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#f3-arr-amber)"/>
+  <text x="530" y="451" class="f3-lbl" fill="#b45309">commitAsArtifact = true（可选复利回写闭环）</text>
+
+  <!-- Path C: Compounding Writeback & Telemetry -->
+  <rect x="28" y="486" width="668" height="110" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="44" y="508" class="f3-lane" fill="#b45309">路径 C：防回声室污染的产物回写闭环（commitArtifactTx）</text>
+
+  <rect x="44" y="520" width="204" height="62" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="56" y="540" class="f3-h">上游健康门禁</text>
+  <text x="56" y="558" class="f3-p">单条 IN 查 derivedFromSlugs</text>
+  <text x="56" y="573" class="f3-p">冲突/过期/隔离则默认拦截</text>
+
+  <line x1="248" y1="551" x2="278" y2="551" stroke="#d97706" stroke-width="1.5" marker-end="url(#f3-arr-amber)"/>
+
+  <rect x="284" y="520" width="194" height="62" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="296" y="540" class="f3-h">隔离草稿落库</text>
+  <text x="296" y="558" class="f3-p">落为 AGENT_ARTIFACT</text>
+  <text x="296" y="573" class="f3-p">权威层 = DRAFT_ARTIFACT</text>
+
+  <line x1="478" y1="551" x2="508" y2="551" stroke="#d97706" stroke-width="1.5" marker-end="url(#f3-arr-amber)"/>
+
+  <rect x="514" y="520" width="166" height="62" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="526" y="540" class="f3-h">建溯源边与晋升</text>
+  <text x="526" y="558" class="f3-p">写 DERIVED_FROM 边</text>
+  <text x="526" y="573" class="f3-p">人工 /promote 才晋升</text>
+
+  <!-- Async Telemetry Box -->
+  <rect x="716" y="486" width="376" height="110" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="732" y="508" class="f3-lane" fill="#475569">旁路异步遥测：零读路径 DB 写入</text>
+  <text x="732" y="532" class="f3-p">· L1 激活、L2 读取、范围检索命中后仅递增内存 LongAdder</text>
+  <text x="732" y="552" class="f3-p">· UsageStatBuffer 每 60s 批量 UPSERT → asset_node_usage_stat</text>
+  <text x="732" y="572" class="f3-p">· 避免热点读更新冲撞 asset_node 乐观锁；供巡检识别僵尸草稿</text>
+</svg>

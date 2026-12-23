@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arr-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="f2-arr-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f2-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-actor { font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .f2-actor-sub { font-size: 10px; fill: #64748b; text-anchor: middle; }
+    .f2-step { font-size: 11px; font-weight: 600; fill: #1e293b; }
+    .f2-step-teal { font-size: 11px; font-weight: 600; fill: #0f766e; }
+    .f2-note { font-size: 11px; fill: #475569; }
+    .f2-zone { font-size: 11px; font-weight: 700; }
+  </style>
+
+  <rect class="f2-bg" x="0" y="0" width="1120" height="740" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="739" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="f2-title">入库与 Outbox 异步编译时序：两段短事务隔离远程 LLM 调用</text>
+  <text x="32" y="58" class="f2-sub">核心不变式：数据库事务内零 HTTP/LLM 调用；先写 DB 再在 afterCommit 删除 L0 缓存；编译输出经 Grounding 校色后乐观锁落库</text>
+
+  <!-- Lifelines (6 actors) -->
+  <!-- x positions: 90, 270, 460, 650, 845, 1025 -->
+  <g>
+    <rect x="24" y="76" width="132" height="44" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="90" y="95" class="f2-actor">调用方</text>
+    <text x="90" y="110" class="f2-actor-sub">REST / MCP</text>
+
+    <rect x="196" y="76" width="148" height="44" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="270" y="95" class="f2-actor">OutboxCompile</text>
+    <text x="270" y="110" class="f2-actor-sub">无事务编排层</text>
+
+    <rect x="386" y="76" width="148" height="44" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="460" y="95" class="f2-actor">AssetIngestTx</text>
+    <text x="460" y="110" class="f2-actor-sub">纯本地 @Transactional</text>
+
+    <rect x="576" y="76" width="148" height="44" rx="7" fill="#f8fafc" stroke="#475569"/>
+    <text x="650" y="95" class="f2-actor">MySQL 8</text>
+    <text x="650" y="110" class="f2-actor-sub">Node/Raw/Outbox/Link</text>
+
+    <rect x="768" y="76" width="154" height="44" rx="7" fill="#f0fdfa" stroke="#0d9488"/>
+    <text x="845" y="95" class="f2-actor">LLM + Grounding</text>
+    <text x="845" y="110" class="f2-actor-sub">DeepSeek / Validator</text>
+
+    <rect x="958" y="76" width="134" height="44" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="1025" y="95" class="f2-actor">L0CatalogCache</text>
+    <text x="1025" y="110" class="f2-actor-sub">Caffeine</text>
+  </g>
+
+  <!-- Vertical dashed lifelines -->
+  <line x1="90" y1="120" x2="90" y2="712" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <line x1="270" y1="120" x2="270" y2="712" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <line x1="460" y1="120" x2="460" y2="712" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <line x1="650" y1="120" x2="650" y2="712" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <line x1="845" y1="120" x2="845" y2="712" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <line x1="1025" y1="120" x2="1025" y2="712" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+
+  <!-- Phase 1 Box: Short Tx 1 -->
+  <rect x="372" y="142" width="320" height="148" rx="8" fill="#fffbeb" fill-opacity="0.72" stroke="#f59e0b" stroke-dasharray="5,3"/>
+  <text x="384" y="159" class="f2-zone" fill="#b45309">短事务 #1：ingestRawAssetTx（零远程调用）</text>
+
+  <!-- Step 1 -->
+  <line x1="90" y1="176" x2="264" y2="176" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="102" y="170" class="f2-step">1. POST /ingest (idempotencyKey)</text>
+
+  <!-- Step 2 -->
+  <line x1="270" y1="202" x2="454" y2="202" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="282" y="196" class="f2-step">2. ingestRawAssetTx(req)</text>
+
+  <!-- Step 3 -->
+  <line x1="460" y1="228" x2="644" y2="228" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="470" y="222" class="f2-step">3. 幂等校验 + 鉴权 + 写 raw/node/outbox</text>
+
+  <!-- Step 4 -->
+  <line x1="460" y1="264" x2="1019" y2="264" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#f2-arr-async)"/>
+  <text x="706" y="258" class="f2-step-teal">4. afterCommit: evictTenantNow(tenantId)</text>
+
+  <!-- Phase 2 Box: Out-of-Tx Compilation -->
+  <rect x="210" y="308" width="706" height="168" rx="8" fill="#f0fdfa" fill-opacity="0.72" stroke="#0d9488" stroke-dasharray="5,3"/>
+  <text x="224" y="326" class="f2-zone" fill="#0f766e">事务外编排：drainPendingBatch（定时 1.5s 轮询 或 compileImmediately=true 同步触发）</text>
+
+  <!-- Step 5 -->
+  <line x1="270" y1="350" x2="644" y2="350" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="284" y="344" class="f2-step">5. 乐观锁认领 outbox_event（tryClaimOutboxTx: version+1, status=PROCESSING）</text>
+
+  <!-- Step 6 -->
+  <line x1="270" y1="382" x2="644" y2="382" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="284" y="376" class="f2-step">6. 固定 2 SQL 批查租户 L0 目录与 L1 大纲，剔除草稿/过期/已替代 Peer</text>
+
+  <!-- Step 7 -->
+  <line x1="270" y1="416" x2="839" y2="416" stroke="#0d9488" stroke-width="1.8" marker-end="url(#f2-arr-async)"/>
+  <text x="284" y="410" class="f2-step-teal">7. compileAsset(ctx)：固定 Schema 前缀命中 Prompt Cache，生成 L0/L1/L2 与边</text>
+
+  <!-- Step 8 -->
+  <line x1="845" y1="450" x2="276" y2="450" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#f2-arr-async)"/>
+  <text x="394" y="444" class="f2-step-teal">8. CompileGroundingValidator：回正幻觉色值 + 丢弃不存在 slug 的假边</text>
+
+  <!-- Phase 3 Box: Short Tx 2 -->
+  <rect x="372" y="494" width="320" height="154" rx="8" fill="#fffbeb" fill-opacity="0.72" stroke="#f59e0b" stroke-dasharray="5,3"/>
+  <text x="384" y="512" class="f2-zone" fill="#b45309">短事务 #2：applyCompiledResultTx（乐观锁落库）</text>
+
+  <!-- Step 9 -->
+  <line x1="270" y1="536" x2="454" y2="536" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="280" y="530" class="f2-step">9. applyCompiledResultTx</text>
+
+  <!-- Step 10 -->
+  <line x1="460" y1="564" x2="644" y2="564" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="468" y="558" class="f2-step">10. 乐观锁更新 node + upsert content</text>
+
+  <!-- Step 11 -->
+  <line x1="460" y1="592" x2="644" y2="592" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="468" y="586" class="f2-step">11. 替换编译器出边(保手动边) + 写冲突单</text>
+
+  <!-- Step 12 -->
+  <line x1="460" y1="620" x2="644" y2="620" stroke="#1e293b" stroke-width="1.5" marker-end="url(#f2-arr-sync)"/>
+  <text x="468" y="614" class="f2-step">12. 5 跳 BFS 标 STALE + 自愈 + DONE</text>
+
+  <!-- Step 13 -->
+  <line x1="460" y1="664" x2="1019" y2="664" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#f2-arr-async)"/>
+  <text x="706" y="658" class="f2-step-teal">13. afterCommit: evictTenantNow(tenantId)</text>
+
+  <!-- Step 14 -->
+  <line x1="270" y1="696" x2="96" y2="696" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#f2-arr-ret)"/>
+  <text x="102" y="690" class="f2-note">14. 返回节点状态与 NodeInsertionTrace</text>
+
+  <!-- Failure note -->
+  <rect x="708" y="514" width="382" height="114" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="722" y="536" class="f2-zone" fill="#b91c1c">失败与重试路径</text>
+  <text x="722" y="556" class="f2-note">· 若步骤 7 LLM 超时/报错，或步骤 10 乐观锁冲突：</text>
+  <text x="722" y="575" class="f2-note">  markOutboxFailureTx 指数退避（5s × 2^retry）</text>
+  <text x="722" y="594" class="f2-note">· 达到 maxRetries=3 后置 FAILED，不丢原文</text>
+  <text x="722" y="613" class="f2-note">· 人工可通过 /nodes/{id}/recompile 复用原文重跑</text>
+</svg>

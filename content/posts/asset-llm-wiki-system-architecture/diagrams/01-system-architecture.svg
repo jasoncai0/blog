@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; fill: #64748b; }
+    .f1-card-title { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f1-card-meta { font-size: 11px; fill: #475569; }
+    .f1-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+    .f1-badge { font-size: 10.5px; font-weight: 600; fill: #ffffff; }
+    .f1-edge-lbl { font-size: 11px; fill: #475569; font-weight: 500; }
+  </style>
+
+  <rect class="f1-bg" x="0" y="0" width="1120" height="700" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="699" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="f1-title">AssetWiki OS 分层拓扑与模块依赖</text>
+  <text x="32" y="58" class="f1-sub">Spring Boot 3.4 + MyBatis + MySQL 8 + Caffeine，零外部图库/MQ；服务端三层鉴权与事务外 LLM 编译</text>
+
+  <!-- Layer 1: Clients & Protocol Entry -->
+  <rect x="28" y="78" width="1064" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="98" class="f1-zone-label">1. 接入与协议层（双协议同源复用 Service）</text>
+
+  <rect x="44" y="108" width="212" height="42" rx="7" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="56" y="126" class="f1-card-title">Web 控制台 / 外部脚本</text>
+  <text x="56" y="142" class="f1-code">static/index.html · agent.py</text>
+
+  <rect x="274" y="108" width="256" height="42" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="286" y="126" class="f1-card-title">REST API 控制器</text>
+  <text x="286" y="142" class="f1-code">AssetWikiController (/api/v1/wiki)</text>
+
+  <rect x="548" y="108" width="268" height="42" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="560" y="126" class="f1-card-title">MCP JSON-RPC 2.0 端点</text>
+  <text x="560" y="142" class="f1-code">McpJsonRpcController (/mcp · 12 tools)</text>
+
+  <rect x="834" y="108" width="242" height="42" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="846" y="126" class="f1-card-title">横切守卫与 SQL 观测</text>
+  <text x="846" y="142" class="f1-code">AuthContextFilter · SqlCountHolder</text>
+
+  <!-- Arrows Layer 1 to Layer 2 -->
+  <line x1="402" y1="150" x2="402" y2="186" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+  <line x1="682" y1="150" x2="682" y2="186" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+  <line x1="955" y1="150" x2="955" y2="186" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#f1-arr-amber)"/>
+
+  <!-- Layer 2: Guard Rail -->
+  <rect x="28" y="190" width="1064" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="44" y="213" class="f1-card-title">服务端三层权限与腐化防火墙</text>
+  <text x="44" y="232" class="f1-card-meta">PermissionTreeGuard（租户 ID → 物化路径前缀 → PermBit 4 位掩码）  |  FreshnessFirewall（STRICT_FRESH / WARN_STALE / INCLUDE_ALL 过滤加权）</text>
+
+  <!-- Arrows Layer 2 to Layer 3 -->
+  <line x1="138" y1="244" x2="138" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+  <line x1="348" y1="244" x2="348" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+  <line x1="560" y1="244" x2="560" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+  <line x1="772" y1="244" x2="772" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+  <line x1="982" y1="244" x2="982" y2="278" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+
+  <!-- Layer 3: Five Core Domain Modules -->
+  <rect x="28" y="282" width="1064" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="302" class="f1-zone-label">2. 五大核心业务域（Service 层：纯本地短事务与事务外编排分离）</text>
+
+  <!-- Domain 1 -->
+  <rect x="42" y="314" width="194" height="150" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="42" y="314" width="194" height="24" rx="8" fill="#2563eb"/>
+  <text x="54" y="330" class="f1-badge">A. 渐进式上下文读写</text>
+  <text x="52" y="356" class="f1-code">ProgressiveWikiService</text>
+  <text x="52" y="375" class="f1-card-meta">· L0 目录发现（Cache-Aside）</text>
+  <text x="52" y="393" class="f1-card-meta">· L1 批量激活（固定 4 SQL）</text>
+  <text x="52" y="411" class="f1-card-meta">· L2 按主键下钻 + 原文</text>
+  <text x="52" y="429" class="f1-card-meta">· 预算问答与产物回写</text>
+  <text x="52" y="450" class="f1-code">UsageStatBuffer (60s)</text>
+
+  <!-- Domain 2 -->
+  <rect x="252" y="314" width="194" height="150" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="252" y="314" width="194" height="24" rx="8" fill="#0d9488"/>
+  <text x="264" y="330" class="f1-badge">B. 入库与 Outbox 编译</text>
+  <text x="262" y="356" class="f1-code">AssetIngestTxService</text>
+  <text x="262" y="374" class="f1-code">OutboxCompileService</text>
+  <text x="262" y="393" class="f1-card-meta">· 幂等入库 + 本地 Outbox</text>
+  <text x="262" y="411" class="f1-card-meta">· 事务外 LLM 编译 + 校色</text>
+  <text x="262" y="429" class="f1-card-meta">· 乐观锁落库 + 删 L0 缓存</text>
+  <text x="262" y="450" class="f1-code">CompileGroundingValidator</text>
+
+  <!-- Domain 3 -->
+  <rect x="462" y="314" width="194" height="150" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="462" y="314" width="194" height="24" rx="8" fill="#2563eb"/>
+  <text x="474" y="330" class="f1-badge">C. 品牌鉴定式召回</text>
+  <text x="472" y="356" class="f1-code">BrandAnchorService</text>
+  <text x="472" y="374" class="f1-code">AssetIdentifyService</text>
+  <text x="472" y="392" class="f1-code">AssetSearchService</text>
+  <text x="472" y="412" class="f1-card-meta">· 别名探针 LOCKED/AMBIG</text>
+  <text x="472" y="430" class="f1-card-meta">· 90-token 品牌卡 + scope</text>
+  <text x="472" y="450" class="f1-code">AliasNormalizer</text>
+
+  <!-- Domain 4 -->
+  <rect x="672" y="314" width="194" height="150" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="672" y="314" width="194" height="24" rx="8" fill="#d97706"/>
+  <text x="684" y="330" class="f1-badge">D. 冲突消解与血缘传播</text>
+  <text x="682" y="356" class="f1-code">AssetConflictService</text>
+  <text x="682" y="374" class="f1-code">StalePropagationService</text>
+  <text x="682" y="392" class="f1-code">WikiLinkService</text>
+  <text x="682" y="412" class="f1-card-meta">· 4 种解冲突策略与边转换</text>
+  <text x="682" y="430" class="f1-card-meta">· 有界 5 跳 BFS 级联标旧</text>
+  <text x="682" y="450" class="f1-card-meta">· 手动边与编译器边隔离</text>
+
+  <!-- Domain 5 -->
+  <rect x="882" y="314" width="194" height="150" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="882" y="314" width="194" height="24" rx="8" fill="#0d9488"/>
+  <text x="894" y="330" class="f1-badge">E. 生命周期与防腐巡检</text>
+  <text x="892" y="356" class="f1-code">NodeLifecycleService</text>
+  <text x="892" y="374" class="f1-code">KnowledgeRotPatrolService</text>
+  <text x="892" y="392" class="f1-code">WikiLintService</text>
+  <text x="892" y="412" class="f1-card-meta">· 人工复核与草稿晋升</text>
+  <text x="892" y="430" class="f1-card-meta">· 15min 租约全量分页巡检</text>
+  <text x="892" y="450" class="f1-card-meta">· 健康分快照与限速自愈</text>
+
+  <!-- Arrows Layer 3 to Layer 4 -->
+  <line x1="138" y1="464" x2="138" y2="526" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f1-arr-blue)"/>
+  <line x1="348" y1="464" x2="348" y2="526" stroke="#0d9488" stroke-width="1.5" marker-end="url(#f1-arr-teal)"/>
+  <line x1="560" y1="464" x2="560" y2="526" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+  <line x1="772" y1="464" x2="772" y2="526" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr-dark)"/>
+  <line x1="982" y1="464" x2="982" y2="526" stroke="#0d9488" stroke-width="1.5" marker-end="url(#f1-arr-teal)"/>
+
+  <text x="146" y="502" class="f1-edge-lbl">Cache-Aside 读 / afterCommit 删</text>
+  <text x="356" y="502" class="f1-edge-lbl">事务外 HTTP 调用</text>
+  <text x="572" y="502" class="f1-edge-lbl">MyBatis 批量 SQL · datasource-proxy</text>
+
+  <!-- Layer 4: Infrastructure & Storage -->
+  <rect x="28" y="530" width="234" height="142" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="42" y="552" class="f1-zone-label">3A. 进程内缓存</text>
+  <text x="42" y="574" class="f1-card-title">Caffeine (L0CatalogCache)</text>
+  <text x="42" y="594" class="f1-card-meta">· Key: tenantId:principalKey</text>
+  <text x="42" y="612" class="f1-card-meta">· TTL 300s ± 30s 随机抖动</text>
+  <text x="42" y="630" class="f1-card-meta">· 单 Key 加载防击穿</text>
+  <text x="42" y="648" class="f1-card-meta">· 空集合哨兵防穿透</text>
+
+  <rect x="278" y="530" width="268" height="142" rx="10" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="292" y="552" class="f1-zone-label">3B. 可插拔 LLM 路由</text>
+  <text x="292" y="574" class="f1-card-title">LlmProviderRouter</text>
+  <text x="292" y="594" class="f1-card-meta">· DeepSeekLlmProvider（默认主引擎）</text>
+  <text x="292" y="612" class="f1-card-meta">  静态前缀 Prompt Cache + SSRF 防护</text>
+  <text x="292" y="630" class="f1-card-meta">· DeterministicLlmProvider（离线回退）</text>
+  <text x="292" y="648" class="f1-card-meta">  无 Key 自动降级，strictRemote 可禁用</text>
+
+  <rect x="562" y="530" width="530" height="142" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="578" y="552" class="f1-zone-label">3C. 统一持久层（MySQL 8 · Flyway V1–V5 · 18 张物理表 · 零业务 JSON）</text>
+  <text x="578" y="576" class="f1-code">核心资产与内容：asset_node · asset_node_content · asset_raw_source · asset_wiki_link</text>
+  <text x="578" y="598" class="f1-code">权限与异步幂等：asset_acl · outbox_event · idempotency_record</text>
+  <text x="578" y="620" class="f1-code">品牌鉴定与召回：asset_brand · asset_brand_profile · asset_alias · asset_embedding</text>
+  <text x="578" y="638" class="f1-code">                asset_resolution_log · asset_resolution_candidate</text>
+  <text x="578" y="660" class="f1-code">治理与防腐巡检：lint_issue · wiki_log · usage_stat · health_snapshot · patrol_lease</text>
+</svg>
