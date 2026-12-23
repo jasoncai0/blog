@@ -7,6 +7,7 @@
   "title" .Title
   "date" (.Date.Format "2006-01-02")
   "iso_date" (.Date.Format "2006-01-02T15:04:05-07:00")
+  "ts" .Date.Unix
   "summary" (.Params.summary | default "")
   "rel_permalink" .RelPermalink
   "tags" (.Params.tags | default (slice))

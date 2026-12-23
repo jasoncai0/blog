@@ -156,16 +156,42 @@ def main() -> None:
                 assert "Q12" in page_r.locator(".post-body").inner_text()
 
                 page_r.goto(base)
-                page_r.wait_for_selector(f'ul.posts li[data-progress-post="{SLUG}"]', timeout=10000)
-                item_text = page_r.locator(f'ul.posts li[data-progress-post="{SLUG}"]').inner_text()
+                page_r.wait_for_selector(
+                    f'ul.posts li[data-progress-post="{SLUG}"]',
+                    state="attached",
+                    timeout=10000,
+                )
+                item_text = page_r.locator(f'ul.posts li[data-progress-post="{SLUG}"]').text_content() or ""
                 assert SECRET_PHRASE in item_text and "私有" in item_text
+                # 同日公开与私有文章必须按精确时间戳（data-ts）降序排列
+                home_ts = page_r.evaluate(
+                    "() => [...document.querySelectorAll('ul.posts > li')].map(li => ({slug: li.dataset.progressPost, date: li.dataset.date, ts: Number(li.dataset.ts)}))"
+                )
+                assert all(item["ts"] > 0 for item in home_ts), f"存在缺少 data-ts 的条目: {home_ts[:5]}"
+                for prev_item, cur_item in zip(home_ts, home_ts[1:]):
+                    assert prev_item["ts"] >= cur_item["ts"], f"首页排序乱序: {prev_item} 排在 {cur_item} 前"
+                # 2026-12-23 23:00 的私有文章必须排在同日 12:20 公开文章之前
+                slugs_order = [item["slug"] for item in home_ts]
+                if "yibotu-final-interview-questions" in slugs_order and "asset-llm-wiki-system-architecture" in slugs_order:
+                    assert slugs_order.index("yibotu-final-interview-questions") < slugs_order.index("asset-llm-wiki-system-architecture"), (
+                        f"同日私有文章未按时分排在公开文章之前: {slugs_order[:5]}"
+                    )
                 page_r.wait_for_function(
                     "() => Number(document.querySelector('nav.tag-cloud a.tag-chip[href=\"/tags/industry.html\"] .count')?.textContent || 0) > 1"
                 )
 
                 page_r.goto(f"{base}/tags/industry.html")
-                page_r.wait_for_selector(f'ul.posts li[data-progress-post="{SLUG}"]', timeout=10000)
-                assert SECRET_PHRASE in page_r.locator("ul.posts").inner_text(), "Root 标签页未注入私有文章"
+                page_r.wait_for_selector(
+                    f'ul.posts li[data-progress-post="{SLUG}"]',
+                    state="attached",
+                    timeout=10000,
+                )
+                assert SECRET_PHRASE in (page_r.locator("ul.posts").text_content() or ""), "Root 标签页未注入私有文章"
+                tag_ts = page_r.evaluate(
+                    "() => [...document.querySelectorAll('ul.posts > li')].map(li => Number(li.dataset.ts))"
+                )
+                assert all(ts > 0 for ts in tag_ts), f"标签页存在缺少 data-ts 的条目: {tag_ts[:5]}"
+                assert tag_ts == sorted(tag_ts, reverse=True), f"标签页排序乱序: {tag_ts}"
                 tag_list_count = page_r.locator("ul.posts li").count()
                 assert page_r.locator("[data-tag-count]").inner_text() == str(tag_list_count), "标签页计数未同步"
 

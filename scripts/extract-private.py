@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 import re
 import shutil
@@ -78,6 +79,7 @@ def extract_private(public_dir: Path, out_dir: Path, content_dir: Path | None = 
                     "title": payload.get("title", ""),
                     "date": payload.get("date", ""),
                     "iso_date": payload.get("iso_date", ""),
+                    "ts": payload.get("ts"),
                     "summary": payload.get("summary", ""),
                     "rel_permalink": payload.get("rel_permalink", f"/posts/{slug}.html"),
                     "tags": payload.get("tags") or [],
@@ -87,7 +89,17 @@ def extract_private(public_dir: Path, out_dir: Path, content_dir: Path | None = 
             scrubbed = PAYLOAD_RE.sub("", raw)
             html_path.write_text(scrubbed, encoding="utf-8")
 
-    index_items.sort(key=lambda item: (item.get("iso_date", ""), item.get("slug", "")), reverse=True)
+    def sort_key(item: dict) -> tuple[float, str]:
+        ts = item.get("ts")
+        if isinstance(ts, (int, float)):
+            return (float(ts), item.get("slug", ""))
+        iso = item.get("iso_date", "")
+        try:
+            return (datetime.fromisoformat(iso).timestamp(), item.get("slug", ""))
+        except ValueError:
+            return (0.0, item.get("slug", ""))
+
+    index_items.sort(key=sort_key, reverse=True)
     (out_dir / "index.json").write_text(
         json.dumps({"posts": index_items}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

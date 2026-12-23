@@ -160,9 +160,26 @@ function postTags(post) {
     .filter(Boolean);
 }
 
+function parseTimestamp(value) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  const text = String(value || "").trim();
+  if (!text) return Number.NaN;
+  if (/^-?\d+$/.test(text)) return Number(text);
+  const ms = Date.parse(text);
+  return Number.isFinite(ms) ? Math.floor(ms / 1000) : Number.NaN;
+}
+
+function itemTimestamp(li) {
+  const fromTs = parseTimestamp(li.dataset.ts);
+  if (Number.isFinite(fromTs)) return fromTs;
+  return parseTimestamp(li.dataset.date);
+}
+
 function makePrivateListItem(post) {
   const li = document.createElement("li");
   li.dataset.date = post.date || "";
+  const ts = parseTimestamp(post.ts ?? post.iso_date ?? post.date);
+  if (Number.isFinite(ts)) li.dataset.ts = String(ts);
   li.dataset.progressPost = post.slug;
   li.dataset.private = "1";
 
@@ -206,7 +223,14 @@ function makePrivateListItem(post) {
 
 function insertByDate(list, li) {
   const siblings = [...list.querySelectorAll("li[data-date]")];
-  const before = siblings.find((item) => (item.dataset.date || "") < (li.dataset.date || ""));
+  const targetTs = itemTimestamp(li);
+  const before = siblings.find((item) => {
+    const itemTs = itemTimestamp(item);
+    if (Number.isFinite(targetTs) && Number.isFinite(itemTs) && itemTs !== targetTs) {
+      return itemTs < targetTs;
+    }
+    return (item.dataset.date || "") < (li.dataset.date || "");
+  });
   if (before) list.insertBefore(li, before);
   else list.append(li);
 }

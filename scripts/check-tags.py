@@ -12,6 +12,7 @@ from pathlib import Path
 
 MAX_TAGS = 4
 KEY_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+DATETIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(?:Z|[+-]\d{2}:\d{2})?$")
 SHORTCODE_UNESCAPED = re.compile(r"\{\{[<%](?!\s*/\*)")
 
 
@@ -100,6 +101,14 @@ def check_shortcodes(text: str) -> list[str]:
     return problems
 
 
+def parse_date(front: list[str]) -> str | None:
+    for line in front:
+        match = re.match(r"^date:\s*(.*)$", line)
+        if match:
+            return match.group(1).strip().strip("'\"").strip()
+    return None
+
+
 def has_private_flag(front: list[str]) -> bool:
     return any(re.match(r"^private:\s*true\s*$", line.strip(), re.I) for line in front)
 
@@ -134,6 +143,11 @@ def check_tags(posts_dir: Path, vocab_path: Path, extra_private_dirs: list[Path]
             continue
         if must_be_private and not has_private_flag(front):
             problems.append(f"{name}: 位于私有目录但缺少 `private: true`")
+        date_val = parse_date(front)
+        if not date_val:
+            problems.append(f"{name}: 缺少 date 字段")
+        elif not DATETIME_RE.match(date_val):
+            problems.append(f"{name}: date `{date_val}` 缺少时分时间戳（需类似 2026-12-23T23:00:00+08:00）")
         tags = parse_tags(front)
         if tags is None:
             problems.append(f"{name}: 缺少 tags 字段")

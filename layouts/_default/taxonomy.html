@@ -6,7 +6,7 @@
 
 <ul class="posts" data-tag-term="{{ .Data.Term }}">
 {{- range $pages.ByDate.Reverse }}
-<li data-date="{{ .Date.Format "2006-01-02" }}"><time>{{ .Date.Format "2006-01-02" }}</time><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p>{{ partial "tag-chips.html" . }}</div></li>
+<li data-date="{{ .Date.Format "2006-01-02" }}" data-ts="{{ .Date.Unix }}"><time>{{ .Date.Format "2006-01-02" }}</time><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p>{{ partial "tag-chips.html" . }}</div></li>
 {{- end }}
 </ul>
 {{ end }}

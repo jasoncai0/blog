@@ -45,8 +45,18 @@ class CheckTagsTest(unittest.TestCase):
         self.assertTrue(self.check())
 
     def test_valid_post_passes(self):
-        write(self.posts, "a.md", 'title: "A"\ntags: ["meta", "agent"]')
+        write(self.posts, "a.md", 'title: "A"\ndate: 2026-11-09T12:00:00+08:00\ntags: ["meta", "agent"]')
         self.assertEqual(self.check(), [])
+
+    def test_date_without_time_rejected(self):
+        write(self.posts, "a.md", 'title: "A"\ndate: 2026-11-09\ntags: ["meta"]')
+        problems = self.check()
+        self.assertTrue(any("时分" in p for p in problems), problems)
+
+    def test_missing_date_rejected(self):
+        write(self.posts, "a.md", 'title: "A"\ntags: ["meta"]')
+        problems = self.check()
+        self.assertTrue(any("缺少 date" in p for p in problems), problems)
 
     def test_empty_posts_dir_rejected(self):
         self.assertTrue(self.check())
@@ -70,7 +80,7 @@ class ParserAndEscapeTest(unittest.TestCase):
 
     def test_inline_vocab_entry_accepted(self):
         self.vocab.write_text("meta:\n  name: 随笔\nnewtag: { name: 新, description: d }\n", encoding="utf-8")
-        write(self.posts, "a.md", 'title: "A"\ntags: ["newtag"]')
+        write(self.posts, "a.md", 'title: "A"\ndate: 2026-11-09T12:00:00+08:00\ntags: ["newtag"]')
         self.assertEqual(self.check(), [])
 
     def test_uppercase_vocab_key_rejected(self):
@@ -88,6 +98,6 @@ class ParserAndEscapeTest(unittest.TestCase):
 
     def test_escaped_shortcode_in_code_block_passes(self):
         (self.posts / "a.md").write_text(
-            '---\ntitle: "A"\ntags: ["meta"]\n---\n\n```\n{{</* fig "x.svg" "y" */>}}\n```\n',
+            '---\ntitle: "A"\ndate: 2026-11-09T12:00:00+08:00\ntags: ["meta"]\n---\n\n```\n{{</* fig "x.svg" "y" */>}}\n```\n',
             encoding="utf-8")
         self.assertEqual(self.check(), [])
