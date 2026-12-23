@@ -97,6 +97,7 @@ function initDayClick() {
     const items = document.querySelectorAll(`ul.posts li[data-date="${date}"]`);
     if (!items.length) return; // 交给默认跳转
     event.preventDefault();
+    if (typeof window.__revealPostItem === "function") window.__revealPostItem(items[0]);
     items.forEach((item) => item.classList.add("is-flash"));
     items[0].scrollIntoView({ block: "center", behavior: "smooth" });
     window.setTimeout(() => items.forEach((item) => item.classList.remove("is-flash")), 1600);

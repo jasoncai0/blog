@@ -116,7 +116,7 @@ def test_article_star_matches_home(context, base):
     page.wait_for_timeout(150)
     assert page.eval_on_selector(".post-meta .fav-btn", "e => e.getAttribute('aria-pressed')") == "true"
     page.goto(base + "/")
-    page.wait_for_selector('.fav-btn[data-slug="hello"]')
+    page.wait_for_selector('.fav-btn[data-slug="hello"]', state="attached")
     assert page.eval_on_selector('.fav-btn[data-slug="hello"]', "e => e.getAttribute('aria-pressed')") == "true"
 
 

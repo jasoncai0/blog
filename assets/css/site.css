@@ -482,6 +482,73 @@ ul.posts .summary { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; lin
   ul.posts li { flex-direction: column; gap: 4px; }
 }
 
+/* ---- 列表分页（纸感风格，与阅读状态筛选保持一致） ---- */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 16px;
+}
+.page-nums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.page-btn {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 6px 11px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.page-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: rgba(45, 49, 66, 0.28);
+}
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.page-btn[aria-current="page"] {
+  color: var(--accent);
+  border-color: rgba(191, 69, 32, 0.45);
+  background: rgba(191, 69, 32, 0.06);
+  font-weight: 600;
+}
+.page-num {
+  min-width: 30px;
+  padding: 6px 8px;
+  text-align: center;
+}
+.page-gap {
+  color: var(--soft);
+  font-size: 12px;
+  padding: 0 3px;
+  user-select: none;
+}
+.page-info {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .page-info {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 4px;
+  }
+}
+
 /* 阅读进度：顶部细条 + 右下角胶囊 + 续读提示 + 首页标记 */
 .rp-bar {
   position: fixed;

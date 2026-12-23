@@ -154,7 +154,8 @@ def test_short_post_fills_viewport(context, base):
 def test_home_mark_shares_row_with_tags(context, base):
     preset(context, {"hello": {"p": 62, "t": 0, "d": False}})
     page = context.new_page()
-    page.goto(base + "/")
+    page.goto(base + "/?read=reading")
+    page.wait_for_selector('li[data-progress-post="hello"]:not([hidden])')
     info = page.eval_on_selector('li[data-progress-post="hello"]', """li => {
       const tags = li.querySelector('.post-tags');
       const chip = tags.querySelector('.tag-chip');
@@ -220,6 +221,7 @@ def test_home_marks_refresh_after_bfcache(context, base):
     preset(context, {"hello": {"p": 62, "t": 0, "d": False}})
     page = context.new_page()
     page.goto(base + "/")
+    page.evaluate("""() => window.__revealPostItem?.(document.querySelector('li[data-progress-post="hello"]'))""")
     mark = page.locator('li[data-progress-post="hello"] .read-mark')
     assert mark.inner_text().strip() == "62%"
     # 模拟从文章页后退、页面由 bfcache 恢复：存储里已经是 100
@@ -236,13 +238,16 @@ def test_home_marks(context, base):
     })
     page = context.new_page()
     page.goto(base + "/")
+    page.evaluate("""() => window.__revealPostItem?.(document.querySelector('li[data-progress-post="hello"]'))""")
     hello = page.locator('li[data-progress-post="hello"] .read-mark')
     lww = page.locator('li[data-progress-post="ot-crdt-lww"] .read-mark')
     assert hello.count() == 1, "hello 那行应有进度标记"
     assert hello.inner_text().strip() == "62%"
     assert hello.is_visible(), "进度标记应可见"
+    page.evaluate("""() => window.__revealPostItem?.(document.querySelector('li[data-progress-post="ot-crdt-lww"]'))""")
     assert lww.inner_text().strip() == "读完"
     # 没读过的篇目不留可见空壳（节点留着，等服务器上的进度晚到）
+    page.evaluate("""() => window.__revealPostItem?.(document.querySelector('li[data-progress-post="agent-vs-computer"]'))""")
     empty = page.locator('li[data-progress-post="agent-vs-computer"] .read-mark')
     assert empty.inner_text().strip() == "" and not empty.is_visible()
 
@@ -254,8 +259,9 @@ def test_home_filter_by_read_state(context, base):
     page.goto(base + "/")
     page.wait_for_selector(".read-filter:not([hidden])")
     total = page.locator("ul.posts > li").count()
+    page_size = page.evaluate("() => window.__PAGE_SIZE || 20")
     assert total > 3
-    assert page.locator("ul.posts > li:visible").count() == total, "默认应该显示全部"
+    assert page.locator("ul.posts > li:visible").count() == min(total, page_size), "默认显示第 1 页"
 
     page.click('.read-filter button[data-read="done"]')
     page.wait_for_timeout(150)
@@ -269,12 +275,12 @@ def test_home_filter_by_read_state(context, base):
 
     page.click('.read-filter button[data-read="unread"]')
     page.wait_for_timeout(150)
-    assert page.locator("ul.posts > li:visible").count() == total - 2
+    assert page.locator("ul.posts > li:visible").count() == min(total - 2, page_size)
     assert page.locator('ul.posts > li:visible[data-progress-post="hello"]').count() == 0
 
     page.click('.read-filter button[data-read="all"]')
     page.wait_for_timeout(150)
-    assert page.locator("ul.posts > li:visible").count() == total
+    assert page.locator("ul.posts > li:visible").count() == min(total, page_size)
 
 
 def test_home_filter_deep_link(context, base):
@@ -312,7 +318,7 @@ def test_low_scroll_does_not_lower_home_mark(context, base):
     page = context.new_page()
     page.goto(base + "/posts/hello.html")
     page.wait_for_timeout(1500)
-    page.goto(base + "/")
+    page.goto(base + "/?read=reading")
     page.wait_for_selector('[data-progress-post="hello"] .read-mark')
     page.wait_for_timeout(200)
     text = page.locator('[data-progress-post="hello"] .read-mark').inner_text()

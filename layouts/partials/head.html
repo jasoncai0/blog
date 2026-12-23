@@ -24,6 +24,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#2d3142">
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "/rss.xml" | relURL }}">
+{{- if or .IsHome (eq .Kind "term") }}
+{{- $pageJs := resources.Get "js/pagination.js" | js.Build (dict "minify" true) | fingerprint }}
+<script type="module" src="{{ $pageJs.RelPermalink }}"></script>
+{{- end }}
 {{- if or .IsHome .IsPage }}
 {{- $priv := resources.Get "js/private-posts.js" | js.Build (dict "minify" true) | fingerprint }}
 <script type="module" src="{{ $priv.RelPermalink }}"></script>

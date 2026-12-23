@@ -72,11 +72,20 @@ function isFav(item) {
   return typeof window.__favIs === "function" && !!window.__favIs(item.dataset.progressPost);
 }
 
-function renderFilter() {
+function renderFilter(options = {}) {
+  let left = 0;
   for (const li of document.querySelectorAll("ul.posts > li[data-progress-post]")) {
     const state = readState(readEntry(homeStore, li.dataset.progressPost));
-    if (homeMode === "fav") li.hidden = !isFav(li);
-    else li.hidden = homeMode !== "all" && state !== homeMode;
+    const excluded = homeMode === "fav" ? !isFav(li) : homeMode !== "all" && state !== homeMode;
+    if (excluded) li.dataset.filterOut = "1";
+    else {
+      delete li.dataset.filterOut;
+      left += 1;
+    }
+    if (typeof window.__paginatePosts !== "function") li.hidden = excluded;
+  }
+  if (typeof window.__paginatePosts === "function") {
+    window.__paginatePosts({ resetPage: Boolean(options.resetPage), scrollTop: false });
   }
   for (const btn of document.querySelectorAll(".read-filter button[data-read]")) {
     btn.setAttribute("aria-pressed", btn.dataset.read === homeMode ? "true" : "false");
@@ -85,7 +94,6 @@ function renderFilter() {
   const list = document.querySelector("ul.posts");
   if (!list) return;
   let empty = list.parentElement.querySelector(".read-empty");
-  const left = list.querySelectorAll("li[data-progress-post]:not([hidden])").length;
   if (left) {
     empty?.remove();
     return;
@@ -140,8 +148,9 @@ function initHomeFilter() {
     const url = new URL(location.href);
     if (homeMode === "all") url.searchParams.delete("read");
     else url.searchParams.set("read", homeMode);
+    url.searchParams.delete("page");
     history.replaceState(null, "", url);
-    renderFilter();
+    renderFilter({ resetPage: true });
   });
 }
 
