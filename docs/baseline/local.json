@@ -98,6 +98,15 @@
   "pre": 0,
   "table": 3
  },
+ "agent-web-fetch-architecture-security": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 6,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
  "agentteams-v1-2-9-dev-squad": {
   "figure": 3,
   "h1": 1,
@@ -196,6 +205,24 @@
   "hr": 0,
   "pre": 2,
   "table": 5
+ },
+ "asset-llm-wiki-anti-knowledge-rot": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 7,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 2
+ },
+ "asset-llm-wiki-system-architecture": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 7,
+  "h3": 4,
+  "hr": 0,
+  "pre": 1,
+  "table": 3
  },
  "asset-tree-progressive-retrieval": {
   "figure": 2,
@@ -340,6 +367,15 @@
   "hr": 1,
   "pre": 1,
   "table": 0
+ },
+ "coding-to-video-agent-architecture": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 6,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 2
  },
  "completion-claims": {
   "figure": 3,
@@ -1619,6 +1655,15 @@
   "pre": 4,
   "table": 8
  },
+ "review-agent-architecture": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 8,
+  "h3": 4,
+  "hr": 0,
+  "pre": 1,
+  "table": 7
+ },
  "rsi-self-improvement": {
   "figure": 6,
   "h1": 1,
@@ -1703,11 +1748,11 @@
  "tool-skill-progressive-loading": {
   "figure": 6,
   "h1": 1,
-  "h2": 11,
-  "h3": 0,
+  "h2": 12,
+  "h3": 3,
   "hr": 0,
-  "pre": 0,
-  "table": 2
+  "pre": 3,
+  "table": 3
  },
  "vector-engine-milvus-es-pg": {
   "figure": 4,
