@@ -278,6 +278,15 @@
   "pre": 2,
   "table": 1
  },
+ "canda-orchestration-deep-dive": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 6,
+  "h3": 12,
+  "hr": 0,
+  "pre": 3,
+  "table": 5
+ },
  "canvas-preference-extraction": {
   "figure": 5,
   "h1": 1,
@@ -1200,7 +1209,7 @@
   "figure": 4,
   "h1": 1,
   "h2": 7,
-  "h3": 6,
+  "h3": 7,
   "hr": 0,
   "pre": 0,
   "table": 2
@@ -1349,6 +1358,15 @@
   "pre": 4,
   "table": 7
  },
+ "multi-agent-orchestration-orca-guide": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 5,
+  "h3": 14,
+  "hr": 5,
+  "pre": 9,
+  "table": 4
+ },
  "open-design-architecture": {
   "figure": 3,
   "h1": 1,
@@ -1429,6 +1447,15 @@
   "hr": 1,
   "pre": 0,
   "table": 0
+ },
+ "openai-skydive-architecture-reverse-engineering": {
+  "figure": 5,
+  "h1": 1,
+  "h2": 7,
+  "h3": 7,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
  },
  "opencode-architecture": {
   "figure": 4,
