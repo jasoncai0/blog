@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600">
+  <defs>
+    <marker id="f4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f4-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f4-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f4-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <style>
+    .f4-bg { fill: #ffffff; }
+    .f4-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f4-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f4-sub { font-size: 12px; fill: #64748b; }
+    .f4-actor { fill: #f8fafc; stroke: #475569; stroke-width: 1.4; rx: 6; }
+    .f4-actor-hi { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 6; }
+    .f4-actor-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; rx: 6; }
+    .f4-atxt { font-size: 12.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .f4-life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .f4-msg { fill: none; stroke: #334155; stroke-width: 1.5; }
+    .f4-msg-b { fill: none; stroke: #2563eb; stroke-width: 1.6; }
+    .f4-msg-r { fill: none; stroke: #dc2626; stroke-width: 1.6; }
+    .f4-msg-g { fill: none; stroke: #16a34a; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .f4-lbl { font-size: 11px; fill: #1e293b; }
+    .f4-lbl-b { font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+    .f4-lbl-r { font-size: 11px; font-weight: 600; fill: #b91c1c; }
+    .f4-phase { fill: #f1f5f9; rx: 4; }
+    .f4-ptxt { font-size: 11px; font-weight: 700; fill: #475569; }
+    .f4-note { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.2; rx: 4; }
+    .f4-ntxt { font-size: 10.5px; fill: #92400e; }
+  </style>
+
+  <rect class="f4-bg" width="1120" height="600" rx="8"/>
+  <text x="28" y="34" class="f4-font f4-title">全双工实时交互时序：即时响应、语音打断回滚与两层安全拦截</text>
+  <text x="28" y="54" class="f4-font f4-sub">完整覆盖：话音未落启动 → 坐标栅栏校验 → Barge-in 截断 KV 回滚 → Tier 1 隐层探针冻结升级 Tier 2 / 双击 Esc 急停</text>
+
+  <!-- Actors -->
+  <rect x="40" y="72" width="120" height="36" class="f4-actor"/>
+  <text x="100" y="95" class="f4-font f4-atxt">用户 (Human)</text>
+
+  <rect x="235" y="72" width="170" height="36" class="f4-actor-hi"/>
+  <text x="320" y="95" class="f4-font f4-atxt">端侧 Native Harness</text>
+
+  <rect x="475" y="72" width="160" height="36" class="f4-actor"/>
+  <text x="555" y="95" class="f4-font f4-atxt">Relay + Transceiver</text>
+
+  <rect x="700" y="72" width="160" height="36" class="f4-actor-hi"/>
+  <text x="780" y="95" class="f4-font f4-atxt">GPT-6.1 Terra</text>
+
+  <rect x="920" y="72" width="168" height="36" class="f4-actor-red"/>
+  <text x="1004" y="95" class="f4-font f4-atxt" fill="#991b1b">安全栈 (Tier 1 / Tier 2)</text>
+
+  <!-- Lifelines -->
+  <line x1="100" y1="108" x2="100" y2="578" class="f4-life"/>
+  <line x1="320" y1="108" x2="320" y2="578" class="f4-life"/>
+  <line x1="555" y1="108" x2="555" y2="578" class="f4-life"/>
+  <line x1="780" y1="108" x2="780" y2="578" class="f4-life"/>
+  <line x1="1004" y1="108" x2="1004" y2="578" class="f4-life"/>
+
+  <!-- Phase 1 -->
+  <rect x="28" y="122" width="1064" height="20" class="f4-phase"/>
+  <text x="38" y="136" class="f4-font f4-ptxt">阶段 1 · 话音未落即启动（全双工建连 + 亚毫秒安全放行）</text>
+
+  <path d="M 100 162 L 320 162" class="f4-msg" marker-end="url(#f4-arr)"/>
+  <text x="112" y="156" class="f4-font f4-lbl">1. Control+Space 开口："把左边表格..."</text>
+
+  <path d="M 320 184 L 555 184" class="f4-msg-b" marker-end="url(#f4-arr-blue)"/>
+  <text x="332" y="178" class="f4-font f4-lbl-b">2. WebRTC 上行：H.264 + Opus 原生流</text>
+
+  <path d="M 555 202 L 780 202" class="f4-msg-b" marker-end="url(#f4-arr-blue)"/>
+  <text x="568" y="196" class="f4-font f4-lbl-b">3. 解复用并推送变化帧 + 音频 Token</text>
+
+  <path d="M 780 226 L 1004 226" class="f4-msg-r" marker-end="url(#f4-arr-red)"/>
+  <text x="792" y="220" class="f4-font f4-lbl-r">4. 吐出动作 #1 + 隐层激活向量</text>
+
+  <path d="M 1004 246 L 780 246" class="f4-msg-g" marker-end="url(#f4-arr-green)"/>
+  <text x="802" y="240" class="f4-font f4-lbl" fill="#15803d">5. Tier 1 探针放行 (&lt;1ms)</text>
+
+  <path d="M 780 268 L 320 268" class="f4-msg-b" marker-end="url(#f4-arr-blue)"/>
+  <text x="350" y="262" class="f4-font f4-lbl-b">6. DataChannel 下发 click#1(x, y, win_id)</text>
+
+  <path d="M 320 292 L 780 292" class="f4-msg-g" marker-end="url(#f4-arr-green)"/>
+  <text x="342" y="286" class="f4-font f4-lbl" fill="#15803d">7. 坐标栅栏校验通过 → 注入点击 → 回传 ack(#1)</text>
+
+  <!-- Phase 2 -->
+  <rect x="28" y="308" width="1064" height="20" class="f4-phase"/>
+  <text x="38" y="322" class="f4-font f4-ptxt">阶段 2 · 语音中途打断（Barge-in 改向 + KV-Cache 事务回滚）</text>
+
+  <path d="M 100 348 L 320 348" class="f4-msg-b" marker-end="url(#f4-arr-blue)"/>
+  <text x="108" y="342" class="f4-font f4-lbl-b">8. 语音打断："别导出，删行发邮件"</text>
+
+  <path d="M 320 370 L 780 370" class="f4-msg-b" marker-end="url(#f4-arr-blue)"/>
+  <text x="342" y="364" class="f4-font f4-lbl-b">9. 清空本地未执行队列 + 上报 last_ack=#1 + 新音频流</text>
+
+  <rect x="676" y="380" width="208" height="30" class="f4-note"/>
+  <text x="688" y="399" class="f4-font f4-ntxt">KV 指针截断回滚至 #1，消除脏记忆</text>
+
+  <!-- Phase 3 -->
+  <rect x="28" y="422" width="1064" height="20" class="f4-phase"/>
+  <text x="38" y="436" class="f4-font f4-ptxt">阶段 3 · 高危动作同步拦截与物理急停兜底</text>
+
+  <path d="M 780 462 L 1004 462" class="f4-msg-r" marker-end="url(#f4-arr-red)"/>
+  <text x="790" y="456" class="f4-font f4-lbl-r">10. 计划批量删除并发送邮件 + 激活态</text>
+
+  <rect x="916" y="472" width="174" height="32" class="f4-actor-red"/>
+  <text x="1003" y="492" class="f4-font f4-lbl-r" text-anchor="middle">Tier 1 冻结 → 升级 Tier 2 复核</text>
+
+  <path d="M 1004 522 L 320 522" class="f4-msg-r" marker-end="url(#f4-arr-red)"/>
+  <text x="410" y="516" class="f4-font f4-lbl-r">11. 阻断执行，下发 Visual Friction 人工确认浮层</text>
+
+  <path d="M 100 558 L 320 558" class="f4-msg-r" marker-end="url(#f4-arr-red)"/>
+  <text x="110" y="552" class="f4-font f4-lbl-r">12. 若发现异常：双击 Esc / 动物理鼠标</text>
+
+  <path d="M 320 572 L 780 572" class="f4-msg-r" stroke-dasharray="4 3" marker-end="url(#f4-arr-red)"/>
+  <text x="342" y="566" class="f4-font f4-lbl-r">本地零延迟切断 CGEvent/SendInput → 上报 session_abort</text>
+</svg>

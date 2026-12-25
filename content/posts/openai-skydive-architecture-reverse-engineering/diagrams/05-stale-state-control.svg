@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440">
+  <defs>
+    <marker id="f5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f5-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="f5-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="f5-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    .f5-bg { fill: #ffffff; }
+    .f5-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f5-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f5-sub { font-size: 12px; fill: #64748b; }
+    .f5-st-obs { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; rx: 10; }
+    .f5-st-act { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.6; rx: 10; }
+    .f5-st-chk { fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; rx: 10; }
+    .f5-st-hold { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; rx: 10; }
+    .f5-st-end { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; rx: 10; }
+    .f5-h { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .f5-p { font-size: 11px; fill: #475569; text-anchor: middle; }
+    .f5-edge { font-size: 11px; font-weight: 600; fill: #334155; }
+    .f5-edge-r { font-size: 11px; font-weight: 600; fill: #b91c1c; }
+    .f5-edge-a { font-size: 11px; font-weight: 600; fill: #b45309; }
+    .f5-line { fill: none; stroke: #334155; stroke-width: 1.5; }
+    .f5-line-g { fill: none; stroke: #16a34a; stroke-width: 1.6; }
+    .f5-line-a { fill: none; stroke: #d97706; stroke-width: 1.6; stroke-dasharray: 5 3; }
+    .f5-line-r { fill: none; stroke: #dc2626; stroke-width: 1.7; }
+    .f5-foot { fill: #f8fafc; stroke: #e2e8f0; rx: 6; }
+  </style>
+
+  <rect class="f5-bg" width="1120" height="440" rx="8"/>
+  <text x="28" y="34" class="f5-font f5-title">延迟错位防护与人机控制权仲裁状态机</text>
+  <text x="28" y="54" class="f5-font f5-sub">防止「基于旧画面点击 → 误入意外状态 → 持续幻觉雪崩」：通过坐标栅栏丢弃、Drop-Oldest 与物理抢占守住稳态</text>
+
+  <!-- State 1: Observe -->
+  <rect x="44" y="148" width="196" height="84" class="f5-st-obs"/>
+  <text x="142" y="176" class="f5-font f5-h">观察态 (Observing)</text>
+  <text x="142" y="196" class="f5-font f5-p">持续采最新帧 (Drop-Oldest)</text>
+  <text x="142" y="214" class="f5-font f5-p">仅看画面与听语音，不注入</text>
+
+  <!-- State 2: Fence Check -->
+  <rect x="330" y="148" width="212" height="84" class="f5-st-chk"/>
+  <text x="436" y="176" class="f5-font f5-h">端侧栅栏校验 (Fencing)</text>
+  <text x="436" y="196" class="f5-font f5-p">核对 win_id / 焦点边界</text>
+  <text x="436" y="214" class="f5-font f5-p">核对 action_seq 因果序号</text>
+
+  <!-- State 3: Execute -->
+  <rect x="634" y="148" width="204" height="84" class="f5-st-act"/>
+  <text x="736" y="176" class="f5-font f5-h">执行态 (Acting)</text>
+  <text x="736" y="196" class="f5-font f5-p">宏动作插值 + 注入事件</text>
+  <text x="736" y="214" class="f5-font f5-p">回传 ack 并等结果稳态帧</text>
+
+  <!-- State 4: Human Yield / Safety Hold -->
+  <rect x="330" y="294" width="212" height="78" class="f5-st-hold"/>
+  <text x="436" y="320" class="f5-font f5-h" fill="#991b1b">让权 / 冻结态 (Yielded)</text>
+  <text x="436" y="340" class="f5-font f5-p">切断本地注入 + 销毁软件光标</text>
+  <text x="436" y="358" class="f5-font f5-p">通知云端截断回滚在途 KV</text>
+
+  <!-- State 5: Terminal Aborted / Done -->
+  <rect x="916" y="148" width="164" height="84" class="f5-st-end"/>
+  <rect x="922" y="154" width="152" height="72" fill="none" stroke="#334155" stroke-width="1" rx="7"/>
+  <text x="998" y="182" class="f5-font f5-h">会话终止</text>
+  <text x="998" y="202" class="f5-font f5-p">任务完成 / 双击 Esc</text>
+  <text x="998" y="218" class="f5-font f5-p">释放权限与控制权</text>
+
+  <!-- Transitions -->
+  <path d="M 240 182 L 330 182" class="f5-line" marker-end="url(#f5-arr)"/>
+  <text x="248" y="174" class="f5-font f5-edge">收到云端动作</text>
+
+  <path d="M 542 182 L 634 182" class="f5-line-g" marker-end="url(#f5-arr-green)"/>
+  <text x="550" y="174" class="f5-font f5-edge" fill="#15803d">指纹一致放行</text>
+
+  <!-- Stale drop loop back to Observe -->
+  <path d="M 436 148 L 436 102 L 142 102 L 142 148" class="f5-line-a" marker-end="url(#f5-arr-amber)"/>
+  <text x="190" y="94" class="f5-font f5-edge-a">窗口已切走 / 弹窗遮挡 → 直接丢弃陈旧指令，回退重采</text>
+
+  <!-- Execution done loop back to Observe -->
+  <path d="M 736 148 L 736 78 L 116 78 L 116 148" class="f5-line-g" stroke-dasharray="4 3" marker-end="url(#f5-arr-green)"/>
+  <text x="464" y="72" class="f5-font f5-edge" fill="#15803d">收到下一帧 (last_seq &gt;= N) → 因果闭环完成</text>
+
+  <!-- Human override / Tier 1 block to Yielded -->
+  <path d="M 736 232 L 736 333 L 542 333" class="f5-line-r" marker-end="url(#f5-arr-red)"/>
+  <text x="556" y="325" class="f5-font f5-edge-r">人类动键鼠 / 语音打断 / Tier 1 拦截</text>
+
+  <path d="M 436 232 L 436 294" class="f5-line-r" marker-end="url(#f5-arr-red)"/>
+  <text x="444" y="268" class="f5-font f5-edge-r">高危确认冻结</text>
+
+  <!-- Resume from Yielded to Observe -->
+  <path d="M 330 333 L 142 333 L 142 232" class="f5-line" marker-end="url(#f5-arr)"/>
+  <text x="152" y="324" class="f5-font f5-edge">人类停稳或确认放行</text>
+
+  <!-- Abort to Terminal -->
+  <path d="M 838 190 L 916 190" class="f5-line" marker-end="url(#f5-arr)"/>
+  <text x="850" y="182" class="f5-font f5-edge">完成/中止</text>
+  <path d="M 542 356 L 998 356 L 998 232" class="f5-line-r" stroke-dasharray="5 3" marker-end="url(#f5-arr-red)"/>
+  <text x="720" y="372" class="f5-font f5-edge-r">双击 Esc 硬熔断直达终态</text>
+
+  <!-- Bottom note -->
+  <rect x="28" y="392" width="1064" height="36" class="f5-foot"/>
+  <text x="44" y="414" class="f5-font" font-size="11.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">物理边界：</tspan>在弱网（RTT &gt; 800ms）或高频动态画面（游戏/行情盘口）下，状态机会频繁走「丢弃陈旧指令」回路，退化为卡顿重对齐，避免失控乱点。</text>
+</svg>

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620">
+  <defs>
+    <marker id="f1-arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="f1-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone-client { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
+    .f1-zone-edge { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.5; rx: 10; }
+    .f1-zone-core { fill: #fefce8; stroke: #fcd34d; stroke-width: 1.5; rx: 10; }
+    .f1-zone-lbl { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .f1-zone-tag { font-size: 11px; fill: #64748b; }
+    .f1-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 6; }
+    .f1-box-blue { fill: #ffffff; stroke: #3b82f6; stroke-width: 1.4; rx: 6; }
+    .f1-box-red { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.4; rx: 6; }
+    .f1-box-amber { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.4; rx: 6; }
+    .f1-h { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .f1-p { font-size: 11px; fill: #475569; }
+    .f1-edge-lbl { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    .f1-edge-blue { font-size: 10.5px; font-weight: 600; fill: #1d4ed8; }
+    .f1-edge-red { font-size: 10.5px; font-weight: 600; fill: #b91c1c; }
+    .f1-line { fill: none; stroke: #334155; stroke-width: 1.5; }
+    .f1-line-blue { fill: none; stroke: #2563eb; stroke-width: 1.8; }
+    .f1-line-amber { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f1-line-red { fill: none; stroke: #dc2626; stroke-width: 1.6; }
+  </style>
+
+  <rect class="f1-bg" width="1120" height="620" rx="8"/>
+  <text x="28" y="34" class="f1-font f1-title">OpenAI Skydive 端云分层架构与核心模块拓扑</text>
+  <text x="28" y="54" class="f1-font f1-sub">三方协同：端侧 Native Harness（采集/校验/急停） + 分离式 WebRTC 接入（Relay/Transceiver） + GPT-6.1 Terra 同步安全栈</text>
+
+  <!-- Zone 1: Desktop Client -->
+  <rect x="28" y="74" width="320" height="516" class="f1-zone-client"/>
+  <text x="44" y="98" class="f1-font f1-zone-lbl">端侧 Native Harness</text>
+  <text x="44" y="114" class="f1-font f1-zone-tag">ChatGPT Desktop (macOS 26+ / Windows)</text>
+
+  <rect x="44" y="130" width="288" height="68" class="f1-box"/>
+  <text x="56" y="150" class="f1-font f1-h">1. 音视频硬件采集引擎</text>
+  <text x="56" y="168" class="f1-font f1-p">ScreenCaptureKit / DXGI (排除自身叠加层)</text>
+  <text x="56" y="184" class="f1-font f1-p">H.264 零 B 帧编码 + Opus 麦克风直采</text>
+
+  <rect x="44" y="212" width="288" height="64" class="f1-box"/>
+  <text x="56" y="232" class="f1-font f1-h">2. 语义感知与坐标映射桥</text>
+  <text x="56" y="250" class="f1-font f1-p">AXUIElement / UI Automation 窗口元数据</text>
+  <text x="56" y="266" class="f1-font f1-p">多屏拓扑、DPI 缩放与归一化坐标转换</text>
+
+  <rect x="44" y="290" width="288" height="64" class="f1-box-blue"/>
+  <text x="56" y="310" class="f1-font f1-h">3. WebRTC 客户端传输栈</text>
+  <text x="56" y="328" class="f1-font f1-p">媒体轨 (DTLS-SRTP) + 控制轨 (DataChannel)</text>
+  <text x="56" y="344" class="f1-font f1-p">回传 action_seq ACK 与帧采集时间戳</text>
+
+  <rect x="44" y="368" width="288" height="64" class="f1-box"/>
+  <text x="56" y="388" class="f1-font f1-h">4. 叠加层与软件光标渲染器</text>
+  <text x="56" y="406" class="f1-font f1-p">透明置顶窗：Guide 圈选引导 / 独立软件指针</text>
+  <text x="56" y="422" class="f1-font f1-p">Visual Friction 高危人工确认浮层</text>
+
+  <rect x="44" y="446" width="288" height="64" class="f1-box"/>
+  <text x="56" y="466" class="f1-font f1-h">5. 坐标栅栏与本地事件注入</text>
+  <text x="56" y="484" class="f1-font f1-p">核对前台窗口防点穿 + 宏动作平滑插值</text>
+  <text x="56" y="500" class="f1-font f1-p">CGEvent (macOS) / SendInput (Windows)</text>
+
+  <rect x="44" y="524" width="288" height="52" class="f1-box-red"/>
+  <text x="56" y="544" class="f1-font f1-h" fill="#991b1b">6. 物理抢占与零延迟硬熔断</text>
+  <text x="56" y="562" class="f1-font f1-p">物理键鼠移动 / 双击 Esc 立即切断本地注入</text>
+
+  <!-- Internal client arrows (routed cleanly outside/between cards) -->
+  <path d="M 188 198 L 188 212" class="f1-line" marker-end="url(#f1-arr-dark)"/>
+  <path d="M 188 276 L 188 290" class="f1-line" marker-end="url(#f1-arr-dark)"/>
+  <path d="M 188 354 L 188 368" class="f1-line" marker-end="url(#f1-arr-dark)"/>
+  <path d="M 188 432 L 188 446" class="f1-line" marker-end="url(#f1-arr-dark)"/>
+  <path d="M 188 524 L 188 510" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+
+  <!-- Zone 2: Split WebRTC Network -->
+  <rect x="392" y="74" width="292" height="516" class="f1-zone-edge"/>
+  <text x="408" y="98" class="f1-font f1-zone-lbl">分离式 WebRTC 接入网</text>
+  <text x="408" y="114" class="f1-font f1-zone-tag">Edge Relay + Transceiver 解耦架构</text>
+
+  <rect x="408" y="148" width="260" height="104" class="f1-box-blue"/>
+  <text x="420" y="170" class="f1-font f1-h">Edge Relay 边缘转发集群</text>
+  <text x="420" y="190" class="f1-font f1-p">• 仅读 STUN ufrag 与路由提示</text>
+  <text x="420" y="208" class="f1-font f1-p">• 不解密媒体、无重状态</text>
+  <text x="420" y="226" class="f1-font f1-p">• 重启后借下个 STUN 包瞬时恢复</text>
+
+  <rect x="444" y="278" width="188" height="48" class="f1-box"/>
+  <text x="466" y="299" class="f1-font f1-h">Redis 会话路由表</text>
+  <text x="466" y="316" class="f1-font f1-p">ufrag ↔ Transceiver 映射</text>
+
+  <rect x="408" y="356" width="260" height="120" class="f1-box-blue"/>
+  <text x="420" y="378" class="f1-font f1-h">Transceiver 媒体终结池</text>
+  <text x="420" y="398" class="f1-font f1-p">• 共享单 UDP 端口承载海量会话</text>
+  <text x="420" y="416" class="f1-font f1-p">• 终结 ICE / DTLS / SRTP 加解密</text>
+  <text x="420" y="434" class="f1-font f1-p">• 音视频与 JSON 信令解复用</text>
+  <text x="420" y="452" class="f1-font f1-p">• 会话粘性路由至固定 GPU 槽位</text>
+
+  <rect x="408" y="504" width="260" height="68" class="f1-box"/>
+  <text x="420" y="524" class="f1-font f1-h">临时隐私管线 (Ephemeral)</text>
+  <text x="420" y="542" class="f1-font f1-p">原始视频/音频流不持久化落盘</text>
+  <text x="420" y="558" class="f1-font f1-p">仅安全触发时记录脱敏审计摘要</text>
+
+  <path d="M 538 252 L 538 278" class="f1-line" marker-start="url(#f1-arr-dark)" marker-end="url(#f1-arr-dark)"/>
+  <path d="M 538 326 L 538 356" class="f1-line-blue" marker-start="url(#f1-arr-blue)" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Zone 3: Cloud Inference & Safety -->
+  <rect x="728" y="74" width="364" height="516" class="f1-zone-core"/>
+  <text x="744" y="98" class="f1-font f1-zone-lbl">云端推理与同步安全中枢</text>
+  <text x="744" y="114" class="f1-font f1-zone-tag">GPT-6.1 Terra + Two-Tier Activation Probes</text>
+
+  <rect x="744" y="132" width="332" height="82" class="f1-box"/>
+  <text x="756" y="152" class="f1-font f1-h">流式多模态前处理 (推演)</text>
+  <text x="756" y="170" class="f1-font f1-p">• 时间维：1–3+ FPS 变化帧/因果关键帧提取</text>
+  <text x="756" y="186" class="f1-font f1-p">• 空间维：全局低清 + 光标/脏矩形高清 ROI</text>
+  <text x="756" y="202" class="f1-font f1-p">• 音频直转原生 Token (跳过外部 ASR)</text>
+
+  <rect x="744" y="232" width="332" height="106" class="f1-box-amber"/>
+  <text x="756" y="254" class="f1-font f1-h">GPT-6.1 Terra 实时推理引擎</text>
+  <text x="756" y="274" class="f1-font f1-p">• GPU 持久化会话 + 增量 KV-Cache 保活</text>
+  <text x="756" y="292" class="f1-font f1-p">• 联合输出：抽象动作原语 + 下行语音流</text>
+  <text x="756" y="310" class="f1-font f1-p">• 档位：Default (17x) / Fastest (26x, 9x 配额)</text>
+  <text x="756" y="328" class="f1-font f1-p">• Barge-in 时按已 ACK 序号截断回滚 KV</text>
+
+  <rect x="744" y="362" width="332" height="92" class="f1-box-red"/>
+  <text x="756" y="384" class="f1-font f1-h" fill="#991b1b">Tier 1：同步激活探针 (Activation Probes)</text>
+  <text x="756" y="404" class="f1-font f1-p">• 挂载于主模型特定隐层，逐 Token 同步打分</text>
+  <text x="756" y="422" class="f1-font f1-p">• 亚毫秒级识别高危命令、转账与视觉注入</text>
+  <text x="756" y="440" class="f1-font f1-p">• 99% 常规操作零感知延迟直接放行</text>
+
+  <rect x="744" y="476" width="332" height="96" class="f1-box-red"/>
+  <text x="756" y="498" class="f1-font f1-h" fill="#991b1b">Tier 2：升级推理仲裁器 (Escalation)</text>
+  <text x="756" y="518" class="f1-font f1-p">• Tier 1 亮红灯时当场冻结 DataChannel 下发</text>
+  <text x="756" y="536" class="f1-font f1-p">• 重型推理模型深度复核上下文与权限风险</text>
+  <text x="756" y="554" class="f1-font f1-p">• 不可逆操作强制下发端侧人工确认浮层</text>
+
+  <path d="M 910 214 L 910 232" class="f1-line" marker-end="url(#f1-arr-dark)"/>
+  <path d="M 910 338 L 910 362" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+  <text x="918" y="354" class="f1-font f1-edge-red">隐层激活向量</text>
+  <path d="M 910 454 L 910 476" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+  <text x="918" y="469" class="f1-font f1-edge-red">高危升级</text>
+
+  <!-- Cross-zone connections -->
+  <path d="M 332 316 L 370 316 L 370 198 L 408 198" class="f1-line-blue" marker-start="url(#f1-arr-blue)" marker-end="url(#f1-arr-blue)"/>
+  <rect x="348" y="156" width="56" height="32" fill="#ffffff" opacity="0.92" rx="3"/>
+  <text x="352" y="170" class="f1-font f1-edge-blue">WebRTC</text>
+  <text x="352" y="184" class="f1-font f1-edge-blue">全双工</text>
+
+  <path d="M 668 394 L 700 394 L 700 172 L 744 172" class="f1-line-blue" marker-end="url(#f1-arr-blue)"/>
+  <text x="676" y="162" class="f1-font f1-edge-blue">上行流</text>
+
+  <path d="M 744 412 L 668 412" class="f1-line" marker-end="url(#f1-arr-dark)"/>
+  <text x="680" y="405" class="f1-font f1-edge-lbl">低危放行</text>
+
+  <path d="M 744 524 L 702 524 L 702 446 L 668 446" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+  <rect x="670" y="476" width="54" height="18" fill="#ffffff" opacity="0.92" rx="3"/>
+  <text x="674" y="489" class="f1-font f1-edge-red">阻断/确认</text>
+
+  <path d="M 744 548 L 668 548" class="f1-line-amber" marker-end="url(#f1-arr-amber)"/>
+  <text x="680" y="542" class="f1-font f1-p">审计摘要</text>
+</svg>

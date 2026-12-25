@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460">
+  <defs>
+    <marker id="f2-arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f2-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-font { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-band-old { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+    .f2-band-new { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.5; rx: 10; }
+    .f2-badge-old { fill: #e2e8f0; rx: 4; }
+    .f2-badge-new { fill: #ccfbf1; rx: 4; }
+    .f2-btxt-old { font-size: 12px; font-weight: 700; fill: #334155; }
+    .f2-btxt-new { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .f2-step-old { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 6; }
+    .f2-step-new { fill: #ffffff; stroke: #14b8a6; stroke-width: 1.4; rx: 6; }
+    .f2-step-gate { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.4; rx: 6; }
+    .f2-h { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+    .f2-p { font-size: 11px; fill: #475569; }
+    .f2-metric { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .f2-metric-old { font-size: 12px; font-weight: 700; fill: #64748b; }
+    .f2-line-gray { fill: none; stroke: #64748b; stroke-width: 1.5; }
+    .f2-line-teal { fill: none; stroke: #0d9488; stroke-width: 1.8; }
+    .f2-line-dash { fill: none; stroke: #0d9488; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .f2-line-red { fill: none; stroke: #dc2626; stroke-width: 1.5; }
+  </style>
+
+  <rect class="f2-bg" width="1120" height="460" rx="8"/>
+  <text x="28" y="34" class="f2-font f2-title">半双工截屏循环 vs Skydive 全双工流式闭环</text>
+  <text x="28" y="54" class="f2-font f2-sub">核心差异：消除串行 HTTP 截屏与外部 ASR 等待，把安全检查前移至推理隐层，将 OSWorld 2.1 平均耗时从 ~11 分钟压至 ~2 分钟</text>
+
+  <!-- Top Band: Legacy Half-Duplex -->
+  <rect x="28" y="74" width="1064" height="148" class="f2-band-old"/>
+  <rect x="44" y="88" width="220" height="24" class="f2-badge-old"/>
+  <text x="54" y="104" class="f2-font f2-btxt-old">传统 Computer Use（半双工回合制）</text>
+  <text x="840" y="104" class="f2-font f2-metric-old">单步 RTT ~5–8s · 无法感知动画</text>
+
+  <rect x="44" y="126" width="142" height="58" class="f2-step-old"/>
+  <text x="56" y="148" class="f2-font f2-h">1. 静态截屏</text>
+  <text x="56" y="166" class="f2-font f2-p">整屏 PNG 编码上传</text>
+
+  <rect x="218" y="126" width="150" height="58" class="f2-step-old"/>
+  <text x="230" y="148" class="f2-font f2-h">2. 外部 ASR + 重算</text>
+  <text x="230" y="166" class="f2-font f2-p">历史图重拼，KV 易失效</text>
+
+  <rect x="400" y="126" width="150" height="58" class="f2-step-old"/>
+  <text x="412" y="148" class="f2-font f2-h">3. 事后安全审查</text>
+  <text x="412" y="166" class="f2-font f2-p">外挂模型串行等待</text>
+
+  <rect x="582" y="126" width="146" height="58" class="f2-step-old"/>
+  <text x="594" y="148" class="f2-font f2-h">4. 执行单次点击</text>
+  <text x="594" y="166" class="f2-font f2-p">缺乏窗口围栏校验</text>
+
+  <rect x="760" y="126" width="156" height="58" class="f2-step-old"/>
+  <text x="772" y="148" class="f2-font f2-h">5. 强制休眠等待</text>
+  <text x="772" y="166" class="f2-font f2-p">等 UI 静止再下一轮</text>
+
+  <rect x="946" y="126" width="130" height="58" class="f2-step-old"/>
+  <text x="958" y="148" class="f2-font f2-h">瓶颈总结</text>
+  <text x="958" y="166" class="f2-font f2-p">中途不可打断改向</text>
+
+  <path d="M 186 155 L 218 155" class="f2-line-gray" marker-end="url(#f2-arr-gray)"/>
+  <path d="M 368 155 L 400 155" class="f2-line-gray" marker-end="url(#f2-arr-gray)"/>
+  <path d="M 550 155 L 582 155" class="f2-line-gray" marker-end="url(#f2-arr-gray)"/>
+  <path d="M 728 155 L 760 155" class="f2-line-gray" marker-end="url(#f2-arr-gray)"/>
+  <path d="M 838 184 L 838 206 L 115 206 L 115 184" class="f2-line-gray" stroke-dasharray="4 3" marker-end="url(#f2-arr-gray)"/>
+
+  <!-- Bottom Band: Skydive Full-Duplex -->
+  <rect x="28" y="242" width="1064" height="196" class="f2-band-new"/>
+  <rect x="44" y="256" width="248" height="24" class="f2-badge-new"/>
+  <text x="54" y="272" class="f2-font f2-btxt-new">Skydive 实时架构（全双工并行流水线）</text>
+  <text x="724" y="272" class="f2-font f2-metric">Default 17x / Fastest 26x · 最高 ~300 次点击/分 (~200ms)</text>
+
+  <!-- Parallel Inputs -->
+  <rect x="44" y="294" width="196" height="52" class="f2-step-new"/>
+  <text x="56" y="314" class="f2-font f2-h">连续 H.264 桌面视频流</text>
+  <text x="56" y="332" class="f2-font f2-p">1–3+ FPS 变化帧 + 局部高清 ROI</text>
+
+  <rect x="44" y="358" width="196" height="52" class="f2-step-new"/>
+  <text x="56" y="378" class="f2-font f2-h">连续 Opus 麦克风音频流</text>
+  <text x="56" y="396" class="f2-font f2-p">直转原生音频 Token (话音未落即动)</text>
+
+  <!-- Core Streaming Model -->
+  <rect x="282" y="302" width="224" height="100" class="f2-step-new"/>
+  <text x="294" y="324" class="f2-font f2-h">GPT-6.1 Terra 增量推理</text>
+  <text x="294" y="344" class="f2-font f2-p">• GPU 持久化 KV-Cache 追加命中</text>
+  <text x="294" y="362" class="f2-font f2-p">• 实时感知加载条/下拉菜单动效</text>
+  <text x="294" y="380" class="f2-font f2-p">• 并行吐出：动作原语 + 下行语音</text>
+
+  <!-- Sync Safety Gate -->
+  <rect x="548" y="302" width="206" height="100" class="f2-step-gate"/>
+  <text x="560" y="324" class="f2-font f2-h" fill="#991b1b">同步激活探针门控</text>
+  <text x="560" y="344" class="f2-font f2-p">• Tier 1 隐层亚毫秒级判毒</text>
+  <text x="560" y="362" class="f2-font f2-p">• 低危零延迟直通 DataChannel</text>
+  <text x="560" y="380" class="f2-font f2-p">• 高危冻结并升级 Tier 2 / 确认</text>
+
+  <!-- Native Execution -->
+  <rect x="798" y="302" width="276" height="100" class="f2-step-new"/>
+  <text x="810" y="324" class="f2-font f2-h">端侧执行 + 坐标栅栏 + 实时反馈</text>
+  <text x="810" y="344" class="f2-font f2-p">• 核对窗口指纹，过时指令直接丢弃</text>
+  <text x="810" y="362" class="f2-font f2-p">• 宏动作本地平滑插值 + 软件光标渲染</text>
+  <text x="810" y="380" class="f2-font f2-p">• 物理键鼠抢占 / 双击 Esc 零延迟急停</text>
+
+  <path d="M 240 320 L 282 332" class="f2-line-teal" marker-end="url(#f2-arr-teal)"/>
+  <path d="M 240 384 L 282 372" class="f2-line-teal" marker-end="url(#f2-arr-teal)"/>
+  <path d="M 506 352 L 548 352" class="f2-line-red" marker-end="url(#f2-arr-red)"/>
+  <path d="M 754 352 L 798 352" class="f2-line-teal" marker-end="url(#f2-arr-teal)"/>
+  <path d="M 936 402 L 936 426 L 142 426 L 142 410" class="f2-line-dash" marker-end="url(#f2-arr-teal)"/>
+  <text x="456" y="421" class="f2-font f2-p" fill="#0f766e">画面变化与 action_seq ACK 持续回流，全双工闭环不断流</text>
+</svg>
