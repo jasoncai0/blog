@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Canda 编排层五段管线与六大雷区交互面板</title>
+<style>
+  :root {
+    --paper: #f5f5f5; --card: #faf9f6; --ink: #2d3142; --muted: #4f5d75;
+    --accent: #bf4520; --teal: #0f766e; --danger: #b91c1c; --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.55; }
+  body { padding: 16px 18px 18px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .hint { font-size: 12px; color: var(--muted); margin-right: 4px; }
+  .pill { font-family: var(--sans); font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 5px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .pill[data-active="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+  @media (max-width: 680px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .st { padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 6px; background: var(--card); transition: all .15s; min-width: 0; }
+  .st[data-hi="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #fff; }
+  .st[data-dim="true"] { opacity: 0.42; }
+  .st-t { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-s { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .st-p { font-family: var(--mono); font-size: 11px; color: var(--danger); margin-top: 4px; }
+  .detail { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; }
+  .d-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 9px; }
+  .d-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .d-mech { font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+  .col-h { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .col-h.bad { color: var(--danger); }
+  .col-h.ok { color: var(--teal); }
+  .col-h.why { color: var(--ink); }
+  .col-p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span class="hint">高频雷区：</span>
+    <button type="button" class="pill" data-pit="p1" data-active="true">坑 1 挂起期插话</button>
+    <button type="button" class="pill" data-pit="p2">坑 2 重放重调 LLM</button>
+    <button type="button" class="pill" data-pit="p3">坑 3 跨端 SSE 丢帧</button>
+    <button type="button" class="pill" data-pit="p4">坑 4 DAG 半路炸裂</button>
+    <button type="button" class="pill" data-pit="p5">坑 5 滑窗毁缓存</button>
+    <button type="button" class="pill" data-pit="p6">坑 6 事务内 IO 雪崩</button>
+  </div>
+
+  <div class="stages">
+    <div class="st" data-stage="intake"><div class="st-t">1. 指令接入与收敛</div><div class="st-s">turn_epoch 栅栏代数</div><div class="st-p">雷区：坑 1</div></div>
+    <div class="st" data-stage="replay"><div class="st-t">2. 确定性重放水合</div><div class="st-s">Event + 分段归档</div><div class="st-p">雷区：坑 2 · 坑 5</div></div>
+    <div class="st" data-stage="compile"><div class="st-t">3. DAG 静态编译</div><div class="st-s">无环/占位符/配额预检</div><div class="st-p">雷区：坑 4</div></div>
+    <div class="st" data-stage="tx"><div class="st-t">4. 事务与 Outbox</div><div class="st-s">T1/T2 零远程调用</div><div class="st-p">雷区：坑 6</div></div>
+    <div class="st" data-stage="fanout"><div class="st-t">5. 游标事件扇出</div><div class="st-s">Redis Stream 续传</div><div class="st-p">雷区：坑 3</div></div>
+  </div>
+
+  <div class="detail">
+    <div class="d-top">
+      <span id="d-title" class="d-title"></span>
+      <span id="d-mech" class="d-mech"></span>
+    </div>
+    <div class="cols">
+      <div><div class="col-h bad">踩坑现象</div><p id="d-sym" class="col-p"></p></div>
+      <div><div class="col-h ok">规避实现</div><p id="d-fix" class="col-p"></p></div>
+      <div><div class="col-h why">设计原因</div><p id="d-why" class="col-p"></p></div>
+    </div>
+  </div>
+
+<script>
+const PITS = {
+  p1: { stage:"intake", title:"坑 1：挂起等待期间用户插话/取消，旧视频回调幽灵回写画布", mech:"turn_epoch 单调代数 + 逻辑废止", sym:"生视频挂起 120s 期间用户在 App 发新指令改了分镜；1 分钟后旧厂商 Webhook 回调抵达，直接把旧视频写回画布覆盖新轨道。", fix:"每次插话或取消递增 session.active_epoch 并置旧屏障为 SUPERSEDED；T2 回调比对 epoch 不符则不扣屏障、不唤醒，旧产物归入 7 天废片桶。", why:"第三方视频生成提交后通常无法可靠取消；在编排层用逻辑代数做写栅栏，比依赖外部 Cancel API 确定得多。" },
+  p2: { stage:"replay", title:"坑 2：事件重放混入非确定性调用，宕机重启后重调 LLM 吐出另一套分镜", mech:"Memoized Event Replay（只读不算）", sym:"Worker 在 T1 提交前崩溃，重启后重新请求 LLM 或重抽 AB 分桶，吐出完全不同的 4 个分镜导致引用错位且二次扣推理 Token。", fix:"将 PlanDecided、StrategyPinned（Prompt 版本与 AB 桶）、ToolResult 全部按 seq 落入 agent_event；重放命中已存 seq 直接水合内存。", why:"即使 temperature=0，推理集群批处理浮点仍具非确定性；把一切随机性隔绝在事件边界外，编排引擎才能保持纯确定性状态机。" },
+  p3: { stage:"fanout", title:"坑 3：SSE 直连透传导致手机锁屏丢帧、桌面发起后 App 看不到进度", mech:"Redis Stream 游标日志 + 断线补拉", sym:"Canda 直接把推理流写进 HTTP Response；手机锁屏、页面刷新或换设备打开同一项目，已输出思考文本和 DAG 进度全部丢失。", fix:"计算流与推流物理分离：Canda 带单调 cursor_id 写入 24h 热日志，三端凭 ?after_cursor=N 订阅并在任意时刻断点补拉。", why:"视频创作跨 10–30 分钟且强调三端接力，推送必须做成可回放的游标订阅，不能绑定单次 HTTP 长连接生命周期。" },
+  p4: { stage:"compile", title:"坑 4：DAG 占位符与下游参数未静态编译，跑完第 1 步后第 2 步全炸", mech:"T1 前置 DAG 静态编译器（4 道预检）", sym:"LLM 在 Step 2 编造不存在的 $step_1.video_url 或厂商不支持的 7 秒时长，系统花 30s 和积分跑完 Step 1 才报错。", fix:"T1 落盘前本地跑 Kahn 判环、占位符类型匹配、asset:// 权限树存在性、TGW 能力与余额预检；不通过秒级打回 LLM 自修（上限 2 次）。", why:"多模态生成慢且贵；把可静态判定的错误前移到毫秒级零成本编译期，避免产生昂贵的半成品废片。" },
+  p5: { stage:"replay", title:"坑 5：每轮滑动裁剪历史或原地改目录，省了 Token 却击穿 Prefix Cache", mech:"固定步长分段归档 + 末尾 <l0_delta>", sym:"每轮删掉最早 1 轮消息或往顶部目录插新资产，导致前缀字节每轮变化，缓存命中率跌至 0%，首字延迟翻倍且账单反涨 3 倍。", fix:"Block 3 冻结启动基线 base_l0 且历史 Append-Only，每满 8 轮一次性折叠旧草稿；跨成员新增资产统一追加进末尾 Block 4。", why:"Cached Input 仅原价 1/5–1/10；前缀稳定性比绝对 Token 长度更省钱，保留短期冗余换取连续多轮高缓存命中。" },
+  p6: { stage:"tx", title:"坑 6：把 L2 预签名解引、风控或推流塞进 DB 事务，下游抖动拖垮连接池", mech:"事务内零远程 IO + Outbox 异步解引", sym:"在 T1 内调对象存储算预签名 URL 或 T2 内调风控，下游抖动 3 秒导致 DB 事务持锁堆积，打满连接池拖垮整站会话。", fix:"T1 只写 asset:// 进 Outbox，由 Relay 事务外批量解引 L2；转存与抽帧审核在 T2 前完成，Redis 推流放在 afterCommit 异步发。", why:"数据库事务锁与连接池是编排层最稀缺的串行资源；剥离一切不可控网络 IO，单库才能稳定扛住数万并发长会话。" }
+};
+let cur = "p1";
+function render() {
+  const p = PITS[cur];
+  document.getElementById("d-title").textContent = p.title;
+  document.getElementById("d-mech").textContent = p.mech;
+  document.getElementById("d-sym").textContent = p.sym;
+  document.getElementById("d-fix").textContent = p.fix;
+  document.getElementById("d-why").textContent = p.why;
+  document.querySelectorAll(".pill").forEach(b => b.dataset.active = b.dataset.pit === cur ? "true" : "false");
+  document.querySelectorAll(".st").forEach(s => {
+    const hi = s.dataset.stage === p.stage;
+    s.dataset.hi = hi ? "true" : "false";
+    s.dataset.dim = hi ? "false" : "true";
+  });
+}
+document.querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => { cur = b.dataset.pit; render(); }));
+render();
+</script>
+</body>
+</html>

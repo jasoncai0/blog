@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h { font-size: 15px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12px; fill: #52525b; }
+      .f1-wall { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; stroke-dasharray: 6 3; }
+      .f1-wall-t { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+      .f1-stage { fill: #ffffff; stroke: #0f766e; stroke-width: 1.6; }
+      .f1-st { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .f1-sd { font-size: 11.5px; fill: #3f3f46; }
+      .f1-pit { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.2; }
+      .f1-pit-t { font-size: 11.5px; font-weight: 700; fill: #c2410c; text-anchor: middle; }
+      .f1-store { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .f1-store-t { font-size: 12.5px; font-weight: 700; fill: #0f766e; text-anchor: middle; }
+      .f1-store-d { font-size: 11.5px; fill: #3f3f46; text-anchor: middle; }
+      .f1-flow { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .f1-io { stroke: #52525b; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-io" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1088" height="458" rx="10" class="f1-bg" />
+
+  <text x="28" y="34" class="f1-h">Canda 编排层内部五段执行管线与六大高频雷区落点</text>
+  <text x="28" y="54" class="f1-sub">核心原则：把 LLM 采样、时间、网络与外部回调全部隔离在事件边界外，使五段编排内核保持纯确定性状态机</text>
+
+  <!-- Top Randomness Isolation Boundary -->
+  <rect x="28" y="70" width="1044" height="42" rx="6" class="f1-wall" />
+  <text x="44" y="96" class="f1-wall-t">非确定性隔离墙（事件边界外）：LLM 推理采样 · AB 分桶抽样 · 外部厂商异步回调 · 2h 预签名 URL 解引</text>
+
+  <!-- 5 Pipeline Stages (x: 28, 240, 452, 664, 876; width: 192 each; gap: 20) -->
+  <!-- Stage 1 -->
+  <rect x="28" y="138" width="192" height="148" rx="7" class="f1-stage" />
+  <text x="40" y="162" class="f1-st">1. 指令接入与收敛</text>
+  <text x="40" y="182" class="f1-sd">· 校验幂等与租约抢占</text>
+  <text x="40" y="200" class="f1-sd">· 维护 turn_epoch 代数</text>
+  <text x="40" y="218" class="f1-sd">· 逻辑废止旧挂起屏障</text>
+  <rect x="40" y="244" width="168" height="28" rx="4" class="f1-pit" />
+  <text x="124" y="262" class="f1-pit-t">坑 1：挂起期插话回写</text>
+
+  <!-- Stage 2 -->
+  <rect x="240" y="138" width="192" height="148" rx="7" class="f1-stage" />
+  <text x="252" y="162" class="f1-st">2. 确定性重放水合</text>
+  <text x="252" y="182" class="f1-sd">· 命中已落盘 seq 只读不算</text>
+  <text x="252" y="200" class="f1-sd">· 冻结基线 L0 + 末尾增量</text>
+  <text x="252" y="218" class="f1-sd">· 满 8 轮分段折叠保缓存</text>
+  <rect x="252" y="244" width="168" height="28" rx="4" class="f1-pit" />
+  <text x="336" y="262" class="f1-pit-t">坑 2 重放 · 坑 5 毁缓存</text>
+
+  <!-- Stage 3 -->
+  <rect x="452" y="138" width="192" height="148" rx="7" class="f1-stage" />
+  <text x="464" y="162" class="f1-st">3. DAG 静态编译器</text>
+  <text x="464" y="182" class="f1-sd">· Kahn 拓扑判环防死锁</text>
+  <text x="464" y="200" class="f1-sd">· 占位符 Schema 强匹配</text>
+  <text x="464" y="218" class="f1-sd">· 权限树 URI 与配额预检</text>
+  <rect x="464" y="244" width="168" height="28" rx="4" class="f1-pit" />
+  <text x="548" y="262" class="f1-pit-t">坑 4：跑完前步后步炸</text>
+
+  <!-- Stage 4 -->
+  <rect x="664" y="138" width="192" height="148" rx="7" class="f1-stage" />
+  <text x="676" y="162" class="f1-st">4. 事务与 Outbox 边界</text>
+  <text x="676" y="182" class="f1-sd">· T1/T2 事务零远程 IO</text>
+  <text x="676" y="200" class="f1-sd">· 提交即销毁执行协程</text>
+  <text x="676" y="218" class="f1-sd">· Relay 事务外批量解引</text>
+  <rect x="676" y="244" width="168" height="28" rx="4" class="f1-pit" />
+  <text x="760" y="262" class="f1-pit-t">坑 6：事务长锁连环雪崩</text>
+
+  <!-- Stage 5 -->
+  <rect x="876" y="138" width="196" height="148" rx="7" class="f1-stage" />
+  <text x="888" y="162" class="f1-st">5. 游标事件扇出</text>
+  <text x="888" y="182" class="f1-sd">· 写单调 cursor_id 日志</text>
+  <text x="888" y="200" class="f1-sd">· 计算流与 HTTP 解耦</text>
+  <text x="888" y="218" class="f1-sd">· 三端按游标断线补拉</text>
+  <rect x="888" y="244" width="172" height="28" rx="4" class="f1-pit" />
+  <text x="974" y="262" class="f1-pit-t">坑 3：锁屏断线跨端丢帧</text>
+
+  <!-- Horizontal stage arrows -->
+  <path d="M 220 202 L 236 202" class="f1-flow" marker-end="url(#f1-arr)" />
+  <path d="M 432 202 L 448 202" class="f1-flow" marker-end="url(#f1-arr)" />
+  <path d="M 644 202 L 660 202" class="f1-flow" marker-end="url(#f1-arr)" />
+  <path d="M 856 202 L 872 202" class="f1-flow" marker-end="url(#f1-arr)" />
+
+  <!-- Bottom Persistence & Bus Layer -->
+  <rect x="28" y="344" width="320" height="92" rx="7" class="f1-store" />
+  <text x="188" y="372" class="f1-store-t">agent_session + agent_event</text>
+  <text x="188" y="394" class="f1-store-d">active_epoch / ver 乐观锁 / 90s 租约</text>
+  <text x="188" y="414" class="f1-store-d">PlanDecided 与 StrategyPinned 记忆化落盘</text>
+
+  <rect x="378" y="344" width="340" height="92" rx="7" class="f1-store" />
+  <text x="548" y="372" class="f1-store-t">session_barrier + outbox_dispatch</text>
+  <text x="548" y="394" class="f1-store-d">T1 仅写 asset:// 句柄与幂等键 session:step:idx</text>
+  <text x="548" y="414" class="f1-store-d">Outbox Relay 事务外解引 L2 预签名地址发往 TGW</text>
+
+  <rect x="748" y="344" width="324" height="92" rx="7" class="f1-store" />
+  <text x="910" y="372" class="f1-store-t">Redis Stream (24h 热窗) + 冷事件表</text>
+  <text x="910" y="394" class="f1-store-d">afterCommit 异步推送 token_delta / asset_ready</text>
+  <text x="910" y="414" class="f1-store-d">Web / App / 桌面按 ?after_cursor=N 随时续订</text>
+
+  <!-- Vertical IO connectors -->
+  <path d="M 124 286 L 124 340" class="f1-io" marker-end="url(#f1-arr-io)" />
+  <path d="M 300 286 L 300 340" class="f1-io" marker-end="url(#f1-arr-io)" />
+  <path d="M 700 286 L 700 340" class="f1-io" marker-end="url(#f1-arr-io)" />
+  <path d="M 974 286 L 974 340" class="f1-io" marker-end="url(#f1-arr-io)" />
+</svg>
