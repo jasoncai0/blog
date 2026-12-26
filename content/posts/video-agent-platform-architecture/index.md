@@ -1,10 +1,10 @@
 ---
 title: "三端共用的多模态视频 Agent 平台架构：控制编排、双层模型路由与近存储媒体数据面"
 date: "2026-12-16T14:40:00+08:00"
-summary: "基于火山引擎 FORCE 大会公开的 LibTV Agent Platform 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；并补充视频创作 Skills/Tools 清单、三段镜头合成编排、质检三层门禁与人工回路、沙箱隔离与 Sandbox Executor、记忆子系统，以及分钟级异步挂起与崩溃恢复实现机制与 4 个交互剖析面板。"
+summary: "基于火山引擎 FORCE 大会公开的 多模态视频 Agent 平台 全景架构图，完整还原五层模块职责、三平面物理隔离拓扑、Canda 异步挂起状态机、四段保 Prefix Cache 上下文栈、三级渐进式资产联动与双场景跨模块 JSON Handoff 契约；并补充视频创作 Skills/Tools 清单、三段镜头合成编排、质检三层门禁与人工回路、沙箱隔离与 Sandbox Executor、记忆子系统，以及分钟级异步挂起与崩溃恢复实现机制与 4 个交互剖析面板。"
 description: "多模态视频 Agent 平台完整方案设计：五层全景职责拆解、七大模块 28 项子组件与交互架构图、Canda 异步挂起与崩溃恢复机制、AssembleContext 四段保 KV Cache 提示词栈与 Asset XML 摘要注入、TGW/AgentKit/EgressService 双层路由出网、资产库与 TOS/AI MediaKit 边界、分镜/生视频端到端 Handoff、视频创作 Skills/Tools 与合成编排、三层质检、Sandbox Executor 及记忆系统。"
 tags: ["architecture", "harness", "context-engineering", "agent"]
-slug: "libtv-video-agent-platform-architecture"
+slug: "video-agent-platform-architecture"
 ---
 
 <style>
@@ -41,7 +41,7 @@ slug: "libtv-video-agent-platform-architecture"
 
 多模态视频 Agent 平台要同时支撑 Web 画布、移动 App 与桌面剪辑客户端，前提是在基础设施层把「百字节控制编排」「异构模型路由与域名级安全出网」「百 MB 至 GB 级音视频数据流」拆进三条物理隔离的链路。任何一条链路混用，都会在并发上升时引发运行时容器内存溢出（OOM）、大模型前缀缓存（Prefix KV Cache）失效率飙升或跨洋模型调用超时。
 
-火山引擎 FORCE 2026 大会公开展示了「LibTV Agent Platform：三端创作共用一套基础设施」的全景架构图，左下角明确标注了架构设计原则：各端共用 Harness 架构组件，各自保留适合该设备的策略与扩展。以下先划清公开事实与架构还原的边界：顶层「4 层水平分层 + 1 列纵向治理」的模块命名（Canda 编排系统、TGW 模型调度、策略与扩展、统一对象访问链路、AgentKit 模型网关、EgressService、TOS / AI MediaKit）及火山引擎云组件规格均来自大会公开演讲与官方文档；各模块内部的 28 个子组件切分、事件溯源状态机、四段保缓存上下文栈、三级渐进式资产召回 XML 载荷与跨模块 JSON Handoff 契约，是按多模态视频工业化生产约束还原的完整工程方案。
+火山引擎 FORCE 2026 大会公开展示了「多模态视频 Agent 平台：三端创作共用一套基础设施」的全景架构图，左下角明确标注了架构设计原则：各端共用 Harness 架构组件，各自保留适合该设备的策略与扩展。以下先划清公开事实与架构还原的边界：顶层「4 层水平分层 + 1 列纵向治理」的模块命名（Canda 编排系统、TGW 模型调度、策略与扩展、统一对象访问链路、AgentKit 模型网关、EgressService、TOS / AI MediaKit）及火山引擎云组件规格均来自大会公开演讲与官方文档；各模块内部的 28 个子组件切分、事件溯源状态机、四段保缓存上下文栈、三级渐进式资产召回 XML 载荷与跨模块 JSON Handoff 契约，是按多模态视频工业化生产约束还原的完整工程方案。
 
 ### 系列专题导航目录（总分结构）
 
@@ -50,10 +50,10 @@ slug: "libtv-video-agent-platform-architecture"
 | 专题序号 | 所属层级 | 核心模块与子组件覆盖 | 重点剖析的工程大坑 | 专题直达 |
 |---|---|---|---|---|
 | 子篇 1 | Agent Platform 层 | Canda 编排系统：五段确定性管线、事件重放、栅栏代数与游标事件扇出 | 挂起期插话幽灵回写、非确定性重放、跨端 SSE 丢帧与客户端去重、双水位滞回压缩、发版漂移与画布脱节 | [Canda 编排层实现细节与六个工程大坑](/posts/canda-orchestration-deep-dive.html) |
-| 子篇 2 | Agent Platform 层 | 策略与扩展：Device Profile 注册表、Prompt/Skill 版本冻结、AB 归因与端云双模 MCP Host | 挂起期发版 Schema 漂移、AB 开关击穿 Prefix Cache、桌面本地 MCP 越界断连、50+ 工具 Schema 膨胀 | [LibTV 策略与扩展层深挖](/posts/libtv-strategy-extensions-deep-dive.html) |
-| 子篇 3 | Agent Platform 层 | TGW 模型调度：多模态能力与单价矩阵、动态水位打分、异构异步适配器与两阶段积分账本 | 虚假 HTTP 200 排队黑洞、切备隐式静默降级、Webhook 与轮询重复转存扣费、预扣实扣差额、预签名过期 | [LibTV TGW 模型调度深挖](/posts/libtv-tgw-model-routing-deep-dive.html) |
-| 子篇 4 | AI Infra 通信层 | AgentKit 亲和模型网关与 EgressService 零信任域名出网（私网 / 固定 EIP / 跨境专线） | 多通道轮询打散 Prefix KV Cache、SSE 断流缺失 usage 漏账、DNS Rebinding 穿透内网、单海外厂商拖死共享池 | [LibTV AI Infra 通信底座深挖](/posts/libtv-agentkit-egress-infra-deep-dive.html) |
-| 子篇 5 | 媒体资产数据面 | 统一对象访问链路（权限树/引用计数 GC/血缘）与 TOS / AI MediaKit 三级算子池 | 端云代理剪辑帧率漂移、跨项目秒传误删与租户侧信道、向量幽灵召回越权、重算子队头阻塞、碎片账单与外链过期 | [LibTV 媒体资产数据面深挖](/posts/libtv-media-asset-plane-deep-dive.html) |
+| 子篇 2 | Agent Platform 层 | 策略与扩展：Device Profile 注册表、Prompt/Skill 版本冻结、AB 归因与端云双模 MCP Host | 挂起期发版 Schema 漂移、AB 开关击穿 Prefix Cache、桌面本地 MCP 越界断连、50+ 工具 Schema 膨胀 | [视频 Agent 策略与扩展层深挖](/posts/video-agent-strategy-extensions-deep-dive.html) |
+| 子篇 3 | Agent Platform 层 | TGW 模型调度：多模态能力与单价矩阵、动态水位打分、异构异步适配器与两阶段积分账本 | 虚假 HTTP 200 排队黑洞、切备隐式静默降级、Webhook 与轮询重复转存扣费、预扣实扣差额、预签名过期 | [视频 Agent TGW 模型调度深挖](/posts/video-agent-tgw-model-routing-deep-dive.html) |
+| 子篇 4 | AI Infra 通信层 | AgentKit 亲和模型网关与 EgressService 零信任域名出网（私网 / 固定 EIP / 跨境专线） | 多通道轮询打散 Prefix KV Cache、SSE 断流缺失 usage 漏账、DNS Rebinding 穿透内网、单海外厂商拖死共享池 | [视频 Agent AI Infra 通信底座深挖](/posts/video-agent-agentkit-egress-infra-deep-dive.html) |
+| 子篇 5 | 媒体资产数据面 | 统一对象访问链路（权限树/引用计数 GC/血缘）与 TOS / AI MediaKit 三级算子池 | 端云代理剪辑帧率漂移、跨项目秒传误删与租户侧信道、向量幽灵召回越权、重算子队头阻塞、碎片账单与外链过期 | [视频 Agent 媒体资产数据面深挖](/posts/video-agent-media-asset-plane-deep-dive.html) |
 
 ## 1. 全景分层拆解与三平面隔离架构
 
@@ -99,8 +99,8 @@ slug: "libtv-video-agent-platform-architecture"
 下方交互架构面板可按控制编排面、模型出网面或媒体数据面筛选链路，点击任意模块高亮其上下游连线并查看内部子组件与契约：
 
 <div class="lab-embed lab-arch">
-<iframe src="/lab/libtv-agent/platform-infra-explorer.html" title="LibTV 平台与 AI Infra 七大模块交互架构图" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-agent/platform-infra-explorer.html" target="_blank" rel="noopener">在新窗口打开交互架构面板 ↗</a></div>
+<iframe src="/lab/video-agent/platform-infra-explorer.html" title="多模态视频 Agent 平台与 AI Infra 七大模块交互架构图" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent/platform-infra-explorer.html" target="_blank" rel="noopener">在新窗口打开交互架构面板 ↗</a></div>
 </div>
 
 ## 2. Canda 编排系统、策略扩展与上下文工程细节
@@ -251,8 +251,8 @@ for batch in plan.topological_batches():             # 同层无依赖子任务�
 下方交互面板整合了「资产三级联动」「四层保缓存 Prompt 栈」「Asset 摘要分级与防幻觉门禁」三个视图，点击顶部标签可快速切换对照：
 
 <div class="lab-embed lab-ctx">
-<iframe src="/lab/libtv-agent/context-plan-explorer.html" title="AssembleContext 与 PlanAndThink 交互剖析面板" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-agent/context-plan-explorer.html" target="_blank" rel="noopener">在新窗口打开上下文剖析面板 ↗</a></div>
+<iframe src="/lab/video-agent/context-plan-explorer.html" title="AssembleContext 与 PlanAndThink 交互剖析面板" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent/context-plan-explorer.html" target="_blank" rel="noopener">在新窗口打开上下文剖析面板 ↗</a></div>
 </div>
 
 ## 3. 双层模型路由与分域名安全出网：TGW、AgentKit 与 EgressService
@@ -310,8 +310,8 @@ for batch in plan.topological_batches():             # 同层无依赖子任务�
 下方交互步进浏览器支持在「场景 A：视频生成 + 原地后处理」与「场景 B：分镜生成链路」之间切换，点击步骤 `1–6` 可在七条泳道上实时高亮本跳发送方与接收方并查看 JSON 载荷：
 
 <div class="lab-embed lab-handoff">
-<iframe src="/lab/libtv-agent/handoff-stepper.html" title="双场景跨模块数据 Handoff 步进浏览器" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-agent/handoff-stepper.html" target="_blank" rel="noopener">在新窗口打开 Handoff 步进浏览器 ↗</a></div>
+<iframe src="/lab/video-agent/handoff-stepper.html" title="双场景跨模块数据 Handoff 步进浏览器" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent/handoff-stepper.html" target="_blank" rel="noopener">在新窗口打开 Handoff 步进浏览器 ↗</a></div>
 </div>
 
 ### 场景一：分镜生成链路（剧本 + 团队角色资产 -> 四镜分镜表 + 并发首帧图）
@@ -598,7 +598,7 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 
 ## 9. 执行沙箱边界：FFmpeg、媒体算子与整套运行环境
 
-`ffmpeg` 与 `ffprobe` 在生产环境里要当作不可信输入的解析器，运行在沙箱里；这套隔离要求不等于把整套 LibTV 塞进同一个大沙箱。本架构要分清三类隔离：三平面与集群隔离解决资源争抢和故障域，运行时沙箱解决进程、内核和设备的暴露面，RBAC、预签名 URL 与 KMS 解决租户数据边界。三类控制互相不能替代。
+`ffmpeg` 与 `ffprobe` 在生产环境里要当作不可信输入的解析器，运行在沙箱里；这套隔离要求不等于把整套视频 Agent 平台塞进同一个大沙箱。本架构要分清三类隔离：三平面与集群隔离解决资源争抢和故障域，运行时沙箱解决进程、内核和设备的暴露面，RBAC、预签名 URL 与 KMS 解决租户数据边界。三类控制互相不能替代。
 
 媒体处理服务接收的是用户上传、第三方生成或外部采集的文件，容器封装、编码参数、字幕和滤镜参数都可能被构造。`ffmpeg` / `ffprobe` 的解复用器和解码器是庞大的 C 代码面，畸形文件可能触发内存越界、无限循环或异常的资源消耗。`ffmpeg` 还具备按协议读文件或网络、按滤镜读字体和字幕文件的能力；如果命令由字符串拼接生成，参数注入可能越过本应读取的目录。只把二进制放进业务容器，既挡不住解码器漏洞，也会让媒体负载与 Canda 的控制循环争抢 CPU、临时磁盘和延迟预算。
 
@@ -614,7 +614,7 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 4. **资源上限和看门狗。** 用 cgroup 限制 CPU、内存、PIDs 与 IO，临时磁盘由卷配额或 emptyDir sizeLimit 约束；限制最大时长、帧数、输出体积与同时解码线程，超时或内存越界后杀整个进程组并回收 worker。GPU 任务还要限制可见设备与显存配额，避免一个任务占满共享显卡。
 5. **供应链和输出回收。** `ffmpeg` 使用最小构建、固定版本、签名校验和 SBOM，补丁随基础镜像重建；`ffprobe` 与 `ffmpeg` 在同一沙箱运行。输出先写到任务隔离目录，再由平台登记、校验大小与格式，并送入内容安全流程；不能直接写共享目录或回写其他租户的 bucket。
 
-### 整套 LibTV 的隔离分层
+### 整套视频 Agent 平台的隔离分层
 
 整套执行环境同样需要隔离，但边界应按信任域拆开。把控制面、模型网关、第三方 MCP 和媒体 worker 放进同一个大沙箱，一个插件或一次提示注入就可能把爆炸半径扩到所有租户；给每个 Canda API 请求都配一台微虚机，也没有必要。下表是本架构的隔离分工：
 
@@ -631,7 +631,7 @@ Skill 依赖的 Tool 按能力域收敛成下面几组。命名只是示例，�
 
 隔离强度按部署形态和风险分级。多租户公有云按上表全部执行；单租户内网可以合并部分控制面隔离，但媒体解析、第三方 MCP 代码和出网边界不能省。桌面端本地渲染也遵循同一原则：`ffmpeg` 子进程按项目授权目录读写，受 CPU、内存和时长限制，不能拿到用户整个磁盘。
 
-落地时，`ffmpeg` 必须跑在每任务沙箱里；LibTV 按信任边界分层隔离，没有一个统一的大沙箱可以代替所有边界控制。
+落地时，`ffmpeg` 必须跑在每任务沙箱里；视频 Agent 平台按信任边界分层隔离，没有一个统一的大沙箱可以代替所有边界控制。
 
 ## 10. 沙箱执行器（Sandbox Executor）的模块设计
 
@@ -676,7 +676,7 @@ Lifecycle Controller 推进状态机，每次转移写 `task_version` 并留审�
 
 前 10 节已经有三类看起来像记忆的东西：Canda 的 Session/Checkpoint、统一对象访问链路的 L0/L1/L2 资产摘要，以及 Block 3 里追加的会话历史。它们都不负责跨回合、跨会话地记住创作中的决定。Checkpoint 要的是执行状态可恢复，资产摘要要的是素材内容可发现，Block 3 只是一段有长度上限的对话窗口。记忆系统要回答另一个问题：上次为什么选了反打机位、哪个角色约束不能裁、哪条规则被人工否掉过，下一次在什么条件下应该被想起、凭什么版本替换它、什么时候应该忘掉。
 
-大会公开材料没有把记忆子系统单独列成一级模块。下面的作用域、记录结构、代际编号、租约与 GC 规则，是按前 10 节的模块边界、上下文预算和已有异步语义还原的一套方案。公开事实只到 Canda 状态库、统一对象访问链路的分级摘要与 TOS Vectors；把记忆做成独立子系统是工程推断，不代表 LibTV 官方内部实现。
+大会公开材料没有把记忆子系统单独列成一级模块。下面的作用域、记录结构、代际编号、租约与 GC 规则，是按前 10 节的模块边界、上下文预算和已有异步语义还原的一套方案。公开事实只到 Canda 状态库、统一对象访问链路的分级摘要与 TOS Vectors；把记忆做成独立子系统是工程推断，不代表任何公开演讲方的官方内部实现。
 
 ### 11.1 先划边界：执行状态、资产摘要和记忆各管什么
 
@@ -918,6 +918,6 @@ with db.tx():
 下方交互模拟器可点击 4 个崩溃点（`✕1` 至 `✕4`）以及「4 路并发 1 路审核拒」「恢复期 Worker 宕机」场景，对照观察故障瞬间五张表的状态与自动恢复步骤：
 
 <div class="lab-embed lab-susp">
-<iframe src="/lab/libtv-agent/suspend-recovery-lab.html" title="Agent Loop 异步挂起与异常恢复故障模拟器" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-agent/suspend-recovery-lab.html" target="_blank" rel="noopener">在新窗口打开挂起与恢复故障模拟器 ↗</a></div>
+<iframe src="/lab/video-agent/suspend-recovery-lab.html" title="Agent Loop 异步挂起与异常恢复故障模拟器" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent/suspend-recovery-lab.html" target="_blank" rel="noopener">在新窗口打开挂起与恢复故障模拟器 ↗</a></div>
 </div>

@@ -1,10 +1,10 @@
 ---
-title: "LibTV 策略与扩展层深挖：三端 Profile 隔离、Prompt 版本冻结、AB 归因与端云 MCP 桥接"
+title: "视频 Agent 策略与扩展层深挖：三端 Profile 隔离、Prompt 版本冻结、AB 归因与端云 MCP 桥接"
 date: "2026-12-26T21:50:00+08:00"
-summary: "围绕 LibTV Agent Platform 策略与扩展层展开工程级深挖：拆解 Device Profile Registry、Prompt & Skill Version Pinning Engine、AB Experiment & Cost Attribution 与 Dual-Mode MCP Host 四大核心子组件；结合四类高频生产事故剖析版本漂移、Prefix KV Cache 碎片化、桌面本地 MCP 断连越界与 50+ 工具 Schema 膨胀的规避实现，并附交互式三端画像面板与上线排障速查表。"
-description: "LibTV 策略与扩展层完整工程拆解：Web/App/桌面三端 Profile 声明式隔离与 Schema 裁剪、Canonical 序列化与会话级 StrategyPinned 版本冻结、正交 AB 分桶与 exp_id 全链路成本采纳归因、桌面 WSS 本地 NLE 桥接与云端沙箱 EgressService 受控出网、Discovery 到 Activation 渐进式工具激活及生产排障清单。"
+summary: "围绕 多模态视频 Agent 平台 策略与扩展层展开工程级深挖：拆解 Device Profile Registry、Prompt & Skill Version Pinning Engine、AB Experiment & Cost Attribution 与 Dual-Mode MCP Host 四大核心子组件；结合四类高频生产事故剖析版本漂移、Prefix KV Cache 碎片化、桌面本地 MCP 断连越界与 50+ 工具 Schema 膨胀的规避实现，并附交互式三端画像面板与上线排障速查表。"
+description: "视频 Agent 策略与扩展层完整工程拆解：Web/App/桌面三端 Profile 声明式隔离与 Schema 裁剪、Canonical 序列化与会话级 StrategyPinned 版本冻结、正交 AB 分桶与 exp_id 全链路成本采纳归因、桌面 WSS 本地 NLE 桥接与云端沙箱 EgressService 受控出网、Discovery 到 Activation 渐进式工具激活及生产排障清单。"
 tags: ["architecture", "harness", "context-engineering", "agent"]
-slug: "libtv-strategy-extensions-deep-dive"
+slug: "video-agent-strategy-extensions-deep-dive"
 ---
 
 <style>
@@ -33,9 +33,9 @@ slug: "libtv-strategy-extensions-deep-dive"
 }
 </style>
 
-本文是 LibTV 系列专题的子篇 2，承接父文档 [三端共用的多模态视频 Agent 平台架构](/posts/libtv-video-agent-platform-architecture.html)，聚焦 Agent Platform 层中迭代最频繁、同时最容易把运行时底座拖垮的「策略与扩展（Strategy & Extensions）」模块。
+本文是 视频 Agent 平台 系列专题的子篇 2，承接父文档 [三端共用的多模态视频 Agent 平台架构](/posts/video-agent-platform-architecture.html)，聚焦 Agent Platform 层中迭代最频繁、同时最容易把运行时底座拖垮的「策略与扩展（Strategy & Extensions）」模块。
 
-先明确公开架构边界与工程还原边界：火山引擎 FORCE 2026 大会公开的 LibTV 全景架构图中，明确给出了「各端共用 Harness 架构组件，各自保留适合该设备的策略与扩展」这一顶层原则，以及该模块承载「提示词、AB 实验、MCP、Skills」并协同 `Canda`、`TGW`、`EgressService` 运转的模块定位；下文进一步展开的四大内部子组件切分、`StrategyPinned` 事件锁版契约、Canonical 键序拼接规则、正交分桶收敛约束、桌面 WSS 本地路径沙箱以及渐进式工具激活机制，属于基于多模态视频生产约束推演的完整工程落地方案。
+先明确公开架构边界与工程还原边界：火山引擎 FORCE 2026 大会公开的 视频 Agent 平台 全景架构图中，明确给出了「各端共用 Harness 架构组件，各自保留适合该设备的策略与扩展」这一顶层原则，以及该模块承载「提示词、AB 实验、MCP、Skills」并协同 `Canda`、`TGW`、`EgressService` 运转的模块定位；下文进一步展开的四大内部子组件切分、`StrategyPinned` 事件锁版契约、Canonical 键序拼接规则、正交分桶收敛约束、桌面 WSS 本地路径沙箱以及渐进式工具激活机制，属于基于多模态视频生产约束推演的完整工程落地方案。
 
 ## 1. 模块定位与四大核心子组件架构
 
@@ -99,8 +99,8 @@ slug: "libtv-strategy-extensions-deep-dive"
 下方交互剖析面板支持切换「三端 Profile 挂载差异」与「四大生产雷区排雷」两个视图，点击不同终端或事故卡片可对照具体配置与门禁指标：
 
 <div class="lab-embed lab-strategy">
-<iframe src="/lab/libtv-strategy-extensions-deep-dive/explorer.html" title="LibTV 策略与扩展层交互剖析面板" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-strategy-extensions-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开策略与扩展交互面板 ↗</a></div>
+<iframe src="/lab/video-agent-strategy-extensions-deep-dive/explorer.html" title="视频 Agent 策略与扩展层交互剖析面板" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent-strategy-extensions-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开策略与扩展交互面板 ↗</a></div>
 </div>
 
 ## 2. 四大生产大坑与工程规避实现

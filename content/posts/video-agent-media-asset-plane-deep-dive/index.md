@@ -1,10 +1,10 @@
 ---
-title: "LibTV 媒体资产数据面深挖：代理剪辑帧率锁死、租户内去重 GC、向量防越权与近存储算子隔离"
+title: "视频 Agent 媒体资产数据面深挖：代理剪辑帧率锁死、租户内去重 GC、向量防越权与近存储算子隔离"
 date: "2026-12-26T21:53:00+08:00"
-summary: "承接 LibTV 三端共用多模态视频 Agent 平台架构，深挖统一对象访问链路四大逻辑子组件与 TOS / AI MediaKit 物理底座设计；系统拆解代理剪辑帧率漂移、租户内去重 GC 与侧信道、向量幽灵召回与塌缩、重算子队头阻塞、分片碎片与 20 分钟短效外链丢片五大生产雷区，并附交互排查面板与验收速查表。"
-description: "LibTV 媒体资产数据面工程深挖：Tenant Tree & STS Broker、租户内去重引用计数两阶段 GC、多变体与父子血缘注册表、成本递增入库与 L1 摘要构建、TOS 多级桶与 Vectors 分区 Pre-Filter、AI MediaKit Q0/Q1/Q2 物理隔离算子集群及五大生产大坑规避方案。"
+summary: "承接 视频 Agent 平台 三端共用多模态视频 Agent 平台架构，深挖统一对象访问链路四大逻辑子组件与 TOS / AI MediaKit 物理底座设计；系统拆解代理剪辑帧率漂移、租户内去重 GC 与侧信道、向量幽灵召回与塌缩、重算子队头阻塞、分片碎片与 20 分钟短效外链丢片五大生产雷区，并附交互排查面板与验收速查表。"
+description: "视频 Agent 媒体资产数据面工程深挖：Tenant Tree & STS Broker、租户内去重引用计数两阶段 GC、多变体与父子血缘注册表、成本递增入库与 L1 摘要构建、TOS 多级桶与 Vectors 分区 Pre-Filter、AI MediaKit Q0/Q1/Q2 物理隔离算子集群及五大生产大坑规避方案。"
 tags: ["architecture", "lineage", "rag", "ann"]
-slug: "libtv-media-asset-plane-deep-dive"
+slug: "video-agent-media-asset-plane-deep-dive"
 ---
 
 <style>
@@ -33,7 +33,7 @@ slug: "libtv-media-asset-plane-deep-dive"
 }
 </style>
 
-本文是 [三端共用的多模态视频 Agent 平台架构](/posts/libtv-video-agent-platform-architecture.html) 的第五篇专题深挖，聚焦媒体数据面的逻辑资产层与物理存算底座。先划清公开事实与工程还原边界：火山引擎 FORCE 2026 大会公开了「统一对象访问链路」与「TOS / AI MediaKit」两层模块定位及云底座基础能力；下文展开的逻辑层四大子组件切分、独立 `blob_object` 两阶段引用计数 GC、有理数帧对齐契约、Q0/Q1/Q2 物理算力池隔离方案以及五大生产雷区排查逻辑，是基于多模态视频工业化生产约束还原的工程落地架构。
+本文是 [三端共用的多模态视频 Agent 平台架构](/posts/video-agent-platform-architecture.html) 的第五篇专题深挖，聚焦媒体数据面的逻辑资产层与物理存算底座。先划清公开事实与工程还原边界：火山引擎 FORCE 2026 大会公开了「统一对象访问链路」与「TOS / AI MediaKit」两层模块定位及云底座基础能力；下文展开的逻辑层四大子组件切分、独立 `blob_object` 两阶段引用计数 GC、有理数帧对齐契约、Q0/Q1/Q2 物理算力池隔离方案以及五大生产雷区排查逻辑，是基于多模态视频工业化生产约束还原的工程落地架构。
 
 多模态视频平台一旦从单人玩具演进为 Web 画布、移动 App 与桌面专业剪辑端共用的团队空间，数据面面临的不再是简单的「传图拿链接」，而是单项目数十 GB 4K 母片并发读写、跨项目引用删除一致性、多租户向量隔离与分钟级 GPU 渲染调度四重叠加压力。任何一环失控，都会在业务起量后演变为账单暴涨、剪辑错帧或全站预览雪崩。
 
@@ -69,8 +69,8 @@ slug: "libtv-media-asset-plane-deep-dive"
 以下五个雷区均是视频 Agent 数据面在多端协同、多租户复用与高并发渲染场景下必然暴露的真实故障点。可以先在下方交互面板切换五个雷区，观察各自命中的逻辑层与物理底座责任组件，再逐坑对照触发机理与工程规避实现。
 
 <div class="lab-embed">
-<iframe src="/lab/libtv-media-asset-plane-deep-dive/explorer.html" title="LibTV 媒体资产数据面五大雷区交互剖析面板" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-media-asset-plane-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开五大雷区交互面板 ↗</a></div>
+<iframe src="/lab/video-agent-media-asset-plane-deep-dive/explorer.html" title="视频 Agent 媒体资产数据面五大雷区交互剖析面板" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent-media-asset-plane-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开五大雷区交互面板 ↗</a></div>
 </div>
 
 ### 雷区 1：端云代理剪辑帧率漂移

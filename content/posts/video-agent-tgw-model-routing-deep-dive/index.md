@@ -1,10 +1,10 @@
 ---
-title: "LibTV TGW 模型调度深挖：多模态能力矩阵、虚假 200 水位反馈与两阶段积分账本"
+title: "视频 Agent TGW 模型调度深挖：多模态能力矩阵、虚假 200 水位反馈与两阶段积分账本"
 date: "2026-12-26T21:51:00+08:00"
-summary: "承接 LibTV Agent Platform 总篇，深挖 Agent Platform 层 TGW 模型调度的四大核心子组件设计：统一多模态异构计费与硬软约束分离的 Capability & Price Registry、基于 e2e_wait_p90 与在途并发比做 AIMD 自适应降权的 Multi-Signal Dynamic Scorer、收口多厂商私有异步协议与 60s 对账的 Vendor Async Adapter Pool、以及支持实出秒数退差额与审核拒解冻的 Two-Phase Credit Ledger，并拆解五个真实生产大坑与排障速查表。"
-description: "LibTV TGW 模型调度层工程深挖：Capability & Price Registry 异构计费归一化、Multi-Signal Dynamic Scorer 虚假 200 排队检测与 AIMD 降权、Vendor Async Adapter Pool 异步幂等与 CAS 去重、Two-Phase Credit Ledger 两阶段积分账本，以及五大生产大坑规避方案与上线前验收清单。"
+summary: "承接 多模态视频 Agent 平台 总篇，深挖 Agent Platform 层 TGW 模型调度的四大核心子组件设计：统一多模态异构计费与硬软约束分离的 Capability & Price Registry、基于 e2e_wait_p90 与在途并发比做 AIMD 自适应降权的 Multi-Signal Dynamic Scorer、收口多厂商私有异步协议与 60s 对账的 Vendor Async Adapter Pool、以及支持实出秒数退差额与审核拒解冻的 Two-Phase Credit Ledger，并拆解五个真实生产大坑与排障速查表。"
+description: "视频 Agent TGW 模型调度层工程深挖：Capability & Price Registry 异构计费归一化、Multi-Signal Dynamic Scorer 虚假 200 排队检测与 AIMD 降权、Vendor Async Adapter Pool 异步幂等与 CAS 去重、Two-Phase Credit Ledger 两阶段积分账本，以及五大生产大坑规避方案与上线前验收清单。"
 tags: ["architecture", "inference", "billing", "concurrency"]
-slug: "libtv-tgw-model-routing-deep-dive"
+slug: "video-agent-tgw-model-routing-deep-dive"
 ---
 
 <style>
@@ -33,7 +33,7 @@ slug: "libtv-tgw-model-routing-deep-dive"
 }
 </style>
 
-本文是 LibTV Agent Platform 系列专题的第三篇子文，承接父文档 [三端共用的多模态视频 Agent 平台架构](/posts/libtv-video-agent-platform-architecture.html)，专门拆解 Agent Platform 层中承担业务选型、异构异步任务编排与积分结算的 TGW 模型调度层。先明确公开事实与工程还原边界：顶层「TGW 模型调度（按任务与配置匹配模型）」「AgentKit 模型网关」「EgressService」三者分层定位来自火山引擎 FORCE 2026 大会公开架构图；下文展开的四大内部子组件结构、异构计费单位归一化模型、AIMD 动态水位反馈回路、两阶段积分账本状态机与五个生产故障规避方案，是按多模态视频聚合平台的工程约束还原的完整落地设计。
+本文是 多模态视频 Agent 平台 系列专题的第三篇子文，承接父文档 [三端共用的多模态视频 Agent 平台架构](/posts/video-agent-platform-architecture.html)，专门拆解 Agent Platform 层中承担业务选型、异构异步任务编排与积分结算的 TGW 模型调度层。先明确公开事实与工程还原边界：顶层「TGW 模型调度（按任务与配置匹配模型）」「AgentKit 模型网关」「EgressService」三者分层定位来自火山引擎 FORCE 2026 大会公开架构图；下文展开的四大内部子组件结构、异构计费单位归一化模型、AIMD 动态水位反馈回路、两阶段积分账本状态机与五个生产故障规避方案，是按多模态视频聚合平台的工程约束还原的完整落地设计。
 
 在纯文本大模型网关里，路由层通常只关心 OpenAI 协议兼容、Token 单价和 HTTP 429 熔断。但影视创作平台同时接入文本推理、文生图、图生视频、首尾帧控制、音画同步与海外专线模型，各家视频厂商的接口形态、控制参数、排队机制与计费单位全不对齐。把业务语义路由塞进底层推理网关，或者照搬同步 HTTP 熔断逻辑，都会在晚高峰同时引爆出片延迟雪崩、废片率飙升与积分账本对不上账。
 
@@ -94,8 +94,8 @@ function route_candidates(spec, user_tier, metrics):
 下方交互面板可以直观验证这套机制：勾选不同硬约束组合、切换会员档位，并把主模型 Seedance v2 Pro 拨到「虚假 200 黑洞 1200s」，观察 AIMD 系数、综合得分与主备顺序的实时重排；切到第二个标签页可逐条查阅五个生产大坑的排雷细节。
 
 <div class="lab-embed lab-tgw">
-<iframe src="/lab/libtv-tgw-model-routing-deep-dive/explorer.html" title="TGW 多模态模型调度与五大生产雷区交互实验室" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-tgw-model-routing-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开 TGW 交互实验室 ↗</a></div>
+<iframe src="/lab/video-agent-tgw-model-routing-deep-dive/explorer.html" title="TGW 多模态模型调度与五大生产雷区交互实验室" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent-tgw-model-routing-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开 TGW 交互实验室 ↗</a></div>
 </div>
 
 ## 3. 异步终态 CAS 收敛与两阶段积分账本

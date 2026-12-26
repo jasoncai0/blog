@@ -45,7 +45,7 @@
   <rect x="6" y="6" width="1068" height="632" rx="10" class="f1-bg" />
 
   <!-- Header -->
-  <text x="28" y="34" class="f1-h1">LibTV 策略与扩展层 (Strategy &amp; Extensions) 四大核心子组件架构</text>
+  <text x="28" y="34" class="f1-h1">视频 Agent 策略与扩展层 (Strategy &amp; Extensions) 四大核心子组件架构</text>
   <text x="28" y="54" class="f1-sub">上游接入三端创作终端与外部 Agent，内部隔离高频策略与插件扩展，向下输出确定性 Block 2 与受控工具通道</text>
 
   <!-- Top Entry Band -->

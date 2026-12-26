@@ -1,10 +1,10 @@
 ---
-title: "LibTV AI Infra 通信底座深挖：AgentKit 亲和网关、断流计量与 EgressService 零信任出网"
+title: "视频 Agent AI Infra 通信底座深挖：AgentKit 亲和网关、断流计量与 EgressService 零信任出网"
 date: "2026-12-26T21:52:00+08:00"
-summary: "深入拆解 LibTV 多模态视频 Agent 平台 AI Infra 层的双通信底座：AgentKit 模型网关的异构流式协议归一化、有界一致性哈希亲和路由与 15 分钟熔断锁定、KMS 凭证隔离、SSE 断流兜底估算计量；以及 EgressService 的 TLS SNI 零解密三通道分流、Dial-Time 单次解析防 DNS Rebinding 机制与域名级舱壁连接池，并剖析四个生产级大坑与验收排障速查表。"
-description: "LibTV AI Infra 通信底座深度工程剖析：AgentKit 模型网关四大子组件（Schema/Stream Normalizer、Bounded-Load Prefix Affinity Router、KMS Vault、SSE Metering Estimator）、EgressService 四大子组件（SNI Classifier、Three-Channel Pool、Dial-Time IP CIDR Guard、Per-Domain Bulkhead Pool），以及 KV Cache 击穿、断流漏记账、DNS Rebinding 穿透与共享出口池雪崩四大真实大坑拆解。"
+summary: "深入拆解 视频 Agent 平台 多模态视频 Agent 平台 AI Infra 层的双通信底座：AgentKit 模型网关的异构流式协议归一化、有界一致性哈希亲和路由与 15 分钟熔断锁定、KMS 凭证隔离、SSE 断流兜底估算计量；以及 EgressService 的 TLS SNI 零解密三通道分流、Dial-Time 单次解析防 DNS Rebinding 机制与域名级舱壁连接池，并剖析四个生产级大坑与验收排障速查表。"
+description: "视频 Agent AI Infra 通信底座深度工程剖析：AgentKit 模型网关四大子组件（Schema/Stream Normalizer、Bounded-Load Prefix Affinity Router、KMS Vault、SSE Metering Estimator）、EgressService 四大子组件（SNI Classifier、Three-Channel Pool、Dial-Time IP CIDR Guard、Per-Domain Bulkhead Pool），以及 KV Cache 击穿、断流漏记账、DNS Rebinding 穿透与共享出口池雪崩四大真实大坑拆解。"
 tags: ["architecture", "inference", "sandbox", "context-engineering"]
-slug: "libtv-agentkit-egress-infra-deep-dive"
+slug: "video-agent-agentkit-egress-infra-deep-dive"
 ---
 
 <style>
@@ -33,9 +33,9 @@ slug: "libtv-agentkit-egress-infra-deep-dive"
 }
 </style>
 
-本文是 LibTV 多模态视频 Agent 平台系列专题的第四篇，总览架构与上下游边界见父文档 [三端共用的多模态视频 Agent 平台架构](/posts/libtv-video-agent-platform-architecture.html)。上层 Canda 编排与 TGW 模型调度决定「用哪个模型跑哪道创作工序」，而决定平台在大规模并发下「推理账单不失控、跨洋流式不漏账、第三方沙箱不击穿内网」的，是沉在 AI Infra 层的两块通信底座：AgentKit 模型网关与 EgressService 零信任出网服务。
+本文是 视频 Agent 平台 多模态视频 Agent 平台系列专题的第四篇，总览架构与上下游边界见父文档 [三端共用的多模态视频 Agent 平台架构](/posts/video-agent-platform-architecture.html)。上层 Canda 编排与 TGW 模型调度决定「用哪个模型跑哪道创作工序」，而决定平台在大规模并发下「推理账单不失控、跨洋流式不漏账、第三方沙箱不击穿内网」的，是沉在 AI Infra 层的两块通信底座：AgentKit 模型网关与 EgressService 零信任出网服务。
 
-先划清公开能力与工程还原的边界：火山引擎 FORCE 2026 大会公开了 LibTV 架构中「AgentKit 模型网关（统一模型服务）」与「EgressService（按域名匹配网络出口）」两个一级模块定位，以及火山引擎 AgentKit 面向多模型接入、凭证托管与可观测网关的公开能力范围；下文展开的八大内部子组件切分、15 分钟熔断漂移租约、SSE 断流本地 Tokenizer 补算机制、自定义 Dialer 单次解析防 DNS Rebinding 方案与按域名舱壁连接池参数，是围绕多模态视频长会话与不可信 MCP 沙箱出网约束还原的生产级工程实现。
+先划清公开能力与工程还原的边界：火山引擎 FORCE 2026 大会公开了 视频 Agent 平台 架构中「AgentKit 模型网关（统一模型服务）」与「EgressService（按域名匹配网络出口）」两个一级模块定位，以及火山引擎 AgentKit 面向多模型接入、凭证托管与可观测网关的公开能力范围；下文展开的八大内部子组件切分、15 分钟熔断漂移租约、SSE 断流本地 Tokenizer 补算机制、自定义 Dialer 单次解析防 DNS Rebinding 方案与按域名舱壁连接池参数，是围绕多模态视频长会话与不可信 MCP 沙箱出网约束还原的生产级工程实现。
 
 ## 1. AgentKit 与 EgressService 的职责切分与双轨流量拓扑
 
@@ -179,8 +179,8 @@ func safeDialContext(ctx Context, network, addr string) (Conn, error) {
 下方交互演练台支持切换「四类出网与亲和流量路径（云内私网 / 国内固定 EIP / 跨境专线 / 恶意 DNS Rebinding 拦截）」与「四大生产雷区排雷对照」，点击标签即可查看逐跳状态与审计日志样本：
 
 <div class="lab-embed lab-egress">
-<iframe src="/lab/libtv-agentkit-egress-infra-deep-dive/explorer.html" title="AgentKit 亲和网关与 EgressService 出网路径交互演练台" loading="lazy"></iframe>
-<div class="lab-link"><a href="/lab/libtv-agentkit-egress-infra-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开出网与亲和演练台 ↗</a></div>
+<iframe src="/lab/video-agent-agentkit-egress-infra-deep-dive/explorer.html" title="AgentKit 亲和网关与 EgressService 出网路径交互演练台" loading="lazy"></iframe>
+<div class="lab-link"><a href="/lab/video-agent-agentkit-egress-infra-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开出网与亲和演练台 ↗</a></div>
 </div>
 
 ## 4. 通信底座特有的四个生产大坑拆解
