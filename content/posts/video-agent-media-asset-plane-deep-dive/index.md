@@ -1,8 +1,8 @@
 ---
-title: "视频 Agent 媒体资产数据面深挖：代理剪辑帧率锁死、租户内去重 GC、向量防越权与近存储算子隔离"
+title: "ReaTV 媒体资产数据面深挖：代理剪辑帧率锁死、租户内去重 GC、向量防越权与近存储算子隔离"
 date: "2026-12-26T21:53:00+08:00"
-summary: "承接 视频 Agent 平台 三端共用多模态视频 Agent 平台架构，深挖统一对象访问链路四大逻辑子组件与 TOS / AI MediaKit 物理底座设计；系统拆解代理剪辑帧率漂移、租户内去重 GC 与侧信道、向量幽灵召回与塌缩、重算子队头阻塞、分片碎片与 20 分钟短效外链丢片五大生产雷区，并附交互排查面板与验收速查表。"
-description: "视频 Agent 媒体资产数据面工程深挖：Tenant Tree & STS Broker、租户内去重引用计数两阶段 GC、多变体与父子血缘注册表、成本递增入库与 L1 摘要构建、TOS 多级桶与 Vectors 分区 Pre-Filter、AI MediaKit Q0/Q1/Q2 物理隔离算子集群及五大生产大坑规避方案。"
+summary: "承接 ReaTV 三端共用多模态视频 Agent 平台架构，深挖统一对象访问链路四大逻辑子组件与 TOS / AI MediaKit 物理底座设计；系统拆解代理剪辑帧率漂移、租户内去重 GC 与侧信道、向量幽灵召回与塌缩、重算子队头阻塞、分片碎片与 20 分钟短效外链丢片五大生产雷区，并附交互排查面板与验收速查表。"
+description: "ReaTV 媒体资产数据面工程深挖：Tenant Tree & STS Broker、租户内去重引用计数两阶段 GC、多变体与父子血缘注册表、成本递增入库与 L1 摘要构建、TOS 多级桶与 Vectors 分区 Pre-Filter、AI MediaKit Q0/Q1/Q2 物理隔离算子集群及五大生产大坑规避方案。"
 tags: ["architecture", "lineage", "rag", "ann"]
 slug: "video-agent-media-asset-plane-deep-dive"
 ---
@@ -69,7 +69,7 @@ slug: "video-agent-media-asset-plane-deep-dive"
 以下五个雷区均是视频 Agent 数据面在多端协同、多租户复用与高并发渲染场景下必然暴露的真实故障点。可以先在下方交互面板切换五个雷区，观察各自命中的逻辑层与物理底座责任组件，再逐坑对照触发机理与工程规避实现。
 
 <div class="lab-embed">
-<iframe src="/lab/video-agent-media-asset-plane-deep-dive/explorer.html" title="视频 Agent 媒体资产数据面五大雷区交互剖析面板" loading="lazy"></iframe>
+<iframe src="/lab/video-agent-media-asset-plane-deep-dive/explorer.html" title="ReaTV 媒体资产数据面五大雷区交互剖析面板" loading="lazy"></iframe>
 <div class="lab-link"><a href="/lab/video-agent-media-asset-plane-deep-dive/explorer.html" target="_blank" rel="noopener">在新窗口打开五大雷区交互面板 ↗</a></div>
 </div>
 

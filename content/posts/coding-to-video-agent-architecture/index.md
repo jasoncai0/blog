@@ -11,7 +11,7 @@ Coding-to-Video 子 Agent 解决的不是「把视频画得更写实」，而是
 
 在设计主 Agent 里，扩散视频模型（Sora / Kling / Wan）与 Coding-to-Video 分工明确：前者负责实拍感 B-roll、角色镜头与氛围底图，后者负责文字拼写零错误、品牌色值零偏差、数据图表、产品 UI 演示、矢量动画与参数化模板批量出片。两者通过租户资产树做混合编排，扩散片段作为轨道素材塞进代码工程里。
 
-对比近期两个行业标杆也能看清架构分叉：某头部视频 Agent 平台「代码成片」走多引擎全栈路线（Web/Remotion/Three.js + Blender Python 3D + 思考强度分档 + `video-agent-skills` 异步协议），Higgsfield「Vibe Motion」走单引擎做深路线（Claude 推理 + Web/React/Canvas 实时交互画布 + 透明通道 WebM 导出）。我们的系统同时吸收了两边的核心做法：对内作为设计主 Agent 的隔离执行子 Agent，对外暴露标准 MCP Server，默认锁定轻量的浏览器确定性运行时，再按需路由 WebGL3D。
+对比近期两个行业标杆也能看清架构分叉：ReaTV「代码成片」走多引擎全栈路线（Web/Remotion/Three.js + Blender Python 3D + 思考强度分档 + `reatv-skills` 异步协议），Higgsfield「Vibe Motion」走单引擎做深路线（Claude 推理 + Web/React/Canvas 实时交互画布 + 透明通道 WebM 导出）。我们的系统同时吸收了两边的核心做法：对内作为设计主 Agent 的隔离执行子 Agent，对外暴露标准 MCP Server，默认锁定轻量的浏览器确定性运行时，再按需路由 WebGL3D。
 
 | 维度 | 扩散视频模型 | Coding-to-Video 子 Agent |
 |---|---|---|
