@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-h1 { font-size: 16.5px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 12px; fill: #52525b; }
+      .f2-lane-1 { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.2; }
+      .f2-lane-2 { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.2; }
+      .f2-lane-3 { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.2; }
+      .f2-lane-4 { fill: #fff1f2; stroke: #fecdd3; stroke-width: 1.2; }
+      .f2-ltitle-1 { font-size: 13px; font-weight: 700; fill: #0f766e; }
+      .f2-ltitle-2 { font-size: 13px; font-weight: 700; fill: #b45309; }
+      .f2-ltitle-3 { font-size: 13px; font-weight: 700; fill: #3730a3; }
+      .f2-ltitle-4 { font-size: 13px; font-weight: 700; fill: #be123c; }
+      .f2-box-1 { fill: #ffffff; stroke: #0f766e; stroke-width: 1.4; }
+      .f2-box-2 { fill: #ffffff; stroke: #d97706; stroke-width: 1.4; }
+      .f2-box-3 { fill: #ffffff; stroke: #4338ca; stroke-width: 1.4; }
+      .f2-box-4 { fill: #ffffff; stroke: #e11d48; stroke-width: 1.4; }
+      .f2-btitle { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f2-bdesc { font-size: 11.2px; fill: #52525b; }
+      .f2-step { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .f2-pill-1 { fill: #0f766e; }
+      .f2-pill-2 { fill: #d97706; }
+      .f2-pill-3 { fill: #4338ca; }
+      .f2-pill-4 { fill: #e11d48; }
+      .f2-edge { stroke: #3f3f46; stroke-width: 1.6; fill: none; }
+    </style>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3f3f46" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="6" y="6" width="1108" height="668" rx="10" class="f2-bg" />
+
+  <!-- Header -->
+  <text x="26" y="34" class="f2-h1">OpenViking v5.0 端到端摄入、PathLock 移交与自底向上 DAG 摘要泳道图</text>
+  <text x="26" y="54" class="f2-sub">同步解析零 LLM 调用；短持 PathLock 落盘后抗取消移交 SemanticQueue；事件驱动 DirNode.pending 自叶向上汇聚并内联向量化</text>
+
+  <!-- ==================== LANE 1: Sync Parse & Temp Tree ==================== -->
+  <rect x="40" y="68" width="1056" height="132" rx="8" class="f2-lane-1" />
+  <text x="54" y="90" class="f2-ltitle-1">泳道 1 · 同步接入与解析（无 LLM 调用，写入 temp/ 暂存区）</text>
+
+  <!-- Step 1 -->
+  <rect x="54" y="102" width="280" height="84" rx="6" class="f2-box-1" />
+  <rect x="64" y="110" width="22" height="18" rx="4" class="f2-pill-1" />
+  <text x="71" y="123" class="f2-step">1</text>
+  <text x="94" y="124" class="f2-btitle">ResourceService.add_resource</text>
+  <text x="64" y="145" class="f2-bdesc">· 校验目标 viking:// URI 与租户权限</text>
+  <text x="64" y="162" class="f2-bdesc">· 规范化参数与标签策略，创建入库作业</text>
+  <text x="64" y="179" class="f2-bdesc">· 交由 UnifiedResourceProcessor 执行</text>
+
+  <line x1="334" y1="144" x2="368" y2="144" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 2 -->
+  <rect x="370" y="102" width="352" height="84" rx="6" class="f2-box-1" />
+  <rect x="380" y="110" width="22" height="18" rx="4" class="f2-pill-1" />
+  <text x="387" y="123" class="f2-step">2</text>
+  <text x="410" y="124" class="f2-btitle">AccessorRegistry + ParserRouter</text>
+  <text x="380" y="145" class="f2-bdesc">· Accessor 拉取本地/URL/仓库为 LocalResource</text>
+  <text x="380" y="162" class="f2-bdesc">· MarkdownParser._Layout 无副作用预计算切分计划</text>
+  <text x="380" y="179" class="f2-bdesc">· 回放 _LayoutOp 在 temp/ 构建多级目录树</text>
+
+  <line x1="722" y1="144" x2="756" y2="144" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 3 -->
+  <rect x="758" y="102" width="324" height="84" rx="6" class="f2-box-1" />
+  <rect x="768" y="110" width="22" height="18" rx="4" class="f2-pill-1" />
+  <text x="775" y="123" class="f2-step">3</text>
+  <text x="798" y="124" class="f2-btitle">TreeBuilder.finalize_from_temp</text>
+  <text x="768" y="145" class="f2-bdesc">· 解析文档根与目标 URI（sanitize_segment）</text>
+  <text x="768" y="162" class="f2-bdesc">· 产出轻量 BuildingTree（仅元数据，不搬文件）</text>
+  <text x="768" y="179" class="f2-bdesc">· 保留 temp_uri 引用交由下游提交</text>
+
+  <!-- ==================== LANE 2: PathLock Commit & Handoff ==================== -->
+  <rect x="40" y="218" width="1056" height="134" rx="8" class="f2-lane-2" />
+  <text x="54" y="240" class="f2-ltitle-2">泳道 2 · 短持 PathLock 增量落盘与抗取消锁移交（ContextUpdatePlan / PathLockGuard）</text>
+
+  <!-- Step 4 -->
+  <rect x="54" y="252" width="310" height="86" rx="6" class="f2-box-2" />
+  <rect x="64" y="260" width="22" height="18" rx="4" class="f2-pill-2" />
+  <text x="71" y="273" class="f2-step">4</text>
+  <text x="94" y="274" class="f2-btitle">持短 PathLock 脱敏与增量规划</text>
+  <text x="64" y="295" class="f2-bdesc">· 获取目标树子树锁，执行隐私脱敏扫描</text>
+  <text x="64" y="312" class="f2-bdesc">· RNFV / MD5 增量比对旧树，识别增/改/删</text>
+  <text x="64" y="329" class="f2-bdesc">· 生成 ContextUpdatePlan（含 IndexSlot 槽位）</text>
+
+  <line x1="364" y1="295" x2="398" y2="295" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 5 -->
+  <rect x="400" y="252" width="304" height="86" rx="6" class="f2-box-2" />
+  <rect x="410" y="260" width="22" height="18" rx="4" class="f2-pill-2" />
+  <text x="417" y="273" class="f2-step">5</text>
+  <text x="440" y="274" class="f2-btitle">正式树落盘与同步动作剥离</text>
+  <text x="410" y="295" class="f2-bdesc">· 执行 ContentTreeAction / sync_tree 合并入正式树</text>
+  <text x="410" y="312" class="f2-bdesc">· after_content_commit() 剥离已执行的同步动作</text>
+  <text x="410" y="329" class="f2-bdesc">· 仅保留 SemanticPlan 与 DirectIndexAction 待异步</text>
+
+  <line x1="704" y1="295" x2="738" y2="295" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 6 -->
+  <rect x="740" y="252" width="342" height="86" rx="6" class="f2-box-2" />
+  <rect x="750" y="260" width="22" height="18" rx="4" class="f2-pill-2" />
+  <text x="757" y="273" class="f2-step">6</text>
+  <text x="780" y="274" class="f2-btitle">PathLockGuard.handoff_and_dispatch</text>
+  <text x="750" y="295" class="f2-bdesc">· 包裹在 run_to_completion 中防协程中途取消</text>
+  <text x="750" y="312" class="f2-bdesc">· 先 pathlock_handoff → 调 dispatch() 写入队列</text>
+  <text x="750" y="329" class="f2-bdesc">· 成功则置 transferred=True；失败则 reclaim 回收锁</text>
+
+  <!-- ==================== LANE 3: SemanticQueue & Coalescing ==================== -->
+  <rect x="40" y="370" width="1056" height="128" rx="8" class="f2-lane-3" />
+  <text x="54" y="392" class="f2-ltitle-3">泳道 3 · 持久化队列、45s 去重窗口与 Revision Coalescing（SemanticQueue / QueueFS）</text>
+
+  <!-- Step 7 -->
+  <rect x="54" y="402" width="310" height="82" rx="6" class="f2-box-3" />
+  <rect x="64" y="410" width="22" height="18" rx="4" class="f2-pill-3" />
+  <text x="71" y="423" class="f2-step">7</text>
+  <text x="94" y="424" class="f2-btitle">45s 记忆父目录去重窗口</text>
+  <text x="64" y="445" class="f2-bdesc">· _MEMORY_PARENT_SEMANTIC_DEDUPE_SEC = 45.0</text>
+  <text x="64" y="462" class="f2-bdesc">· 命中单机内存表直接返回 "deduplicated"</text>
+  <text x="64" y="478" class="f2-bdesc">· 超 2000 条自动清理 4 倍窗口外的过期键</text>
+
+  <line x1="364" y1="443" x2="398" y2="443" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 8 -->
+  <rect x="400" y="402" width="326" height="82" rx="6" class="f2-box-3" />
+  <rect x="410" y="410" width="22" height="18" rx="4" class="f2-pill-3" />
+  <text x="417" y="423" class="f2-step">8</text>
+  <text x="440" y="424" class="f2-btitle">revision_allocate / publish 合并</text>
+  <text x="410" y="445" class="f2-bdesc">· 入队前分配单调 coalesce_version（防乱序覆盖）</text>
+  <text x="410" y="462" class="f2-bdesc">· 写 QueueFS enqueue 后调 revision_publish</text>
+  <text x="410" y="478" class="f2-bdesc">· publish 失败仅记日志不报错，避免重复入队</text>
+
+  <line x1="726" y1="443" x2="760" y2="443" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 9 -->
+  <rect x="762" y="402" width="320" height="82" rx="6" class="f2-box-3" />
+  <rect x="772" y="410" width="22" height="18" rx="4" class="f2-pill-3" />
+  <text x="779" y="423" class="f2-step">9</text>
+  <text x="802" y="424" class="f2-btitle">Worker 出队与锁接管 (adopt)</text>
+  <text x="772" y="445" class="f2-bdesc">· PathLockGuard.adopt(handoff) 接管租约</text>
+  <text x="772" y="462" class="f2-bdesc">· is_semantic_msg_stale 校验版本是否已过时</text>
+  <text x="772" y="478" class="f2-bdesc">· 过期直接跳过 LLM，有效则送入 DAG 执行器</text>
+
+  <!-- ==================== LANE 4: Bottom-up DAG & Inline Vectorization ==================== -->
+  <rect x="40" y="516" width="1056" height="142" rx="8" class="f2-lane-4" />
+  <text x="54" y="538" class="f2-ltitle-4">泳道 4 · 事件驱动自底向上 DAG 摘要与内联向量化（SemanticTreeExecutor / TextEmbeddingHandler）</text>
+
+  <!-- Step 10 -->
+  <rect x="54" y="548" width="310" height="96" rx="6" class="f2-box-4" />
+  <rect x="64" y="556" width="26" height="18" rx="4" class="f2-pill-4" />
+  <text x="70" y="569" class="f2-step">10</text>
+  <text x="98" y="570" class="f2-btitle">共享 SemanticTreeScheduler</text>
+  <text x="64" y="591" class="f2-bdesc">· 按事件循环单例共享（max_concurrent_semantic=32）</text>
+  <text x="64" y="608" class="f2-bdesc">· 懒派发叶文件与子目录任务，避免全树预建协程</text>
+  <text x="64" y="625" class="f2-bdesc">· 自动跳过 messages.jsonl 等会话归档文件</text>
+
+  <line x1="364" y1="596" x2="398" y2="596" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 11 -->
+  <rect x="400" y="548" width="326" height="96" rx="6" class="f2-box-4" />
+  <rect x="410" y="556" width="26" height="18" rx="4" class="f2-pill-4" />
+  <text x="416" y="569" class="f2-step">11</text>
+  <text x="444" y="570" class="f2-btitle">DirNode.pending 归零自底向上汇聚</text>
+  <text x="410" y="591" class="f2-bdesc">· 子文件/子目录完成时递减父节点 pending 计数</text>
+  <text x="410" y="608" class="f2-bdesc">· 宽目录走 decide_parent_refresh 采样与刷新阈值</text>
+  <text x="410" y="625" class="f2-bdesc">· 未达阈值仅 MARK_PENDING，达标触发父级汇总</text>
+
+  <line x1="726" y1="596" x2="760" y2="596" class="f2-edge" marker-end="url(#f2-arr)" />
+
+  <!-- Step 12 -->
+  <rect x="762" y="548" width="320" height="96" rx="6" class="f2-box-4" />
+  <rect x="772" y="556" width="26" height="18" rx="4" class="f2-pill-4" />
+  <text x="778" y="569" class="f2-step">12</text>
+  <text x="806" y="570" class="f2-btitle">OKF 写回与内联向量化收尾</text>
+  <text x="772" y="591" class="f2-bdesc">· 写入 .abstract.md(L0) / .overview.md(L1) 伴生文件</text>
+  <text x="772" y="608" class="f2-bdesc">· 尊重 maintenance: manual 标记不覆盖人工摘要</text>
+  <text x="772" y="625" class="f2-bdesc">· TextEmbeddingHandler 内联向量化 → 释锁 &amp; ack</text>
+
+  <!-- Clean Left-Gutter Inter-Lane Connectors (drawn on top, zero text overlap) -->
+  <path d="M 920 186 L 920 209 L 22 209 L 22 295 L 52 295" class="f2-edge" marker-end="url(#f2-arr)" />
+  <path d="M 911 338 L 911 361 L 22 361 L 22 443 L 52 443" class="f2-edge" marker-end="url(#f2-arr)" />
+  <path d="M 922 484 L 922 507 L 22 507 L 22 596 L 52 596" class="f2-edge" marker-end="url(#f2-arr)" />
+</svg>

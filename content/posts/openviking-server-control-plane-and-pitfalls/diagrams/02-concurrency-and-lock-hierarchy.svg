@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f2-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-zone { font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .f2-h { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f2-p { font-size: 11px; fill: #475569; }
+    .f2-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+    .f2-badge { font-size: 10px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- Canvas -->
+  <rect class="f2-bg" x="0" y="0" width="1120" height="640" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="639" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="f2-title">OpenViking（c8b5f84）三级锁体系、12 类 QueueFS 队列与事件驱动可观测性泳道</text>
+  <text x="28" y="56" class="f2-sub">跨 Loop 并发原语 · 进程/路径/分片三级锁 · QueueManager 异步消费与 ExpiryExecutor · 指标与审计双路投影</text>
+
+  <!-- Lane 1: Cross-Loop Concurrency Primitives -->
+  <rect x="28" y="74" width="1064" height="106" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="42" y="94" class="f2-zone" fill="#1d4ed8">泳道一 · 跨事件循环并发原语与线程池扩容（Python Asyncio + PyO3 to_thread）</text>
+
+  <rect x="42" y="104" width="336" height="66" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="54" y="122" class="f2-h">AsyncSemaphore（跨 Loop 无阻塞准入）</text>
+  <text x="54" y="138" class="f2-p">threading.Lock 仅护计数器；竞争者通过 wrap_future</text>
+  <text x="54" y="154" class="f2-code">挂起在各自 event loop，不占默认线程池槽位</text>
+
+  <rect x="392" y="104" width="336" height="66" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="404" y="122" class="f2-h">run_to_completion（抗取消 I/O 落定）</text>
+  <text x="404" y="138" class="f2-p">asyncio.shield 等待已启动的 to_thread 同步 I/O 结束</text>
+  <text x="404" y="154" class="f2-code">防止 CancelledError 撕裂锁所有权与并发计数</text>
+
+  <rect x="742" y="104" width="336" height="66" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="754" y="122" class="f2-h">默认线程池扩至 64 + OwnerLoopDispatcher</text>
+  <text x="754" y="138" class="f2-p">ServerConfig.executor_threads=64 承接原生阻塞调用</text>
+  <text x="754" y="154" class="f2-code">跨线程协程经 OwnerLoopDispatcher 路由回宿主 loop</text>
+
+  <!-- Arrow Lane 1 -> Lane 2 -->
+  <line x1="560" y1="180" x2="560" y2="200" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f2-arr-teal)"/>
+
+  <!-- Lane 2: 3-Level Lock Hierarchy -->
+  <rect x="28" y="204" width="1064" height="134" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="42" y="224" class="f2-zone" fill="#0f766e">泳道二 · 三级锁体系（进程级独占 → 路径级抗取消租约移交 → 分布式分片单调时钟续租）</text>
+
+  <rect x="42" y="236" width="322" height="90" rx="6" fill="#ffffff" stroke="#0d9488"/>
+  <rect x="42" y="236" width="322" height="22" rx="6" fill="#0f766e"/>
+  <text x="52" y="251" class="f2-badge">L1 · Workspace 进程文件锁（本地存储）</text>
+  <text x="52" y="274" class="f2-p">RocksDB/LevelDB 写入 &lt;data_dir&gt;/vectordb/.../LOCK</text>
+  <text x="52" y="290" class="f2-code">fcntl.lockf(fd, LOCK_EX | LOCK_NB) 探测死锁残留</text>
+  <text x="52" y="308" class="f2-p">约束：与 Uvicorn workers &gt; 1 强冲突，单进程独占</text>
+
+  <line x1="364" y1="281" x2="386" y2="281" stroke="#0d9488" stroke-width="1.5" marker-end="url(#f2-arr-teal)"/>
+
+  <rect x="390" y="236" width="340" height="90" rx="6" fill="#ffffff" stroke="#0d9488"/>
+  <rect x="390" y="236" width="340" height="22" rx="6" fill="#0d9488"/>
+  <text x="400" y="251" class="f2-badge">L2 · Rust PathLockGuard（路径级抗取消移交）</text>
+  <text x="400" y="274" class="f2-p">SQLite / Postgres / Cache 锁后端 + 租约所有权转移</text>
+  <text x="400" y="290" class="f2-code">acquire → to_handoff → handoff_and_dispatch → adopt</text>
+  <text x="400" y="308" class="f2-p">每步由 run_to_completion 包裹；派发失败自动 reclaim</text>
+
+  <line x1="730" y1="281" x2="752" y2="281" stroke="#0d9488" stroke-width="1.5" marker-end="url(#f2-arr-teal)"/>
+
+  <rect x="756" y="236" width="322" height="90" rx="6" fill="#ffffff" stroke="#0d9488"/>
+  <rect x="756" y="236" width="322" height="22" rx="6" fill="#14b8a6"/>
+  <text x="766" y="251" class="f2-badge">L3 · Redis ShardLeaseCoordinator（分片续租）</text>
+  <text x="766" y="274" class="f2-p">SCHEDULER / CALLBACK 分片租约，基于随机 UUID token</text>
+  <text x="766" y="290" class="f2-code">time.monotonic() &gt;= valid_until_monotonic 判定失权</text>
+  <text x="766" y="308" class="f2-p">迟到续租绝不复活已丢失所有权；释放失败静待 TTL 过期</text>
+
+  <!-- Arrow Lane 2 -> Lane 3 -->
+  <line x1="390" y1="338" x2="390" y2="358" stroke="#d97706" stroke-width="1.6" marker-end="url(#f2-arr-amber)"/>
+  <line x1="920" y1="338" x2="920" y2="358" stroke="#d97706" stroke-width="1.6" marker-end="url(#f2-arr-amber)"/>
+
+  <!-- Lane 3: QueueFS 12 Queues + ExpiryExecutor -->
+  <rect x="28" y="362" width="714" height="124" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="42" y="382" class="f2-zone" fill="#b45309">泳道三（左）· QueueFS 12 类命名队列（QueueManager，每类独立消费线程 + 空闲抖动退避）</text>
+
+  <rect x="42" y="394" width="222" height="80" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="52" y="411" class="f2-h">摄入与摘要类（4）</text>
+  <text x="52" y="428" class="f2-code">Embedding (10) · Semantic (32)</text>
+  <text x="52" y="445" class="f2-code">ExternalParse (4)</text>
+  <text x="52" y="462" class="f2-code">AddResource (4)</text>
+
+  <rect x="276" y="394" width="222" height="80" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="286" y="411" class="f2-h">写入与记忆提交类（4）</text>
+  <text x="286" y="428" class="f2-code">ContentWrite · Reindex (4)</text>
+  <text x="286" y="445" class="f2-code">CompileTargetTag</text>
+  <text x="286" y="462" class="f2-code">SessionCommit (8)</text>
+
+  <rect x="510" y="394" width="218" height="80" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="520" y="411" class="f2-h">任务与清理运维类（4）</text>
+  <text x="520" y="428" class="f2-code">ExternalTask (10) · Pack</text>
+  <text x="520" y="445" class="f2-code">DirectoryTask (全局串行)</text>
+  <text x="520" y="462" class="f2-code">UserDeletion (账号/用户清理)</text>
+
+  <rect x="758" y="362" width="334" height="124" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="772" y="382" class="f2-zone" fill="#b45309">泳道三（右）· 独立线程 ExpiryExecutor</text>
+  <rect x="772" y="394" width="306" height="80" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="782" y="412" class="f2-h">专属调度线程（openviking-expiry）</text>
+  <text x="782" y="429" class="f2-p">独立 asyncio loop 执行 Redis/SQLite 过期调度</text>
+  <text x="782" y="446" class="f2-p">通过 finished Future 桥接调用方取消生命周期</text>
+  <text x="782" y="463" class="f2-code">close(): quiesce() 排空远端终止后再停 loop</text>
+
+  <!-- Arrow Lane 3 -> Lane 4 -->
+  <line x1="560" y1="486" x2="560" y2="506" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+
+  <!-- Lane 4: Event-Driven Observability & Usage Audit -->
+  <rect x="28" y="510" width="1064" height="108" rx="9" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="42" y="530" class="f2-zone" fill="#334155">泳道四 · 事件驱动可观测性总线（解耦业务埋点、运维指标与产品审计投影）</text>
+
+  <rect x="42" y="542" width="234" height="64" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="52" y="560" class="f2-h">请求与内核事件源</text>
+  <text x="52" y="576" class="f2-p">HTTP / VFS / Queue / VLM / Lock</text>
+  <text x="52" y="592" class="f2-code">ShardedInflightCounter (16 分片)</text>
+
+  <line x1="276" y1="574" x2="300" y2="574" stroke="#475569" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+
+  <rect x="304" y="542" width="174" height="64" rx="6" fill="#0f172a" stroke="#0f172a"/>
+  <text x="318" y="564" class="f2-badge">Observability</text>
+  <text x="318" y="580" class="f2-badge">Event Bus</text>
+  <text x="318" y="596" class="f2-code" style="fill:#94a3b8">异步分发 · 失败隔离</text>
+
+  <!-- Fork to 2 sinks -->
+  <path d="M 478 562 L 508 562 L 508 556 L 526 556" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#f2-arr-blue)"/>
+  <path d="M 478 586 L 508 586 L 508 592 L 526 592" fill="none" stroke="#0d9488" stroke-width="1.5" marker-end="url(#f2-arr-teal)"/>
+
+  <rect x="530" y="538" width="548" height="32" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="542" y="558" class="f2-p"><tspan font-weight="700" fill="#1d4ed8">运维指标路：</tspan>20+ Collector (http/ragfs/pathlock/queue/vlm/vikingdb/encryption) → Prometheus / OTel</text>
+
+  <rect x="530" y="576" width="548" height="32" rx="5" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="542" y="596" class="f2-p"><tspan font-weight="700" fill="#0f766e">产品审计路：</tspan>usage_audit 异步 Worker → PostgreSQL (含 deletion_fence) → /api/v1/console/* BFF</text>
+</svg>

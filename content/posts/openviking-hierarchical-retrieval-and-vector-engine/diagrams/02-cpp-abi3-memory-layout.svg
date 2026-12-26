@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <pattern id="f2-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="2.5"/>
+    </pattern>
+    <style>
+      .f2-bg { fill: #f8fafc; }
+      .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .f2-sub { font-size: 12px; fill: #475569; }
+      .f2-panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; rx: 10; }
+      .f2-panel-hdr { fill: #f1f5f9; rx: 8; }
+      .f2-panel-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .f2-slot-vec { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.3; }
+      .f2-slot-lbl { fill: #fef3c7; stroke: #d97706; stroke-width: 1.3; }
+      .f2-slot-off { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.3; }
+      .f2-slot-pad { fill: url(#f2-hatch); stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .f2-box { fill: #f8fafc; stroke: #64748b; stroke-width: 1.2; rx: 6; }
+      .f2-box-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.2; rx: 6; }
+      .f2-box-purple { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.2; rx: 6; }
+      .f2-box-warn { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.2; rx: 6; }
+      .f2-txt { font-size: 11px; fill: #1e293b; }
+      .f2-txt-b { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .f2-txt-s { font-size: 10.5px; fill: #475569; }
+      .f2-txt-warn { font-size: 10.8px; font-weight: 600; fill: #b91c1c; }
+      .f2-txt-mono { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .f2-edge { stroke: #334155; stroke-width: 1.3; fill: none; marker-end: url(#f2-arr); }
+      .f2-edge-blue { stroke: #2563eb; stroke-width: 1.4; fill: none; marker-end: url(#f2-arr-blue); }
+      .f2-foot { font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="f2-bg" x="0" y="0" width="1120" height="660" rx="10"/>
+
+  <!-- Header -->
+  <text class="f2-title" x="24" y="32">C++ ABI3 原生向量引擎内存布局与存储剖面图（HEAD c8b5f84）</text>
+  <text class="f2-sub" x="24" y="51">仅支持 Flat 扫描（BruteforceSearch）；标量索引采用 DirIndex 前缀树 + CRoaring Bitmap；行存落盘至 LevelDB</text>
+
+  <!-- ==================== PANEL 1: BruteforceSearch Memory Layout ==================== -->
+  <rect class="f2-panel" x="24" y="68" width="636" height="280"/>
+  <rect class="f2-panel-hdr" x="32" y="76" width="620" height="26"/>
+  <text class="f2-panel-title" x="42" y="93">1. BruteforceSearch 连续内存槽位与 Swap-with-Last（bruteforce.h）</text>
+
+  <!-- Contiguous data_buffer_ strip -->
+  <text class="f2-txt-b" x="40" y="122">data_buffer_ 连续内存（element_byte_size_ = vector_byte_size_ + 8B + 4B）</text>
+  <rect class="f2-slot-vec" x="40" y="130" width="122" height="32"/>
+  <text class="f2-txt-mono" x="50" y="150">Slot 0 (idx=0)</text>
+  <rect class="f2-slot-vec" x="162" y="130" width="122" height="32"/>
+  <text class="f2-txt-mono" x="172" y="150">Slot 1 (idx=1)</text>
+  <rect class="f2-slot-vec" x="284" y="130" width="66" height="32"/>
+  <text class="f2-txt-mono" x="307" y="150">...</text>
+  <rect class="f2-slot-vec" x="350" y="130" width="136" height="32"/>
+  <text class="f2-txt-mono" x="358" y="150">Slot N-1 (last)</text>
+  <rect class="f2-slot-pad" x="486" y="130" width="158" height="32"/>
+  <text class="f2-txt-s" x="494" y="150">未使用预留 capacity_</text>
+
+  <!-- Zoomed-in Single Slot -->
+  <text class="f2-txt-s" x="40" y="180">单槽位字节剖面：</text>
+  <rect class="f2-slot-vec" x="134" y="168" width="256" height="28"/>
+  <text class="f2-txt-mono" x="142" y="186">encoded_vector (FP32 / INT8 · SIMD)</text>
+  <rect class="f2-slot-lbl" x="390" y="168" width="122" height="28"/>
+  <text class="f2-txt-mono" x="398" y="186">uint64 label (8B)</text>
+  <rect class="f2-slot-off" x="512" y="168" width="132" height="28"/>
+  <text class="f2-txt-mono" x="518" y="186">uint32 offset (4B)</text>
+
+  <!-- Auxiliary Maps + Sparse CSR -->
+  <rect class="f2-box" x="40" y="208" width="194" height="58"/>
+  <text class="f2-txt-b" x="50" y="225">双哈希映射表</text>
+  <text class="f2-txt-mono" x="50" y="241">label_map_[label] → idx</text>
+  <text class="f2-txt-mono" x="50" y="256">offset_map_[offset] → idx</text>
+
+  <rect class="f2-box-blue" x="246" y="208" width="196" height="58"/>
+  <text class="f2-txt-b" x="256" y="225">Swap-with-Last 删除</text>
+  <text class="f2-txt" x="256" y="241">尾槽 memcpy 覆写删除槽</text>
+  <text class="f2-txt" x="256" y="256">同步更新 label/offset_map</text>
+
+  <rect class="f2-box-purple" x="454" y="208" width="190" height="58"/>
+  <text class="f2-txt-b" x="464" y="225">SparseDataHolder (CSR)</text>
+  <text class="f2-txt" x="464" y="241">稀疏行索引与 Dense 对齐</text>
+  <text class="f2-txt" x="464" y="256">融合: (1-α)·D + α·S</text>
+
+  <!-- Warning Box in Panel 1 -->
+  <rect class="f2-box-warn" x="40" y="278" width="604" height="58"/>
+  <text class="f2-txt-warn" x="50" y="296">坑点③：扩容 2× realloc 持独占写锁阻塞读；save() 按 capacity_ 写出尾部未使用空槽</text>
+  <text class="f2-txt-warn" x="50" y="314">坑点⑤：next_logical_offset_ 单调递增永不复用 → 频繁删插后 span &gt; 4× 有效行，cuVS 逆向投影失效</text>
+  <text class="f2-txt-s" x="50" y="329">SIMD 多变体 .abi3.so 运行时探测：x86 按 AVX512 &gt; AVX2 &gt; SSE3 降级；ARM 走 NEON</text>
+
+  <!-- ==================== PANEL 2: ScalarIndex & DirIndex ==================== -->
+  <rect class="f2-panel" x="676" y="68" width="420" height="280"/>
+  <rect class="f2-panel-hdr" x="684" y="76" width="404" height="26"/>
+  <text class="f2-panel-title" x="694" y="93">2. ScalarIndex：DirIndex 前缀树与 CRoaring Bitmap</text>
+
+  <!-- Trie Visualization -->
+  <rect class="f2-box" x="692" y="114" width="84" height="24"/>
+  <text class="f2-txt-mono" x="704" y="130">viking://</text>
+
+  <line class="f2-edge" x1="776" y1="126" x2="804" y2="126"/>
+  <rect class="f2-box" x="806" y="114" width="90" height="24"/>
+  <text class="f2-txt-mono" x="815" y="130">resources/</text>
+
+  <line class="f2-edge" x1="896" y1="126" x2="920" y2="126"/>
+  <rect class="f2-box-blue" x="922" y="114" width="160" height="24"/>
+  <text class="f2-txt-mono" x="930" y="130">docs/ → leaf_bitmap_</text>
+
+  <path class="f2-edge" d="M 734 138 L 734 164 L 804 164"/>
+  <rect class="f2-box" x="806" y="152" width="90" height="24"/>
+  <text class="f2-txt-mono" x="816" y="168">memories/</text>
+
+  <line class="f2-edge" x1="896" y1="164" x2="920" y2="164"/>
+  <rect class="f2-box-blue" x="922" y="152" width="160" height="24"/>
+  <text class="f2-txt-mono" x="930" y="168">events/ → leaf_bitmap_</text>
+
+  <!-- Bitmap Dual-Mode Upgrade -->
+  <rect class="f2-box" x="692" y="190" width="388" height="66"/>
+  <text class="f2-txt-b" x="702" y="207">Bitmap 双态存储（bitmap.h · kSetThreshold = 32）</text>
+  <rect class="f2-slot-lbl" x="702" y="216" width="138" height="28" rx="4"/>
+  <text class="f2-txt-mono" x="710" y="234">std::set&lt;uint32_t&gt;</text>
+  <line class="f2-edge-blue" x1="840" y1="230" x2="906" y2="230"/>
+  <text class="f2-txt-s" x="847" y="224">&gt;32 升级</text>
+  <rect class="f2-slot-off" x="908" y="216" width="160" height="28" rx="4"/>
+  <text class="f2-txt-mono" x="920" y="234">roaring::Roaring</text>
+
+  <!-- cuVS GPU Routing + RangedMap -->
+  <rect class="f2-box-purple" x="692" y="268" width="388" height="68"/>
+  <text class="f2-txt-b" x="702" y="286">cuVS GPU 路由与时间标量索引</text>
+  <text class="f2-txt" x="702" y="303">• evaluate_filter_for_routing → native_filter_token (LRU=32)</text>
+  <text class="f2-txt" x="702" y="320">• RangedMap 存 updated_at_ms，支撑 7 天半衰期指数衰减</text>
+
+  <!-- ==================== PANEL 3: PersistStore + BytesRow ==================== -->
+  <rect class="f2-panel" x="24" y="366" width="524" height="260"/>
+  <rect class="f2-panel-hdr" x="32" y="374" width="508" height="26"/>
+  <text class="f2-panel-title" x="42" y="391">3. PersistStore (LevelDB) + BytesRow 二进制行编码（src/store/）</text>
+
+  <!-- BytesRow Layout -->
+  <text class="f2-txt-b" x="40" y="420">BytesRow 序列化布局（定长直寻址 + 变长偏移表）</text>
+  <rect class="f2-slot-lbl" x="40" y="428" width="84" height="30"/>
+  <text class="f2-txt-mono" x="50" y="447">Row Header</text>
+  <rect class="f2-slot-vec" x="124" y="428" width="144" height="30"/>
+  <text class="f2-txt-mono" x="132" y="447">Fixed (i64/f32/bool)</text>
+  <rect class="f2-slot-off" x="268" y="428" width="116" height="30"/>
+  <text class="f2-txt-mono" x="276" y="447">Var Offset Table</text>
+  <rect class="f2-box-purple" x="384" y="428" width="148" height="30"/>
+  <text class="f2-txt-mono" x="394" y="447">Var Payload (str/bin)</text>
+
+  <!-- LevelDB Pipeline -->
+  <rect class="f2-box" x="40" y="472" width="492" height="44"/>
+  <text class="f2-txt-b" x="50" y="489">LevelDB 写入路径：put_data / delete_data / clear_data / exec_op</text>
+  <text class="f2-txt" x="50" y="506">Key-Value 写入 leveldb::WriteBatch → db_-&gt;Write(opts, &amp;batch) → WAL + SSTable</text>
+
+  <!-- Warnings in Panel 3 -->
+  <rect class="f2-box-warn" x="40" y="528" width="492" height="84"/>
+  <text class="f2-txt-warn" x="50" y="548">坑点①：PersistStore::clear_data() 漏写 delete it;</text>
+  <text class="f2-txt" x="50" y="564">→ 每次清空集合泄漏一个 LevelDB Iterator 及其底层 Snapshot，阻碍 SSTable 压缩回收</text>
+  <text class="f2-txt-warn" x="50" y="586">坑点②：全部写操作硬编码 write_options.sync = true</text>
+  <text class="f2-txt" x="50" y="602">→ 每次小批量写入强制触发磁盘 fsync，高频写入场景下 IOPS 成为显著瓶颈</text>
+
+  <!-- ==================== PANEL 4: Python <-> C++ ABI3 Boundary ==================== -->
+  <rect class="f2-panel" x="564" y="366" width="532" height="260"/>
+  <rect class="f2-panel-hdr" x="572" y="374" width="516" height="26"/>
+  <text class="f2-panel-title" x="582" y="391">4. Python ↔ C++ ABI3 边界与锁模型（abi3_engine_backend.cpp）</text>
+
+  <!-- Python Layer -->
+  <rect class="f2-box-blue" x="580" y="412" width="500" height="44"/>
+  <text class="f2-txt-b" x="590" y="429">Python 层：LocalCollection 并发控制</text>
+  <text class="f2-txt" x="590" y="446">_IndexMutationBarrier（无锁代际屏障） + 写者优先读写锁，防读请求饥饿写重建</text>
+
+  <!-- Arrow Down -->
+  <line class="f2-edge-blue" x1="830" y1="456" x2="830" y2="474"/>
+
+  <!-- ABI3 Bridge -->
+  <rect class="f2-box-purple" x="580" y="476" width="500" height="44"/>
+  <text class="f2-txt-b" x="590" y="493">CPython Limited API（Py_LIMITED_API 0x030A0000）</text>
+  <text class="f2-txt" x="590" y="510">PyCapsule 托管裸指针 (IndexEngine / KVStore / BytesRow) · call_without_gil 释放 GIL</text>
+
+  <!-- Arrow Down -->
+  <line class="f2-edge-blue" x1="830" y1="520" x2="830" y2="538"/>
+
+  <!-- C++ Lock & Pitfall -->
+  <rect class="f2-box" x="580" y="540" width="236" height="72"/>
+  <text class="f2-txt-b" x="590" y="558">IndexManagerImpl 锁保护</text>
+  <text class="f2-txt" x="590" y="575">• search / dump：shared_lock</text>
+  <text class="f2-txt" x="590" y="591">• add / delete / rebuild：unique_lock</text>
+  <text class="f2-txt-s" x="590" y="605">底层基于 std::shared_mutex</text>
+
+  <rect class="f2-box-warn" x="828" y="540" width="252" height="72"/>
+  <text class="f2-txt-warn" x="838" y="558">坑点④：get_state() 无锁数据竞争</text>
+  <text class="f2-txt" x="838" y="575">未持 rw_mutex_ 读 update_timestamp</text>
+  <text class="f2-txt" x="838" y="591">且漏填 state_result.data_count，</text>
+  <text class="f2-txt" x="838" y="605">上层监控无法据此获取实时行数</text>
+
+  <!-- Footer -->
+  <text class="f2-foot" x="24" y="646">源码依据：src/abi3_engine_backend.cpp · src/index/detail/{index_manager_impl.cpp,vector/common/bruteforce.h,scalar/bitmap_holder/{bitmap,dir_index}.h} · src/store/persist_store.cpp</text>
+</svg>

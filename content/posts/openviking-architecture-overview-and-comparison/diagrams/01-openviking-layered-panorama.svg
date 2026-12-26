@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+    .f1-h { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f1-p { font-size: 11px; fill: #475569; }
+    .f1-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+    .f1-tag { font-size: 10px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect class="f1-bg" x="0" y="0" width="1120" height="710" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="709" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="f1-title">OpenViking（HEAD c8b5f84）三语言四层全景架构与子篇边界</text>
+  <text x="32" y="58" class="f1-sub">Python 编排控制面 + Rust ragfs/ov_cli/ov_svr + C++ ABI3 原生向量与 LevelDB 引擎</text>
+
+  <!-- Layer 1: Clients & Control Plane (Maps to Subpost 4) -->
+  <rect x="28" y="78" width="1064" height="114" rx="10" fill="#fffbeb" fill-opacity="0.6" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="44" y="98" class="f1-zone" fill="#b45309">控制面与客户端层 · 对应【子篇四】Server-First 架构 + 多租户隐私加密</text>
+
+  <rect x="44" y="108" width="234" height="70" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="56" y="127" class="f1-h">统一客户端入口</text>
+  <text x="56" y="144" class="f1-code">openviking-sdk (HTTP)</text>
+  <text x="56" y="160" class="f1-code">Rust CLI (crates/ov_cli)</text>
+  <text x="56" y="172" class="f1-p">已移除 LocalClient</text>
+
+  <rect x="294" y="108" width="268" height="70" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="306" y="127" class="f1-h">FastAPI 角色拆分控制面</text>
+  <text x="306" y="144" class="f1-p">roles: api / queue_worker / scheduler</text>
+  <text x="306" y="160" class="f1-code">28 Routers · /mcp · /studio · OAuth2.1</text>
+  <text x="306" y="173" class="f1-p">ServerRuntime + startup_gc_freeze</text>
+
+  <rect x="578" y="108" width="246" height="70" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="590" y="127" class="f1-h">认证、隔离与隐私</text>
+  <text x="590" y="144" class="f1-p">AuthPlugin (dev/api_key/trusted)</text>
+  <text x="590" y="160" class="f1-p">DataAccessScope + PrivacySanitizer</text>
+  <text x="590" y="173" class="f1-p">OVE1 信封加密 (Local/Vault/KMS)</text>
+
+  <rect x="840" y="108" width="236" height="70" rx="7" fill="#ffffff" stroke="#d97706"/>
+  <text x="852" y="127" class="f1-h">调度与可观测性总线</text>
+  <text x="852" y="144" class="f1-p">EventBus → 20+ Collector (Prom/OTel)</text>
+  <text x="852" y="160" class="f1-p">ExpiryExecutor + ShardLease</text>
+  <text x="852" y="173" class="f1-code">crates/ov_svr (Volcengine SigV4)</text>
+
+  <!-- Arrows down -->
+  <line x1="204" y1="192" x2="204" y2="226" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+  <line x1="560" y1="192" x2="560" y2="226" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f1-arr-teal)"/>
+  <line x1="916" y1="192" x2="916" y2="226" stroke="#475569" stroke-width="1.6" marker-end="url(#f1-arr)"/>
+
+  <!-- Layer 2: OpenVikingService Three Core Engines -->
+  <rect x="28" y="230" width="1064" height="224" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="250" class="f1-zone" fill="#334155">核心业务编排层（OpenVikingService · Python Asyncio）</text>
+
+  <!-- Engine 1: VFS & Ingest (Subpost 1) -->
+  <rect x="44" y="264" width="332" height="176" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="44" y="264" width="332" height="26" rx="8" fill="#0d9488"/>
+  <text x="56" y="281" class="f1-tag">【子篇一】VFS 与解析摄入管线</text>
+  <text x="56" y="308" class="f1-h">viking:// 三域虚拟文件系统</text>
+  <text x="56" y="326" class="f1-p">· resources / user/{uid} / agent + buckets</text>
+  <text x="56" y="344" class="f1-p">· OKF Frontmatter: .abstract.md / .overview.md</text>
+  <text x="56" y="362" class="f1-p">· ParserRouter → TreeBuilder → RNFV 增量规划</text>
+  <text x="56" y="380" class="f1-p">· PathLockGuard 抗取消移交 SemanticQueue</text>
+  <text x="56" y="398" class="f1-p">· 事件驱动自底向上 DAG 摘要 + 宽目录采样</text>
+  <text x="56" y="422" class="f1-code">VikingFS (6 Mixins) · SemanticTreeExecutor</text>
+
+  <!-- Engine 2: Retrieval (Subpost 2) -->
+  <rect x="394" y="264" width="332" height="176" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="394" y="264" width="332" height="26" rx="8" fill="#2563eb"/>
+  <text x="406" y="281" class="f1-tag">【子篇二】标量下推检索引擎</text>
+  <text x="406" y="308" class="f1-h">单次全局召回 + 预算装配（已去递归）</text>
+  <text x="406" y="326" class="f1-p">· IntentAnalyzer 拆解多条 TypedQuery</text>
+  <text x="406" y="344" class="f1-p">· ScopeFilter / PathScope 下推 C++ DirIndex</text>
+  <text x="406" y="362" class="f1-p">· Dense + Sparse 融合 + 7 天半衰期事件衰减</text>
+  <text x="406" y="380" class="f1-p">· Reranker 细粒度降级与阈值隔离</text>
+  <text x="406" y="398" class="f1-p">· ContextAssembler (1600 tok) + RecallLedger</text>
+  <text x="406" y="422" class="f1-code">HierarchicalRetriever · ContextAssembler</text>
+
+  <!-- Engine 3: Session & Memory (Subpost 3) -->
+  <rect x="744" y="264" width="332" height="176" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+  <rect x="744" y="264" width="332" height="26" rx="8" fill="#334155"/>
+  <text x="756" y="281" class="f1-tag">【子篇三】会话与自进化记忆引擎 V3</text>
+  <text x="756" y="308" class="f1-h">两阶段提交 + ReAct Patch-Merge</text>
+  <text x="756" y="326" class="f1-p">· Phase 1 短锁归档 + 独立 publication_lease</text>
+  <text x="756" y="344" class="f1-p">· Working Memory v2 (7 段增量更新)</text>
+  <text x="756" y="362" class="f1-p">· ExtractLoop (3 轮 ReAct + 受限 Python DSL)</text>
+  <text x="756" y="380" class="f1-p">· StreamingMemoryUpdater 窗口合批 (8条/10s)</text>
+  <text x="756" y="398" class="f1-p">· 9 类 Schema + cases→trajectories→experiences</text>
+  <text x="756" y="422" class="f1-code">SessionCompressorV3 · MemoryUpdater</text>
+
+  <!-- Arrows down to Native Engines -->
+  <line x1="210" y1="440" x2="210" y2="496" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f1-arr-teal)"/>
+  <line x1="560" y1="440" x2="560" y2="496" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+  <line x1="910" y1="440" x2="910" y2="496" stroke="#475569" stroke-width="1.6" marker-end="url(#f1-arr)"/>
+  <text x="220" y="476" class="f1-code">PyO3 (to_thread + Tokio block_on)</text>
+  <text x="570" y="476" class="f1-code">Python ABI3 (PyCapsule + 释放 GIL)</text>
+
+  <!-- Layer 3: Native Rust & C++ Storage Engines -->
+  <rect x="28" y="500" width="522" height="182" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="44" y="522" class="f1-zone" fill="#0f766e">原生 Rust 存储与文件系统引擎（crates/ragfs）</text>
+  <text x="44" y="544" class="f1-h">装饰器栈：Stats → Encryption → PathLock → MountableFS</text>
+  <text x="44" y="566" class="f1-p">· 多存储挂载插件：localfs / memfs / s3fs / sqlfs / kvfs / queuefs</text>
+  <text x="44" y="586" class="f1-p">· PathLockManager（SQLite / Postgres / Cache 锁后端）</text>
+  <text x="44" y="606" class="f1-p">· CoordinationRuntime（租约 + revision_allocate/publish 单调版本）</text>
+  <text x="44" y="626" class="f1-p">· 12 类持久化命名队列（/queue/*）+ GitService 快照 + 隐私正则加速</text>
+  <text x="44" y="656" class="f1-code">crates/ragfs-python → ragfs_python*.so</text>
+
+  <rect x="570" y="500" width="522" height="182" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="586" y="522" class="f1-zone" fill="#1d4ed8">原生 C++ 向量与 KV 引擎（src/index · src/store）</text>
+  <text x="586" y="544" class="f1-h">Flat SIMD 向量检索 + 标量前缀树 + LevelDB</text>
+  <text x="586" y="566" class="f1-p">· BruteforceSearch（仅 Flat）：Dense (float/INT8) + CSR Sparse 混合扫描</text>
+  <text x="586" y="586" class="f1-p">· 运行时 SIMD 探测：AVX512 &gt; AVX2 &gt; SSE3 / NEON（多 .abi3.so 变体）</text>
+  <text x="586" y="606" class="f1-p">· ScalarIndex：CRoaring Bitmap + DirIndex 路径前缀树 + RangedMap</text>
+  <text x="586" y="626" class="f1-p">· PersistStore（LevelDB, sync=true）+ BytesRow 二进制编码；可选 cuVS/外部库</text>
+  <text x="586" y="656" class="f1-code">src/abi3_engine_backend.cpp → _x86_*.abi3.so / _native.abi3.so</text>
+</svg>

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h1 { font-size: 16.5px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12px; fill: #52525b; }
+      .f1-layer-py { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .f1-layer-async { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.3; }
+      .f1-layer-pyo3 { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .f1-layer-rs { fill: #fff1f2; stroke: #fecdd3; stroke-width: 1.3; }
+      .f1-ltitle-py { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .f1-ltitle-async { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .f1-ltitle-pyo3 { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+      .f1-ltitle-rs { font-size: 13.5px; font-weight: 700; fill: #be123c; }
+      .f1-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.2; }
+      .f1-box-py { fill: #ffffff; stroke: #0f766e; stroke-width: 1.4; }
+      .f1-box-async { fill: #ffffff; stroke: #4338ca; stroke-width: 1.4; }
+      .f1-box-pyo3 { fill: #ffffff; stroke: #d97706; stroke-width: 1.4; }
+      .f1-box-rs { fill: #ffffff; stroke: #e11d48; stroke-width: 1.4; }
+      .f1-box-sub { fill: #fafafa; stroke: #a1a1aa; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .f1-btitle { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f1-bdesc { font-size: 11.2px; fill: #52525b; }
+      .f1-code { font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #27272a; }
+      .f1-badge { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1; }
+      .f1-badge-txt { font-size: 10.5px; font-weight: 600; fill: #3f3f46; }
+      .f1-edge { stroke: #3f3f46; stroke-width: 1.6; fill: none; }
+      .f1-edge-rs { stroke: #be123c; stroke-width: 1.6; fill: none; }
+      .f1-edge-label { font-size: 10.8px; font-weight: 600; fill: #3f3f46; }
+      .f1-pill-bg { fill: #fcfcfb; }
+    </style>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3f3f46" />
+    </marker>
+    <marker id="f1-arr-rs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#be123c" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="6" y="6" width="1108" height="648" rx="10" class="f1-bg" />
+
+  <!-- Header -->
+  <text x="26" y="34" class="f1-h1">OpenViking 四层跨语言 VFS 调用栈与 Rust ragfs 装饰器链（HEAD c8b5f84）</text>
+  <text x="26" y="54" class="f1-sub">viking:// 语义寻址经 Python 业务 Mixin、抗取消线程桥接与 PyO3 GIL 释放，进入 Rust ragfs 装饰器链与多存储插件</text>
+
+  <!-- ==================== LAYER 1: VikingFS ==================== -->
+  <rect x="24" y="68" width="1072" height="138" rx="8" class="f1-layer-py" />
+  <text x="38" y="90" class="f1-ltitle-py">L1 · Python 业务抽象层：VikingFS（openviking/storage/viking_fs/）</text>
+  <text x="530" y="90" class="f1-bdesc">URI ⇄ /local/{account_id}/... 映射 · ACL 与容器根保护 · L0/L1 读写 · ReadContentCache</text>
+
+  <!-- 6 Mixins Card -->
+  <rect x="38" y="100" width="582" height="94" rx="6" class="f1-box-py" />
+  <text x="50" y="119" class="f1-btitle">6 个功能 Mixin 组合（class VikingFS）</text>
+  <!-- Row 1 of Mixins -->
+  <rect x="50" y="127" width="178" height="26" rx="4" class="f1-badge" />
+  <text x="58" y="144" class="f1-code">_AccessMixin (URI/ACL)</text>
+  <rect x="238" y="127" width="178" height="26" rx="4" class="f1-badge" />
+  <text x="246" y="144" class="f1-code">_OpsMixin (read/ls/mv)</text>
+  <rect x="426" y="127" width="182" height="26" rx="4" class="f1-badge" />
+  <text x="434" y="144" class="f1-code">_SyncMixin (sync_tree)</text>
+  <!-- Row 2 of Mixins -->
+  <rect x="50" y="159" width="178" height="26" rx="4" class="f1-badge" />
+  <text x="58" y="176" class="f1-code">_GrepMixin (glob/grep)</text>
+  <rect x="238" y="159" width="178" height="26" rx="4" class="f1-badge" />
+  <text x="246" y="176" class="f1-code">_SnapshotMixin (git)</text>
+  <rect x="426" y="159" width="182" height="26" rx="4" class="f1-badge" />
+  <text x="434" y="176" class="f1-code">_VectorMixin (L0/L1/L2)</text>
+
+  <!-- 3-Domain Namespace Card -->
+  <rect x="636" y="100" width="446" height="94" rx="6" class="f1-box-py" />
+  <text x="648" y="119" class="f1-btitle">三域命名空间与路径安全门禁</text>
+  <text x="648" y="138" class="f1-bdesc">· 三大业务域：viking://resources · user/{uid} · agent</text>
+  <text x="648" y="156" class="f1-bdesc">· 内部域：temp / buckets / system（非 ROOT 禁删容器根）</text>
+  <text x="648" y="174" class="f1-bdesc">· 守卫：_safe_uri_parts 防遍历 · 单段 ≤255B · ls 默认限 1000</text>
+
+  <!-- Arrow L1 -> L2 -->
+  <line x1="340" y1="206" x2="340" y2="232" class="f1-edge" marker-end="url(#f1-arr)" />
+  <rect x="350" y="210" width="236" height="18" class="f1-pill-bg" />
+  <text x="354" y="223" class="f1-edge-label">self._async_agfs.run(method, path, ctx=...)</text>
+
+  <!-- ==================== LAYER 2: AsyncAGFSClient ==================== -->
+  <rect x="24" y="234" width="1072" height="94" rx="8" class="f1-layer-async" />
+  <text x="38" y="256" class="f1-ltitle-async">L2 · Python 异步适配层：AsyncAGFSClient（openviking/pyagfs/async_client.py）</text>
+
+  <rect x="38" y="266" width="356" height="50" rx="6" class="f1-box-async" />
+  <text x="50" y="285" class="f1-btitle">抗取消线程调度：run_to_completion</text>
+  <text x="50" y="304" class="f1-bdesc">asyncio.to_thread() + shield() 等待同步 I/O 落定</text>
+
+  <rect x="410" y="266" width="332" height="50" rx="6" class="f1-box-async" />
+  <text x="422" y="285" class="f1-btitle">租户上下文与变更观察者</text>
+  <text x="422" y="304" class="f1-bdesc">fs_ctx_from_agfs_path 推导租户 · 写后失效读缓存</text>
+
+  <rect x="758" y="266" width="324" height="50" rx="6" class="f1-box-async" />
+  <text x="770" y="285" class="f1-btitle">原生异步协调直通（不占线程池）</text>
+  <text x="770" y="304" class="f1-bdesc">pathlock_* · revision_allocate / publish / latest</text>
+
+  <!-- Arrow L2 -> L3 -->
+  <line x1="340" y1="328" x2="340" y2="354" class="f1-edge" marker-end="url(#f1-arr)" />
+  <rect x="350" y="332" width="290" height="18" class="f1-pill-bg" />
+  <text x="354" y="345" class="f1-edge-label">Python Worker Thread → PyO3 FFI 同步方法调用</text>
+
+  <!-- ==================== LAYER 3: PyO3 RAGFSBindingClient ==================== -->
+  <rect x="24" y="356" width="1072" height="84" rx="8" class="f1-layer-pyo3" />
+  <text x="38" y="378" class="f1-ltitle-pyo3">L3 · PyO3 原生桥接层：RAGFSBindingClient（crates/ragfs-python/src/binding/client.rs）</text>
+
+  <rect x="38" y="388" width="512" height="42" rx="6" class="f1-box-pyo3" />
+  <text x="50" y="406" class="f1-btitle">run_scoped(py, ctx, f) 统一桥接原语</text>
+  <text x="50" y="422" class="f1-bdesc">py_detach_blocking 释放 GIL → rt.block_on(FS_CTX.scope(ctx, async { f().await }))</text>
+
+  <rect x="566" y="388" width="516" height="42" rx="6" class="f1-box-pyo3" />
+  <text x="578" y="406" class="f1-btitle">进程内共享 Rust 句柄</text>
+  <text x="578" y="422" class="f1-bdesc">top: Arc&lt;dyn FileSystem&gt; · mountable · pathlock_manager · coordination · git_service</text>
+
+  <!-- Arrow L3 -> L4 -->
+  <line x1="340" y1="440" x2="340" y2="466" class="f1-edge-rs" marker-end="url(#f1-arr-rs)" />
+  <rect x="350" y="444" width="270" height="18" class="f1-pill-bg" />
+  <text x="354" y="457" class="f1-edge-label">Tokio Runtime 任务局部 FS_CTX 进入 top</text>
+
+  <!-- ==================== LAYER 4: Rust ragfs ==================== -->
+  <rect x="24" y="468" width="1072" height="174" rx="8" class="f1-layer-rs" />
+  <text x="38" y="490" class="f1-ltitle-rs">L4 · Rust 核心引擎与装饰器链：crates/ragfs/src/（trait FileSystem 组合栈）</text>
+
+  <!-- Decorator Chain Boxes -->
+  <rect x="38" y="502" width="184" height="72" rx="6" class="f1-box-rs" />
+  <text x="50" y="522" class="f1-btitle">1. StatsWrappedFS</text>
+  <text x="50" y="540" class="f1-bdesc">永远位于栈顶 (top)</text>
+  <text x="50" y="556" class="f1-bdesc">统计含加解密的端到端耗时</text>
+
+  <line x1="222" y1="538" x2="246" y2="538" class="f1-edge-rs" marker-end="url(#f1-arr-rs)" />
+
+  <rect x="248" y="502" width="222" height="72" rx="6" class="f1-box-rs" />
+  <text x="260" y="522" class="f1-btitle">2. PathLockWrappedFS</text>
+  <text x="260" y="540" class="f1-bdesc">自动加锁/校验外部 lease_ref</text>
+  <text x="260" y="556" class="f1-bdesc">downcast_ref::&lt;MountableFS&gt;()</text>
+
+  <line x1="470" y1="538" x2="494" y2="538" class="f1-edge-rs" marker-end="url(#f1-arr-rs)" />
+
+  <rect x="496" y="502" width="286" height="72" rx="6" class="f1-box-rs" />
+  <text x="508" y="522" class="f1-btitle">3. MountableFS + 每后端包装</text>
+  <text x="508" y="540" class="f1-bdesc">挂载前缀路由 · 按后端包裹：</text>
+  <text x="508" y="556" class="f1-bdesc">EncryptionWrappedFS / CachedFileSystem</text>
+
+  <line x1="782" y1="538" x2="806" y2="538" class="f1-edge-rs" marker-end="url(#f1-arr-rs)" />
+
+  <rect x="808" y="502" width="274" height="72" rx="6" class="f1-box-rs" />
+  <text x="820" y="522" class="f1-btitle">4. 存储插件后端 (Plugins)</text>
+  <text x="820" y="540" class="f1-bdesc">LocalFS · S3FS · MemFS</text>
+  <text x="820" y="556" class="f1-bdesc">QueueFS · KVFS · SQLFS · ServerInfoFS</text>
+
+  <!-- Companion Runtime Services -->
+  <rect x="38" y="584" width="336" height="46" rx="5" class="f1-box-sub" />
+  <text x="50" y="602" class="f1-btitle">PathLockManager（路径锁管理器）</text>
+  <text x="50" y="619" class="f1-bdesc">支持 Memory / SQLite / FS / Redis，含双路径加密锁</text>
+
+  <rect x="390" y="584" width="340" height="46" rx="5" class="f1-box-sub" />
+  <text x="402" y="602" class="f1-btitle">CoordinationRuntime（协调运行时）</text>
+  <text x="402" y="619" class="f1-bdesc">服务级 Leader 租约 · revision_allocate / publish</text>
+
+  <rect x="746" y="584" width="336" height="46" rx="5" class="f1-box-sub" />
+  <text x="758" y="602" class="f1-btitle">GitService（版本快照服务）</text>
+  <text x="758" y="619" class="f1-bdesc">commit / diff / log / restore · 剪枝 _system/temp</text>
+</svg>

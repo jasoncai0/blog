@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-col-h { font-size: 14px; font-weight: 700; fill: #ffffff; }
+    .f2-dim { font-size: 11.5px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+    .f2-h { font-size: 12px; font-weight: 700; fill: #0f172a; }
+    .f2-p { font-size: 11px; fill: #475569; }
+    .f2-badge-l { font-size: 10px; font-weight: 700; fill: #1d4ed8; }
+    .f2-badge-r { font-size: 10px; font-weight: 700; fill: #0f766e; }
+  </style>
+
+  <rect class="f2-bg" x="0" y="0" width="1120" height="680" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="679" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="f2-title">同构对照：OpenViking vs asset-llm-wiki（六大核心设计分叉点）</text>
+  <text x="32" y="58" class="f2-sub">两者共享「L0/L1/L2 分层披露 + 异步语义编译」核心范式，但在存储抽象、事务边界、记忆演化与治理深度上完全分叉</text>
+
+  <!-- Column Headers -->
+  <rect x="28" y="76" width="444" height="34" rx="8" fill="#2563eb"/>
+  <text x="44" y="98" class="f2-col-h">OpenViking（通用上下文数据库 · Python+Rust+C++）</text>
+
+  <rect x="488" y="76" width="144" height="34" rx="8" fill="#334155"/>
+  <text x="560" y="98" class="f2-col-h" text-anchor="middle">设计维度</text>
+
+  <rect x="648" y="76" width="444" height="34" rx="8" fill="#0d9488"/>
+  <text x="664" y="98" class="f2-col-h">asset-llm-wiki（资产型 Wiki OS · Java+MySQL8）</text>
+
+  <!-- Row 1: Storage & Tree Model -->
+  <rect x="28" y="122" width="444" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="42" y="143" class="f2-h">文件系统范式（viking:// + Rust ragfs）</text>
+  <text x="42" y="161" class="f2-p">· 目录树物理落盘为文件 + .abstract.md / .overview.md</text>
+  <text x="42" y="179" class="f2-p">· VFS 与 VectorDB 双引擎，无跨引擎 2PC 事务</text>
+
+  <rect x="488" y="122" width="144" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="560" y="156" class="f2-dim">1. 存储与</text>
+  <text x="560" y="174" class="f2-dim">树模型</text>
+
+  <rect x="648" y="122" width="444" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="662" y="143" class="f2-h">关系数据库范式（MySQL 8 · 19 张表）</text>
+  <text x="662" y="161" class="f2-p">· asset_node 物化路径 + content/raw/usage 冷热四拆表</text>
+  <text x="662" y="179" class="f2-p">· 单库本地 ACID 短事务 + 乐观锁 version，强一致易运维</text>
+
+  <!-- Row 2: Ingest & Compile -->
+  <rect x="28" y="212" width="444" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="42" y="233" class="f2-h">多模态解析 + 事件驱动 DAG 自底向上摘要</text>
+  <text x="42" y="251" class="f2-p">· 支持 PDF/HTML/Office/Git/音视频；PathLock 移交 QueueFS</text>
+  <text x="42" y="269" class="f2-p">· 宽目录按 pending_child_changes 比例采样刷新</text>
+
+  <rect x="488" y="212" width="144" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="560" y="246" class="f2-dim">2. 摄入与</text>
+  <text x="560" y="264" class="f2-dim">编译管线</text>
+
+  <rect x="648" y="212" width="444" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="662" y="233" class="f2-h">Outbox 事务外编译 + 多类事实 Grounding</text>
+  <text x="662" y="251" class="f2-p">· 仅文本/Markdown，无多模态解析；locked_until 回收僵死事件</text>
+  <text x="662" y="269" class="f2-p">· 抽取 asset_fact_claim（色值/数值/日期/禁用词）校验防幻觉</text>
+
+  <!-- Row 3: Retrieval -->
+  <rect x="28" y="302" width="444" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="42" y="323" class="f2-h">意图分析 + C++ SIMD 混合召回 + Rerank</text>
+  <text x="42" y="341" class="f2-p">· IntentAnalyzer 拆解多 Query；Dense+Sparse+DirIndex 下推</text>
+  <text x="42" y="359" class="f2-p">· ContextAssembler 1600 tok 多桶装配 + RecallLedger 冷却</text>
+
+  <rect x="488" y="302" width="144" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="560" y="336" class="f2-dim">3. 检索与</text>
+  <text x="560" y="354" class="f2-dim">上下文装配</text>
+
+  <rect x="648" y="302" width="444" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="662" y="323" class="f2-h">品牌鉴定缩圈 + L0/L1/L2 常量 SQL 披露</text>
+  <text x="662" y="341" class="f2-p">· Aho-Corasick 长句消歧 + 90-token 品牌卡锁定 scope</text>
+  <text x="662" y="359" class="f2-p">· 缺外部 Embedding/Rerank 与 IntentAnalyzer 意图拆解</text>
+
+  <!-- Row 4: Memory & Evolution -->
+  <rect x="28" y="392" width="444" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="42" y="413" class="f2-h">Session V3 + ReAct StrPatch + Skill 自进化</text>
+  <text x="42" y="431" class="f2-p">· 两阶段提交 + Working Memory v2；9 类记忆 + Peer 隔离</text>
+  <text x="42" y="449" class="f2-p">· cases→trajectories→experiences 与 SKILL.md 自动演化</text>
+
+  <rect x="488" y="392" width="144" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="560" y="426" class="f2-dim">4. 会话与</text>
+  <text x="560" y="444" class="f2-dim">记忆演化</text>
+
+  <rect x="648" y="392" width="444" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="662" y="413" class="f2-h">无状态问答 + 隔离草稿回写（缺会话引擎）</text>
+  <text x="662" y="431" class="f2-p">· 仅支持单轮问答回写 AGENT_ARTIFACT（DRAFT_ARTIFACT 隔离）</text>
+  <text x="662" y="449" class="f2-p">· 缺乏多轮 Session 压缩、行级补丁合并与经验/技能沉淀</text>
+
+  <!-- Row 5: Governance & Anti-Rot -->
+  <rect x="28" y="482" width="444" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="42" y="503" class="f2-h">依赖 LLM 合并与时间衰减，缺结构化冲突治理</text>
+  <text x="42" y="521" class="f2-p">· 7 天半衰期事件衰减；热分公式未接入在线排序</text>
+  <text x="42" y="539" class="f2-p">· 冲突依赖 LLM 二次 PatchMerge，无多跳下游血缘标旧</text>
+
+  <rect x="488" y="482" width="144" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="560" y="516" class="f2-dim">5. 冲突与</text>
+  <text x="560" y="534" class="f2-dim">防知识腐化</text>
+
+  <rect x="648" y="482" width="444" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="662" y="503" class="f2-h">正交三态 + 5 跳 BFS 血缘 + 防火墙（核心优势）</text>
+  <text x="662" y="521" class="f2-p">· 4 种解冲突策略 + 5 跳有界级联 STALE + 限速自愈</text>
+  <text x="662" y="539" class="f2-p">· 冲突超 7 天 SLA 自动隔离；消费侧 FreshnessFirewall 强拦截</text>
+
+  <!-- Row 6: Multi-tenant, Security & Ops -->
+  <rect x="28" y="572" width="444" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="42" y="593" class="f2-h">企业级隐私加密完备，但三语言运维极重</text>
+  <text x="42" y="611" class="f2-p">· OVE1 信封加密 + PrivacySanitizer + DataAccessScope</text>
+  <text x="42" y="629" class="f2-p">· Python+Rust+C++ 跨语言耦合，本地向量锁限制多 Worker</text>
+
+  <rect x="488" y="572" width="144" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="560" y="606" class="f2-dim">6. 权限隐私</text>
+  <text x="560" y="624" class="f2-dim">与运维成本</text>
+
+  <rect x="648" y="572" width="444" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="662" y="593" class="f2-h">单栈极简部署，但缺信封加密与生产鉴权</text>
+  <text x="662" y="611" class="f2-p">· 物化路径 ACL + 短 TTL AclGrantCache；SQL 计数红线</text>
+  <text x="662" y="629" class="f2-p">· 仍为预设身份头，缺 OAuth/API Key、隐私脱敏与静态加密</text>
+</svg>

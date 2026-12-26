@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f1-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone { font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+    .f1-h { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f1-p { font-size: 11px; fill: #475569; }
+    .f1-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+    .f1-pill { font-size: 10px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <!-- Canvas -->
+  <rect class="f1-bg" x="0" y="0" width="1120" height="680" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="679" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="f1-title">OpenViking（c8b5f84）角色拆分控制面、多租户隔离与 OVE1 加密拓扑</text>
+  <text x="28" y="56" class="f1-sub">Server-First 统一入口 · AuthPlugin 三模式认证 · DataAccessScope 策略编译 · 三层租户隔离与信封加密</text>
+
+  <!-- Band 1: Client Entry + Role-Split Control Plane -->
+  <rect x="28" y="74" width="268" height="98" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="42" y="94" class="f1-zone" fill="#334155">统一客户端入口（已移除 LocalClient）</text>
+  <text x="42" y="114" class="f1-code">openviking-sdk (HTTP) + crates/ov_cli</text>
+  <text x="42" y="132" class="f1-p">所有调用强制经由 HTTP 控制面</text>
+  <rect x="42" y="141" width="240" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="50" y="156" class="f1-code" fill="#92400e">ov_svr = Volcengine SigV4 PyO3 加速层</text>
+
+  <line x1="296" y1="123" x2="318" y2="123" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+
+  <rect x="322" y="74" width="770" height="98" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="336" y="94" class="f1-zone" fill="#1d4ed8">FastAPI 控制面 · ServerConfig.roles 角色拆分与 ServerRuntime 生命周期托管</text>
+
+  <rect x="336" y="103" width="180" height="58" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="346" y="121" class="f1-h">role: api</text>
+  <text x="346" y="137" class="f1-p">28 Routers · /mcp · OAuth2.1</text>
+  <text x="346" y="152" class="f1-code">OpenVikingService 统一编排</text>
+
+  <rect x="526" y="103" width="182" height="58" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="536" y="121" class="f1-h">role: queue_worker</text>
+  <text x="536" y="137" class="f1-p">消费 12 类 QueueFS 队列</text>
+  <text x="536" y="152" class="f1-code">queue_worker=True 后台消费</text>
+
+  <rect x="718" y="103" width="174" height="58" rx="6" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="728" y="121" class="f1-h">role: scheduler</text>
+  <text x="728" y="137" class="f1-p">Expiry 定时与历史清理</text>
+  <text x="728" y="152" class="f1-code">scheduler=True 定时触发</text>
+
+  <rect x="902" y="103" width="176" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="912" y="121" class="f1-h">ServerRuntime</text>
+  <text x="912" y="137" class="f1-code">AsyncExitStack 托管资源</text>
+  <text x="912" y="152" class="f1-code">startup_gc_freeze 冻结老代</text>
+
+  <!-- Arrow Band 1 -> Band 2 -->
+  <line x1="560" y1="172" x2="560" y2="194" stroke="#d97706" stroke-width="1.6" marker-end="url(#f1-arr-amber)"/>
+
+  <!-- Band 2: AuthPlugin & AccountStore -->
+  <rect x="28" y="198" width="676" height="154" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="42" y="218" class="f1-zone" fill="#b45309">AuthPlugin 三模式认证 · Role 显式降级白名单（_TOKEN_ROLE_ALLOWLIST，非权限秩比较）</text>
+
+  <rect x="42" y="228" width="198" height="76" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="52" y="246" class="f1-h">dev 模式</text>
+  <text x="52" y="262" class="f1-p">仅允许 loopback 监听</text>
+  <text x="52" y="278" class="f1-p">免鉴权固定返回 Role.ROOT</text>
+  <text x="52" y="294" class="f1-code">validate_config 拦截非本地</text>
+
+  <rect x="252" y="228" width="212" height="76" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="262" y="246" class="f1-h">api_key 模式</text>
+  <text x="262" y="262" class="f1-p">ROOT 强制隔离控制面与数据面</text>
+  <text x="262" y="278" class="f1-p">数据面需携带租户 Key 或 OAuth</text>
+  <text x="262" y="294" class="f1-code">_API_KEY_ROOT_ALLOWED_PATHS</text>
+
+  <rect x="476" y="228" width="214" height="76" rx="6" fill="#ffffff" stroke="#d97706"/>
+  <text x="486" y="246" class="f1-h">trusted 模式</text>
+  <text x="486" y="262" class="f1-p">上游网关 Header 注入身份</text>
+  <text x="486" y="278" class="f1-p">内存合批异步注册新租户</text>
+  <text x="486" y="294" class="f1-code">flush=300s · pending≤10,000</text>
+
+  <rect x="42" y="313" width="648" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="52" y="331" class="f1-code">白名单：ROOT→{ROOT,ADMIN,USER} | ADMIN→{ADMIN,USER} | USER→{USER} | GLOBAL→{GLOBAL} (正交隔离)</text>
+
+  <!-- Arrow AuthPlugin <-> AccountStore -->
+  <line x1="704" y1="275" x2="724" y2="275" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr)" marker-start="url(#f1-arr)"/>
+
+  <rect x="728" y="198" width="364" height="154" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="742" y="218" class="f1-zone" fill="#334155">AccountStore 7 种存储后端与多副本同步</text>
+  <rect x="742" y="228" width="106" height="28" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="752" y="246" class="f1-code">file (默认)</text>
+  <rect x="858" y="228" width="106" height="28" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="868" y="246" class="f1-code">sqlite</text>
+  <rect x="974" y="228" width="104" height="28" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="984" y="246" class="f1-code">http</text>
+
+  <rect x="742" y="264" width="164" height="28" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="752" y="282" class="f1-code">mysql / redis_mysql</text>
+  <rect x="914" y="264" width="164" height="28" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="922" y="282" class="f1-code">postgres / redis_pg</text>
+
+  <rect x="742" y="302" width="336" height="39" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="752" y="318" class="f1-p">APIKeyManager 组装入口：store_assembly.py</text>
+  <text x="752" y="333" class="f1-code">watch_interval=30.0s · hashing 默认 False</text>
+
+  <!-- Arrow Band 2 -> Band 3 -->
+  <line x1="200" y1="352" x2="200" y2="374" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f1-arr-teal)"/>
+  <line x1="560" y1="352" x2="560" y2="374" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f1-arr-teal)"/>
+  <line x1="910" y1="352" x2="910" y2="374" stroke="#e11d48" stroke-width="1.6" marker-end="url(#f1-arr-rose)"/>
+
+  <!-- Band 3: DataAccessScope, 3-Layer Isolation, PrivacySanitizer -->
+  <rect x="28" y="378" width="346" height="146" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="42" y="398" class="f1-zone" fill="#0f766e">DataAccessScope + GLOBAL_POLICY.md</text>
+  <text x="42" y="418" class="f1-h">委托只读（GLOBAL READ）策略编译</text>
+  <text x="42" y="436" class="f1-p">· 默认仅暴露 GLOBAL_POLICY.md，不含子树</text>
+  <text x="42" y="454" class="f1-p">· allows_overview()：部分授权目录禁止读取</text>
+  <text x="50" y="470" class="f1-p">.overview.md，阻断聚合摘要泄漏被拒子树</text>
+  <text x="42" y="488" class="f1-p">· query_filter() 直接编译为向量前过滤 AST</text>
+  <text x="42" y="510" class="f1-code">Or([PathScope(public), And([includes, must_not])])</text>
+
+  <rect x="388" y="378" width="344" height="146" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="402" y="398" class="f1-zone" fill="#0f766e">数据面三层租户隔离防线</text>
+  <text x="402" y="418" class="f1-h">1. VFS 路径映射与防穿越</text>
+  <text x="402" y="434" class="f1-p">viking://user/{uid} 映射；_safe_uri_parts 拦截 .. / \</text>
+  <text x="402" y="454" class="f1-h">2. 向量层 _SingleAccountBackend</text>
+  <text x="402" y="470" class="f1-p">写前强制校验并覆写 account_id；读时注入 Eq 过滤</text>
+  <text x="402" y="490" class="f1-h">3. 会话路径隔离</text>
+  <text x="402" y="506" class="f1-p">Session 归档与读写绑定 RequestContext(account, user)</text>
+
+  <rect x="746" y="378" width="346" height="146" rx="9" fill="#fff1f2" stroke="#e11d48" stroke-width="1.4"/>
+  <text x="760" y="398" class="f1-zone" fill="#be123c">隐私脱敏：PrivacySanitizer + seal_texts</text>
+  <text x="760" y="418" class="f1-h">Rust 原生正则引擎 + Fail-Closed 保护</text>
+  <text x="760" y="436" class="f1-p">· 凭证与自动检测值替换为租户绑定引用占位符</text>
+  <text x="760" y="454" class="f1-p">· 内容上限 16MB（DEFAULT_SANITIZER_MAX_CONTENT）</text>
+  <text x="760" y="472" class="f1-p">· 单次最多 10,000 处替换；单次 enroll ≤ 1,024 条</text>
+  <text x="760" y="490" class="f1-p">· 超限或配置不可用直接抛错，绝不放行明文</text>
+  <text x="760" y="510" class="f1-code">openviking/privacy/{sanitizer.py, seal.py}</text>
+
+  <!-- Arrow Band 3 -> Band 4 -->
+  <line x1="560" y1="524" x2="560" y2="546" stroke="#475569" stroke-width="1.6" marker-end="url(#f1-arr)"/>
+
+  <!-- Band 4: OVE1 Envelope Encryption -->
+  <rect x="28" y="550" width="1064" height="106" rx="9" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="42" y="570" class="f1-zone" fill="#0f172a">落盘加密层 · FileEncryptor OVE1 v1 信封加密（openviking/crypto/encryptor.py &amp; crates/ragfs/src/crypto）</text>
+
+  <rect x="42" y="582" width="218" height="60" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="52" y="600" class="f1-h">1. 单文件随机密钥</text>
+  <text x="52" y="616" class="f1-code">file_key = token_bytes(32)</text>
+  <text x="52" y="631" class="f1-code">data_iv  = token_bytes(12)</text>
+
+  <line x1="260" y1="612" x2="282" y2="612" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr)"/>
+
+  <rect x="286" y="582" width="216" height="60" rx="6" fill="#ffffff" stroke="#475569"/>
+  <text x="296" y="600" class="f1-h">2. AES-256-GCM 加密</text>
+  <text x="296" y="616" class="f1-p">使用 file_key + data_iv 加密</text>
+  <text x="296" y="631" class="f1-code">产出 encrypted_content</text>
+
+  <line x1="502" y1="612" x2="524" y2="612" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr)"/>
+
+  <rect x="528" y="582" width="246" height="60" rx="6" fill="#ffffff" stroke="#0d9488"/>
+  <text x="538" y="600" class="f1-h">3. Account Key 包裹 file_key</text>
+  <text x="538" y="616" class="f1-p">RootKeyProvider 派生 Account Key</text>
+  <text x="538" y="631" class="f1-code">0x01 Local · 0x02 Vault · 0x03 KMS</text>
+
+  <line x1="774" y1="612" x2="796" y2="612" stroke="#475569" stroke-width="1.5" marker-end="url(#f1-arr)"/>
+
+  <rect x="800" y="582" width="278" height="60" rx="6" fill="#0f172a" stroke="#0f172a"/>
+  <text x="812" y="600" class="f1-pill">4. 组装 OVE1 v1 二进制信封</text>
+  <text x="812" y="617" class="f1-code" style="fill:#e2e8f0">MAGIC("OVE1") | ver(0x01) | provider</text>
+  <text x="812" y="632" class="f1-code" style="fill:#94a3b8">| enc_file_key | key_iv | data_iv | data</text>
+</svg>
