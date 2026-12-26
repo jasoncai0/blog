@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h1 { font-size: 16.5px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12px; fill: #52525b; }
+      .f1-zone-up { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1.2; }
+      .f1-zone-ak { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.4; }
+      .f1-zone-eg { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.4; }
+      .f1-zone-bus { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .f1-zt-up { font-size: 13px; font-weight: 700; fill: #3f3f46; }
+      .f1-zt-ak { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .f1-zt-eg { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .f1-zt-bus { font-size: 12.5px; font-weight: 700; fill: #9a3412; }
+      .f1-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.2; }
+      .f1-box-ak { fill: #ffffff; stroke: #6366f1; stroke-width: 1.35; }
+      .f1-box-eg { fill: #ffffff; stroke: #0d9488; stroke-width: 1.35; }
+      .f1-box-ch1 { fill: #ecfdf5; stroke: #059669; stroke-width: 1.35; }
+      .f1-box-ch2 { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.35; }
+      .f1-box-ch3 { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.35; }
+      .f1-bt { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f1-bd { font-size: 10.6px; fill: #52525b; }
+      .f1-mono { font-size: 10.8px; font-family: 'SF Mono', Menlo, monospace; fill: #3730a3; }
+      .f1-mono-t { font-size: 10.8px; font-family: 'SF Mono', Menlo, monospace; fill: #0f766e; }
+      .f1-edge-ak { stroke: #4338ca; stroke-width: 1.7; fill: none; }
+      .f1-edge-eg { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .f1-edge-bypass { stroke: #b45309; stroke-width: 1.6; stroke-dasharray: 5 3; fill: none; }
+      .f1-edge-bus { stroke: #c2410c; stroke-width: 1.2; stroke-dasharray: 3 3; fill: none; }
+      .f1-elabel { font-size: 10.5px; font-weight: 600; fill: #3f3f46; }
+    </style>
+    <marker id="f1-arr-ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f1-arr-eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-by" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309" />
+    </marker>
+    <marker id="f1-arr-bus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#c2410c" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1108" height="668" rx="10" class="f1-bg" />
+  <text x="26" y="34" class="f1-h1">AgentKit 模型网关与 EgressService 零信任出网双模块子组件架构</text>
+  <text x="26" y="54" class="f1-sub">同步/SSE 推理流量经 AgentKit 归一化、亲和选路与流式计量后进入 EgressService；异步视频提交与沙箱出网直连 EgressService 受控分流</text>
+
+  <!-- Column 1: Upstream Callers -->
+  <rect x="24" y="72" width="166" height="476" rx="8" class="f1-zone-up" />
+  <text x="38" y="96" class="f1-zt-up">上游业务调用方</text>
+
+  <rect x="36" y="114" width="142" height="114" rx="6" class="f1-box" />
+  <text x="48" y="138" class="f1-bt">Canda 编排系统</text>
+  <text x="48" y="158" class="f1-bd">同步 / SSE 推理请求</text>
+  <text x="48" y="176" class="f1-bd">携带 tenant + session</text>
+  <text x="48" y="196" class="f1-mono">ConsumerKey Auth</text>
+  <text x="48" y="214" class="f1-bd">零原始 AK/SK 接触</text>
+
+  <rect x="36" y="252" width="142" height="122" rx="6" class="f1-box" />
+  <text x="48" y="276" class="f1-bt">TGW 模型调度</text>
+  <text x="48" y="296" class="f1-bd">1. 标准 LLM 走 AgentKit</text>
+  <text x="48" y="314" class="f1-bd">2. 私有生视频异步提交</text>
+  <text x="48" y="332" class="f1-bd">   直连 EgressService</text>
+  <text x="48" y="354" class="f1-mono">Submit / Poll 出网</text>
+
+  <rect x="36" y="398" width="142" height="130" rx="6" class="f1-box" />
+  <text x="48" y="422" class="f1-bt">MCP / Skills 沙箱</text>
+  <text x="48" y="442" class="f1-bd">非信任第三方插件</text>
+  <text x="48" y="460" class="f1-bd">容器无公网网卡</text>
+  <text x="48" y="478" class="f1-bd">强制代理经 Egress</text>
+  <text x="48" y="502" class="f1-mono-t">白名单 + 防 SSRF</text>
+
+  <!-- Column 2: AgentKit Model Gateway -->
+  <rect x="224" y="72" width="376" height="476" rx="8" class="f1-zone-ak" />
+  <text x="240" y="96" class="f1-zt-ak">AgentKit 模型网关（协议层与流式计量）</text>
+
+  <rect x="240" y="114" width="344" height="92" rx="6" class="f1-box-ak" />
+  <text x="254" y="136" class="f1-bt">1. KMS Credential Vault &amp; Virtual Consumer Auth</text>
+  <text x="254" y="156" class="f1-bd">· 校验虚拟 Consumer Key、租户模型白名单与 QPS/TPM 配额</text>
+  <text x="254" y="174" class="f1-bd">· 内存动态注入 KMS 托管的真实厂商 AK/SK，支持双密钥无感轮转</text>
+  <text x="254" y="193" class="f1-mono">X-Consumer-Key → kms.decrypt(provider_ak_sk)</text>
+
+  <rect x="240" y="220" width="344" height="92" rx="6" class="f1-box-ak" />
+  <text x="254" y="242" class="f1-bt">2. OpenAI Schema &amp; Stream Normalizer</text>
+  <text x="254" y="262" class="f1-bd">· 统一对齐方舟/Claude/GPT/DeepSeek 的 Tool Call delta 分片序</text>
+  <text x="254" y="280" class="f1-bd">· 隔离 reasoning_content 与 Structured Output JSON 校验</text>
+  <text x="254" y="299" class="f1-mono">delta.tool_calls[idx] + reasoning_content 归一化</text>
+
+  <rect x="240" y="326" width="344" height="92" rx="6" class="f1-box-ak" />
+  <text x="254" y="348" class="f1-bt">3. Bounded-Load Prefix Affinity Router</text>
+  <text x="254" y="368" class="f1-bd">· 按 (tenant_id, session_id, model_family) 一致性哈希锁 Region</text>
+  <text x="254" y="386" class="f1-bd">· 节点负载超 1.25x 顺延；429/TTFT 熔断漂移后强制锁定 15 分钟</text>
+  <text x="254" y="405" class="f1-mono">hash_ring(key) + failover_pin(ttl=900s)</text>
+
+  <rect x="240" y="432" width="344" height="96" rx="6" class="f1-box-ak" />
+  <text x="254" y="454" class="f1-bt">4. SSE Metering &amp; Mid-Stream Fallback Estimator</text>
+  <text x="254" y="474" class="f1-bd">· 监测 TTFT 首字超时触发备区重试；按 attempt_id 独立记录消耗</text>
+  <text x="254" y="492" class="f1-bd">· 断流缺 usage 时本地 Tokenizer 补算并标 estimated=true</text>
+  <text x="254" y="512" class="f1-mono">cached_tokens + completion_tokens → billing_bus</text>
+
+  <!-- Column 3: EgressService -->
+  <rect x="636" y="72" width="292" height="476" rx="8" class="f1-zone-eg" />
+  <text x="652" y="96" class="f1-zt-eg">EgressService（域名级零信任出网）</text>
+
+  <rect x="652" y="114" width="260" height="92" rx="6" class="f1-box-eg" />
+  <text x="666" y="136" class="f1-bt">1. L7 Host / L4 TLS SNI Classifier</text>
+  <text x="666" y="156" class="f1-bd">· 零解密解析 HTTP Host 与 TLS SNI</text>
+  <text x="666" y="174" class="f1-bd">· 匹配动态域名规则表与沙箱白名单</text>
+  <text x="666" y="193" class="f1-mono-t">TLS ClientHello SNI 零 MITM 嗅探</text>
+
+  <rect x="652" y="220" width="260" height="92" rx="6" class="f1-box-eg" />
+  <text x="666" y="242" class="f1-bt">2. Dial-Time IP CIDR Guard</text>
+  <text x="666" y="262" class="f1-bd">· 建连前单次解析 DNS 并校验真实 IP</text>
+  <text x="666" y="280" class="f1-bd">· 封禁私网/回环/169.254.169.254</text>
+  <text x="666" y="299" class="f1-mono-t">dial(resolved_ip) 根除 DNS Rebinding</text>
+
+  <rect x="652" y="326" width="260" height="92" rx="6" class="f1-box-eg" />
+  <text x="666" y="348" class="f1-bt">3. Per-Domain Bulkhead Pool</text>
+  <text x="666" y="368" class="f1-bd">· 按信任域与厂商域名隔离连接池</text>
+  <text x="666" y="386" class="f1-bd">· 独立 FD 配额与半开连接超时回收</text>
+  <text x="666" y="405" class="f1-mono-t">pool_quota[domain] 阻断级联拖垮</text>
+
+  <rect x="652" y="432" width="260" height="96" rx="6" class="f1-box-eg" />
+  <text x="666" y="454" class="f1-bt">4. Three-Channel Physical Pool</text>
+  <text x="666" y="474" class="f1-bd">· VPC PrivateLink 内网直连零流量费</text>
+  <text x="666" y="492" class="f1-bd">· 国内固定高防 EIP 池 + 跨境专线池</text>
+  <text x="666" y="512" class="f1-mono-t">route(sni) → nic / endpoint / tunnel</text>
+
+  <!-- Column 4: Three Physical Channels -->
+  <rect x="960" y="96" width="136" height="122" rx="7" class="f1-box-ch1" />
+  <text x="972" y="120" class="f1-bt" fill="#065f46">通道 1：云内私网</text>
+  <text x="972" y="140" class="f1-bd">VPC PrivateLink</text>
+  <text x="972" y="158" class="f1-mono-t">*.volces.com</text>
+  <text x="972" y="178" class="f1-bd">火山方舟 / TOS</text>
+  <text x="972" y="196" class="f1-bd">免公网费 · 极低 RTT</text>
+
+  <rect x="960" y="252" width="136" height="122" rx="7" class="f1-box-ch2" />
+  <text x="972" y="276" class="f1-bt" fill="#1e40af">通道 2：国内 EIP</text>
+  <text x="972" y="296" class="f1-bd">固定高防 EIP 池</text>
+  <text x="972" y="314" class="f1-bd">可灵 / Wan / MiniMax</text>
+  <text x="972" y="334" class="f1-bd">企业双向白名单</text>
+  <text x="972" y="352" class="f1-bd">稳定源 IP 审计</text>
+
+  <rect x="960" y="408" width="136" height="122" rx="7" class="f1-box-ch3" />
+  <text x="972" y="432" class="f1-bt" fill="#991b1b">通道 3：跨境专线</text>
+  <text x="972" y="452" class="f1-bd">合规跨境加速隧道</text>
+  <text x="972" y="470" class="f1-bd">海外视频 / Claude</text>
+  <text x="972" y="490" class="f1-bd">第三方 MCP SaaS</text>
+  <text x="972" y="508" class="f1-bd">防公网抖动重置</text>
+
+  <!-- Bottom Governance & Audit Bus -->
+  <rect x="24" y="582" width="1072" height="72" rx="8" class="f1-zone-bus" />
+  <text x="42" y="606" class="f1-zt-bus">横向安全、计费与可观测总线（跨模块共享底座）</text>
+  <text x="42" y="628" class="f1-bd">· KMS 密钥托管中心：AgentKit 与 TGW 统一拉取加密凭证，定期双版本轮转   · 计费事件总线：按 request_id + attempt_id + estimated 落库对账</text>
+  <text x="42" y="645" class="f1-bd">· Egress 审计告警：记录 SNI、解析 IP、命中通道、FD 水位与 CIDR 拦截事件，实时触发 SSRF 熔断与厂商连接池告警</text>
+
+  <!-- Connectors -->
+  <!-- Canda -> AgentKit -->
+  <path d="M 178 160 L 238 160" class="f1-edge-ak" marker-end="url(#f1-arr-ak)" />
+  <!-- TGW -> AgentKit (sync LLM) -->
+  <path d="M 178 292 L 204 292 L 204 266 L 238 266" class="f1-edge-ak" marker-end="url(#f1-arr-ak)" />
+  <!-- TGW + Sandbox -> Egress bypass along bottom corridor -->
+  <path d="M 178 340 L 204 340 L 204 558 L 616 558 L 616 170 L 650 170" class="f1-edge-bypass" marker-end="url(#f1-arr-by)" />
+  <path d="M 178 464 L 204 464" class="f1-edge-bypass" />
+  <text x="306" y="571" class="f1-elabel" fill="#9a3412">TGW 私有生视频异步提交 &amp; MCP 沙箱出网直连 EgressService（绕过 AgentKit）</text>
+
+  <!-- AgentKit internal downward arrows -->
+  <path d="M 412 206 L 412 218" class="f1-edge-ak" marker-end="url(#f1-arr-ak)" />
+  <path d="M 412 312 L 412 324" class="f1-edge-ak" marker-end="url(#f1-arr-ak)" />
+  <path d="M 412 418 L 412 430" class="f1-edge-ak" marker-end="url(#f1-arr-ak)" />
+
+  <!-- AgentKit -> EgressService -->
+  <path d="M 584 372 L 608 372 L 608 148 L 650 148" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+
+  <!-- Egress internal downward arrows -->
+  <path d="M 782 206 L 782 218" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+  <path d="M 782 312 L 782 324" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+  <path d="M 782 418 L 782 430" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+
+  <!-- Egress -> 3 Physical Channels -->
+  <path d="M 912 456 L 940 456 L 940 156 L 958 156" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+  <path d="M 912 478 L 946 478 L 946 312 L 958 312" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+  <path d="M 912 500 L 958 500" class="f1-edge-eg" marker-end="url(#f1-arr-eg)" />
+
+  <!-- Telemetry downward to bus -->
+  <path d="M 412 528 L 412 580" class="f1-edge-bus" marker-end="url(#f1-arr-bus)" />
+  <path d="M 782 528 L 782 580" class="f1-edge-bus" marker-end="url(#f1-arr-bus)" />
+</svg>

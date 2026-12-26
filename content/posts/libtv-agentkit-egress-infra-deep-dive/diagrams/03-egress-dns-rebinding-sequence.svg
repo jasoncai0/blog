@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f3-h1 { font-size: 16.5px; font-weight: 700; fill: #18181b; }
+      .f3-sub { font-size: 12px; fill: #52525b; }
+      .f3-actor { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+      .f3-actor-eg { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+      .f3-actor-bad { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.4; }
+      .f3-atitle { font-size: 12.2px; font-weight: 700; fill: #18181b; }
+      .f3-asub { font-size: 10.5px; fill: #64748b; }
+      .f3-life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .f3-band-ok { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.2; }
+      .f3-band-blk { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; }
+      .f3-btitle-ok { font-size: 12.5px; font-weight: 700; fill: #0f766e; }
+      .f3-btitle-blk { font-size: 12.5px; font-weight: 700; fill: #991b1b; }
+      .f3-msg-ok { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .f3-msg-ret { stroke: #475569; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; }
+      .f3-msg-blk { stroke: #dc2626; stroke-width: 1.8; fill: none; }
+      .f3-mlabel { font-size: 11.2px; font-weight: 600; fill: #1e293b; }
+      .f3-mlabel-blk { font-size: 11.2px; font-weight: 700; fill: #991b1b; }
+      .f3-note { fill: #ffffff; stroke: #0f766e; stroke-width: 1.2; }
+      .f3-note-blk { fill: #ffffff; stroke: #dc2626; stroke-width: 1.4; }
+      .f3-ntxt { font-size: 10.8px; fill: #334155; }
+      .f3-mono { font-size: 10.6px; font-family: 'SF Mono', Menlo, monospace; fill: #0f766e; }
+      .f3-mono-blk { font-size: 10.6px; font-family: 'SF Mono', Menlo, monospace; fill: #991b1b; }
+    </style>
+    <marker id="f3-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f3-arr-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="f3-arr-blk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1088" height="648" rx="10" class="f3-bg" />
+  <text x="26" y="34" class="f3-h1">EgressService TLS SNI 零解密分流与 Dial-Time IP 校验防 DNS Rebinding 时序</text>
+  <text x="26" y="54" class="f3-sub">核心原则：只在建连 Dialer 内执行单次 DNS 解析并校验目标 IP，校验通过后直接对解析出的 IP 发起 TCP connect，彻底消除二次解析竞态窗口</text>
+
+  <!-- 5 Actors -->
+  <rect x="34" y="72" width="162" height="46" rx="6" class="f3-actor" />
+  <text x="115" y="92" text-anchor="middle" class="f3-atitle">MCP 沙箱 / 业务容器</text>
+  <text x="115" y="109" text-anchor="middle" class="f3-asub">无公网网卡 · 强制走代理</text>
+
+  <rect x="242" y="72" width="166" height="46" rx="6" class="f3-actor-eg" />
+  <text x="325" y="92" text-anchor="middle" class="f3-atitle">Envoy SNI Classifier</text>
+  <text x="325" y="109" text-anchor="middle" class="f3-asub">L7 Host / L4 TLS SNI</text>
+
+  <rect x="458" y="72" width="174" height="46" rx="6" class="f3-actor-eg" />
+  <text x="545" y="92" text-anchor="middle" class="f3-atitle">Dial-Time IP CIDR Guard</text>
+  <text x="545" y="109" text-anchor="middle" class="f3-asub">自定义 Dialer + 单次解析</text>
+
+  <rect x="684" y="72" width="162" height="46" rx="6" class="f3-actor" />
+  <text x="765" y="92" text-anchor="middle" class="f3-atitle">权威 DNS / 攻击者 DNS</text>
+  <text x="765" y="109" text-anchor="middle" class="f3-asub">可能返回 TTL=0 跳变记录</text>
+
+  <rect x="896" y="72" width="178" height="46" rx="6" class="f3-actor-bad" />
+  <text x="985" y="92" text-anchor="middle" class="f3-atitle">目标通道 / 云元数据服务</text>
+  <text x="985" y="109" text-anchor="middle" class="f3-asub">跨境专线 或 169.254.169.254</text>
+
+  <!-- Lifelines -->
+  <line x1="115" y1="118" x2="115" y2="632" class="f3-life" />
+  <line x1="325" y1="118" x2="325" y2="632" class="f3-life" />
+  <line x1="545" y1="118" x2="545" y2="632" class="f3-life" />
+  <line x1="765" y1="118" x2="765" y2="632" class="f3-life" />
+  <line x1="985" y1="118" x2="985" y2="632" class="f3-life" />
+
+  <!-- Band A: Normal Path -->
+  <rect x="24" y="134" width="1052" height="210" rx="8" class="f3-band-ok" />
+  <text x="40" y="156" class="f3-btitle-ok">路径 A：合法海外模型 / MCP 域名（TLS SNI 零解密匹配 + 单次解析直连公网 IP）</text>
+
+  <!-- Step A1 -->
+  <path d="M 115 184 L 321 184" class="f3-msg-ok" marker-end="url(#f3-arr-ok)" />
+  <text x="218" y="177" text-anchor="middle" class="f3-mlabel">1. TLS ClientHello (SNI: api.vendor.ai)</text>
+
+  <!-- Step A2 -->
+  <path d="M 325 214 L 541 214" class="f3-msg-ok" marker-end="url(#f3-arr-ok)" />
+  <text x="433" y="207" text-anchor="middle" class="f3-mlabel">2. 命中白名单 → 分配跨境专线池</text>
+
+  <!-- Step A3 -->
+  <path d="M 545 244 L 761 244" class="f3-msg-ok" marker-end="url(#f3-arr-ok)" />
+  <text x="653" y="237" text-anchor="middle" class="f3-mlabel">3. Dialer 内唯一一次 ResolveIP("api.vendor.ai")</text>
+
+  <!-- Step A4 -->
+  <path d="M 765 272 L 549 272" class="f3-msg-ret" marker-end="url(#f3-arr-ret)" />
+  <text x="657" y="265" text-anchor="middle" class="f3-mlabel">4. 返回公网 IP: 198.51.100.42</text>
+
+  <!-- Guard Check Note -->
+  <rect x="444" y="284" width="202" height="44" rx="5" class="f3-note" />
+  <text x="545" y="302" text-anchor="middle" class="f3-mono">CIDR 校验通过（非私网/元数据）</text>
+  <text x="545" y="318" text-anchor="middle" class="f3-ntxt">锁定该 IP，不再次按域名建连</text>
+
+  <!-- Step A5 -->
+  <path d="M 646 306 L 981 306" class="f3-msg-ok" marker-end="url(#f3-arr-ok)" />
+  <text x="814" y="299" text-anchor="middle" class="f3-mlabel">5. dial_raw_ip(198.51.100.42:443) 透传加密流</text>
+
+  <!-- Band B: DNS Rebinding Attack Blocked -->
+  <rect x="24" y="362" width="1052" height="254" rx="8" class="f3-band-blk" />
+  <text x="40" y="384" class="f3-btitle-blk">路径 B：DNS Rebinding 攻击拦截（域名表层放行后，TTL=0 跳变指向云主机元数据接口 169.254.169.254）</text>
+
+  <!-- Step B1 -->
+  <path d="M 115 414 L 321 414" class="f3-msg-blk" marker-end="url(#f3-arr-blk)" />
+  <text x="218" y="407" text-anchor="middle" class="f3-mlabel-blk">1. 沙箱请求回调域名 evil-hook.example</text>
+
+  <!-- Step B2 -->
+  <path d="M 325 444 L 541 444" class="f3-msg-blk" marker-end="url(#f3-arr-blk)" />
+  <text x="433" y="437" text-anchor="middle" class="f3-mlabel">2. 域名在用户自定义 Webhook 列表，交由 Dialer</text>
+
+  <!-- Step B3 -->
+  <path d="M 545 474 L 761 474" class="f3-msg-blk" marker-end="url(#f3-arr-blk)" />
+  <text x="653" y="467" text-anchor="middle" class="f3-mlabel">3. Dialer 执行建连前单次 DNS 解析</text>
+
+  <!-- Step B4 -->
+  <path d="M 765 504 L 549 504" class="f3-msg-ret" marker-end="url(#f3-arr-ret)" />
+  <text x="657" y="497" text-anchor="middle" class="f3-mlabel-blk">4. 攻击者 DNS 翻转返回 169.254.169.254 (TTL=0)</text>
+
+  <!-- Guard Block Note -->
+  <rect x="404" y="518" width="282" height="52" rx="5" class="f3-note-blk" />
+  <text x="545" y="537" text-anchor="middle" class="f3-mono-blk">DENY: 命中 169.254.0.0/16 云元数据网段</text>
+  <text x="545" y="555" text-anchor="middle" class="f3-ntxt">拒绝 TCP connect() · 上报高危 SSRF 告警</text>
+
+  <!-- Step B5: Blocked return to sandbox -->
+  <path d="M 404 544 L 119 544" class="f3-msg-blk" marker-end="url(#f3-arr-blk)" />
+  <text x="262" y="537" text-anchor="middle" class="f3-mlabel-blk">5. 立即返回 TCP RST / 403 EgressBlocked</text>
+
+  <!-- X mark before metadata service -->
+  <line x1="910" y1="534" x2="932" y2="556" stroke="#dc2626" stroke-width="2.6" />
+  <line x1="932" y1="534" x2="910" y2="556" stroke="#dc2626" stroke-width="2.6" />
+  <text x="985" y="549" text-anchor="middle" class="f3-mlabel-blk">零 SYN 包抵达</text>
+
+  <text x="40" y="601" class="f3-ntxt">封禁 CIDR 必选清单：10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16 · 127.0.0.0/8 · 169.254.0.0/16 · 100.64.0.0/10 · ::1/128 · fc00::/7</text>
+</svg>

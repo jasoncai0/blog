@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-h1 { font-size: 16.5px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 12px; fill: #52525b; }
+      .f2-panel { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.2; }
+      .f2-panel-tint { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
+      .f2-panel-warn { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .f2-ptitle { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f2-bt { font-size: 12.2px; font-weight: 700; fill: #18181b; }
+      .f2-bd { font-size: 10.5px; fill: #52525b; }
+      .f2-mono { font-size: 10.8px; font-family: 'SF Mono', Menlo, monospace; fill: #3730a3; }
+      .f2-ring { fill: none; stroke: #94a3b8; stroke-width: 2.5; stroke-dasharray: 6 4; }
+      .f2-node-ok { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+      .f2-node-hot { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; }
+      .f2-node-bak { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.6; }
+      .f2-dot-key { fill: #bf4520; stroke: #ffffff; stroke-width: 2; }
+      .f2-arc-hit { fill: none; stroke: #059669; stroke-width: 2.4; }
+      .f2-arc-fail { fill: none; stroke: #dc2626; stroke-width: 2.2; stroke-dasharray: 6 3; }
+      .f2-step { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.1; }
+      .f2-pill-ok { fill: #dcfce7; stroke: #86efac; stroke-width: 1; }
+      .f2-pill-err { fill: #fee2e2; stroke: #fca5a5; stroke-width: 1; }
+      .f2-pill-pin { fill: #e0e7ff; stroke: #a5b4fc; stroke-width: 1; }
+      .f2-t-ok { font-size: 11px; font-weight: 700; fill: #166534; }
+      .f2-t-err { font-size: 11px; font-weight: 700; fill: #991b1b; }
+      .f2-t-pin { font-size: 11px; font-weight: 700; fill: #3730a3; }
+      .f2-axis { stroke: #94a3b8; stroke-width: 1.8; }
+      .f2-lease { fill: #4338ca; opacity: 0.16; stroke: #4338ca; stroke-width: 1.5; }
+    </style>
+    <marker id="f2-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="f2-arr-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="f2-arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1088" height="568" rx="10" class="f2-bg" />
+  <text x="26" y="34" class="f2-h1">有界一致性哈希亲和路由（Bounded-Load Prefix Affinity）与 15 分钟熔断漂移锁定</text>
+  <text x="26" y="54" class="f2-sub">用会话亲和锁死推理节点保住 80%+ Prefix KV Cache 命中率；仅在负载超 1.25 倍均值或触发熔断时顺延漂移，并锁定备区 15 分钟防震荡</text>
+
+  <!-- Left Panel: Consistent Hash Ring -->
+  <rect x="24" y="72" width="510" height="482" rx="8" class="f2-panel-tint" />
+  <text x="40" y="96" class="f2-ptitle">一致性哈希环（按 tenant_id + session_id + model_family 映射）</text>
+
+  <!-- Ring Circle centered at (279, 318), r=122 -->
+  <circle cx="279" cy="318" r="122" class="f2-ring" />
+
+  <!-- Center Legend inside ring -->
+  <text x="279" y="302" text-anchor="middle" class="f2-bt">Bounded-Load 阈值</text>
+  <text x="279" y="322" text-anchor="middle" class="f2-mono">cap = ceil(1.25 × avg)</text>
+  <text x="279" y="342" text-anchor="middle" class="f2-bd">未超载：固定命中主区</text>
+  <text x="279" y="358" text-anchor="middle" class="f2-bd">熔断/超载：顺时针跳备区</text>
+
+  <!-- Session Key Point at top-left of ring (~315 deg -> x=193, y=232) -->
+  <circle cx="193" cy="232" r="7" class="f2-dot-key" />
+  <rect x="38" y="114" width="234" height="56" rx="6" class="f2-panel" />
+  <text x="50" y="134" class="f2-bt" fill="#bf4520">会话请求哈希键 (Session Key)</text>
+  <text x="50" y="154" class="f2-mono">hash("t8|s_101|doubao-pro")</text>
+  <path d="M 155 170 L 188 224" stroke="#bf4520" stroke-width="1.5" fill="none" />
+
+  <!-- Clockwise Primary Arc: from (193,232) to top-right node (365,232) -->
+  <path d="M 202 224 A 122 122 0 0 1 356 224" class="f2-arc-hit" marker-end="url(#f2-arr-ok)" />
+  <text x="279" y="182" text-anchor="middle" class="f2-t-ok">正常亲和命中（保 KV Cache）</text>
+
+  <!-- Node 1: Ark-BJ-A (Top-Right, angle 45 deg -> x=365, y=232) -->
+  <circle cx="365" cy="232" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+  <rect x="364" y="114" width="156" height="74" rx="6" class="f2-node-hot" />
+  <text x="376" y="134" class="f2-bt" fill="#991b1b">Ark-BJ-A（主区）</text>
+  <text x="376" y="152" class="f2-bd">常态负载 68% · 命中缓存</text>
+  <text x="376" y="170" class="f2-t-err">突发 429 / TTFT&gt;3.5s</text>
+  <path d="M 412 188 L 372 226" stroke="#dc2626" stroke-width="1.3" fill="none" />
+
+  <!-- Failover Dashed Arc: from (365,232) clockwise to bottom-right (365,404) -->
+  <path d="M 374 242 A 122 122 0 0 1 374 394" class="f2-arc-fail" marker-end="url(#f2-arr-fail)" />
+  <text x="448" y="314" text-anchor="middle" class="f2-t-err">熔断顺延</text>
+  <text x="448" y="330" text-anchor="middle" class="f2-t-pin">锁 15 分钟</text>
+
+  <!-- Node 2: Ark-SH-B (Bottom-Right, x=365, y=404) -->
+  <circle cx="365" cy="404" r="7" fill="#4338ca" stroke="#ffffff" stroke-width="2" />
+  <rect x="348" y="458" width="172" height="74" rx="6" class="f2-node-bak" />
+  <text x="360" y="478" class="f2-bt" fill="#3730a3">Ark-SH-B（漂移备区）</text>
+  <text x="360" y="496" class="f2-bd">当前负载 41% &lt; 1.25x</text>
+  <text x="360" y="514" class="f2-t-pin">承接会话并重建单次缓存</text>
+  <path d="M 400 458 L 371 412" stroke="#4338ca" stroke-width="1.3" fill="none" />
+
+  <!-- Node 3: Ark-GZ-C (Bottom-Left, x=193, y=404) -->
+  <circle cx="193" cy="404" r="7" fill="#059669" stroke="#ffffff" stroke-width="2" />
+  <rect x="38" y="458" width="176" height="74" rx="6" class="f2-node-ok" />
+  <text x="50" y="478" class="f2-bt" fill="#065f46">Ark-GZ-C（健康候选）</text>
+  <text x="50" y="496" class="f2-bd">当前负载 52% · 虚拟节点</text>
+  <text x="50" y="514" class="f2-t-ok">承接其余租户会话哈希段</text>
+  <path d="M 150 458 L 188 412" stroke="#059669" stroke-width="1.3" fill="none" />
+
+  <!-- Right Top Panel: Decision Rules & Cost Impact -->
+  <rect x="556" y="72" width="520" height="222" rx="8" class="f2-panel" />
+  <text x="574" y="96" class="f2-ptitle">路由判定与 Prefix KV Cache 收益对照</text>
+
+  <rect x="574" y="110" width="484" height="50" rx="6" class="f2-step" />
+  <text x="588" y="130" class="f2-bt">步骤 1：查会话漂移租约表 Redis</text>
+  <text x="588" y="148" class="f2-bd">命中 pin:{tenant}:{session}:{model} → 直接路由至锁定备区（跳过主区探测，零震荡）</text>
+
+  <rect x="574" y="168" width="484" height="50" rx="6" class="f2-step" />
+  <text x="588" y="188" class="f2-bt">步骤 2：哈希环顺时针查有界负载</text>
+  <text x="588" y="206" class="f2-bd">主节点健康且 inflight &lt;= 1.25 × avg_load → 命中主区；否则顺延下一健康节点</text>
+
+  <rect x="574" y="228" width="234" height="50" rx="6" class="f2-pill-err" />
+  <text x="588" y="248" class="f2-t-err">反例：无状态轮询 (Round-Robin)</text>
+  <text x="588" y="266" class="f2-bd">4 节点轮询 → 命中跌破 20%，账单涨 5x</text>
+
+  <rect x="824" y="228" width="234" height="50" rx="6" class="f2-pill-ok" />
+  <text x="838" y="248" class="f2-t-ok">正例：有界一致性哈希亲和</text>
+  <text x="838" y="266" class="f2-bd">20 轮固定落点 → 命中 82%+，省 4x 成本</text>
+
+  <!-- Right Bottom Panel: 15-Minute Anti-Flapping Failover Lease -->
+  <rect x="556" y="310" width="520" height="244" rx="8" class="f2-panel-warn" />
+  <text x="574" y="334" class="f2-ptitle" fill="#9a3412">15 分钟熔断漂移锁定时间轴（杜绝半开状态来回震荡）</text>
+  <text x="574" y="354" class="f2-bd">若主区抖动后立刻回切，每切一次都会把数万 Token 的 Prefill 重算一遍，缓存收益归零</text>
+
+  <!-- Timeline Axis -->
+  <line x1="582" y1="436" x2="1050" y2="436" class="f2-axis" marker-end="url(#f2-arr-axis)" />
+
+  <!-- Lease Highlight Box between t=0 and t=15m -->
+  <rect x="650" y="388" width="280" height="60" rx="6" class="f2-lease" />
+  <text x="790" y="408" text-anchor="middle" class="f2-t-pin">锁定窗口：15 分钟 (TTL = 900s)</text>
+  <text x="790" y="426" text-anchor="middle" class="f2-bd">后续第 2~18 轮全部钉死 Ark-SH-B</text>
+
+  <!-- Tick t=0 -->
+  <circle cx="650" cy="436" r="5.5" fill="#dc2626" />
+  <text x="650" y="462" text-anchor="middle" class="f2-t-err">t = 0m</text>
+  <text x="650" y="478" text-anchor="middle" class="f2-bd">BJ-A 429 熔断</text>
+  <text x="650" y="494" text-anchor="middle" class="f2-bd">写 pin=SH-B</text>
+
+  <!-- Tick t=3m -->
+  <circle cx="755" cy="436" r="4.5" fill="#4338ca" />
+  <text x="755" y="462" text-anchor="middle" class="f2-t-pin">t = 3m</text>
+  <text x="755" y="478" text-anchor="middle" class="f2-bd">BJ-A 虽恢复</text>
+  <text x="755" y="494" text-anchor="middle" class="f2-bd">旧会话不回切</text>
+
+  <!-- Tick t=15m -->
+  <circle cx="930" cy="436" r="5.5" fill="#059669" />
+  <text x="930" y="462" text-anchor="middle" class="f2-t-ok">t = 15m</text>
+  <text x="930" y="478" text-anchor="middle" class="f2-bd">租约自然到期</text>
+  <text x="930" y="494" text-anchor="middle" class="f2-bd">新会话回主区</text>
+
+  <!-- Bottom note -->
+  <rect x="574" y="510" width="484" height="30" rx="5" class="f2-step" />
+  <text x="588" y="529" class="f2-bd">关键策略：BJ-A 恢复后只接新会话，已漂移长会话留在 SH-B 吃完完整 KV Cache</text>
+</svg>

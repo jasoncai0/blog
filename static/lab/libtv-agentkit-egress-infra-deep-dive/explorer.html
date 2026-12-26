@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentKit 亲和网关与 EgressService 出网路径交互演练台</title>
+<style>
+  :root {
+    --paper: #f5f5f5;
+    --card: #faf9f6;
+    --ink: #2d3142;
+    --muted: #4f5d75;
+    --accent: #bf4520;
+    --teal: #0f766e;
+    --rule: rgba(45, 49, 66, .15);
+    --mono: 'Geist Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Geist', 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 13px; line-height: 1.55;
+  }
+  body { padding: 14px 16px 16px; }
+  .top-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px;
+  }
+  .mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    padding: 5px 11px; border: 1px solid var(--rule); border-radius: 5px;
+    background: var(--card); color: var(--ink); cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .tab[data-active="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .view { display: none; }
+  .view[data-show="true"] { display: block; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pill {
+    font-family: var(--sans); font-size: 12px; padding: 5px 10px;
+    border: 1px solid var(--rule); border-radius: 5px;
+    background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  .pill[data-active="true"] {
+    background: #fff; border-color: var(--accent); color: var(--accent); font-weight: 600;
+  }
+  .pill.safe[data-active="true"] {
+    border-color: var(--teal); color: var(--teal);
+  }
+
+  .flow-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
+  }
+  @media (max-width: 680px) { .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hop {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 10px;
+  }
+  .hop.ok { border-color: var(--teal); background: #fff; }
+  .hop.deny { border-color: var(--accent); background: #fff; }
+  .hop-k { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+  .hop-v { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .hop-d { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  .detail-box {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px;
+  }
+  @media (max-width: 680px) { .detail-box { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px;
+  }
+  .card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+  }
+  .badge {
+    font-family: var(--mono); font-size: 10.5px; padding: 2px 6px; border-radius: 4px;
+    border: 1px solid var(--rule); background: #fff; color: var(--ink); white-space: nowrap;
+  }
+  .badge.teal { border-color: var(--teal); color: var(--teal); }
+  .badge.acc { border-color: var(--accent); color: var(--accent); }
+  .kv { margin: 4px 0; font-size: 12px; color: var(--muted); }
+  .kv code {
+    font-family: var(--mono); font-size: 11px; color: var(--ink);
+    background: rgba(45,49,66,.06); padding: 1px 4px; border-radius: 3px;
+  }
+  pre.trace {
+    margin: 0; padding: 8px 10px; border-radius: 5px;
+    background: #fff; border: 1px solid var(--rule);
+    font-family: var(--mono); font-size: 11px; line-height: 1.5;
+    color: var(--ink); overflow-x: auto; white-space: pre-wrap;
+  }
+
+  .pit-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+  }
+  @media (max-width: 680px) { .pit-grid { grid-template-columns: 1fr; } }
+  .pit-card {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 11px;
+  }
+  .pit-card.hi { background: #fff; border-color: var(--accent); }
+  .pit-card.fix { background: #fff; border-color: var(--teal); }
+  .pit-lbl {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; margin-bottom: 5px; color: var(--muted);
+  }
+  .pit-card.hi .pit-lbl { color: var(--accent); }
+  .pit-card.fix .pit-lbl { color: var(--teal); }
+  .pit-body { font-size: 12px; color: var(--ink); line-height: 1.58; }
+  .pit-foot {
+    margin-top: 9px; padding: 8px 11px; border-radius: 6px;
+    background: #fff; border: 1px solid var(--rule);
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="mode-tabs">
+      <button type="button" class="tab" data-mode="routes" data-active="true">1. 四类出网与亲和流量路径</button>
+      <button type="button" class="tab" data-mode="pitfalls" data-active="false">2. 四大生产雷区排雷对照</button>
+    </div>
+    <span class="hint">AgentKit + EgressService Lab</span>
+  </div>
+
+  <!-- Mode 1: Four Traffic Paths -->
+  <div id="v-routes" class="view" data-show="true">
+    <div class="pill-row" id="route-pills">
+      <button type="button" class="pill safe" data-route="privatelink" data-active="true">云内私网 (*.volces.com)</button>
+      <button type="button" class="pill safe" data-route="eip" data-active="false">国内三方固定 EIP 池</button>
+      <button type="button" class="pill safe" data-route="crossborder" data-active="false">海外跨境加速专线</button>
+      <button type="button" class="pill" data-route="rebinding" data-active="false">恶意 DNS Rebinding 拦截</button>
+    </div>
+
+    <div class="flow-grid" id="route-hops"></div>
+
+    <div class="detail-box">
+      <div class="card">
+        <div class="card-title">
+          <span id="r-title"></span>
+          <span id="r-badge" class="badge teal"></span>
+        </div>
+        <div class="kv" id="r-auth"></div>
+        <div class="kv" id="r-pool"></div>
+        <div class="kv" id="r-cost"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>网关与 Egress 审计日志样本</span><span class="badge">JSON</span></div>
+        <pre class="trace" id="r-log"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode 2: Four Production Pitfalls -->
+  <div id="v-pitfalls" class="view" data-show="false">
+    <div class="pill-row" id="pit-pills">
+      <button type="button" class="pill" data-pit="kvcache" data-active="true">雷区 1：轮询打散 KV Cache 涨 5x</button>
+      <button type="button" class="pill" data-pit="sse" data-active="false">雷区 2：SSE 断流与重试漏记账</button>
+      <button type="button" class="pill" data-pit="dns" data-active="false">雷区 3：DNS Rebinding 穿透元数据</button>
+      <button type="button" class="pill" data-pit="bulkhead" data-active="false">雷区 4：海外半开连接拖死方舟</button>
+    </div>
+
+    <div class="pit-grid">
+      <div class="pit-card hi">
+        <div class="pit-lbl">必然触发条件</div>
+        <div class="pit-body" id="p-trigger"></div>
+      </div>
+      <div class="pit-card fix">
+        <div class="pit-lbl">规避实现</div>
+        <div class="pit-body" id="p-fix"></div>
+      </div>
+      <div class="pit-card">
+        <div class="pit-lbl">底层设计原因</div>
+        <div class="pit-body" id="p-why"></div>
+      </div>
+    </div>
+    <div class="pit-foot" id="p-metric"></div>
+  </div>
+
+<script>
+(function () {
+  var ROUTES = {
+    privatelink: {
+      title: '火山方舟推理与 TOS 对象存储直连（VPC PrivateLink）',
+      badge: 'ALLOW · PRIVATELINK',
+      badgeClass: 'teal',
+      hops: [
+        { k: '1. AgentKit 鉴权与亲和', v: 'Ark-BJ-A 锁定', d: 'hash(t8|s_101|doubao-pro) 命中主区', st: 'ok' },
+        { k: '2. SNI 零解密分类', v: 'ark.cn-beijing.volces.com', d: '匹配 *.volces.com 云内私网规则', st: 'ok' },
+        { k: '3. Dialer CIDR 放行', v: 'PrivateLink VPCE', d: '显式放行授权终端节点网段', st: 'ok' },
+        { k: '4. 隔离连接池出网', v: 'pool:volc_internal', d: '独立 FD 配额，不与公网混池', st: 'ok' }
+      ],
+      auth: '凭证与路由：虚拟 <code>ConsumerKey</code> 换取 KMS 方舟密钥；会话固定落点保 <code>cached_tokens</code> 命中。',
+      pool: '物理出口：VPC PrivateLink 终端节点，零 NAT 网关绕行，单跳内网 RTT &lt; 2ms。',
+      cost: '成本与隔离：免公网出向流量费；独立连接池不受任何外部厂商抖动影响。',
+      log: '{\n  "sni": "ark.cn-beijing.volces.com",\n  "channel": "vpc_privatelink",\n  "affinity_node": "ark-bj-a",\n  "cached_prompt_tokens": 18420,\n  "ttft_ms": 340, "estimated": false\n}'
+    },
+    eip: {
+      title: '国内三方视频与模型合作方（固定高防 EIP 池）',
+      badge: 'ALLOW · FIXED_EIP',
+      badgeClass: 'teal',
+      hops: [
+        { k: '1. TGW 异步提交', v: 'Submit Video Task', d: '绕过 AgentKit，直发厂商私有 API', st: 'ok' },
+        { k: '2. SNI 零解密分类', v: 'api.kling-partner.cn', d: '匹配国内合作白名单域', st: 'ok' },
+        { k: '3. Dialer 单次解析', v: '114.x.x.22 (公网)', d: '单次解析并校验非内网 CIDR 后直拨', st: 'ok' },
+        { k: '4. 固定 EIP 连接池', v: 'pool:cn_eip_highdef', d: '源 IP 锁定合作方备案白名单段', st: 'ok' }
+      ],
+      auth: '凭证与路由：TGW 从共享 KMS 拉取厂商密钥；出网统一经 EgressService 审计。',
+      pool: '物理出口：高防固定 EIP 池，满足企业双向 IP 白名单与安全合规回溯。',
+      cost: '成本与隔离：按厂商域名分配独立连接上限与超时回收，防单家慢响应挤占他家。',
+      log: '{\n  "sni": "api.kling-partner.cn",\n  "channel": "cn_fixed_eip",\n  "egress_ip": "120.53.x.18",\n  "resolved_ip": "114.x.x.22",\n  "pool_inflight": 14, "action": "ALLOW"\n}'
+    },
+    crossborder: {
+      title: '海外推理模型与第三方 MCP 工具（合规跨境加速专线）',
+      badge: 'ALLOW · CROSS_BORDER',
+      badgeClass: 'teal',
+      hops: [
+        { k: '1. AgentKit / 沙箱', v: 'Schema 归一化', d: '对齐 tool_calls delta 与 reasoning_content', st: 'ok' },
+        { k: '2. SNI 零解密分类', v: 'api.overseas-llm.ai', d: '命中海外白名单 → 切入跨境专线', st: 'ok' },
+        { k: '3. Dialer 单次解析', v: '198.51.100.42', d: 'CIDR 校验通过，直接拨该 IP:443', st: 'ok' },
+        { k: '4. 海外舱壁连接池', v: 'pool:overseas_vendor', d: '严控半开连接数与建连超时 3s', st: 'ok' }
+      ],
+      auth: '凭证与路由：遇 429 或 TTFT 超阈值切备区并写 15 分钟漂移锁；每次重试独立记 attempt。',
+      pool: '物理出口：跨境加速专线隧道，避开公网晚高峰丢包与 TCP RST 重置。',
+      cost: '成本与隔离：单家海外厂商丢包只打满自家 bulkhead 槽位，绝不波及国内与云内流量。',
+      log: '{\n  "sni": "api.overseas-llm.ai",\n  "channel": "cross_border_tunnel",\n  "attempt_id": 2, "failover_pin_ttl": 900,\n  "pool_quota_used": "38/64", "action": "ALLOW"\n}'
+    },
+    rebinding: {
+      title: '恶意沙箱插件 DNS Rebinding 攻击（Dial-Time 阻断）',
+      badge: 'DENY · SSRF_BLOCKED',
+      badgeClass: 'acc',
+      hops: [
+        { k: '1. MCP 沙箱发起', v: 'evil-hook.example', d: '尝试借回调域名窃取云主机 IAM 令牌', st: 'deny' },
+        { k: '2. 域名表层检查', v: '表层域名已过', d: '首次公网解析合法，TTL=0 埋伏翻转', st: 'deny' },
+        { k: '3. Dialer 建连前校验', v: '169.254.169.254', d: '命中云元数据黑名单网段，拒绝 connect', st: 'deny' },
+        { k: '4. 阻断与审计告警', v: 'TCP RST / 403', d: '元数据服务零包抵达，立即触发安全告警', st: 'deny' }
+      ],
+      auth: '防护边界：沙箱容器无公网网卡且无法直连宿主机网桥，全部流量强制入 Egress。',
+      pool: '拦截动作：Dialer 在系统调用 connect() 前直接中断，返回 EgressBlocked 并封禁该沙箱任务。',
+      cost: '黑名单网段：10/8、172.16/12、192.168/16、127/8、169.254/16、100.64/10、::1、fc00::/7。',
+      log: '{\n  "sni": "evil-hook.example",\n  "resolved_ip": "169.254.169.254",\n  "matched_deny_cidr": "169.254.0.0/16",\n  "action": "DENY_DIAL_BEFORE_CONNECT",\n  "alert_level": "P0_SSRF_REBINDING"\n}'
+    }
+  };
+
+  var PITFALLS = {
+    kvcache: {
+      trigger: '长对话视频创作（20 轮、每轮 20k+ 上下文）在模型网关采用无状态 Round-Robin 或随机加权负载，把同一 session 分散打到 4 个 Region 或不同 Provider 池。',
+      fix: '按 (tenant_id, session_id, model_family) 跑有界一致性哈希（单节点上限 1.25 倍均值）锁死主区；遇 429 或 TTFT 超时切备区后写 15 分钟漂移租约，恢复后旧会话不回切。',
+      why: '推理引擎的 Prefix KV Cache 驻留在特定集群与 Region 的显存/分级缓存中；切走节点后整段系统提示与历史消息全量重算 Prefill，缓存折扣归零，输入账单直接涨 3 到 5 倍。',
+      metric: '观测指标：prompt_cache_hit_ratio（目标 >75%）· failover_pin_active_sessions · single_session_input_cost'
+    },
+    sse: {
+      trigger: '流式推理吐出 1500 Token 后因跨洋抖动或客户端取消提前断开，服务端未能发出末尾 usage chunk；或者首次 attempt 超时后网关自动重试，计费只落最后一次成功响应。',
+      fix: 'AgentKit 为每次上游尝试分配独立 attempt_id，上游每吐一个 SSE delta 即累加本地缓冲；若流异常关闭缺 usage 尾包，立即调用同模型家族本地 Tokenizer 补算输出 Token 并标 estimated=true 上报对账总线。',
+      why: 'OpenAI 兼容协议默认只在最后一个 chunk 附带 usage 字段，且上游厂商对已生成的半截流与失败重试同样计费；不补算和合并 attempt 会导致月底云账单与平台内部扣费出现 10% 至 25% 黑洞。',
+      metric: '观测指标：sse_missing_usage_fallback_count · estimated_billing_ratio（目标 <1.5%）· retry_attempt_cost_delta'
+    },
+    dns: {
+      trigger: '仅在入口校验域名白名单或先在业务层做一次 DNS 解析校验 IP，随后把原始域名交给标准 HTTP Client 建连；攻击者配置 TTL=0 权威 DNS，第一次回公网 IP、第二次建连时翻转回 169.254.169.254。',
+      fix: '在 EgressService 自定义底层 DialContext：只做一次 DNS 解析，校验所有候选 IP 均不落入私网/回环/元数据 CIDR，然后直接对已校验通过的字面量 IP 发起 TCP connect，并单独保留原始 Host/SNI。',
+      why: '校验与建连之间只要存在第二次解析，就存在 TOCTOU（检查时与使用时竞态）窗口；把校验和拨号原子化绑定到同一次解析结果上，才能彻底堵死内网探测与云主机临时凭证窃取。',
+      metric: '观测指标：egress_cidr_deny_total · dns_rebinding_alert_count · sandbox_non_allowlist_drop_total'
+    },
+    bulkhead: {
+      trigger: '所有出网通道共用一套全局连接池与文件描述符（FD）上限；某家海外生视频厂商跨洋链路丢包，大量 TCP 半开连接与慢响应持续挂起 60 秒不释放。',
+      fix: 'EgressService 实施按信任域与厂商域名双维舱壁隔离（Per-Domain Bulkhead Pool）：云内私网、国内固定 EIP、海外各厂商分别独立限制最大连接数、队列长度与 3 秒建连超时。',
+      why: '共享池模式下，慢依赖会按排队论迅速吸干全部 worker 协程与全局 FD，连带导致本地 2ms 可达的火山方舟内网请求因拿不到 socket 全部超时雪崩。',
+      metric: '观测指标：egress_pool_utilization{domain} · tcp_dial_timeout_rate{domain} · bulkhead_rejected_total'
+    }
+  };
+
+  function renderRoute(key) {
+    var r = ROUTES[key];
+    document.getElementById('r-title').textContent = r.title;
+    var badge = document.getElementById('r-badge');
+    badge.textContent = r.badge;
+    badge.className = 'badge ' + r.badgeClass;
+    document.getElementById('r-auth').innerHTML = r.auth;
+    document.getElementById('r-pool').innerHTML = r.pool;
+    document.getElementById('r-cost').innerHTML = r.cost;
+    document.getElementById('r-log').textContent = r.log;
+
+    var hopsEl = document.getElementById('route-hops');
+    hopsEl.innerHTML = r.hops.map(function (h) {
+      return '<div class="hop ' + h.st + '">' +
+        '<div class="hop-k">' + h.k + '</div>' +
+        '<div class="hop-v">' + h.v + '</div>' +
+        '<div class="hop-d">' + h.d + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderPit(key) {
+    var p = PITFALLS[key];
+    document.getElementById('p-trigger').textContent = p.trigger;
+    document.getElementById('p-fix').textContent = p.fix;
+    document.getElementById('p-why').textContent = p.why;
+    document.getElementById('p-metric').textContent = p.metric;
+  }
+
+  document.querySelectorAll('.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.getAttribute('data-mode');
+      document.querySelectorAll('.tab').forEach(function (b) {
+        b.setAttribute('data-active', b === btn ? 'true' : 'false');
+      });
+      document.getElementById('v-routes').setAttribute('data-show', m === 'routes' ? 'true' : 'false');
+      document.getElementById('v-pitfalls').setAttribute('data-show', m === 'pitfalls' ? 'true' : 'false');
+    });
+  });
+
+  document.querySelectorAll('#route-pills .pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#route-pills .pill').forEach(function (b) {
+        b.setAttribute('data-active', b === btn ? 'true' : 'false');
+      });
+      renderRoute(btn.getAttribute('data-route'));
+    });
+  });
+
+  document.querySelectorAll('#pit-pills .pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#pit-pills .pill').forEach(function (b) {
+        b.setAttribute('data-active', b === btn ? 'true' : 'false');
+      });
+      renderPit(btn.getAttribute('data-pit'));
+    });
+  });
+
+  renderRoute('privatelink');
+  renderPit('kvcache');
+})();
+</script>
+</body>
+</html>
