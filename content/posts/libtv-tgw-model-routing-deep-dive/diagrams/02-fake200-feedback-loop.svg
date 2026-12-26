@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-h1 { font-size: 15.5px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 12px; fill: #52525b; }
+      .f2-panel-l { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.4; }
+      .f2-panel-r { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.4; }
+      .f2-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; }
+      .f2-card-red { fill: #ffffff; stroke: #bf4520; stroke-width: 1.6; }
+      .f2-card-teal { fill: #ffffff; stroke: #0f766e; stroke-width: 1.6; }
+      .f2-title { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f2-title-red { font-size: 13.5px; font-weight: 700; fill: #bf4520; }
+      .f2-title-teal { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .f2-text { font-size: 11.8px; fill: #3f3f46; }
+      .f2-mono { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; fill: #4f5d75; }
+      .f2-bar-ok { fill: #10b981; }
+      .f2-bar-wait { fill: #ef4444; }
+      .f2-bar-norm { fill: #0f766e; }
+      .f2-bar-bg { fill: #e2e8f0; }
+      .f2-edge { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .f2-edge-red { stroke: #bf4520; stroke-width: 1.8; fill: none; }
+      .f2-edge-dash { stroke: #4f5d75; stroke-width: 1.4; stroke-dasharray: 5 3; fill: none; }
+      .f2-badge { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1; }
+      .f2-badge-t { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+      .f2-badge-g { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1; }
+      .f2-badge-gt { font-size: 11px; font-weight: 700; fill: #047857; }
+    </style>
+    <marker id="f2-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f2-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+    <marker id="f2-arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4f5d75" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="608" rx="10" class="f2-bg" />
+
+  <!-- Header -->
+  <text x="28" y="38" class="f2-h1">虚假 HTTP 200 排队黑洞与 TGW 的 AIMD 动态水位反馈闭环</text>
+  <text x="28" y="58" class="f2-sub">左栏解剖传统 HTTP 熔断为何在视频异步队列下完全失明；右栏给出基于 e2e_wait_p90 与在途并发比的自适应降权与探针恢复回路</text>
+
+  <!-- Left Panel: Problem Anatomy -->
+  <rect x="28" y="76" width="388" height="516" rx="8" class="f2-panel-l" />
+  <text x="46" y="102" class="f2-title-red">传统监控盲区：虚假 HTTP 200 排队黑洞</text>
+  <text x="46" y="122" class="f2-text">商业视频 API 异步接单与真实推理完全解耦</text>
+
+  <!-- Normal case -->
+  <rect x="44" y="140" width="356" height="126" rx="6" class="f2-card" />
+  <text x="58" y="164" class="f2-title">平峰期（正常出片 95s）</text>
+  <rect x="274" y="148" width="116" height="22" rx="4" class="f2-badge-g" />
+  <text x="282" y="163" class="f2-badge-gt">HTTP 200 · 180ms</text>
+  <text x="58" y="188" class="f2-mono">Submit(0.2s) ──▶ 厂商推理队列(15s) ──▶ GPU渲染(80s)</text>
+  <rect x="58" y="200" width="328" height="16" rx="4" class="f2-bar-bg" />
+  <rect x="58" y="200" width="14" height="16" rx="4" class="f2-bar-ok" />
+  <rect x="74" y="200" width="76" height="16" rx="4" class="f2-bar-norm" />
+  <text x="58" y="236" class="f2-text">e2e_wait_p90 = 95s，in_flight/cap = 0.42（健康）</text>
+  <text x="58" y="254" class="f2-text">主模型维持基础权重 1.0，全量承接高优流量</text>
+
+  <!-- Blackhole case -->
+  <rect x="44" y="284" width="356" height="168" rx="6" class="f2-card-red" />
+  <text x="58" y="308" class="f2-title-red">晚高峰（排队黑洞 1200s+）</text>
+  <rect x="274" y="292" width="116" height="22" rx="4" class="f2-badge" />
+  <text x="284" y="307" class="f2-badge-t">仍返回 HTTP 200!</text>
+  <text x="58" y="332" class="f2-mono">Submit(0.2s) ──▶ 厂商深队列挤压(1120s) ──▶ GPU(80s)</text>
+  <rect x="58" y="344" width="328" height="16" rx="4" class="f2-bar-bg" />
+  <rect x="58" y="344" width="10" height="16" rx="4" class="f2-bar-ok" />
+  <rect x="70" y="344" width="316" height="16" rx="4" class="f2-bar-wait" />
+  <text x="58" y="382" class="f2-text">· 网关只看 HTTP 200 成功率 = 100%，熔断器零告警</text>
+  <text x="58" y="402" class="f2-text">· 新任务持续涌入深队列，滚雪球拉爆全站出片延迟</text>
+  <text x="58" y="422" class="f2-text">· 排队超 30min 还会连带引爆输入预签名 URL 403 过期</text>
+  <text x="58" y="442" class="f2-mono">传统判断：Healthy（误判） vs 实际：严重拥塞</text>
+
+  <!-- Key Insight Box -->
+  <rect x="44" y="468" width="356" height="108" rx="6" class="f2-card" />
+  <text x="58" y="492" class="f2-title">为什么不能只看失败率或单次超时？</text>
+  <text x="58" y="514" class="f2-text">1. 失败率滞后：任务卡在 PENDING 20 分钟后才超时。</text>
+  <text x="58" y="534" class="f2-text">2. 在途积压前置：in_flight/cap 在 2 分钟内就能先报警。</text>
+  <text x="58" y="554" class="f2-text">3. 必须联合 e2e_wait_p90 + 在途并发比做双信号判定。</text>
+
+  <!-- Right Panel: AIMD Closed Loop -->
+  <rect x="438" y="76" width="614" height="516" rx="8" class="f2-panel-r" />
+  <text x="456" y="102" class="f2-title-teal">TGW 动态水位反馈闭环（双信号采集 + AIMD 控制 + 探针恢复）</text>
+  <text x="456" y="122" class="f2-text">控制周期：每 10s 刷新滑动窗口，每 30s 评估恢复步长</text>
+
+  <!-- Node 1: Telemetry Collector (Top Center) -->
+  <rect x="572" y="140" width="346" height="96" rx="8" class="f2-card-teal" />
+  <text x="588" y="164" class="f2-title">1. 双信号实时观测器（5 分钟滑动窗口）</text>
+  <text x="588" y="186" class="f2-text">· 慢信号：已完成任务的端到端耗时 e2e_wait_p90</text>
+  <text x="588" y="206" class="f2-text">· 快信号：当前在途未完结数 / 厂商配额 in_flight / cap</text>
+  <text x="588" y="224" class="f2-mono">按 (vendor, model_id, resolution) 独立分桶统计</text>
+
+  <!-- Decision Diamond / Box (Middle Center) -->
+  <rect x="572" y="268" width="346" height="72" rx="8" class="f2-card" />
+  <text x="588" y="292" class="f2-title">2. 拥塞水位判定器</text>
+  <text x="588" y="312" class="f2-mono">拥塞条件：e2e_wait_p90 &gt; 2.2 × target_p90</text>
+  <text x="588" y="330" class="f2-mono">     OR  in_flight / cap &gt; 0.85</text>
+
+  <!-- Left Branch: Multiplicative Decrease -->
+  <rect x="458" y="380" width="276" height="106" rx="8" class="f2-card-red" />
+  <text x="472" y="404" class="f2-title-red">3A. 拥塞触发：乘性降权 (MD)</text>
+  <text x="472" y="426" class="f2-mono">w_new = max(0.05, w_cur × 0.5)</text>
+  <text x="472" y="446" class="f2-text">· 快速泄洪：3 个周期内把流量切给备选</text>
+  <text x="472" y="466" class="f2-text">· 保留 5% 探针流量，避免彻底失明</text>
+
+  <!-- Right Branch: Additive Increase -->
+  <rect x="756" y="380" width="276" height="106" rx="8" class="f2-card-teal" />
+  <text x="770" y="404" class="f2-title-teal">3B. 水位回落：加性恢复 (AI)</text>
+  <text x="770" y="426" class="f2-mono">w_new = min(w_base, w_cur + 0.1)</text>
+  <text x="770" y="446" class="f2-text">· 5% 探针证实 p90 回归阈值以下</text>
+  <text x="770" y="466" class="f2-text">· 每 30s 线性回升，防惊群二次打爆</text>
+
+  <!-- Bottom Execution Guard -->
+  <rect x="458" y="512" width="574" height="64" rx="8" class="f2-card" />
+  <text x="474" y="536" class="f2-title">4. 路由执行与防级联红线（仅在同硬约束集合内切备）</text>
+  <text x="474" y="558" font-size="11.2" fill="#3f3f46">仅切往满足全部 hard_constraints 的备选；全拥塞则给排队预估或明确拒单，绝不静默丢尾帧</text>
+
+  <!-- Arrows inside Right Panel -->
+  <line x1="745" y1="236" x2="745" y2="264" class="f2-edge" marker-end="url(#f2-arr-t)" />
+
+  <!-- Decision to 3A -->
+  <path d="M 650 340 L 650 358 L 596 358 L 596 376" class="f2-edge-red" marker-end="url(#f2-arr-r)" />
+  <text x="536" y="354" class="f2-mono" fill="#bf4520">是（拥塞）</text>
+
+  <!-- Decision to 3B -->
+  <path d="M 840 340 L 840 358 L 894 358 L 894 376" class="f2-edge" marker-end="url(#f2-arr-t)" />
+  <text x="898" y="354" class="f2-mono" fill="#0f766e">否（恢复）</text>
+
+  <!-- 3A & 3B to 4 -->
+  <line x1="596" y1="486" x2="596" y2="508" class="f2-edge-red" marker-end="url(#f2-arr-r)" />
+  <line x1="894" y1="486" x2="894" y2="508" class="f2-edge" marker-end="url(#f2-arr-t)" />
+
+  <!-- Feedback Loop from 4 back to 1 (right outer rail) -->
+  <path d="M 1032 544 L 1044 544 L 1044 188 L 922 188" class="f2-edge-dash" marker-end="url(#f2-arr-d)" />
+  <text x="930" y="180" class="f2-mono">实测回灌</text>
+</svg>

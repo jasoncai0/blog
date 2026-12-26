@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12px; fill: #52525b; }
+      .f1-core { fill: #f5f5f2; stroke: #a1a1aa; stroke-width: 1.5; stroke-dasharray: 6 3; }
+      .f1-core-t { font-size: 14px; font-weight: 700; fill: #2d3142; }
+      .f1-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; }
+      .f1-box-teal { fill: #ffffff; stroke: #0f766e; stroke-width: 1.6; }
+      .f1-box-accent { fill: #ffffff; stroke: #bf4520; stroke-width: 1.6; }
+      .f1-box-indigo { fill: #ffffff; stroke: #4338ca; stroke-width: 1.6; }
+      .f1-box-amber { fill: #ffffff; stroke: #b45309; stroke-width: 1.6; }
+      .f1-band-teal { fill: #f0fdfa; }
+      .f1-band-accent { fill: #fff7ed; }
+      .f1-band-indigo { fill: #eef2ff; }
+      .f1-band-amber { fill: #fffbeb; }
+      .f1-title { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f1-item { font-size: 11.8px; fill: #3f3f46; }
+      .f1-mono { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; fill: #4f5d75; }
+      .f1-tag-t { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .f1-tag-a { font-size: 11px; font-weight: 700; fill: #bf4520; }
+      .f1-tag-i { font-size: 11px; font-weight: 700; fill: #4338ca; }
+      .f1-tag-m { font-size: 11px; font-weight: 700; fill: #b45309; }
+      .f1-edge { stroke: #475569; stroke-width: 1.6; fill: none; }
+      .f1-edge-teal { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .f1-edge-accent { stroke: #bf4520; stroke-width: 1.8; fill: none; }
+      .f1-edge-dash { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5 3; fill: none; }
+      .f1-pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .f1-pill-t { font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+    <marker id="f1-arr-dash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="668" rx="10" class="f1-bg" />
+
+  <!-- Top Caller Bar -->
+  <rect x="28" y="20" width="1024" height="66" rx="8" class="f1-box" />
+  <text x="46" y="45" class="f1-h1">上游调用方：Canda 编排系统（工具拦截器解引 L2 预签名 URL 后提交业务意图）</text>
+  <text x="46" y="68" class="f1-mono">TaskSpec { task_type, hard_constraints:[first_last_frame, dur=5s], soft_preferences, user_tier, task_key, input_urls(ttl>=7200s) }</text>
+
+  <!-- Arrow from Top to TGW Core -->
+  <line x1="275" y1="86" x2="275" y2="122" class="f1-edge-teal" marker-end="url(#f1-arr-teal)" />
+  <rect x="286" y="92" width="176" height="22" rx="4" class="f1-pill" />
+  <text x="296" y="107" class="f1-pill-t">1. 业务意图入站 (无厂商字段)</text>
+
+  <line x1="805" y1="122" x2="805" y2="86" class="f1-edge-dash" marker-end="url(#f1-arr-dash)" />
+  <rect x="816" y="92" width="218" height="22" rx="4" class="f1-pill" />
+  <text x="826" y="107" class="f1-pill-t">6. 返回 PENDING / 终态 AssetReady</text>
+
+  <!-- TGW Core Container -->
+  <rect x="28" y="124" width="1024" height="404" rx="10" class="f1-core" />
+  <text x="46" y="148" class="f1-core-t">TGW 模型调度层内部四大核心子组件（Agent Platform Layer）</text>
+  <text x="580" y="148" class="f1-sub">职责边界：只管业务选型、异步协议收口、水位反馈与积分账本，不托管原始 AK/SK</text>
+
+  <!-- Submodule 1: Capability & Price Registry -->
+  <rect x="46" y="166" width="468" height="160" rx="8" class="f1-box-teal" />
+  <path d="M 46 174 Q 46 166 54 166 L 506 166 Q 514 166 514 174 L 514 198 L 46 198 Z" class="f1-band-teal" />
+  <text x="60" y="187" class="f1-title">1. Capability &amp; Price Registry（能力与异构计费注册中心）</text>
+  <text x="60" y="218" class="f1-item">· 异构计费单位归一化：Token / 张×分辨率 / 秒×分辨率×音频</text>
+  <text x="60" y="238" class="f1-item">· 能力矩阵字段：首尾帧控制、角色参考图、运动笔刷、最大时长</text>
+  <text x="60" y="258" class="f1-item">· 强区分 hard_constraints（硬性否决）与 soft_preferences（软加权）</text>
+  <text x="60" y="278" class="f1-item">· 声明参数映射表，显式禁止跨厂商切备时的静默参数裁剪</text>
+  <text x="60" y="308" class="f1-tag-t">输出：满足全部硬约束的候选模型集合 + 标准化单价估算基线</text>
+
+  <!-- Submodule 2: Multi-Signal Dynamic Scorer -->
+  <rect x="566" y="166" width="468" height="160" rx="8" class="f1-box-accent" />
+  <path d="M 566 174 Q 566 166 574 166 L 1026 166 Q 1034 166 1034 174 L 1034 198 L 566 198 Z" class="f1-band-accent" />
+  <text x="580" y="187" class="f1-title">2. Multi-Signal Dynamic Scorer（多维动态算权引擎）</text>
+  <text x="580" y="218" class="f1-item">· 阶段 A：硬约束零容忍过滤，无候选直接失败拒单，不产废片</text>
+  <text x="580" y="238" class="f1-item">· 阶段 B：按会员档位（Free/Pro/Studio）与单价、AB 桶算基础分</text>
+  <text x="580" y="258" class="f1-item">· 阶段 C：采集滑动窗口 e2e_wait_p90 与在途并发比 in_flight/cap</text>
+  <text x="580" y="278" class="f1-item">· 触发 AIMD 降权：拥塞乘性减半，30s 探针窗口加性线性恢复</text>
+  <text x="580" y="308" class="f1-tag-a">输出：有序主备路由表 [Primary, Backup_1, ...] + 动态权重快照</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="514" y1="246" x2="562" y2="246" class="f1-edge-teal" marker-end="url(#f1-arr-teal)" />
+
+  <!-- Submodule 4: Two-Phase Credit Ledger (Bottom Left) -->
+  <rect x="46" y="354" width="468" height="156" rx="8" class="f1-box-amber" />
+  <path d="M 46 362 Q 46 354 54 354 L 506 354 Q 514 354 514 362 L 514 386 L 46 386 Z" class="f1-band-amber" />
+  <text x="60" y="375" class="f1-title">4. Two-Phase Credit Ledger（两阶段积分账本）</text>
+  <text x="60" y="406" class="f1-item">· Reserve 预扣：提交前按请求最大规格冻结额度（如 5s×1080p）</text>
+  <text x="60" y="426" class="f1-item">· Settle 实结：按厂商实出秒数结算（实出 4s 自动退回 1s 差额）</text>
+  <text x="60" y="446" class="f1-item">· Release 解冻：内容审核拒、提交失败、超时熔断触发全额原子解冻</text>
+  <text x="60" y="466" class="f1-item">· 账本流水绑定 uk(task_key + phase)，确保重放与并发下绝不双扣</text>
+  <text x="60" y="494" class="f1-tag-m">约束：先冻结成功再发外部厂商请求，终态 CAS 胜出者才触发 Settle/Release</text>
+
+  <!-- Submodule 3: Vendor Async Adapter Pool (Bottom Right) -->
+  <rect x="566" y="354" width="468" height="156" rx="8" class="f1-box-indigo" />
+  <path d="M 566 362 Q 566 354 574 354 L 1026 354 Q 1034 354 1034 362 L 1034 386 L 566 386 Z" class="f1-band-indigo" />
+  <text x="580" y="375" class="f1-title">3. Vendor Async Adapter Pool（异构异步协议适配池）</text>
+  <text x="580" y="406" class="f1-item">· 统一封装 Seedance / Wan / 可灵 / MiniMax / 海外模型私有接口</text>
+  <text x="580" y="426" class="f1-item">· 任务表强制 uk(task_key) 幂等；SUBMITTING 超 60s 触发主动对账</text>
+  <text x="580" y="446" class="f1-item">· Webhook 验签 + 指数退避轮询双通道收敛，CAS 原子抢占终态锁</text>
+  <text x="580" y="466" class="f1-item">· 实时回写 e2e_wait_ms 与完成状态至 Scorer 滑动窗口</text>
+  <text x="580" y="494" class="f1-tag-i">输出：标准化 tgw_task_id + 终态媒体下载流转存指令</text>
+
+  <!-- Internal arrows: 2 -> 3, 3 <-> 4, 3 -> 2 feedback -->
+  <line x1="780" y1="326" x2="780" y2="350" class="f1-edge-accent" marker-end="url(#f1-arr-accent)" />
+  <line x1="820" y1="354" x2="820" y2="330" class="f1-edge-dash" marker-end="url(#f1-arr-dash)" />
+  <text x="830" y="345" class="f1-mono">QoS 耗时/在途数回灌</text>
+
+  <line x1="566" y1="418" x2="518" y2="418" class="f1-edge" marker-end="url(#f1-arr)" />
+  <line x1="514" y1="448" x2="562" y2="448" class="f1-edge" marker-end="url(#f1-arr)" />
+  <text x="540" y="409" text-anchor="middle" font-size="10" fill="#4f5d75">预扣/实结</text>
+
+  <!-- Bottom Infra Layer -->
+  <!-- Left Bottom: AgentKit + Egress (Sync/SSE) -->
+  <rect x="28" y="576" width="318" height="82" rx="8" class="f1-box" />
+  <text x="44" y="600" class="f1-title">AgentKit 模型网关 + EgressService</text>
+  <text x="44" y="620" class="f1-item">同步 / SSE 标准 OpenAI 推理通道</text>
+  <text x="44" y="640" class="f1-mono">LLM / VLM 分镜规划 · KMS 换密钥 · VPC 私网</text>
+
+  <!-- Center Bottom: EgressService -> External Video Vendors -->
+  <rect x="374" y="576" width="356" height="82" rx="8" class="f1-box" />
+  <text x="390" y="600" class="f1-title">EgressService → 外部视频/图像厂商 API</text>
+  <text x="390" y="620" class="f1-item">私有异步 Submit / Poll 出网 + 入口网关 Webhook 回调</text>
+  <text x="390" y="640" class="f1-mono">国内固定 EIP / 海外跨境专线 · 验签回流 Adapter</text>
+
+  <!-- Right Bottom: Unified Object Access (TOS / AI MediaKit) -->
+  <rect x="758" y="576" width="294" height="82" rx="8" class="f1-box" />
+  <text x="774" y="600" class="f1-title">统一对象访问链路（TOS/MediaKit）</text>
+  <text x="774" y="620" class="f1-item">拉流转存 · 抽帧过审 · 签发永久 asset://</text>
+  <text x="774" y="640" class="f1-mono">先审后超分 · 审核拒触发 Ledger Release</text>
+
+  <!-- Bottom connecting arrows -->
+  <line x1="186" y1="528" x2="186" y2="572" class="f1-edge" marker-end="url(#f1-arr)" />
+  <text x="194" y="556" class="f1-mono">同步推理分支</text>
+
+  <line x1="615" y1="510" x2="615" y2="572" class="f1-edge-accent" marker-end="url(#f1-arr-accent)" />
+  <text x="476" y="556" class="f1-mono">私有异步 Submit/Poll</text>
+
+  <line x1="655" y1="576" x2="655" y2="514" class="f1-edge-dash" marker-end="url(#f1-arr-dash)" />
+  <text x="662" y="556" class="f1-mono">Webhook 验签回流</text>
+
+  <line x1="905" y1="510" x2="905" y2="572" class="f1-edge-teal" marker-end="url(#f1-arr-teal)" />
+  <text x="914" y="556" class="f1-mono">转存/审核</text>
+</svg>

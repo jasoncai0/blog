@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TGW 多模态模型调度与五大生产雷区交互实验室</title>
+<style>
+  :root {
+    --paper: #f5f5f5;
+    --card: #faf9f6;
+    --ink: #2d3142;
+    --muted: #4f5d75;
+    --accent: #bf4520;
+    --teal: #0f766e;
+    --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  body { padding: 14px 16px 16px; }
+  .top-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+  .tab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab-btn:hover { border-color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .hint { font-size: 11.5px; color: var(--muted); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1.15fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) {
+    .controls { grid-template-columns: 1fr; }
+  }
+  .ctrl-box {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 9px 11px;
+  }
+  .ctrl-hd {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 7px;
+    letter-spacing: .02em;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip[data-on="true"] {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .chip.warn[data-on="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .summary-bar.alert {
+    border-color: rgba(191,69,32,.45);
+    background: #fff7ed;
+  }
+  .mono { font-family: var(--mono); font-size: 11.5px; }
+  .tag-ok { color: var(--teal); font-weight: 700; }
+  .tag-bad { color: var(--accent); font-weight: 700; }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+  th {
+    background: rgba(45,49,66,.04);
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.rejected td { opacity: .48; }
+  tr.winner td { background: rgba(15,118,110,.07); }
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .b-primary { background: var(--teal); color: #fff; }
+  .b-backup { background: rgba(45,49,66,.1); color: var(--ink); }
+  .b-drop { background: rgba(191,69,32,.14); color: var(--accent); }
+  .bar-track {
+    width: 82px;
+    height: 7px;
+    background: rgba(45,49,66,.12);
+    border-radius: 4px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .bar-fill { height: 100%; background: var(--teal); border-radius: 4px; }
+  .bar-fill.low { background: var(--accent); }
+
+  /* Tab 2: Pitfalls */
+  .pit-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 680px) {
+    .pit-grid { grid-template-columns: 1fr; }
+  }
+  .pit-list { display: flex; flex-direction: column; gap: 6px; }
+  .pit-item {
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .pit-item:hover { border-color: var(--ink); }
+  .pit-item[data-active="true"] {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .pit-num { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; }
+  .pit-title { font-weight: 700; margin-top: 2px; }
+  .pit-detail {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .pit-detail h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+  .pit-kv { margin-bottom: 8px; }
+  .pit-k {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    background: rgba(15,118,110,.09);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+  .pit-k.red { color: var(--accent); background: rgba(191,69,32,.1); }
+  .pit-v { font-size: 12.5px; color: var(--ink); margin: 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="top-tabs">
+    <div class="tab-group" role="tablist">
+      <button type="button" class="tab-btn" role="tab" data-tab="scorer" aria-selected="true">1. 硬约束过滤与虚假 200 水位打分</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="pitfalls" aria-selected="false">2. 五大生产大坑排雷手册</button>
+    </div>
+    <span class="hint">零依赖本地模拟 · 实时重算 AIMD 降权与主备顺序</span>
+  </div>
+
+  <!-- TAB 1: SCORER -->
+  <div id="panel-scorer" class="panel active">
+    <div class="controls">
+      <div class="ctrl-box">
+        <div class="ctrl-hd">硬约束（hard_constraints，缺一即否决）</div>
+        <div class="chips" id="hard-chips">
+          <button type="button" class="chip" data-cap="flf" data-on="true">首尾帧控制</button>
+          <button type="button" class="chip" data-cap="audio" data-on="false">原生音画同步</button>
+          <button type="button" class="chip" data-cap="dur10" data-on="false">10 秒长视频</button>
+          <button type="button" class="chip" data-cap="charref" data-on="false">角色参考图</button>
+        </div>
+      </div>
+
+      <div class="ctrl-box">
+        <div class="ctrl-hd">会员档位（决定单价敏感度与质量权重）</div>
+        <div class="chips" id="tier-chips">
+          <button type="button" class="chip" data-tier="free" data-on="false">Free 体验</button>
+          <button type="button" class="chip" data-tier="pro" data-on="true">Pro 个人</button>
+          <button type="button" class="chip" data-tier="studio" data-on="false">Studio 工作室</button>
+        </div>
+      </div>
+
+      <div class="ctrl-box">
+        <div class="ctrl-hd">主模型 Seedance v2 Pro 拥塞注入</div>
+        <div class="chips" id="cong-chips">
+          <button type="button" class="chip" data-cong="normal" data-on="true">平峰 95s</button>
+          <button type="button" class="chip warn" data-cong="mild" data-on="false">排队 280s</button>
+          <button type="button" class="chip warn" data-cong="blackhole" data-on="false">虚假 200 黑洞 1200s</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="route-summary" class="summary-bar"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>候选模型</th>
+            <th>计费单位 / 5s 预扣</th>
+            <th>e2e_wait_p90 · 在途比</th>
+            <th>AIMD 系数</th>
+            <th>综合得分</th>
+            <th>路由决策</th>
+          </tr>
+        </thead>
+        <tbody id="model-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: PITFALLS -->
+  <div id="panel-pitfalls" class="panel">
+    <div class="pit-grid">
+      <div class="pit-list" id="pit-list"></div>
+      <div class="pit-detail" id="pit-detail"></div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const MODELS = [
+    {
+      id: 'seedance_v2_pro',
+      name: '字节 Seedance v2 Pro',
+      unit: '秒×1080p×音频',
+      creditsPerSec: 10,
+      quality: 94,
+      caps: { flf: true, audio: true, dur10: true, charref: true },
+      baseP90: 95,
+      baseInflight: 0.42
+    },
+    {
+      id: 'kling_2_master',
+      name: '可灵 2.0 Master',
+      unit: '秒×1080p',
+      creditsPerSec: 9,
+      quality: 90,
+      caps: { flf: true, audio: false, dur10: true, charref: true },
+      baseP90: 112,
+      baseInflight: 0.51
+    },
+    {
+      id: 'wan_2_2_pro',
+      name: '阿里 Wan 2.2 Pro',
+      unit: '秒×1080p',
+      creditsPerSec: 7,
+      quality: 85,
+      caps: { flf: true, audio: true, dur10: false, charref: true },
+      baseP90: 88,
+      baseInflight: 0.36
+    },
+    {
+      id: 'minimax_hailuo',
+      name: 'MiniMax Hailuo Video',
+      unit: '秒×1080p',
+      creditsPerSec: 6,
+      quality: 83,
+      caps: { flf: false, audio: false, dur10: false, charref: true },
+      baseP90: 76,
+      baseInflight: 0.30
+    },
+    {
+      id: 'overseas_veo_proxy',
+      name: '海外视频模型 (跨境专线)',
+      unit: '秒×1080p×音频',
+      creditsPerSec: 15,
+      quality: 95,
+      caps: { flf: true, audio: true, dur10: true, charref: false },
+      baseP90: 138,
+      baseInflight: 0.48
+    }
+  ];
+
+  const CAP_LABEL = {
+    flf: '首尾帧控制',
+    audio: '原生音画同步',
+    dur10: '10 秒长视频',
+    charref: '角色参考图'
+  };
+
+  const state = {
+    caps: { flf: true, audio: false, dur10: false, charref: false },
+    tier: 'pro',
+    cong: 'normal'
+  };
+
+  function calcAimd(p90, inflight) {
+    if (p90 > 600 || inflight > 0.92) return { factor: 0.125, label: '0.125 (3×MD 泄洪)' };
+    if (p90 > 220 || inflight > 0.85) return { factor: 0.5, label: '0.50 (1×MD 降权)' };
+    return { factor: 1.0, label: '1.00 (健康)' };
+  }
+
+  function renderScorer() {
+    const reqCaps = Object.keys(state.caps).filter(k => state.caps[k]);
+    const dur = state.caps.dur10 ? 10 : 5;
+
+    const rows = MODELS.map(m => {
+      const missing = reqCaps.filter(c => !m.caps[c]);
+      let p90 = m.baseP90;
+      let inflight = m.baseInflight;
+      if (m.id === 'seedance_v2_pro') {
+        if (state.cong === 'mild') { p90 = 280; inflight = 0.88; }
+        if (state.cong === 'blackhole') { p90 = 1200; inflight = 0.97; }
+      }
+      const aimd = calcAimd(p90, inflight);
+      const costScore = Math.max(20, 100 - (m.creditsPerSec - 5) * 6);
+      let baseScore = 0;
+      if (state.tier === 'free') {
+        baseScore = m.quality * 0.35 + costScore * 0.65;
+      } else if (state.tier === 'pro') {
+        baseScore = m.quality * 0.65 + costScore * 0.35;
+      } else {
+        baseScore = m.quality * 0.85 + costScore * 0.15;
+      }
+      const finalScore = missing.length ? 0 : Math.round(baseScore * aimd.factor * 10) / 10;
+      return {
+        model: m,
+        missing,
+        p90,
+        inflight,
+        aimd,
+        reserveCredits: m.creditsPerSec * dur,
+        finalScore
+      };
+    });
+
+    const eligible = rows.filter(r => r.missing.length === 0).sort((a, b) => b.finalScore - a.finalScore);
+    const rejected = rows.filter(r => r.missing.length > 0);
+    const ordered = eligible.concat(rejected);
+
+    const summaryEl = document.getElementById('route-summary');
+    if (eligible.length === 0) {
+      summaryEl.className = 'summary-bar alert';
+      summaryEl.innerHTML = '<span><span class="tag-bad">硬约束拒单（NO_ELIGIBLE_MODEL）：</span>当前勾选的全部硬约束无任何模型同时满足，TGW 直接返回失败，严禁静默丢弃约束。</span>';
+    } else {
+      const top = eligible[0];
+      const backups = eligible.slice(1).map(x => x.model.name).join(' → ') || '无同约束备选';
+      const isFailover = state.cong !== 'normal' && top.model.id !== 'seedance_v2_pro' && MODELS[0] && reqCaps.every(c => MODELS[0].caps[c]);
+      summaryEl.className = isFailover ? 'summary-bar alert' : 'summary-bar';
+      summaryEl.innerHTML =
+        '<span><span class="tag-ok">主路由：</span><strong>' + top.model.name + '</strong>（预扣 ' + top.reserveCredits + ' 积分 / ' + dur + 's）' +
+        (isFailover ? ' · <span class="tag-bad">已触发虚假 200 AIMD 自动切备</span>' : '') + '</span>' +
+        '<span class="mono">备选链：' + backups + '</span>';
+    }
+
+    const tbody = document.getElementById('model-tbody');
+    tbody.innerHTML = ordered.map((r, idx) => {
+      const isWinner = r.missing.length === 0 && idx === 0;
+      const isDropped = r.missing.length > 0;
+      let statusHtml = '';
+      if (isDropped) {
+        statusHtml = '<span class="badge b-drop">淘汰：缺 ' + r.missing.map(c => CAP_LABEL[c]).join('、') + '</span>';
+      } else if (isWinner) {
+        statusHtml = '<span class="badge b-primary">Primary 主选</span>';
+      } else {
+        const rank = eligible.indexOf(r);
+        statusHtml = '<span class="badge b-backup">Backup #' + rank + (r.aimd.factor < 0.2 ? ' (5% 探针)' : '') + '</span>';
+      }
+      const barPct = Math.min(100, Math.round(r.finalScore));
+      const fillClass = r.aimd.factor < 1 ? 'bar-fill low' : 'bar-fill';
+      return '<tr class="' + (isDropped ? 'rejected' : (isWinner ? 'winner' : '')) + '">' +
+        '<td><strong>' + r.model.name + '</strong></td>' +
+        '<td class="mono">' + r.model.unit + '<br/>预扣 ' + r.reserveCredits + ' 积分</td>' +
+        '<td class="mono">' + r.p90 + 's · ' + Math.round(r.inflight * 100) + '%</td>' +
+        '<td class="mono">' + r.aimd.label + '</td>' +
+        '<td class="mono">' + (isDropped ? '-' : '<span class="bar-track"><span class="' + fillClass + '" style="width:' + barPct + '%"></span></span>' + r.finalScore.toFixed(1)) + '</td>' +
+        '<td>' + statusHtml + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('hard-chips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    const cap = btn.dataset.cap;
+    state.caps[cap] = !state.caps[cap];
+    btn.dataset.on = String(state.caps[cap]);
+    renderScorer();
+  });
+
+  document.getElementById('tier-chips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    state.tier = btn.dataset.tier;
+    document.querySelectorAll('#tier-chips .chip').forEach(b => b.dataset.on = String(b === btn));
+    renderScorer();
+  });
+
+  document.getElementById('cong-chips').addEventListener('click', e => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    state.cong = btn.dataset.cong;
+    document.querySelectorAll('#cong-chips .chip').forEach(b => b.dataset.on = String(b === btn));
+    renderScorer();
+  });
+
+  // Tab 2: Pitfalls data
+  const PITFALLS = [
+    {
+      num: 'PITFALL 01',
+      title: '虚假 HTTP 200 排队黑洞',
+      trigger: '商业视频 API 晚高峰推理队列积压，但接单网关仍在 200ms 内秒回 HTTP 200 与 vendor_task_id，任务实际在厂商后台排队超过 20 分钟。',
+      avoid: '在 Multi-Signal Dynamic Scorer 中废弃单一 HTTP 成功率判定，改为 5 分钟滑动窗口联合追踪 e2e_wait_p90（慢信号）与 in_flight/cap（快信号）；触发拥塞即执行 AIMD 乘性减半降权，保留 5% 探针流量，恢复期每 30s 线性加性回升。',
+      why: '视频生成是典型的提交与执行解耦异步系统。仅看 HTTP 状态码会导致熔断器彻底失明，而单纯按失败率切备又严重滞后，必须用端到端出片水位与在途占空比形成前置闭环。'
+    },
+    {
+      num: 'PITFALL 02',
+      title: 'Failover 切备隐式静默降级产废片',
+      trigger: '主模型拥堵触发切备时，路由器按默认优先级切往不支持 last_frame_url 或最大时长仅 5 秒的备选模型，Adapter 为避免报错静默丢弃尾帧参数或截断时长。',
+      avoid: 'Capability Registry 将参数严格拆为 hard_constraints 与 soft_preferences；Failover 只能在通过全部硬约束的同能力子集内重排，找不到合法备选直接返回 NO_ELIGIBLE_MODEL 或排队预估，严禁 Adapter 静默吞字段。',
+      why: '影视分镜对首尾帧连贯与镜头时长有强因果依赖，静默降级产出的废片不仅浪费用户积分与 2 分钟等待时间，还会破坏后续剪辑时间线的动作轴线。'
+    },
+    {
+      num: 'PITFALL 03',
+      title: 'Webhook 与轮询并发引发重复转存与双扣',
+      trigger: '厂商任务完成的同一毫秒，Webhook 推送与后台指数退避轮询线程同时读到 SUCCEEDED，两条协程并行下载视频、重复写入 TOS 并调用两次积分实扣接口。',
+      avoid: '任务表强制执行原子 CAS 状态跃迁 UPDATE tgw_tasks SET status="FINISHING" WHERE id=? AND status="PENDING"；只有 rows_affected=1 的胜出协程允许执行转存与结算，且账本流水附加唯一键 uk(task_key + phase) 兜底。',
+      why: 'Webhook 不可靠（可能丢包或重放），轮询必须作为兜底长期共存，两者并发抵达是必然事件而非小概率异常；依赖内存锁无法跨 Pod 生效，必须下沉到数据库原子 CAS。'
+    },
+    {
+      num: 'PITFALL 04',
+      title: '预扣 5 秒实出 4 秒与审核拒账本不平',
+      trigger: '用户请求 5 秒 1080p 视频按 50 积分直接扣款，但厂商实际交付 4 秒成片，或成片转存 TOS 抽帧后被内容安全模块拦截，导致用户多扣费或退款漏单形成长期挂账。',
+      avoid: '落地 Two-Phase Credit Ledger 两阶段账本：提交前先 Reserve 冻结最大规格额度，终态时按实出秒数执行 Settle（实扣 40 积分 + 退回 10 积分差额）；任何失败或审核拒统一走 Release 全额原子解冻，并配每日 T+1 冻结超时对账扫描。',
+      why: '多模态视频生成结果在提交瞬间不可预知（时长浮动、内容安全拦截、厂商算力异常均高频发生），单阶段直接扣费会把逆向退款逻辑散落到各个异常分支，极易产生财务对账黑洞。'
+    },
+    {
+      num: 'PITFALL 05',
+      title: '排队超 30 分钟导致预签名 URL 403 过期',
+      trigger: '常规对象存储预签名 URL 默认有效期仅 15 到 30 分钟；当晚高峰厂商后台排队超过 30 分钟才真正轮到 GPU 拉取首尾帧参考图时，TOS 返回 HTTP 403 签名过期导致任务整批失败。',
+      avoid: '在 Canda 工具拦截器 L2 解引与 TGW 提交前执行双重校验：所有发往异步视频厂商的输入预签名 URL 强制签发 ttl >= 7200s（2 小时），覆盖峰值排队加渲染长尾；若检测到入参 URL 剩余有效期不足 3600s 则在提交前阻断并要求重签。',
+      why: '外部视频厂商通常不在 Submit 阶段立即拉图缓存，而是在任务排到真实推理节点时才发起下载。把常规同步下载的 15 分钟短签名套用到异步视频队列，晚高峰必然大面积爆 403。'
+    }
+  ];
+
+  let activePit = 0;
+  function renderPitfalls() {
+    const listEl = document.getElementById('pit-list');
+    listEl.innerHTML = PITFALLS.map((p, i) =>
+      '<button type="button" class="pit-item" data-idx="' + i + '" data-active="' + (i === activePit) + '">' +
+        '<div class="pit-num">' + p.num + '</div>' +
+        '<div class="pit-title">' + p.title + '</div>' +
+      '</button>'
+    ).join('');
+
+    const cur = PITFALLS[activePit];
+    document.getElementById('pit-detail').innerHTML =
+      '<h3>' + cur.num + ' · ' + cur.title + '</h3>' +
+      '<div class="pit-kv"><span class="pit-k red">必然触发条件</span><p class="pit-v">' + cur.trigger + '</p></div>' +
+      '<div class="pit-kv"><span class="pit-k">规避实现</span><p class="pit-v">' + cur.avoid + '</p></div>' +
+      '<div class="pit-kv"><span class="pit-k">设计原因</span><p class="pit-v">' + cur.why + '</p></div>';
+  }
+
+  document.getElementById('pit-list').addEventListener('click', e => {
+    const btn = e.target.closest('.pit-item');
+    if (!btn) return;
+    activePit = Number(btn.dataset.idx);
+    renderPitfalls();
+  });
+
+  // Tab switch
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+    });
+  });
+
+  renderScorer();
+  renderPitfalls();
+})();
+</script>
+</body>
+</html>

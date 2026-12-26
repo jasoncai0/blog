@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f3-h1 { font-size: 15.5px; font-weight: 700; fill: #18181b; }
+      .f3-sub { font-size: 12px; fill: #52525b; }
+      .f3-actor { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+      .f3-actor-hi { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.6; }
+      .f3-actor-amb { fill: #fffbeb; stroke: #b45309; stroke-width: 1.6; }
+      .f3-actor-t { font-size: 12.5px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f3-life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .f3-phase { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; }
+      .f3-phase-race { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.3; }
+      .f3-phase-t { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .f3-phase-tr { font-size: 11.5px; font-weight: 700; fill: #bf4520; }
+      .f3-msg { stroke: #334155; stroke-width: 1.6; fill: none; }
+      .f3-msg-teal { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .f3-msg-red { stroke: #bf4520; stroke-width: 1.8; fill: none; }
+      .f3-msg-amb { stroke: #b45309; stroke-width: 1.8; fill: none; }
+      .f3-msg-dash { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .f3-lbl { font-size: 11.5px; fill: #1e293b; }
+      .f3-mono { font-family: 'SF Mono', Menlo, monospace; font-size: 10.8px; fill: #334155; }
+      .f3-cas { fill: #ffffff; stroke: #bf4520; stroke-width: 1.5; }
+      .f3-note { fill: #ecfdf5; stroke: #6ee7b7; stroke-width: 1.2; }
+      .f3-note-r { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; }
+    </style>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155" />
+    </marker>
+    <marker id="f3-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f3-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+    <marker id="f3-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="668" rx="10" class="f3-bg" />
+
+  <!-- Header -->
+  <text x="28" y="36" class="f3-h1">两阶段积分账本（预扣 / 实结 / 解冻）与 Webhook · 轮询并发 CAS 去重时序</text>
+  <text x="28" y="56" class="f3-sub">以「请求 5 秒 1080p 视频，预扣 50 积分，厂商实际交付 4 秒」为例，覆盖提交对账、双通道竞态收敛与审核拒退费分支</text>
+
+  <!-- 5 Lifelines: x = 115, 330, 550, 770, 965 -->
+  <rect x="35" y="72" width="160" height="40" rx="6" class="f3-actor" />
+  <text x="115" y="96" class="f3-actor-t">Canda 编排系统</text>
+
+  <rect x="242" y="72" width="176" height="40" rx="6" class="f3-actor-hi" />
+  <text x="330" y="96" class="f3-actor-t">TGW Adapter &amp; 状态表</text>
+
+  <rect x="462" y="72" width="176" height="40" rx="6" class="f3-actor-amb" />
+  <text x="550" y="96" class="f3-actor-t">Two-Phase Credit Ledger</text>
+
+  <rect x="688" y="72" width="164" height="40" rx="6" class="f3-actor" />
+  <text x="770" y="96" class="f3-actor-t">外部视频厂商 API</text>
+
+  <rect x="880" y="72" width="170" height="40" rx="6" class="f3-actor" />
+  <text x="965" y="96" class="f3-actor-t">统一对象链路 (TOS)</text>
+
+  <!-- Phase Backgrounds -->
+  <rect x="22" y="124" width="1036" height="158" rx="6" class="f3-phase" />
+  <text x="34" y="142" class="f3-phase-t">阶段 1：幂等受理、积分预扣冻结与 SUBMITTING 60s 对账保护</text>
+
+  <rect x="22" y="294" width="1036" height="152" rx="6" class="f3-phase-race" />
+  <text x="34" y="312" class="f3-phase-tr">阶段 2：Webhook 与指数退避轮询并发抵达，原子 CAS 抢占终态锁</text>
+
+  <rect x="22" y="458" width="1036" height="198" rx="6" class="f3-phase" />
+  <text x="34" y="476" class="f3-phase-t">阶段 3：转存过审、按实出秒数结算退差额（Settle）或审核拒全额解冻（Release）</text>
+
+  <!-- Vertical Lifelines -->
+  <line x1="115" y1="112" x2="115" y2="652" class="f3-life" />
+  <line x1="330" y1="112" x2="330" y2="652" class="f3-life" />
+  <line x1="550" y1="112" x2="550" y2="652" class="f3-life" />
+  <line x1="770" y1="112" x2="770" y2="652" class="f3-life" />
+  <line x1="965" y1="112" x2="965" y2="652" class="f3-life" />
+
+  <!-- Phase 1 Messages -->
+  <line x1="115" y1="166" x2="326" y2="166" class="f3-msg-teal" marker-end="url(#f3-arr-t)" />
+  <text x="128" y="160" class="f3-lbl">1. Submit(task_key, dur=5s)</text>
+
+  <line x1="330" y1="194" x2="546" y2="194" class="f3-msg-amb" marker-end="url(#f3-arr-a)" />
+  <text x="342" y="188" class="f3-lbl">2. Reserve(50 积分, uk=task_key:res)</text>
+
+  <line x1="550" y1="214" x2="334" y2="214" class="f3-msg-dash" marker-end="url(#f3-arr)" />
+  <text x="342" y="209" class="f3-mono">冻结成功 -> 写 tgw_tasks(SUBMITTING)</text>
+
+  <line x1="330" y1="242" x2="766" y2="242" class="f3-msg" marker-end="url(#f3-arr)" />
+  <text x="346" y="236" class="f3-lbl">3. POST /vendor/submit（带 client_idempotency_key）</text>
+
+  <line x1="770" y1="266" x2="334" y2="266" class="f3-msg-dash" marker-end="url(#f3-arr)" />
+  <text x="346" y="260" class="f3-mono">返回 vendor_task_id -> 更新 PENDING（若超时无回执，60s 对账器反查）</text>
+
+  <!-- Phase 2: Race & CAS -->
+  <line x1="770" y1="336" x2="334" y2="336" class="f3-msg-red" marker-end="url(#f3-arr-r)" />
+  <text x="470" y="330" class="f3-lbl">4A. Webhook 回调：SUCCEEDED (实出 4.0s, tmp_url)</text>
+
+  <line x1="770" y1="362" x2="334" y2="362" class="f3-msg-red" marker-end="url(#f3-arr-r)" />
+  <text x="470" y="356" class="f3-lbl">4B. 后台轮询线程同毫秒查到：SUCCEEDED (实出 4.0s)</text>
+
+  <!-- CAS Box centered on TGW lifeline -->
+  <rect x="206" y="376" width="328" height="58" rx="6" class="f3-cas" />
+  <text x="220" y="396" class="f3-mono">UPDATE tgw_tasks SET status='FINISHING'</text>
+  <text x="220" y="412" class="f3-mono">WHERE id=? AND status='PENDING'</text>
+  <text x="220" y="427" class="f3-lbl" fill="#bf4520">仅 4A 命中 rows=1 放行；4B 命中 rows=0 直接静默丢弃</text>
+
+  <!-- Phase 3: Transfer, Audit, Settle / Release -->
+  <line x1="330" y1="502" x2="961" y2="502" class="f3-msg-teal" marker-end="url(#f3-arr-t)" />
+  <text x="348" y="496" class="f3-lbl">5. 转存 tmp_url -> TOS 并执行抽帧内容安全审核（仅胜出线程执行一次）</text>
+
+  <line x1="965" y1="526" x2="334" y2="526" class="f3-msg-dash" marker-end="url(#f3-arr)" />
+  <text x="348" y="520" class="f3-mono">返回审核结果 + 永久句柄 asset://team_8/proj_ep1/vid_9041</text>
+
+  <!-- Branch A: Approved -> Settle -->
+  <line x1="330" y1="558" x2="546" y2="558" class="f3-msg-teal" marker-end="url(#f3-arr-t)" />
+  <text x="342" y="552" class="f3-lbl">6A. Settle(actual=40, refund=10)</text>
+
+  <line x1="330" y1="582" x2="119" y2="582" class="f3-msg-teal" marker-end="url(#f3-arr-t)" />
+  <text x="128" y="576" class="f3-mono">status=COMPLETED -> 唤醒 Canda</text>
+
+  <rect x="576" y="542" width="462" height="46" rx="5" class="f3-note" />
+  <text x="590" y="561" class="f3-lbl" fill="#047857">分支 A（过审）：按实出 4 秒结算（uk=task_key:settle）</text>
+  <text x="590" y="579" class="f3-mono">实扣 40 积分 + 自动退回 10 积分差额，避免预扣 5s 长期多收</text>
+
+  <!-- Branch B: Rejected / Failed -> Release -->
+  <line x1="330" y1="616" x2="546" y2="616" class="f3-msg-red" marker-end="url(#f3-arr-r)" />
+  <text x="342" y="610" class="f3-lbl">6B. Release(refund=50, uk=key:rel)</text>
+
+  <line x1="330" y1="638" x2="119" y2="638" class="f3-msg-red" marker-end="url(#f3-arr-r)" />
+  <text x="128" y="632" class="f3-mono">status=FAILED_REFUNDED -> 通知 Canda</text>
+
+  <rect x="576" y="598" width="462" height="46" rx="5" class="f3-note-r" />
+  <text x="590" y="617" class="f3-lbl" fill="#b91c1c">分支 B（审核拒 / 生成失败）：全额原子解冻</text>
+  <text x="590" y="635" class="f3-mono">退回全部 50 积分，不留冻结挂账，每日 T+1 扫描超时冻结兜底</text>
+</svg>
