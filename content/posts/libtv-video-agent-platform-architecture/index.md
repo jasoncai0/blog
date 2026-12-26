@@ -43,6 +43,18 @@ slug: "libtv-video-agent-platform-architecture"
 
 火山引擎 FORCE 2026 大会公开展示了「LibTV Agent Platform：三端创作共用一套基础设施」的全景架构图，左下角明确标注了架构设计原则：各端共用 Harness 架构组件，各自保留适合该设备的策略与扩展。以下先划清公开事实与架构还原的边界：顶层「4 层水平分层 + 1 列纵向治理」的模块命名（Canda 编排系统、TGW 模型调度、策略与扩展、统一对象访问链路、AgentKit 模型网关、EgressService、TOS / AI MediaKit）及火山引擎云组件规格均来自大会公开演讲与官方文档；各模块内部的 28 个子组件切分、事件溯源状态机、四段保缓存上下文栈、三级渐进式资产召回 XML 载荷与跨模块 JSON Handoff 契约，是按多模态视频工业化生产约束还原的完整工程方案。
 
+### 系列专题导航目录（总分结构）
+
+本文作为全景总篇，串联各层职责边界与端到端数据流；按架构层级与核心模块拆出的五篇独立深挖子篇分别展开内部子组件设计、高频生产大坑、独立架构/时序/泳道图与可交互排雷面板，可按需直接跳转：
+
+| 专题序号 | 所属层级 | 核心模块与子组件覆盖 | 重点剖析的工程大坑 | 专题直达 |
+|---|---|---|---|---|
+| 子篇 1 | Agent Platform 层 | Canda 编排系统：五段确定性管线、事件重放、栅栏代数与游标事件扇出 | 挂起期插话幽灵回写、非确定性重放、跨端 SSE 丢帧与客户端去重、双水位滞回压缩、发版漂移与画布脱节 | [Canda 编排层实现细节与六个工程大坑](/posts/canda-orchestration-deep-dive.html) |
+| 子篇 2 | Agent Platform 层 | 策略与扩展：Device Profile 注册表、Prompt/Skill 版本冻结、AB 归因与端云双模 MCP Host | 挂起期发版 Schema 漂移、AB 开关击穿 Prefix Cache、桌面本地 MCP 越界断连、50+ 工具 Schema 膨胀 | [LibTV 策略与扩展层深挖](/posts/libtv-strategy-extensions-deep-dive.html) |
+| 子篇 3 | Agent Platform 层 | TGW 模型调度：多模态能力与单价矩阵、动态水位打分、异构异步适配器与两阶段积分账本 | 虚假 HTTP 200 排队黑洞、切备隐式静默降级、Webhook 与轮询重复转存扣费、预扣实扣差额、预签名过期 | [LibTV TGW 模型调度深挖](/posts/libtv-tgw-model-routing-deep-dive.html) |
+| 子篇 4 | AI Infra 通信层 | AgentKit 亲和模型网关与 EgressService 零信任域名出网（私网 / 固定 EIP / 跨境专线） | 多通道轮询打散 Prefix KV Cache、SSE 断流缺失 usage 漏账、DNS Rebinding 穿透内网、单海外厂商拖死共享池 | [LibTV AI Infra 通信底座深挖](/posts/libtv-agentkit-egress-infra-deep-dive.html) |
+| 子篇 5 | 媒体资产数据面 | 统一对象访问链路（权限树/引用计数 GC/血缘）与 TOS / AI MediaKit 三级算子池 | 端云代理剪辑帧率漂移、跨项目秒传误删与租户侧信道、向量幽灵召回越权、重算子队头阻塞、碎片账单与外链过期 | [LibTV 媒体资产数据面深挖](/posts/libtv-media-asset-plane-deep-dive.html) |
+
 ## 1. 全景分层拆解与三平面隔离架构
 
 大会原图采用「4 层水平结构 + 1 列纵向治理」组织全站能力，纵向箭头对应两条物理分离的主干流向：一条是模型与工具执行链路（三端创作入口触发任务，由 Canda 编排系统结合策略与扩展驱动循环，经 TGW 模型调度选型后落至 AgentKit 模型网关统一调用，出网请求经 EgressService 按域名路由出口）；另一条是端云媒体资产链路（三端与团队空间产出的多模态素材经统一对象访问链路入库并建立索引，底层交由火山引擎 TOS 与 AI MediaKit 完成存储、向量检索与音视频原地加工）。

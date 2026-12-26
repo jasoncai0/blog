@@ -1286,14 +1286,50 @@
   "pre": 14,
   "table": 5
  },
+ "libtv-agentkit-egress-infra-deep-dive": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 12,
+  "hr": 0,
+  "pre": 2,
+  "table": 3
+ },
+ "libtv-media-asset-plane-deep-dive": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 5,
+  "hr": 0,
+  "pre": 2,
+  "table": 2
+ },
+ "libtv-strategy-extensions-deep-dive": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 3,
+  "h3": 8,
+  "hr": 0,
+  "pre": 2,
+  "table": 2
+ },
+ "libtv-tgw-model-routing-deep-dive": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 5,
+  "h3": 5,
+  "hr": 0,
+  "pre": 2,
+  "table": 2
+ },
  "libtv-video-agent-platform-architecture": {
   "figure": 15,
   "h1": 1,
   "h2": 12,
-  "h3": 30,
+  "h3": 31,
   "hr": 0,
   "pre": 13,
-  "table": 22
+  "table": 23
  },
  "llm-interview-23": {
   "figure": 5,
