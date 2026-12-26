@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f3-head { fill: #ffffff; stroke: #0f766e; stroke-width: 1.4; }
+      .f3-head-m { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .f3-htitle { font-size: 12.5px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f3-hsub { font-size: 10.5px; fill: #52525b; text-anchor: middle; }
+      .f3-life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .f3-band-a { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.1; }
+      .f3-band-b { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.1; }
+      .f3-btitle { font-size: 12px; font-weight: 700; fill: #18181b; }
+      .f3-msg { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .f3-ret { stroke: #475569; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .f3-stream { stroke: #bf4520; stroke-width: 2.5; fill: none; }
+      .f3-lbl { font-size: 11px; font-weight: 600; fill: #18181b; }
+      .f3-note { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+      .f3-ntext { font-size: 10.5px; fill: #3f3f46; }
+    </style>
+    <marker id="f3-a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f3-a-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="f3-a-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="568" rx="10" class="f3-bg" />
+
+  <!-- 5 Lifelines: x = 112, 326, 540, 754, 968 -->
+  <line x1="112" y1="68" x2="112" y2="554" class="f3-life" />
+  <line x1="326" y1="68" x2="326" y2="554" class="f3-life" />
+  <line x1="540" y1="68" x2="540" y2="554" class="f3-life" />
+  <line x1="754" y1="68" x2="754" y2="554" class="f3-life" />
+  <line x1="968" y1="68" x2="968" y2="554" class="f3-life" />
+
+  <!-- Lifeline Headers -->
+  <rect x="30" y="20" width="164" height="46" rx="6" class="f3-head" />
+  <text x="112" y="40" class="f3-htitle">客户端 / 三方厂商</text>
+  <text x="112" y="56" class="f3-hsub">上传请求与 20min 外链</text>
+
+  <rect x="244" y="20" width="164" height="46" rx="6" class="f3-head" />
+  <text x="326" y="40" class="f3-htitle">STS &amp; Dedup 服务</text>
+  <text x="326" y="56" class="f3-hsub">权限树与逻辑资产表</text>
+
+  <rect x="458" y="20" width="164" height="46" rx="6" class="f3-head" />
+  <text x="540" y="40" class="f3-htitle">blob_object + GC</text>
+  <text x="540" y="56" class="f3-hsub">租户去重计数与冷静期</text>
+
+  <rect x="672" y="20" width="164" height="46" rx="6" class="f3-head-m" />
+  <text x="754" y="40" class="f3-htitle">高优流式直拷 Worker</text>
+  <text x="754" y="56" class="f3-hsub">零落盘 8MB 环形缓冲</text>
+
+  <rect x="886" y="20" width="164" height="46" rx="6" class="f3-head-m" />
+  <text x="968" y="40" class="f3-htitle">TOS 物理桶 + Vectors</text>
+  <text x="968" y="56" class="f3-hsub">对象事件与生命周期规则</text>
+
+  <!-- Band A: Tenant-Scoped Dedup & Two-Phase RefCount GC -->
+  <rect x="24" y="82" width="1032" height="248" rx="6" class="f3-band-a" opacity="0.45" />
+  <text x="38" y="102" class="f3-btitle" fill="#0f766e">场景 A：租户内秒传（防哈希侧信道）与 24h 冷静期两阶段引用计数 GC</text>
+
+  <!-- A1 -->
+  <path d="M 112 126 L 322 126" class="f3-msg" marker-end="url(#f3-a-ok)" />
+  <text x="122" y="120" class="f3-lbl">1. 报送 sha256 + size + project_id</text>
+
+  <!-- A2 -->
+  <path d="M 326 154 L 536 154" class="f3-msg" marker-end="url(#f3-a-ok)" />
+  <text x="336" y="148" class="f3-lbl">2. 仅查 (tenant_id, sha256) 唯一键</text>
+
+  <!-- A3 -->
+  <path d="M 540 182 L 330 182" class="f3-ret" marker-end="url(#f3-a-ret)" />
+  <text x="336" y="176" class="f3-lbl">3. 命中：原子 ref_count + 1，返回 blob_id</text>
+
+  <!-- A4 -->
+  <path d="M 326 208 L 116 208" class="f3-ret" marker-end="url(#f3-a-ret)" />
+  <text x="122" y="202" class="f3-lbl">4. 瞬时签发新 asset://（零字节上传）</text>
+
+  <!-- A5 Delete & Two-Phase GC -->
+  <path d="M 112 240 L 322 240" class="f3-msg" marker-end="url(#f3-a-ok)" />
+  <text x="122" y="234" class="f3-lbl">5. 项目 A 删资产：软删逻辑记录</text>
+
+  <path d="M 326 266 L 536 266" class="f3-msg" marker-end="url(#f3-a-ok)" />
+  <text x="334" y="260" class="f3-lbl">6. ref_count - 1（&gt; 0 不删物理键）</text>
+
+  <path d="M 540 298 L 964 298" class="f3-stream" marker-end="url(#f3-a-hot)" />
+  <text x="556" y="292" class="f3-lbl" fill="#bf4520">7. ref_count == 0 写墓碑，过 24h 冷静期再物理删 TOS 键 + 硬删 Vectors</text>
+
+  <rect x="768" y="114" width="272" height="58" rx="5" class="f3-note" />
+  <text x="780" y="132" class="f3-ntext">安全边界：跨租户禁止共享 sha256 命中状态，</text>
+  <text x="780" y="148" class="f3-ntext">阻断竞品通过探测秒传响应反推商业素材。</text>
+  <text x="780" y="164" class="f3-ntext">冷静期防并发「刚减零又被同租户秒传引用」。</text>
+
+  <!-- Band B: Zero-Disk Streaming Copy for 20min Expiring 3rd-Party URLs -->
+  <rect x="24" y="346" width="1032" height="202" rx="6" class="f3-band-b" opacity="0.5" />
+  <text x="38" y="366" class="f3-btitle" fill="#bf4520">场景 B：三方 20min 短效生视频外链零落盘流式直拷 + 服务端事件确权</text>
+
+  <!-- B1 -->
+  <path d="M 112 396 L 750 396" class="f3-msg" marker-end="url(#f3-a-ok)" />
+  <text x="124" y="390" class="f3-lbl">1. TGW 收到厂商回调，将 20min 短效外链直推高优流式直拷队列（绕过低优排队）</text>
+
+  <!-- B2 -->
+  <path d="M 754 426 L 116 426" class="f3-stream" marker-end="url(#f3-a-hot)" />
+  <text x="278" y="420" class="f3-lbl" fill="#bf4520">2. HTTP Range 流式拉取（8MB 分片，零本地磁盘落盘）</text>
+
+  <!-- B3 -->
+  <path d="M 754 456 L 964 456" class="f3-stream" marker-end="url(#f3-a-hot)" />
+  <text x="764" y="450" class="f3-lbl" fill="#bf4520">3. 边读边 UploadPart + 算 sha256</text>
+
+  <!-- B4 -->
+  <path d="M 968 488 L 330 488" class="f3-msg" marker-end="url(#f3-a-ok)" />
+  <text x="410" y="482" class="f3-lbl">4. CompleteMultipart 触发 ObjectCreated，服务端确权落库并唤醒 Q0</text>
+
+  <!-- B5 note -->
+  <rect x="38" y="502" width="1004" height="34" rx="5" class="f3-note" />
+  <text x="52" y="523" class="f3-ntext">客户端直传同理：严禁轻信前端「上传完成」回调，一律以 TOS ObjectCreated 确权；断网残留未完分片由 TOS 24h Abort 规则自动清理。</text>
+</svg>

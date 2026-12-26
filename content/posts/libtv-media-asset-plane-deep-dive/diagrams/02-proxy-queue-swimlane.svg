@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-top { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; }
+      .f2-bot { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .f2-title { font-size: 14px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 11.5px; fill: #52525b; }
+      .f2-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; }
+      .f2-box-ok { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+      .f2-box-warn { fill: #fef2f2; stroke: #bf4520; stroke-width: 1.4; }
+      .f2-lane0 { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; }
+      .f2-lane1 { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.2; }
+      .f2-lane2 { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; }
+      .f2-ctitle { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f2-ctext { font-size: 11px; fill: #3f3f46; }
+      .f2-mono { font-size: 10.5px; font-family: 'SF Mono', Menlo, Consolas, monospace; fill: #0f766e; }
+      .f2-arr { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .f2-arr-ok { stroke: #0f766e; stroke-width: 2; fill: none; }
+      .f2-arr-hot { stroke: #bf4520; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="f2-m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="f2-m-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f2-m-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="528" rx="10" class="f2-bg" />
+
+  <!-- Section A: Proxy Editing CFR Frame Alignment -->
+  <rect x="24" y="20" width="1032" height="218" rx="8" class="f2-top" />
+  <text x="40" y="44" class="f2-title">上半区：端云代理剪辑 CFR 帧率锁死与有理数时间线对齐</text>
+  <text x="454" y="44" class="f2-sub">消除 VFR 手机素材与 29.97/24fps 混剪导致的云端导出错帧与音画漂移</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="64" width="214" height="106" rx="6" class="f2-box" />
+  <text x="52" y="86" class="f2-ctitle">1. 原始 4K 母片探测</text>
+  <text x="52" y="106" class="f2-ctext">读流头提取原始有理数帧率：</text>
+  <text x="52" y="124" class="f2-mono">r_frame_rate = 30000/1001</text>
+  <text x="52" y="142" class="f2-ctext">手机 VFR 素材在入库即归一</text>
+  <text x="52" y="158" class="f2-ctext">锁定固定 CFR 基准并记录变体</text>
+
+  <!-- Step 2 -->
+  <rect x="292" y="64" width="226" height="106" rx="6" class="f2-box-ok" />
+  <text x="304" y="86" class="f2-ctitle" fill="#0f766e">2. 生成 720p CFR 代理流</text>
+  <text x="304" y="106" class="f2-ctext">强制同帧率转码（禁擅自改 24fps）</text>
+  <text x="304" y="124" class="f2-mono">-vsync cfr -g 30 -keyint_min 30</text>
+  <text x="304" y="142" class="f2-ctext">固定 1s GOP 关键帧 + 0 延迟 B 帧</text>
+  <text x="304" y="158" class="f2-ctext">保证桌面端拖拽逐帧精准 Seek</text>
+
+  <!-- Step 3 -->
+  <rect x="556" y="64" width="226" height="106" rx="6" class="f2-box-ok" />
+  <text x="568" y="86" class="f2-ctitle" fill="#0f766e">3. 端侧有理数时间线粗剪</text>
+  <text x="568" y="106" class="f2-ctext">剪辑工程 EDL 禁存浮点秒数</text>
+  <text x="568" y="124" class="f2-mono">cut_in = 1440 / (30000/1001)</text>
+  <text x="568" y="142" class="f2-ctext">统一记录整数帧序号 + timebase</text>
+  <text x="568" y="158" class="f2-ctext">代理与母片帧号保持 1:1 映射</text>
+
+  <!-- Step 4 -->
+  <rect x="820" y="64" width="220" height="106" rx="6" class="f2-box" />
+  <text x="832" y="86" class="f2-ctitle">4. 云端套回 4K 母片导出</text>
+  <text x="832" y="106" class="f2-ctext">按 asset:// + 帧号替换回原片</text>
+  <text x="832" y="124" class="f2-mono">exact_frame_match = true</text>
+  <text x="832" y="142" class="f2-ctext">帧级精确切点，0 漂移 0 闪黑</text>
+  <text x="832" y="158" class="f2-ctext">交给下方 Q2 池 GOP 分片合成</text>
+
+  <path d="M 254 117 L 288 117" class="f2-arr-ok" marker-end="url(#f2-m-ok)" />
+  <path d="M 518 117 L 552 117" class="f2-arr-ok" marker-end="url(#f2-m-ok)" />
+  <path d="M 782 117 L 816 117" class="f2-arr-ok" marker-end="url(#f2-m-ok)" />
+
+  <!-- Anti-pattern strip at bottom of Section A -->
+  <rect x="40" y="184" width="1000" height="40" rx="5" class="f2-box-warn" />
+  <text x="56" y="209" class="f2-ctext" fill="#991b1b">常见反模式：母片 29.97fps 而代理转成 24fps，或 EDL 存浮点秒 12.333s -> 10 分钟后累计误差达 18 帧，云端导出卡点全偏、人声口型错位。</text>
+
+  <!-- Section B: Q0 / Q1 / Q2 Queue Swimlanes -->
+  <rect x="24" y="254" width="1032" height="266" rx="8" class="f2-bot" />
+  <text x="40" y="278" class="f2-title">下半区：AI MediaKit Q0 / Q1 / Q2 三级物理隔离算子泳道</text>
+  <text x="444" y="278" class="f2-sub">按成本递增与耗时量级硬隔离队列与算力池，杜绝重渲染队头阻塞拖死全站预览</text>
+
+  <!-- Dispatcher box on left -->
+  <rect x="40" y="298" width="166" height="206" rx="6" class="f2-box" />
+  <text x="54" y="324" class="f2-ctitle">Ingest 成本递增</text>
+  <text x="54" y="342" class="f2-ctitle">算子路由器</text>
+  <text x="54" y="368" class="f2-ctext">1. ObjectCreated 触发</text>
+  <text x="54" y="388" class="f2-ctext">2. 一律先进 Q0 抽帧</text>
+  <text x="54" y="408" class="f2-ctext">3. 过内容安全门禁后</text>
+  <text x="54" y="428" class="f2-ctext">   按需派发 Q1 / Q2</text>
+  <text x="54" y="456" class="f2-mono">违规则熔断解冻</text>
+  <text x="54" y="474" class="f2-mono">不烧 1 秒 GPU</text>
+
+  <!-- Swimlane Q0 -->
+  <rect x="244" y="298" width="796" height="60" rx="6" class="f2-lane0" />
+  <text x="258" y="322" class="f2-ctitle" fill="#0f766e">Q0 极速 CPU 泳道</text>
+  <text x="258" y="342" class="f2-mono">SLA &lt; 2s · 独立无抢占池</text>
+  <rect x="434" y="308" width="170" height="40" rx="5" class="f2-box" />
+  <text x="446" y="326" class="f2-ctitle">首尾抽帧 + 安全送审</text>
+  <text x="446" y="341" class="f2-ctext">毫秒拦截涉敏违规素材</text>
+  <rect x="634" y="308" width="180" height="40" rx="5" class="f2-box" />
+  <text x="646" y="326" class="f2-ctitle">720p CFR 代理与雪碧图</text>
+  <text x="646" y="341" class="f2-ctext">写代理桶经 CDN 秒开</text>
+  <rect x="844" y="308" width="180" height="40" rx="5" class="f2-box" />
+  <text x="856" y="326" class="f2-ctitle">L1 摘要与向量入库</text>
+  <text x="856" y="341" class="f2-ctext">落库 visual_anchors</text>
+  <path d="M 604 328 L 630 328" class="f2-arr-ok" marker-end="url(#f2-m-ok)" />
+  <path d="M 814 328 L 840 328" class="f2-arr-ok" marker-end="url(#f2-m-ok)" />
+
+  <!-- Swimlane Q1 -->
+  <rect x="244" y="370" width="796" height="60" rx="6" class="f2-lane1" />
+  <text x="258" y="394" class="f2-ctitle" fill="#b45309">Q1 单镜 GPU 泳道</text>
+  <text x="258" y="414" class="f2-mono">SLA &lt; 45s · 独占按需卡</text>
+  <rect x="434" y="380" width="170" height="40" rx="5" class="f2-box" />
+  <text x="446" y="398" class="f2-ctitle">硬字幕 / 水印擦除</text>
+  <text x="446" y="413" class="f2-ctext">原地读母片无损修复</text>
+  <rect x="634" y="380" width="180" height="40" rx="5" class="f2-box" />
+  <text x="646" y="398" class="f2-ctitle">720p -&gt; 4K60 超分插帧</text>
+  <text x="646" y="413" class="f2-ctext">仅采纳镜头按需升格</text>
+  <rect x="844" y="380" width="180" height="40" rx="5" class="f2-box" />
+  <text x="856" y="398" class="f2-ctitle">配音口型对齐与调色</text>
+  <text x="856" y="413" class="f2-ctext">登记新变体与血缘边</text>
+  <path d="M 604 400 L 630 400" class="f2-arr" marker-end="url(#f2-m-gray)" />
+  <path d="M 814 400 L 840 400" class="f2-arr" marker-end="url(#f2-m-gray)" />
+
+  <!-- Swimlane Q2 -->
+  <rect x="244" y="442" width="796" height="60" rx="6" class="f2-lane2" />
+  <text x="258" y="466" class="f2-ctitle" fill="#bf4520">Q2 Spot GPU 泳道</text>
+  <text x="258" y="486" class="f2-mono">长片导出 · 抢占式实例</text>
+  <rect x="434" y="452" width="170" height="40" rx="5" class="f2-box" />
+  <text x="446" y="470" class="f2-ctitle">按 GOP 切分时间线</text>
+  <text x="446" y="485" class="f2-ctext">10 分钟成片拆 60 块</text>
+  <rect x="634" y="452" width="180" height="40" rx="5" class="f2-box" />
+  <text x="646" y="470" class="f2-ctitle">Spot 节点并行转码</text>
+  <text x="646" y="485" class="f2-ctext">单块回收仅重算该块</text>
+  <rect x="844" y="452" width="180" height="40" rx="5" class="f2-box" />
+  <text x="856" y="470" class="f2-ctitle">无重编码分片拼接</text>
+  <text x="856" y="485" class="f2-ctext">落盘母片桶通知交付</text>
+  <path d="M 604 472 L 630 472" class="f2-arr-hot" marker-end="url(#f2-m-hot)" />
+  <path d="M 814 472 L 840 472" class="f2-arr-hot" marker-end="url(#f2-m-hot)" />
+
+  <!-- Dispatcher to Swimlanes -->
+  <path d="M 206 328 L 240 328" class="f2-arr-ok" marker-end="url(#f2-m-ok)" />
+  <path d="M 206 400 L 240 400" class="f2-arr" marker-end="url(#f2-m-gray)" />
+  <path d="M 206 472 L 240 472" class="f2-arr-hot" marker-end="url(#f2-m-hot)" />
+</svg>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LibTV 媒体资产数据面五大雷区交互剖析面板</title>
+<style>
+  :root {
+    --paper: #f5f5f5;
+    --card: #faf9f6;
+    --ink: #2d3142;
+    --muted: #4f5d75;
+    --accent: #bf4520;
+    --teal: #0f766e;
+    --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  body { padding: 14px 16px 16px; }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab {
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab:hover { border-color: var(--ink); }
+  .tab[data-selected="true"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .hint { font-size: 11.5px; color: var(--muted); }
+  .layers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 680px) { .layers { grid-template-columns: 1fr; } }
+  .layer-box {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .layer-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .layer-hd strong { color: var(--ink); font-weight: 700; }
+  .layer-hd span { color: var(--muted); font-size: 11px; }
+  .nodes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  @media (max-width: 480px) { .nodes { grid-template-columns: 1fr; } }
+  .node {
+    padding: 7px 9px;
+    border: 1.5px solid var(--rule);
+    border-radius: 5px;
+    background: #fff;
+    transition: all .18s;
+  }
+  .node[data-role="primary"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: #fffaf8;
+  }
+  .node[data-role="support"] {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 1px var(--teal);
+    background: #f4fbfa;
+  }
+  .node[data-role="dim"] { opacity: 0.38; }
+  .node-t { font-size: 12px; font-weight: 700; color: var(--ink); }
+  .node-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .badge-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+  .legend { font-size: 11px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+  .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .dot-p { background: var(--accent); }
+  .dot-s { background: var(--teal); }
+  .detail {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 11px 13px;
+  }
+  .detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .detail-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .detail-sla { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+  .col h4 {
+    margin: 0 0 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .col.col-trig h4 { color: var(--accent); }
+  .col p { margin: 0; font-size: 12px; color: var(--ink); line-height: 1.55; }
+  .code-line {
+    margin-top: 8px;
+    padding: 6px 9px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="tabs" role="tablist" aria-label="五大媒体数据面雷区">
+      <button type="button" class="tab" data-pit="frame" data-selected="true">1. 代理帧率漂移</button>
+      <button type="button" class="tab" data-pit="dedup">2. 秒传误删与侧信道</button>
+      <button type="button" class="tab" data-pit="vector">3. 向量幽灵与塌缩</button>
+      <button type="button" class="tab" data-pit="queue">4. 重算子队头阻塞</button>
+      <button type="button" class="tab" data-pit="upload">5. 碎片与外链过期</button>
+    </div>
+    <span class="hint">切换雷区，高亮责任组件</span>
+  </div>
+
+  <div class="badge-row">
+    <span class="legend"><i class="dot dot-p"></i>主责防线组件</span>
+    <span class="legend"><i class="dot dot-s"></i>协同底座组件</span>
+  </div>
+
+  <div class="layers">
+    <div class="layer-box">
+      <div class="layer-hd"><strong>统一对象访问链路（逻辑层）</strong><span>权限 · 去重 · 变体 · 编排</span></div>
+      <div class="nodes">
+        <div class="node" id="n-sts">
+          <div class="node-t">Tenant Tree &amp; STS</div>
+          <div class="node-s">15min 单路径 STS / 权限树</div>
+        </div>
+        <div class="node" id="n-dedup">
+          <div class="node-t">Dedup &amp; RefCount GC</div>
+          <div class="node-s">租户内去重 / 24h 冷静期</div>
+        </div>
+        <div class="node" id="n-variant">
+          <div class="node-t">Variant &amp; Lineage</div>
+          <div class="node-s">母片/代理变体与帧率元数据</div>
+        </div>
+        <div class="node" id="n-ingest">
+          <div class="node-t">Ingest &amp; L1 Digest</div>
+          <div class="node-s">成本递增编排 / 摘要提炼</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-box">
+      <div class="layer-hd"><strong>TOS / AI MediaKit（物理底座）</strong><span>分层桶 · 向量 · Q0/Q1/Q2</span></div>
+      <div class="nodes">
+        <div class="node" id="n-buckets">
+          <div class="node-t">TOS Multi-Tier Buckets</div>
+          <div class="node-s">废片/母片/代理桶 · 24h Abort</div>
+        </div>
+        <div class="node" id="n-vectors">
+          <div class="node-t">TOS Vectors</div>
+          <div class="node-s">tenant/project Pre-Filter</div>
+        </div>
+        <div class="node" id="n-q01">
+          <div class="node-t">MediaKit Q0 / Q1</div>
+          <div class="node-s">Q0(&lt;2s CPU) · Q1(&lt;45s GPU)</div>
+        </div>
+        <div class="node" id="n-q2">
+          <div class="node-t">MediaKit Q2 Spot</div>
+          <div class="node-s">GOP 分片并行转码与导出</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail">
+    <div class="detail-head">
+      <span id="d-title" class="detail-title"></span>
+      <span id="d-sla" class="detail-sla"></span>
+    </div>
+    <div class="cols">
+      <div class="col col-trig">
+        <h4>必然触发条件</h4>
+        <p id="d-trig"></p>
+      </div>
+      <div class="col">
+        <h4>规避实现</h4>
+        <p id="d-fix"></p>
+      </div>
+      <div class="col">
+        <h4>设计原因</h4>
+        <p id="d-why"></p>
+      </div>
+    </div>
+    <div id="d-code" class="code-line"></div>
+  </div>
+
+<script>
+const PITS = {
+  frame: {
+    title: "雷区 1：端云代理剪辑帧率漂移（VFR / 29.97fps vs 24fps）",
+    sla: "约束：CFR 锁 r_frame_rate + 1s GOP + 有理数帧号",
+    primary: ["n-variant", "n-q01"],
+    support: ["n-q2", "n-buckets"],
+    trig: "手机实拍可变帧率（VFR）或 29.97fps 母片在转 720p 代理时被统一压成 24fps，或桌面端 EDL 工程用浮点秒存储入出点，剪辑 10 分钟后云端套回 4K 母片导出必然发生多帧偏移与音画脱节。",
+    fix: "入库先探流头锁定原始有理数帧率 r_frame_rate，Q0 强制 -vsync cfr 与 1s GOP 关键帧生成代理；Variant 表记录母片与代理共同的 timebase，端云时间线只传整数帧序号与有理数分母。",
+    why: "浮点秒数在 30000/1001 制式下存在不可约舍入误差，且 VFR 抽帧区间不等长；只有把帧号与原始有理数帧率锁死在变体契约里，代理粗剪与母片精渲染才能 1:1 对齐。",
+    code: "variant_contract: { r_frame_rate: '30000/1001', gop_sec: 1, edl_cut_in: 'frame#1440' }"
+  },
+  dedup: {
+    title: "雷区 2：跨项目秒传误删与跨租户哈希侧信道泄露",
+    sla: "约束：(tenant_id, sha256) 唯一键 + ref_count + 24h 冷静期",
+    primary: ["n-dedup", "n-sts"],
+    support: ["n-buckets"],
+    trig: "全局按 sha256 去重时，项目 A 删除资产直接删 TOS 物理键导致项目 B 引用变 404；同时攻击者上传猜测文件，凭秒传接口是否瞬间返回即可探测竞争对手租户是否持有该未公开素材。",
+    fix: "去重索引收敛为 (tenant_id, sha256) 租户内隔离；逻辑资产与物理对象解耦，维护独立 blob_object 引用计数表；计数归零先写墓碑进 24 小时冷静期，确认无新引用后再异步删物理键。",
+    why: "存储去重收益主要来自同一团队多项目复用同一批角色与背景素材，跨租户复用极少却引入严重侧信道；24h 冷静期则消除「刚归零同时被并发秒传复用」的竞态误删。",
+    code: "UNIQUE(tenant_id, sha256) -> ref_count=0 -> state=TOMBSTONE -> gc_after(now + 24h)"
+  },
+  vector: {
+    title: "雷区 3：删改后 TOS Vectors 幽灵召回与 Post-Filtering 召回塌缩",
+    sla: "约束：生命周期绑定硬删 + tenant/project 分区 Pre-Filter",
+    primary: ["n-vectors", "n-ingest"],
+    support: ["n-dedup", "n-sts"],
+    trig: "资产删除后独立向量库延迟清理，Agent 召回已删句柄在出圈解引阶段报错；更隐蔽的是共享向量库先取全局 Top-20 再按 project_id 过滤（Post-Filtering），小项目素材被大租户挤出候选集直接归零。",
+    fix: "将关键帧向量落到 TOS Vectors 并绑定对象物理删除同步硬删；查询强制下推 tenant_id/project_id 逻辑分区做 Pre-Filter，仅在当前项目有权限的子索引内执行近邻搜索。",
+    why: "ANN 近似检索无法保证全局 TopK 包含低占比小项目的向量，Post-Filtering 在多租户规模扩大后必然触发零召回；前置分区过滤既防越权又保召回率。",
+    code: "tos_vectors.search(partition='tenant_8/proj_ep1', pre_filter={deleted: false}, top_k=12)"
+  },
+  queue: {
+    title: "雷区 4：重算子混排引发队头阻塞（HOL Blocking）拖死全站预览",
+    sla: "约束：Q0(<2s CPU) / Q1(<45s GPU) / Q2(Spot GOP 分片) 硬隔离",
+    primary: ["n-q01", "n-q2"],
+    support: ["n-ingest"],
+    trig: "4K 超分、口型对齐、60 分钟成片合成导出与新上传素材的抽帧审核、720p 代理转码挤进同一条任务队列；一旦几个大团队批量提交导出任务，全站新上传素材数十分钟看不到缩略图与预览。",
+    fix: "物理拆分为三条独立队列与算力池：Q0 独占 CPU 池跑 <2s 抽帧送审与代理；Q1 独占 GPU 池跑 <45s 单镜增强；Q2 用 Spot GPU 池配合 GOP 切块并行导出并支持单块断点续跑。",
+    why: "抽帧审核与代理生成直接决定用户上传后的交互体感与合规门禁延迟，属于延迟敏感型；长片导出属于吞吐与成本敏感型，必须从队列和计算资源两层彻底隔离。",
+    code: "route(op): frame/proxy -> Q0(CPU<2s) | upscale/erase -> Q1(GPU<45s) | export -> Q2(Spot/GOP)"
+  },
+  upload: {
+    title: "雷区 5：断网直传永久收费分片与三方 20 分钟外链排队过期丢片",
+    sla: "约束：24h Abort 规则 + ObjectCreated 确权 + 零落盘流式直拷",
+    primary: ["n-buckets", "n-sts"],
+    support: ["n-ingest"],
+    trig: "移动端或桌面端分片直传中途断网，未调 CompleteMultipart 的碎片永久滞留 TOS 持续计费；此外三方生视频厂商返回的临时下载链 20 分钟即过期，进普通入库队列排队稍有积压便 403 丢片。",
+    fix: "在 TOS 桶策略配置 24h 自动 AbortIncompleteMultipartUpload；严禁轻信前端完成回调，一律以服务端 ObjectCreated 确权；三方外链直入独立高优流式直拷 Worker，8MB 缓冲边拉边写 TOS 零落盘。",
+    why: "客户端网络不可控且回调可伪造，必须靠存储侧生命周期兜底与事件确权闭环；三方外链生命周期极短且单文件百 MB 以上，零落盘流式直拷既防容器磁盘打爆又抢在 20 分钟内落袋。",
+    code: "HTTP Range Stream (8MB buf) -> TOS UploadPart + inline SHA256 -> ObjectCreated 确权"
+  }
+};
+
+const ALL_NODES = ["n-sts","n-dedup","n-variant","n-ingest","n-buckets","n-vectors","n-q01","n-q2"];
+
+function selectPit(key) {
+  const p = PITS[key];
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.setAttribute("data-selected", btn.dataset.pit === key ? "true" : "false");
+  });
+  ALL_NODES.forEach(id => {
+    const el = document.getElementById(id);
+    if (p.primary.includes(id)) el.setAttribute("data-role", "primary");
+    else if (p.support.includes(id)) el.setAttribute("data-role", "support");
+    else el.setAttribute("data-role", "dim");
+  });
+  document.getElementById("d-title").textContent = p.title;
+  document.getElementById("d-sla").textContent = p.sla;
+  document.getElementById("d-trig").textContent = p.trig;
+  document.getElementById("d-fix").textContent = p.fix;
+  document.getElementById("d-why").textContent = p.why;
+  document.getElementById("d-code").textContent = p.code;
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => selectPit(btn.dataset.pit));
+});
+selectPit("frame");
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-top-bar { fill: #f4f4f0; stroke: #d4d4d8; stroke-width: 1.2; }
+      .f1-zone-logic { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.4; }
+      .f1-zone-tos { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.4; }
+      .f1-zone-mk { fill: #fff7ed; stroke: #fed7aa; stroke-width: 1.4; }
+      .f1-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; }
+      .f1-card-t { fill: #ffffff; stroke: #0f766e; stroke-width: 1.4; }
+      .f1-card-m { fill: #ffffff; stroke: #d97706; stroke-width: 1.4; }
+      .f1-card-q { fill: #ffffff; stroke: #bf4520; stroke-width: 1.4; }
+      .f1-ztitle { font-size: 14px; font-weight: 700; fill: #18181b; }
+      .f1-zsub { font-size: 11.5px; fill: #52525b; }
+      .f1-ctitle { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f1-ctext { font-size: 11px; fill: #3f3f46; }
+      .f1-mono { font-size: 10.5px; font-family: 'SF Mono', Menlo, Consolas, monospace; fill: #0f766e; }
+      .f1-badge { fill: #ffffff; stroke: #a1a1aa; stroke-width: 1; }
+      .f1-lbl { font-size: 11px; font-weight: 600; fill: #27272a; }
+      .f1-sig { stroke: #0f766e; stroke-width: 1.6; stroke-dasharray: 5 3; fill: none; }
+      .f1-data { stroke: #bf4520; stroke-width: 2.4; fill: none; }
+    </style>
+    <marker id="f1-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="548" rx="10" class="f1-bg" />
+
+  <!-- Top Caller Strip -->
+  <rect x="24" y="20" width="1032" height="44" rx="7" class="f1-top-bar" />
+  <text x="42" y="47" class="f1-ztitle">上游调用方</text>
+  <rect x="148" y="28" width="236" height="28" rx="5" class="f1-card" />
+  <text x="164" y="46" class="f1-ctext">Web 画布 / App 审片 / 桌面 NLE 剪辑端</text>
+  <rect x="404" y="28" width="246" height="28" rx="5" class="f1-card" />
+  <text x="420" y="46" class="f1-ctext">Canda 编排系统（仅持 asset:// 与 L1 摘要）</text>
+  <rect x="670" y="28" width="176" height="28" rx="5" class="f1-card" />
+  <text x="686" y="46" class="f1-ctext">TGW 异步生视频回调</text>
+  <rect x="866" y="28" width="174" height="28" rx="5" class="f1-card" />
+  <text x="882" y="46" class="f1-ctext">内容安全审核与配额治理</text>
+
+  <!-- Layer 1: Unified Object Access Chain (Logical Layer) -->
+  <rect x="24" y="96" width="1032" height="176" rx="8" class="f1-zone-logic" />
+  <text x="40" y="120" class="f1-ztitle">统一对象访问链路（逻辑资产层）</text>
+  <text x="278" y="120" class="f1-zsub">负责租户权限树、三段式虚拟句柄、租户内去重 GC、多变体血缘与 L1 上下文摘要</text>
+
+  <!-- 4 Logical Subcomponents -->
+  <rect x="40" y="136" width="238" height="120" rx="6" class="f1-card-t" />
+  <text x="54" y="158" class="f1-ctitle">1. Tenant Tree &amp; STS Broker</text>
+  <text x="54" y="178" class="f1-ctext">· 校验租户/团队/项目 RBAC 树</text>
+  <text x="54" y="196" class="f1-ctext">· 签发 15min 单路径上传 STS</text>
+  <text x="54" y="214" class="f1-ctext">· 旁路解引 2h 只读预签名 URL</text>
+  <text x="54" y="236" class="f1-mono">asset://tenant/proj/id</text>
+
+  <rect x="294" y="136" width="238" height="120" rx="6" class="f1-card-t" />
+  <text x="308" y="158" class="f1-ctitle">2. Tenant Dedup &amp; RefCount GC</text>
+  <text x="308" y="178" class="f1-ctext">· tenant_id + sha256 租户内去重</text>
+  <text x="308" y="196" class="f1-ctext">· 独立 blob_object 引用计数表</text>
+  <text x="308" y="214" class="f1-ctext">· 计数归零进 24h 冷静期两阶段 GC</text>
+  <text x="308" y="236" class="f1-mono">ref_count == 0 -&gt; tomb_24h</text>
+
+  <rect x="548" y="136" width="238" height="120" rx="6" class="f1-card-t" />
+  <text x="562" y="158" class="f1-ctitle">3. Variant &amp; Lineage Registry</text>
+  <text x="562" y="178" class="f1-ctext">· 单资产挂载 4K 母片/720p 代理</text>
+  <text x="562" y="196" class="f1-ctext">· 绑定雪碧图与分离人声/BGM 轨</text>
+  <text x="562" y="214" class="f1-ctext">· 记录父分镜/角色/Model/Seed</text>
+  <text x="562" y="236" class="f1-mono">1 asset -&gt; N variants</text>
+
+  <rect x="802" y="136" width="238" height="120" rx="6" class="f1-card-t" />
+  <text x="816" y="158" class="f1-ctitle">4. Ingest &amp; L1 Digest Builder</text>
+  <text x="816" y="178" class="f1-ctext">· 消费 ObjectCreated 事件编排</text>
+  <text x="816" y="196" class="f1-ctext">· 成本递增：先抽帧送审后超分</text>
+  <text x="816" y="214" class="f1-ctext">· 离线提炼 visual_anchors 与首尾帧</text>
+  <text x="816" y="236" class="f1-mono">first/last_frame_state</text>
+
+  <!-- Corridor Arrows between Top Strip & Logical Layer (stop cleanly at outer zone border y=96) -->
+  <path d="M 266 64 L 266 92" class="f1-sig" marker-end="url(#f1-arr-s)" />
+  <path d="M 527 64 L 527 92" class="f1-sig" marker-end="url(#f1-arr-s)" />
+  <path d="M 758 64 L 758 92" class="f1-sig" marker-end="url(#f1-arr-s)" />
+  <path d="M 953 64 L 953 92" class="f1-sig" marker-end="url(#f1-arr-s)" />
+
+  <!-- Mid Corridor (y=272..314) -->
+  <path d="M 159 256 L 159 294 L 290 294 L 290 326" class="f1-data" marker-end="url(#f1-arr-d)" />
+  <rect x="34" y="281" width="242" height="22" rx="4" class="f1-badge" />
+  <text x="44" y="296" class="f1-lbl" fill="#bf4520">客户端凭 STS 直传 / 零落盘流式直拷</text>
+
+  <path d="M 413 256 L 413 326" class="f1-sig" marker-end="url(#f1-arr-s)" />
+  <rect x="334" y="281" width="158" height="22" rx="4" class="f1-badge" />
+  <text x="344" y="296" class="f1-lbl" fill="#0f766e">物理删键与向量硬删</text>
+
+  <path d="M 921 256 L 921 326" class="f1-sig" marker-end="url(#f1-arr-s)" />
+  <rect x="794" y="281" width="252" height="22" rx="4" class="f1-badge" />
+  <text x="804" y="296" class="f1-lbl" fill="#0f766e">声明式算子 DAG 下发 (Q0/Q1/Q2)</text>
+
+  <!-- Layer 2 Left: TOS Multi-Tier Buckets & Vectors -->
+  <rect x="24" y="330" width="536" height="208" rx="8" class="f1-zone-tos" />
+  <text x="40" y="354" class="f1-ztitle">TOS 多级存储池与原生向量库（物理存储层）</text>
+  <text x="344" y="354" class="f1-zsub">生命周期控本 · 分区 Pre-Filter</text>
+
+  <rect x="40" y="370" width="246" height="70" rx="6" class="f1-card-m" />
+  <text x="52" y="390" class="f1-ctitle">废片桶（7–30 天 TTL）</text>
+  <text x="52" y="408" class="f1-ctext">未采纳抽卡草稿自动清理/归档</text>
+  <text x="52" y="426" class="f1-ctext">24h 自动 Abort 未完成分片碎片</text>
+
+  <rect x="298" y="370" width="246" height="70" rx="6" class="f1-card-m" />
+  <text x="310" y="390" class="f1-ctitle">团队项目 4K 母片桶</text>
+  <text x="310" y="408" class="f1-ctext">12 个 9 持久性保存原始高码率文件</text>
+  <text x="310" y="426" class="f1-ctext">仅导出渲染与重绘回源读取</text>
+
+  <rect x="40" y="452" width="246" height="70" rx="6" class="f1-card-m" />
+  <text x="52" y="472" class="f1-ctitle">CDN 代理预览桶</text>
+  <text x="52" y="490" class="f1-ctext">720p CFR 代理流 + 1s GOP 切片</text>
+  <text x="52" y="508" class="f1-ctext">时间线雪碧图供三端毫秒起播</text>
+
+  <rect x="298" y="452" width="246" height="70" rx="6" class="f1-card-m" />
+  <text x="310" y="472" class="f1-ctitle">TOS Vectors 原生向量库</text>
+  <text x="310" y="490" class="f1-ctext">tenant/project 分区 Pre-Filter 检索</text>
+  <text x="310" y="508" class="f1-ctext">绑定对象生命周期防删后幽灵召回</text>
+
+  <!-- Layer 2 Right: AI MediaKit Q0/Q1/Q2 -->
+  <rect x="588" y="330" width="468" height="208" rx="8" class="f1-zone-mk" />
+  <text x="604" y="354" class="f1-ztitle">AI MediaKit 物理隔离算子集群（近存储计算）</text>
+  <text x="914" y="354" class="f1-zsub">同地域内网原地加工</text>
+
+  <rect x="604" y="370" width="436" height="44" rx="6" class="f1-card-q" />
+  <text x="618" y="390" class="f1-ctitle" fill="#0f766e">Q0 极速 CPU 池（SLA &lt; 2s）</text>
+  <text x="828" y="390" class="f1-ctext">首尾抽帧送审 · 雪碧图 · 720p 代理</text>
+  <text x="618" y="406" class="f1-ctext">永不与重 GPU 任务混排，保住全站上传预览与合规审核延迟</text>
+
+  <rect x="604" y="424" width="436" height="44" rx="6" class="f1-card-q" />
+  <text x="618" y="444" class="f1-ctitle" fill="#b45309">Q1 单镜 GPU 池（SLA &lt; 45s）</text>
+  <text x="828" y="444" class="f1-ctext">硬字幕擦除 · 4K 超分 · 口型对齐</text>
+  <text x="618" y="460" class="f1-ctext">按需独占算力卡，仅在内容安全过审且创作者采纳后触发</text>
+
+  <rect x="604" y="478" width="436" height="44" rx="6" class="f1-card-q" />
+  <text x="618" y="498" class="f1-ctitle" fill="#bf4520">Q2 Spot GPU 池（分钟级）</text>
+  <text x="828" y="498" class="f1-ctext">长片多轨合成 · GOP 分片并行转码</text>
+  <text x="618" y="514" class="f1-ctext">按 GOP 切块并行渲染 + 断点续跑，消化抢占式实例回收抖动</text>
+
+  <!-- In-place horizontal data bus between TOS and AI MediaKit -->
+  <path d="M 560 412 L 584 412" class="f1-data" marker-end="url(#f1-arr-d)" />
+  <path d="M 588 462 L 564 462" class="f1-data" marker-end="url(#f1-arr-d)" />
+</svg>
