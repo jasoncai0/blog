@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 644" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12px; fill: #52525b; }
+      .f1-band { fill: #f4f4f0; stroke: #d6d3cd; stroke-width: 1.1; }
+      .f1-core { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.4; }
+      .f1-card { fill: #ffffff; stroke: #0f766e; stroke-width: 1.4; }
+      .f1-card-acc { fill: #ffffff; stroke: #bf4520; stroke-width: 1.4; }
+      .f1-card-ind { fill: #ffffff; stroke: #4338ca; stroke-width: 1.4; }
+      .f1-card-amb { fill: #ffffff; stroke: #b45309; stroke-width: 1.4; }
+      .f1-chip { fill: #ffffff; stroke: #a1a1aa; stroke-width: 1.1; }
+      .f1-title { font-size: 13.5px; font-weight: 700; fill: #18181b; }
+      .f1-tag-t { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .f1-tag-a { font-size: 11px; font-weight: 700; fill: #bf4520; }
+      .f1-tag-i { font-size: 11px; font-weight: 700; fill: #4338ca; }
+      .f1-tag-m { font-size: 11px; font-weight: 700; fill: #b45309; }
+      .f1-body { font-size: 11.8px; fill: #3f3f46; }
+      .f1-mono { font-size: 11px; font-family: 'SF Mono', Menlo, monospace; fill: #27272a; }
+      .f1-edge { stroke: #475569; stroke-width: 1.5; fill: none; }
+      .f1-edge-t { stroke: #0f766e; stroke-width: 1.6; fill: none; }
+      .f1-edge-a { stroke: #bf4520; stroke-width: 1.6; fill: none; }
+      .f1-edge-i { stroke: #4338ca; stroke-width: 1.6; fill: none; }
+      .f1-edge-m { stroke: #b45309; stroke-width: 1.6; fill: none; }
+      .f1-dash { stroke: #64748b; stroke-width: 1.3; stroke-dasharray: 5 3; fill: none; }
+    </style>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="f1-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+    <marker id="f1-arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f1-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="632" rx="10" class="f1-bg" />
+
+  <!-- Header -->
+  <text x="28" y="34" class="f1-h1">LibTV 策略与扩展层 (Strategy &amp; Extensions) 四大核心子组件架构</text>
+  <text x="28" y="54" class="f1-sub">上游接入三端创作终端与外部 Agent，内部隔离高频策略与插件扩展，向下输出确定性 Block 2 与受控工具通道</text>
+
+  <!-- Top Entry Band -->
+  <rect x="28" y="70" width="1024" height="68" rx="8" class="f1-band" />
+  <rect x="44" y="84" width="225" height="40" rx="6" class="f1-chip" />
+  <text x="58" y="102" class="f1-title">Web 无限画布</text>
+  <text x="58" y="117" class="f1-sub">多节点并发 · 全量云端 Skills</text>
+
+  <rect x="291" y="84" width="225" height="40" rx="6" class="f1-chip" />
+  <text x="305" y="102" class="f1-title">移动 App 轻交互</text>
+  <text x="305" y="117" class="f1-sub">一句话成片 · 极简审片重绘</text>
+
+  <rect x="538" y="84" width="225" height="40" rx="6" class="f1-chip" />
+  <text x="552" y="102" class="f1-title">桌面专业剪辑客户端</text>
+  <text x="552" y="117" class="f1-sub">WSS 本地 NLE 轨道 · GPU 预演</text>
+
+  <rect x="785" y="84" width="251" height="40" rx="6" class="f1-chip" />
+  <text x="799" y="102" class="f1-title">外部 Agent / 开放接口</text>
+  <text x="799" y="117" class="f1-sub">OpenAPI / MCP Server 双向暴露</text>
+
+  <!-- Main Core Container -->
+  <rect x="28" y="168" width="1024" height="316" rx="10" class="f1-core" />
+  <text x="230" y="192" class="f1-tag-t">策略与扩展层核心容器 (Strategy &amp; Extensions Plane) · Canda 内核零侵入，高频业务变更全部收敛于此</text>
+
+  <!-- Submodule 1: Device Profile Registry -->
+  <rect x="46" y="208" width="232" height="238" rx="8" class="f1-card" />
+  <text x="60" y="232" class="f1-tag-t">SUB-01 · 端侧能力收敛</text>
+  <text x="60" y="252" class="f1-title">Device Profile Registry</text>
+  <line x1="60" y1="264" x2="264" y2="264" stroke="#e4e4e7" stroke-width="1" />
+  <text x="60" y="284" class="f1-body">· 声明式终端能力画像 (YAML/JSON)</text>
+  <text x="60" y="304" class="f1-body">· 工具白名单过滤与 Schema 裁剪</text>
+  <text x="60" y="324" class="f1-body">· 交互约束注入 (画布/单链/轨道)</text>
+  <text x="60" y="344" class="f1-body">· 并发上限与 Token 预算配额声明</text>
+  <rect x="60" y="366" width="204" height="64" rx="5" fill="#f0fdfa" stroke="#99f6e4" />
+  <text x="70" y="384" class="f1-mono">out: DeviceCapabilitySet</text>
+  <text x="70" y="402" class="f1-mono">  visible_tools: [8..14]</text>
+  <text x="70" y="418" class="f1-mono">  max_parallel_dag: 1..12</text>
+
+  <!-- Submodule 2: Prompt & Skill Version Pinning Engine -->
+  <rect x="298" y="208" width="232" height="238" rx="8" class="f1-card-acc" />
+  <text x="312" y="232" class="f1-tag-a">SUB-02 · 冻结与缓存保护</text>
+  <text x="312" y="252" class="f1-title">Version Pinning Engine</text>
+  <line x1="312" y1="264" x2="516" y2="264" stroke="#e4e4e7" stroke-width="1" />
+  <text x="312" y="284" class="f1-body">· Canonical JSON 字典序键序列化</text>
+  <text x="312" y="304" class="f1-body">· Block 2 确定性静态片段拼装</text>
+  <text x="312" y="324" class="f1-body">· 会话级 StrategyPinned 事件锁版</text>
+  <text x="312" y="344" class="f1-body">· 不可变 Skill 快照防挂起期漂移</text>
+  <rect x="312" y="366" width="204" height="64" rx="5" fill="#fff7ed" stroke="#fed7aa" />
+  <text x="322" y="384" class="f1-mono">pin: skill_ver = v2.4.1</text>
+  <text x="322" y="402" class="f1-mono">  tool_schema_hash: 0x9a3f</text>
+  <text x="322" y="418" class="f1-mono">  block2_sha256: 7c1e...</text>
+
+  <!-- Submodule 3: AB Experiment & Cost Attribution -->
+  <rect x="550" y="208" width="232" height="238" rx="8" class="f1-card-ind" />
+  <text x="564" y="232" class="f1-tag-i">SUB-03 · 正交实验与归因</text>
+  <text x="564" y="252" class="f1-title">AB &amp; Cost Attribution</text>
+  <line x1="564" y1="264" x2="768" y2="264" stroke="#e4e4e7" stroke-width="1" />
+  <text x="564" y="284" class="f1-body">· 分层正交分桶 (Prompt/路由/模型)</text>
+  <text x="564" y="304" class="f1-body">· 桶数收敛防 Block 2 缓存碎片化</text>
+  <text x="564" y="324" class="f1-body">· exp_id 全链路染色透传</text>
+  <text x="564" y="344" class="f1-body">· 核算一次采纳率与单分钟成本</text>
+  <rect x="564" y="366" width="204" height="64" rx="5" fill="#eef2ff" stroke="#c7d2fe" />
+  <text x="574" y="384" class="f1-mono">tag: exp_id = "sb_v3_b"</text>
+  <text x="574" y="402" class="f1-mono">  metric: first_accept_rate</text>
+  <text x="574" y="418" class="f1-mono">  cost: rmb_per_video_min</text>
+
+  <!-- Submodule 4: Dual-Mode MCP Host -->
+  <rect x="802" y="208" width="232" height="238" rx="8" class="f1-card-amb" />
+  <text x="816" y="232" class="f1-tag-m">SUB-04 · 端云工具与开放</text>
+  <text x="816" y="252" class="f1-title">Dual-Mode MCP Host</text>
+  <line x1="816" y1="264" x2="1020" y2="264" stroke="#e4e4e7" stroke-width="1" />
+  <text x="816" y="284" class="f1-body">· 桌面 WSS 长连接本地 NLE 桥接</text>
+  <text x="816" y="304" class="f1-body">· 云端隔离微容器 MCP 沙箱托管</text>
+  <text x="816" y="324" class="f1-body">· Discovery → Activation 渐进激活</text>
+  <text x="816" y="344" class="f1-body">· 标准 Skill 向人类与外部 Agent 开放</text>
+  <rect x="816" y="366" width="204" height="64" rx="5" fill="#fffbeb" stroke="#fde68a" />
+  <text x="826" y="384" class="f1-mono">mode: local_ws | cloud_sbx</text>
+  <text x="826" y="402" class="f1-mono">  egress: EgressService</text>
+  <text x="826" y="418" class="f1-mono">  fs_scope: project_root</text>
+
+  <!-- Internal Horizontal Links between Submodules -->
+  <path d="M 278 320 L 298 320" class="f1-edge-t" marker-end="url(#f1-arr-t)" />
+  <path d="M 550 320 L 530 320" class="f1-edge-i" marker-end="url(#f1-arr-i)" />
+  <path d="M 860 446 L 860 462 L 470 462 L 470 448" class="f1-dash" marker-end="url(#f1-arr)" />
+  <text x="586" y="476" class="f1-sub">激活工具 Schema 哈希同步写入 StrategyPinned 快照</text>
+
+  <!-- Bottom Downstream Consumers -->
+  <rect x="28" y="520" width="320" height="96" rx="8" class="f1-chip" />
+  <text x="44" y="544" class="f1-title">Canda 编排运行时 (AssembleContext)</text>
+  <text x="44" y="564" class="f1-body">消费冻结的 Block 2 策略块与渐进激活 Tool Schema</text>
+  <text x="44" y="582" class="f1-body">挂起唤醒凭 StrategyPinned 回溯精确版本</text>
+  <text x="44" y="602" class="f1-mono">Prefix KV Cache Hit Rate &gt; 85%</text>
+
+  <rect x="380" y="520" width="320" height="96" rx="8" class="f1-chip" />
+  <text x="396" y="544" class="f1-title">TGW 路由 / 血缘图谱 / 治理计费</text>
+  <text x="396" y="564" class="f1-body">接收透传 exp_id 与 skill_ver 关联每次模型调用</text>
+  <text x="396" y="582" class="f1-body">绑定资产采纳状态与 Token/GPU 渲染账单</text>
+  <text x="396" y="602" class="f1-mono">exp_id -&gt; TGW -&gt; Lineage -&gt; Billing</text>
+
+  <rect x="732" y="520" width="320" height="96" rx="8" class="f1-chip" />
+  <text x="748" y="544" class="f1-title">EgressService / 桌面 Local Daemon</text>
+  <text x="748" y="564" class="f1-body">云端 MCP 强制走 EgressService 域名白名单出网</text>
+  <text x="748" y="582" class="f1-body">桌面 MCP 经签名 WSS 路由至本地受限工程目录</text>
+  <text x="748" y="602" class="f1-mono">Zero Direct Public Egress / Path Jail</text>
+
+  <!-- Vertical Arrows Top -> Core -->
+  <path d="M 140 124 L 140 208" class="f1-edge-t" marker-end="url(#f1-arr-t)" />
+  <path d="M 403 124 L 403 152 L 180 152 L 180 208" class="f1-edge-t" marker-end="url(#f1-arr-t)" />
+  <path d="M 650 124 L 650 152 L 870 152 L 870 208" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+  <path d="M 910 124 L 910 208" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+
+  <!-- Vertical Arrows Core -> Bottom -->
+  <path d="M 162 446 L 162 520" class="f1-edge-t" marker-end="url(#f1-arr-t)" />
+  <path d="M 414 446 L 414 498 L 250 498 L 250 520" class="f1-edge-a" marker-end="url(#f1-arr-a)" />
+  <path d="M 568 446 L 568 498 L 540 498 L 540 520" class="f1-edge-i" marker-end="url(#f1-arr-i)" />
+  <path d="M 918 446 L 918 520" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+</svg>

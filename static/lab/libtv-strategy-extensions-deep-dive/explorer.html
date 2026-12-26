@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LibTV 策略与扩展层交互剖析面板：三端 Profile 与四大雷区排雷</title>
+<style>
+  :root {
+    --paper: #f5f5f5;
+    --card: #faf9f6;
+    --ink: #2d3142;
+    --muted: #4f5d75;
+    --accent: #bf4520;
+    --teal: #0f766e;
+    --rule: rgba(45,49,66,.15);
+    --mono: 'Geist Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans: 'Geist','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  body { padding: 14px 16px 16px; }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+  .mode-tabs, .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn {
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 5px 11px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn[data-active="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .btn.accent[data-active="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.teal[data-active="true"] {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .meta-tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .view { display: none; }
+  .view[data-show="true"] { display: block; }
+  .sub-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 680px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 11px 12px;
+  }
+  .card.hi-teal { border-color: var(--teal); background: #fff; }
+  .card.hi-acc { border-color: var(--accent); background: #fff; }
+  .card-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .badge.teal { border-color: var(--teal); color: var(--teal); }
+  .badge.acc { border-color: var(--accent); color: var(--accent); }
+  .kv-list { display: flex; flex-direction: column; gap: 5px; }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .kv:last-child { border-bottom: none; padding-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: var(--mono); font-size: 11.5px; color: var(--ink); text-align: right; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--ink);
+  }
+  .pill.on { border-color: var(--teal); color: var(--teal); background: #f0fdfa; }
+  .pill.off { color: var(--muted); text-decoration: line-through; opacity: .72; }
+  .code-box {
+    margin-top: 7px;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: #fff;
+    font-family: var(--mono);
+    font-size: 11.2px;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .pit-desc { font-size: 12.2px; color: var(--muted); line-height: 1.62; }
+  .pit-footer {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--teal);
+    border-radius: 5px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .pit-footer strong { color: var(--teal); }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="mode-tabs">
+      <button type="button" class="btn teal" data-mode="profiles" data-active="true">视图 1：三端 Profile 挂载差异</button>
+      <button type="button" class="btn accent" data-mode="pitfalls" data-active="false">视图 2：四大生产雷区排雷</button>
+    </div>
+    <span class="meta-tag" id="top-hint">DeviceProfileRegistry · Block 2</span>
+  </div>
+
+  <!-- VIEW 1: THREE DEVICE PROFILES -->
+  <div id="v-profiles" class="view" data-show="true">
+    <div class="sub-bar">
+      <div class="sub-tabs" id="profile-tabs">
+        <button type="button" class="btn" data-prof="web" data-active="true">Web 无限画布</button>
+        <button type="button" class="btn" data-prof="app" data-active="false">移动 App 一句话成片</button>
+        <button type="button" class="btn" data-prof="desktop" data-active="false">桌面本地 NLE 客户端</button>
+      </div>
+      <span class="meta-tag" id="prof-badge">profile_id: web_canvas_v2</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card hi-teal">
+        <div class="card-hd">
+          <span class="card-title" id="prof-title">Web 无限画布策略画像</span>
+          <span class="badge teal" id="prof-mcp">MCP: Cloud Sandbox Only</span>
+        </div>
+        <div class="kv-list" id="prof-kvs"></div>
+        <div style="margin-top:9px;font-size:11.5px;color:var(--muted);">Schema 裁剪结果（绿=暴露给模型 / 删线=从 Block 2 剔除）：</div>
+        <div class="pills" id="prof-tools"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">注入 Block 2 确定性片段</span>
+          <span class="badge" id="prof-cache">二级缓存键</span>
+        </div>
+        <div class="code-box" id="prof-snippet"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: FOUR PRODUCTION PITFALLS -->
+  <div id="v-pitfalls" class="view" data-show="false">
+    <div class="sub-bar">
+      <div class="sub-tabs" id="pit-tabs">
+        <button type="button" class="btn accent" data-pit="0" data-active="true">坑 1：挂起期发版漂移</button>
+        <button type="button" class="btn accent" data-pit="1" data-active="false">坑 2：AB 击穿 KV Cache</button>
+        <button type="button" class="btn accent" data-pit="2" data-active="false">坑 3：本地 MCP 越界断连</button>
+        <button type="button" class="btn accent" data-pit="3" data-active="false">坑 4：50+ 工具 Schema 膨胀</button>
+      </div>
+      <span class="meta-tag" id="pit-severity">P0 · 故障复盘</span>
+    </div>
+
+    <div class="grid3">
+      <div class="card hi-acc">
+        <div class="card-hd">
+          <span class="card-title">必然触发条件</span>
+          <span class="badge acc">Trigger</span>
+        </div>
+        <div class="pit-desc" id="pit-trigger"></div>
+      </div>
+      <div class="card hi-teal">
+        <div class="card-hd">
+          <span class="card-title">工程规避实现</span>
+          <span class="badge teal">Mitigation</span>
+        </div>
+        <div class="pit-desc" id="pit-fix"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <span class="card-title">底层设计原因</span>
+          <span class="badge">Why</span>
+        </div>
+        <div class="pit-desc" id="pit-why"></div>
+      </div>
+    </div>
+    <div class="pit-footer" id="pit-metric"></div>
+  </div>
+
+<script>
+(function() {
+  var PROFILES = {
+    web: {
+      id: "profile_id: web_canvas_v2",
+      title: "Web 无限画布策略画像",
+      mcp: "MCP: Cloud Sandbox Only",
+      cache: "key: web:storyboard:b",
+      kvs: [
+        ["规划模式", "ReAct + 微型 DAG (最高 12 并发)"],
+        ["默认交互粒度", "多节点画布连线 + 局部镜头重绘"],
+        ["工具集规模", "11 个激活工具 (全云端)"],
+        ["单轮上下文预算", "Active Assets <= 3500 Tokens"],
+        ["产物消费链路", "720p HLS 代理预览 + TOS 母片导出"]
+      ],
+      tools: [
+        { n: "gen_keyframe", on: true },
+        { n: "gen_video_i2v", on: true },
+        { n: "canvas_group_nodes", on: true },
+        { n: "mediakit_erase_sub", on: true },
+        { n: "asset_search", on: true },
+        { n: "local_nle_insert", on: false },
+        { n: "local_gpu_preview", on: false }
+      ],
+      snippet: "profile: web_canvas_v2\nplan_policy:\n  allow_micro_dag: true\n  max_parallel_shots: 12\n  require_180_axis_check: true\ntool_filter:\n  allow_namespaces: [cloud.gen, cloud.mediakit, canvas]\n  deny_namespaces: [local.nle, local.fs]"
+    },
+    app: {
+      id: "profile_id: app_oneshot_v2",
+      title: "移动 App 一句话成片策略画像",
+      mcp: "MCP: Cloud Sandbox (轻量)",
+      cache: "key: app:oneshot:a",
+      kvs: [
+        ["规划模式", "收敛单链线性编排 (并发上限 2)"],
+        ["默认交互粒度", "自动补全缺失景别/配乐，单镜头重拍"],
+        ["工具集规模", "6 个激活工具 (剔除复杂画布算子)"],
+        ["单轮上下文预算", "Active Assets <= 1200 Tokens"],
+        ["产物消费链路", "移动端竖屏低码率代理流 + 一键成片"]
+      ],
+      tools: [
+        { n: "oneshot_script_gen", on: true },
+        { n: "gen_video_i2v", on: true },
+        { n: "mediakit_auto_bgm", on: true },
+        { n: "asset_search", on: true },
+        { n: "canvas_group_nodes", on: false },
+        { n: "local_nle_insert", on: false },
+        { n: "local_gpu_preview", on: false }
+      ],
+      snippet: "profile: app_oneshot_v2\nplan_policy:\n  allow_micro_dag: false\n  auto_fill_defaults: {aspect: \"9:16\", pacing: \"fast\"}\n  max_questions_before_gen: 1\ntool_filter:\n  allow_namespaces: [cloud.oneshot, cloud.gen_lite]\n  deny_namespaces: [canvas, local.nle, local.fs]"
+    },
+    desktop: {
+      id: "profile_id: desktop_nle_v3",
+      title: "桌面专业剪辑客户端策略画像",
+      mcp: "MCP: Local WSS + Cloud Sandbox",
+      cache: "key: desktop:nle_pro:b",
+      kvs: [
+        ["规划模式", "混合 DAG + 本地时间线原子事务"],
+        ["默认交互粒度", "多轨精确帧级剪辑 + 本地 GPU 实时预演"],
+        ["工具集规模", "14 个激活工具 (含 4 个本地 NLE 桥接)"],
+        ["单轮上下文预算", "Active Assets <= 4500 Tokens"],
+        ["安全边界", "Local Daemon 路径白名单 + WSS HMAC 验签"]
+      ],
+      tools: [
+        { n: "local_nle_insert", on: true },
+        { n: "local_nle_trim", on: true },
+        { n: "local_gpu_preview", on: true },
+        { n: "local_proxy_sync", on: true },
+        { n: "gen_video_i2v", on: true },
+        { n: "mediakit_4k_upscale", on: true },
+        { n: "oneshot_script_gen", on: false }
+      ],
+      snippet: "profile: desktop_nle_v3\nplan_policy:\n  allow_micro_dag: true\n  local_bridge_min_ver: \"2.3.0\"\n  fallback_on_ws_drop: \"cloud_proxy_mode\"\ntool_filter:\n  allow_namespaces: [local.nle, cloud.gen, cloud.mediakit]\n  fs_jail: \"${PROJECT_ROOT}\""
+    }
+  };
+
+  var PITFALLS = [
+    {
+      sev: "P0 · 状态机崩溃",
+      trigger: "用户发起 20 镜头批量生成后挂起 10 分钟或隔天续跑，期间线上发布新版 Skill/Prompt（例如修改工具必填参数或重命名字段），唤醒后直接拉取 latest 配置拼装上下文。",
+      fix: "会话首轮组装即在事件流追加不可变 StrategyPinned 事件（锁死 skill_ver、prompt_ver、tool_schema_hash）；Registry 对历史版本保留至少 30 天不可变快照，唤醒时严格按锚点回溯，除非用户显式点击升级。",
+      why: "长异步视频会话的生命周期远大于 CI/CD 发布频率。未冻结版本会导致历史 DAG 参数与新 Schema 校验冲突死锁，同时修改 Block 2 字节指纹瞬间击穿整段历史 KV Cache。",
+      metric: "验收基线：模拟挂起期间滚动发布破坏性 Schema 变更，存量挂起会话 100% 正常唤醒续跑且 Block 2 SHA-256 保持一致。"
+    },
+    {
+      sev: "P0 · 成本暴涨 3-5x",
+      trigger: "将用户级动态灰度开关、实验分流 JSON 详情、毫秒时间戳或高基数实验组合（100+ 桶组合）直接拼接进 System Prompt 的 Block 2，导致每批请求前缀字节频繁变化。",
+      fix: "AB 实验采用有限正交分层（影响 Prompt 文本的实验严格收敛为少数离散稳定桶号），动态灰度参数仅通过请求元数据或 Block 4 末尾传入，Block 2 文本严格按 Canonical 规则确定性拼接。",
+      why: "推理引擎的 Prefix KV Cache 是逐字节前缀匹配。只要 Block 2 出现高基数字段，不同用户甚至同一用户相邻请求都无法共享二级缓存，TTFT 翻倍且输入 Token 账单飙升。",
+      metric: "验收基线：同端同 Skill 同实验桶跨用户请求，Block 2 前缀缓存命中率稳定在 85% 以上。"
+    },
+    {
+      sev: "P0 · 端侧安全与断连",
+      trigger: "桌面剪辑器休眠/切网导致 WSS 长连接静默假死；或模型受提示词注入诱导，向本地文件工具传入 ../../../.ssh/id_rsa 路径；或旧版客户端未升级却收到新版轨道工具指令。",
+      fix: "桥接网关实施 15s 心跳 + 8s 调度超时自动降级云端代理；本地 Daemon 强制 realpath() 归一化并校验是否严格落在授权项目目录前缀内；建连握手协商 client_mcp_ver，不兼容工具自动从 Profile 剔除。",
+      why: "桌面端本地工具直接触碰用户个人磁盘与硬件资源，无法靠云端容器隔离兜底，必须把路径沙箱、版本协商与断连降级前移到桥接协议层。",
+      metric: "验收基线：路径穿越用例 100% 在本地 Daemon 拦截；拔网线后 10 秒内感知断连并安全回退，不卡死 Canda 状态机。"
+    },
+    {
+      sev: "P1 · 工具选型退化",
+      trigger: "随着小说转剧本、分镜、擦字幕、超分、配音、NLE 轨道等 Skill 不断累加，把 50+ 个完整工具 JSON Schema 一次性全量塞入 System Prompt，单工具声明就吃掉上万 Token。",
+      fix: "在 Dual-Mode MCP Host 实现两阶段渐进加载：Discovery 阶段仅暴露紧凑工具索引卡片（约 30 Token/个），模型选定工序或调用 discover_tools 后进入 Activation 阶段，单轮激活上限控制在 12 个以内并按字典序 Canonical 序列化。",
+      why: "工具 Schema 超过 25 个后，大模型在相似参数间注意力显著分散，参数幻觉率与误选率陡升；按需激活既保住注意力信噪比，又维持 Block 2 紧凑稳定。",
+      metric: "验收基线：平台注册 60 个工具时，单会话实际注入 Schema 数量 <= 12，工具首跳选对率提升至 96% 以上。"
+    }
+  ];
+
+  function renderProfile(key) {
+    var p = PROFILES[key];
+    document.getElementById("prof-badge").textContent = p.id;
+    document.getElementById("prof-title").textContent = p.title;
+    document.getElementById("prof-mcp").textContent = p.mcp;
+    document.getElementById("prof-cache").textContent = p.cache;
+    document.getElementById("prof-snippet").textContent = p.snippet;
+
+    var kvEl = document.getElementById("prof-kvs");
+    kvEl.innerHTML = "";
+    p.kvs.forEach(function(pair) {
+      var d = document.createElement("div");
+      d.className = "kv";
+      d.innerHTML = '<span class="k">' + pair[0] + '</span><span class="v">' + pair[1] + '</span>';
+      kvEl.appendChild(d);
+    });
+
+    var tEl = document.getElementById("prof-tools");
+    tEl.innerHTML = "";
+    p.tools.forEach(function(t) {
+      var s = document.createElement("span");
+      s.className = "pill " + (t.on ? "on" : "off");
+      s.textContent = (t.on ? "+ " : "- ") + t.n;
+      tEl.appendChild(s);
+    });
+  }
+
+  function renderPitfall(idx) {
+    var item = PITFALLS[idx];
+    document.getElementById("pit-severity").textContent = item.sev;
+    document.getElementById("pit-trigger").textContent = item.trigger;
+    document.getElementById("pit-fix").textContent = item.fix;
+    document.getElementById("pit-why").textContent = item.why;
+    document.getElementById("pit-metric").innerHTML = "<strong>上线门禁 · </strong>" + item.metric;
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var mode = btn.getAttribute("data-mode");
+      document.querySelectorAll("[data-mode]").forEach(function(b) {
+        b.setAttribute("data-active", b === btn ? "true" : "false");
+      });
+      document.getElementById("v-profiles").setAttribute("data-show", mode === "profiles" ? "true" : "false");
+      document.getElementById("v-pitfalls").setAttribute("data-show", mode === "pitfalls" ? "true" : "false");
+      document.getElementById("top-hint").textContent = mode === "profiles"
+        ? "DeviceProfileRegistry · Block 2"
+        : "Production Pitfalls · Runbook";
+    });
+  });
+
+  document.querySelectorAll("[data-prof]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll("[data-prof]").forEach(function(b) {
+        b.setAttribute("data-active", b === btn ? "true" : "false");
+      });
+      renderProfile(btn.getAttribute("data-prof"));
+    });
+  });
+
+  document.querySelectorAll("[data-pit]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll("[data-pit]").forEach(function(b) {
+        b.setAttribute("data-active", b === btn ? "true" : "false");
+      });
+      renderPitfall(Number(btn.getAttribute("data-pit")));
+    });
+  });
+
+  renderProfile("web");
+  renderPitfall(0);
+})();
+</script>
+</body>
+</html>

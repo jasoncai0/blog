@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f3-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .f3-sub { font-size: 12px; fill: #52525b; }
+      .f3-actor { fill: #ffffff; stroke: #27272a; stroke-width: 1.4; }
+      .f3-actor-hi { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+      .f3-actor-t { font-size: 12.5px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f3-actor-s { font-size: 10.8px; fill: #52525b; text-anchor: middle; }
+      .f3-life { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .f3-msg { stroke: #0f766e; stroke-width: 1.6; fill: none; }
+      .f3-msg-ret { stroke: #475569; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .f3-msg-acc { stroke: #bf4520; stroke-width: 1.6; fill: none; }
+      .f3-msg-ind { stroke: #4338ca; stroke-width: 1.6; fill: none; }
+      .f3-txt { font-size: 11.8px; fill: #18181b; }
+      .f3-mono { font-size: 10.8px; font-family: 'SF Mono', Menlo, monospace; fill: #0f766e; }
+      .f3-mono-a { font-size: 10.8px; font-family: 'SF Mono', Menlo, monospace; fill: #bf4520; }
+      .f3-band-susp { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.3; stroke-dasharray: 6 4; }
+      .f3-band-err { fill: #fff1f2; stroke: #e11d48; stroke-width: 1.3; }
+      .f3-band-ok { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.3; }
+      .f3-note-t { font-size: 12px; font-weight: 700; fill: #92400e; }
+      .f3-err-t { font-size: 12px; font-weight: 700; fill: #be123c; }
+      .f3-ok-t { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    </style>
+    <marker id="f3-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f3-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="f3-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#bf4520" />
+    </marker>
+    <marker id="f3-arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="648" rx="10" class="f3-bg" />
+
+  <!-- Title -->
+  <text x="28" y="34" class="f3-h1">挂起期线上发版与 StrategyPinned 版本冻结恢复时序</text>
+  <text x="28" y="54" class="f3-sub">会话首次组装 Block 2 即落盘不可变版本锚点，10 分钟异步等待或隔天续跑期间即便线上发版 v2.5，唤醒后仍严格按 v2.4 快照还原</text>
+
+  <!-- 5 Lifelines -->
+  <!-- x centers: 112, 326, 540, 754, 968 -->
+  <line x1="112" y1="122" x2="112" y2="548" class="f3-life" />
+  <line x1="326" y1="122" x2="326" y2="548" class="f3-life" />
+  <line x1="540" y1="122" x2="540" y2="548" class="f3-life" />
+  <line x1="754" y1="122" x2="754" y2="548" class="f3-life" />
+  <line x1="968" y1="122" x2="968" y2="548" class="f3-life" />
+
+  <rect x="32" y="72" width="160" height="50" rx="6" class="f3-actor" />
+  <text x="112" y="94" class="f3-actor-t">创作终端 / 运维发布</text>
+  <text x="112" y="111" class="f3-actor-s">Web · App · CI/CD</text>
+
+  <rect x="246" y="72" width="160" height="50" rx="6" class="f3-actor" />
+  <text x="326" y="94" class="f3-actor-t">Canda Runtime</text>
+  <text x="326" y="111" class="f3-actor-s">状态机与上下文组装</text>
+
+  <rect x="460" y="72" width="160" height="50" rx="6" class="f3-actor-hi" />
+  <text x="540" y="94" class="f3-actor-t">Pinning Engine</text>
+  <text x="540" y="111" class="f3-actor-s">策略版本冻结与校验</text>
+
+  <rect x="674" y="72" width="160" height="50" rx="6" class="f3-actor" />
+  <text x="754" y="94" class="f3-actor-t">Immutable Registry</text>
+  <text x="754" y="111" class="f3-actor-s">不可变 Skill/Schema 仓</text>
+
+  <rect x="888" y="72" width="160" height="50" rx="6" class="f3-actor" />
+  <text x="968" y="94" class="f3-actor-t">Session Event Log</text>
+  <text x="968" y="111" class="f3-actor-s">Checkpoint 与事件流</text>
+
+  <!-- Step 1: Start Session -->
+  <path d="M 112 152 L 320 152" class="f3-msg" marker-end="url(#f3-arr-t)" />
+  <text x="124" y="145" class="f3-txt">1. 发起分镜批量成片 (web)</text>
+
+  <!-- Step 2: Resolve Strategy & Canonical -->
+  <path d="M 326 178 L 534 178" class="f3-msg" marker-end="url(#f3-arr-t)" />
+  <text x="338" y="171" class="f3-txt">2. resolve_strategy(device=web, skill=storyboard)</text>
+
+  <path d="M 540 202 L 748 202" class="f3-msg" marker-end="url(#f3-arr-t)" />
+  <text x="552" y="195" class="f3-txt">3. 拉取当前基线 v2.4 + Canonical JSON 序列化</text>
+
+  <!-- Step 4: Emit StrategyPinned -->
+  <path d="M 540 232 L 962 232" class="f3-msg-acc" marker-end="url(#f3-arr-a)" />
+  <text x="546" y="225" class="f3-mono-a" font-size="10.4">4. append StrategyPinned {ver:"v2.4", hash:"0x9a3f", exp:"sb_b"}</text>
+
+  <!-- Step 5: Return Block 2 and Suspend -->
+  <path d="M 540 262 L 332 262" class="f3-msg-ret" marker-end="url(#f3-arr-g)" />
+  <text x="342" y="255" class="f3-txt">5. 返回冻结 Block 2，提交异步生视频后写入 Checkpoint 并挂起销毁协程</text>
+
+  <!-- Suspension & Release Break Band -->
+  <rect x="28" y="282" width="1024" height="84" rx="8" class="f3-band-susp" />
+  <text x="46" y="304" class="f3-note-t">⏸ 异步等待断裂带（10 分钟排队或隔天续跑，Canda 内存中无该会话协程）</text>
+  <path d="M 112 332 L 748 332" class="f3-msg-acc" marker-end="url(#f3-arr-a)" />
+  <text x="128" y="324" class="f3-txt">6. 期间线上发布新版 Prompt/Skill v2.5：修改 gen_video_i2v 必填字段 camera_rig，旧参数 motion_ctrl 废弃</text>
+  <text x="128" y="352" class="f3-mono-a">Immutable Registry 保留 v2.4 不可变对象 (TTL &gt;= 30d)，仅把 latest 指针切向 v2.5</text>
+
+  <!-- Step 7: Resume -->
+  <path d="M 112 396 L 320 396" class="f3-msg-ind" marker-end="url(#f3-arr-i)" />
+  <text x="124" y="389" class="f3-txt">7. Webhook 汇聚清零或用户隔天点续跑</text>
+
+  <path d="M 326 424 L 962 424" class="f3-msg-ind" marker-end="url(#f3-arr-i)" />
+  <text x="338" y="417" class="f3-txt">8. 重放 Checkpoint 与 StrategyPinned 锚点 (skill_ver=v2.4, schema_hash=0x9a3f)</text>
+
+  <path d="M 326 456 L 534 456" class="f3-msg" marker-end="url(#f3-arr-t)" />
+  <text x="338" y="449" class="f3-txt">9. hydrate_pinned(skill_ver=v2.4, schema_hash=0x9a3f)</text>
+
+  <path d="M 540 484 L 748 484" class="f3-msg" marker-end="url(#f3-arr-t)" />
+  <text x="552" y="477" class="f3-mono">10. get_immutable("v2.4") -&gt; 校验 sha256 == 0x9a3f</text>
+
+  <path d="M 540 518 L 332 518" class="f3-msg-ret" marker-end="url(#f3-arr-g)" />
+  <text x="342" y="511" class="f3-txt">11. 还原一字节不差的 Block 2：旧工具回包反序列化通过，历史 Prefix KV Cache 继续命中</text>
+
+  <!-- Bottom Comparison Callout -->
+  <rect x="28" y="564" width="498" height="74" rx="7" class="f3-band-ok" />
+  <text x="44" y="586" class="f3-ok-t">冻结恢复（正确路径）：锁定 v2.4 直到会话显式升级或结束</text>
+  <text x="44" y="606" class="f3-sub">旧 DAG 节点参数与 v2.4 Schema 100% 匹配，Block 2 字节指纹不变；</text>
+  <text x="44" y="624" class="f3-sub">用户若主动点击「应用新模板」则显式写 StrategyUpgraded 并重算前缀。</text>
+
+  <rect x="554" y="564" width="498" height="74" rx="7" class="f3-band-err" />
+  <text x="570" y="586" class="f3-err-t">未冻结直接读 latest（故障路径）：唤醒瞬间双崩</text>
+  <text x="570" y="606" class="f3-sub">1) 历史 DAG 里的 motion_ctrl 在 v2.5 Schema 下校验报错导致会话死锁；</text>
+  <text x="570" y="624" class="f3-sub">2) Block 2 头部字节变动导致整段万 Token Prefix KV Cache 全部失效。</text>
+</svg>

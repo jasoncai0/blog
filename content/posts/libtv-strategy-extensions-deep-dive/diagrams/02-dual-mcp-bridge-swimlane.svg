@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 12px; fill: #52525b; }
+      .f2-lane-top { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.3; }
+      .f2-lane-bot { fill: #eef2ff; stroke: #a5b4fc; stroke-width: 1.3; }
+      .f2-lane-open { fill: #f0fdfa; stroke: #5eead4; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .f2-box { fill: #ffffff; stroke: #3f3f46; stroke-width: 1.3; }
+      .f2-box-amb { fill: #ffffff; stroke: #b45309; stroke-width: 1.5; }
+      .f2-box-ind { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .f2-box-red { fill: #fff1f2; stroke: #be123c; stroke-width: 1.4; }
+      .f2-box-teal { fill: #ffffff; stroke: #0f766e; stroke-width: 1.4; }
+      .f2-title { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .f2-body { font-size: 11.5px; fill: #3f3f46; }
+      .f2-mono { font-size: 10.8px; font-family: 'SF Mono', Menlo, monospace; fill: #1e293b; }
+      .f2-lbl-amb { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+      .f2-lbl-ind { font-size: 12.5px; font-weight: 700; fill: #3730a3; }
+      .f2-lbl-teal { font-size: 12px; font-weight: 700; fill: #0f766e; }
+      .f2-lbl-red { font-size: 11.2px; font-weight: 700; fill: #be123c; }
+      .f2-edge-a { stroke: #b45309; stroke-width: 1.7; fill: none; }
+      .f2-edge-i { stroke: #4338ca; stroke-width: 1.7; fill: none; }
+      .f2-edge-t { stroke: #0f766e; stroke-width: 1.5; fill: none; }
+      .f2-edge-r { stroke: #be123c; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+    </style>
+    <marker id="f2-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309" />
+    </marker>
+    <marker id="f2-arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f2-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="628" rx="10" class="f2-bg" />
+
+  <!-- Header -->
+  <text x="28" y="34" class="f2-h1">Dual-Mode MCP Host：桌面端本地桥接与云端沙箱受控执行双泳道</text>
+  <text x="28" y="54" class="f2-sub">按工具归属分流至两条物理安全边界不同的执行通道：本地走签名 WSS 与目录白名单，云端走微容器与 EgressService 出口网关</text>
+
+  <!-- Left Shared Router Column -->
+  <rect x="28" y="76" width="192" height="432" rx="8" class="f2-box" />
+  <text x="44" y="102" class="f2-title">Canda + MCP Router</text>
+  <text x="44" y="120" class="f2-sub">统一工具调用拦截点</text>
+  <line x1="44" y1="132" x2="204" y2="132" stroke="#e4e4e7" stroke-width="1" />
+
+  <rect x="44" y="148" width="160" height="82" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="54" y="168" class="f2-title">1. Discovery 检索</text>
+  <text x="54" y="186" class="f2-body">按工序召回 Top-K</text>
+  <text x="54" y="203" class="f2-body">轻量工具摘要卡片</text>
+  <text x="54" y="220" class="f2-mono">~30 Tok / tool</text>
+
+  <rect x="44" y="248" width="160" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="54" y="268" class="f2-title">2. Activation 挂载</text>
+  <text x="54" y="286" class="f2-body">仅加载本次所需完整</text>
+  <text x="54" y="303" class="f2-body">JSON Schema 与权限</text>
+  <text x="54" y="320" class="f2-mono">active_set &lt;= 12</text>
+
+  <rect x="44" y="352" width="160" height="138" rx="6" fill="#fff7ed" stroke="#fdba74" />
+  <text x="54" y="372" class="f2-title">3. 通道判定与审计</text>
+  <text x="54" y="392" class="f2-body">· local_nle_* → 上泳道</text>
+  <text x="54" y="410" class="f2-body">· cloud_mcp_* → 下泳道</text>
+  <text x="54" y="428" class="f2-body">· 校验 tenant / session</text>
+  <text x="54" y="446" class="f2-body">· 注入幂等 call_id</text>
+  <text x="54" y="464" class="f2-mono">timeout + heartbeat</text>
+
+  <!-- Top Lane: Desktop Local MCP Bridge -->
+  <rect x="246" y="76" width="806" height="206" rx="8" class="f2-lane-top" />
+  <text x="264" y="100" class="f2-lbl-amb">泳道 A · 桌面端本地 MCP 桥接通道 (Desktop Local Bridge via WSS)</text>
+
+  <rect x="264" y="116" width="224" height="148" rx="6" class="f2-box-amb" />
+  <text x="278" y="138" class="f2-title">云端 WSS 桥接网关</text>
+  <text x="278" y="158" class="f2-body">· 维护 device_id ↔ 长连接映射</text>
+  <text x="278" y="176" class="f2-body">· 15s 心跳探活与断连快速失败</text>
+  <text x="278" y="194" class="f2-body">· 握手校验 client_mcp_ver</text>
+  <text x="278" y="212" class="f2-body">· 版本过旧自动降级云端代理</text>
+  <text x="278" y="236" class="f2-mono">wss://bridge/v2?sig=hmac</text>
+  <text x="278" y="252" class="f2-mono">ack_timeout = 8s</text>
+
+  <rect x="524" y="116" width="234" height="148" rx="6" class="f2-box-amb" />
+  <text x="538" y="138" class="f2-title">桌面 Local Bridge Daemon</text>
+  <text x="538" y="158" class="f2-body">· 解析云端下发 JSON-RPC 工具调用</text>
+  <text x="538" y="176" class="f2-body">· 强制 realpath() 归一化防 ../ 逃逸</text>
+  <text x="538" y="194" class="f2-body">· 仅放行已授权项目根目录白名单</text>
+  <text x="538" y="212" class="f2-body">· 高危写删操作弹本地确认框</text>
+  <rect x="538" y="224" width="206" height="30" rx="4" class="f2-box-red" />
+  <text x="548" y="243" class="f2-lbl-red">拦截: ~/.ssh / 系统盘 / 越界路径</text>
+
+  <rect x="794" y="116" width="240" height="148" rx="6" class="f2-box-amb" />
+  <text x="808" y="138" class="f2-title">本地 NLE 与 GPU 引擎</text>
+  <text x="808" y="158" class="f2-body">· 多轨非线性编辑时间线增删改</text>
+  <text x="808" y="176" class="f2-body">· 本地磁盘 NVMe 高速读写代理片</text>
+  <text x="808" y="194" class="f2-body">· 本地 GPU 实时场景预演与渲染</text>
+  <text x="808" y="212" class="f2-body">· 产物回传摘要与本地句柄映射</text>
+  <text x="808" y="236" class="f2-mono">timeline.insert_clip()</text>
+  <text x="808" y="252" class="f2-mono">gpu_preview.render_frame()</text>
+
+  <!-- Bottom Lane: Cloud Sandbox MCP -->
+  <rect x="246" y="302" width="806" height="206" rx="8" class="f2-lane-bot" />
+  <text x="264" y="326" class="f2-lbl-ind">泳道 B · 云端隔离沙箱 MCP 执行通道 (Cloud Sandbox + EgressService)</text>
+
+  <rect x="264" y="342" width="224" height="148" rx="6" class="f2-box-ind" />
+  <text x="278" y="364" class="f2-title">云端 MCP 沙箱调度器</text>
+  <text x="278" y="384" class="f2-body">· 租户级隔离微容器 (无公网网卡)</text>
+  <text x="278" y="402" class="f2-body">· 只读根文件系统 + CPU/内存硬限</text>
+  <text x="278" y="420" class="f2-body">· 注入短时域虚拟凭证 (无明文 AK)</text>
+  <text x="278" y="438" class="f2-body">· 捕获 stdout/stderr 结构化回传</text>
+  <text x="278" y="462" class="f2-mono">mem_limit=512Mi · ttl=60s</text>
+  <text x="278" y="478" class="f2-mono">netns = egress_only</text>
+
+  <rect x="524" y="342" width="234" height="148" rx="6" class="f2-box-ind" />
+  <text x="538" y="364" class="f2-title">EgressService 出口网关</text>
+  <text x="538" y="384" class="f2-body">· 嗅探 HTTP Host 与 TLS SNI 域名</text>
+  <text x="538" y="402" class="f2-body">· 按目标域名路由私网/固定EIP/专线</text>
+  <text x="538" y="420" class="f2-body">· 审计每次工具外呼延迟与状态码</text>
+  <rect x="534" y="434" width="214" height="44" rx="4" class="f2-box-red" />
+  <text x="544" y="452" class="f2-lbl-red">SSRF 防火墙阻断内网探测</text>
+  <text x="544" y="469" class="f2-mono" style="font-size: 9.4px;">DROP 10.0.0.0/8, 169.254.169.254</text>
+
+  <rect x="794" y="342" width="240" height="148" rx="6" class="f2-box-ind" />
+  <text x="808" y="364" class="f2-title">受控目标服务集群</text>
+  <text x="808" y="384" class="f2-body">· 火山 AI MediaKit (VPC 私网直连)</text>
+  <text x="808" y="402" class="f2-body">· 国内合作素材/配音 API (固定 EIP)</text>
+  <text x="808" y="420" class="f2-body">· 海外 SaaS 与三方工具 (跨境专线)</text>
+  <text x="808" y="438" class="f2-body">· 媒体产物落 TOS 返回 asset://</text>
+  <text x="808" y="462" class="f2-mono">*.volces.com -&gt; PrivateLink</text>
+  <text x="808" y="478" class="f2-mono">saas.ext -&gt; Dedicated Line</text>
+
+  <!-- Bottom Open Skill Band -->
+  <rect x="28" y="528" width="1024" height="86" rx="8" class="f2-lane-open" />
+  <text x="46" y="552" class="f2-lbl-teal">双向开放层 · Standard Skill Registry（面向人类画布 + 外部第三方 Agent 共用同一套技能封装）</text>
+  <rect x="46" y="564" width="310" height="36" rx="5" class="f2-box-teal" />
+  <text x="58" y="587" class="f2-body">内部消费：Web/App/桌面画布一键触发 Skill</text>
+  <rect x="380" y="564" width="320" height="36" rx="5" class="f2-box-teal" />
+  <text x="392" y="587" class="f2-body">对外暴露：经开放接口以 MCP Server / OpenAPI 输出</text>
+  <rect x="724" y="564" width="310" height="36" rx="5" class="f2-box-teal" />
+  <text x="736" y="587" class="f2-body">统一治理：共享租户配额、内容安全审核与 exp_id 计费</text>
+
+  <!-- Arrows -->
+  <path d="M 220 190 L 264 190" class="f2-edge-a" marker-end="url(#f2-arr-a)" />
+  <path d="M 488 190 L 524 190" class="f2-edge-a" marker-end="url(#f2-arr-a)" />
+  <path d="M 758 190 L 794 190" class="f2-edge-a" marker-end="url(#f2-arr-a)" />
+
+  <path d="M 220 416 L 264 416" class="f2-edge-i" marker-end="url(#f2-arr-i)" />
+  <path d="M 488 416 L 524 416" class="f2-edge-i" marker-end="url(#f2-arr-i)" />
+  <path d="M 758 416 L 794 416" class="f2-edge-i" marker-end="url(#f2-arr-i)" />
+
+  <path d="M 124 508 L 124 528" class="f2-edge-t" marker-end="url(#f2-arr-t)" />
+</svg>
