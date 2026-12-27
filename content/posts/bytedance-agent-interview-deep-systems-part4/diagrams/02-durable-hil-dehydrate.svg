@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460">
+  <defs>
+    <marker id="p4f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="p4f2-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <style>
+      .p4f2-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .p4f2-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+      .p4f2-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .p4f2-node { fill: #f8fafc; stroke: #1e40af; stroke-width: 1.5; }
+      .p4f2-sleep { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .p4f2-check { fill: #fffbeb; stroke: #b45309; stroke-width: 1.6; }
+      .p4f2-ok { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.6; }
+      .p4f2-abort { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.5; }
+      .p4f2-t { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .p4f2-s { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .p4f2-edge { fill: none; stroke: #334155; stroke-width: 1.5; marker-end: url(#p4f2-arr); }
+      .p4f2-edge-r { fill: none; stroke: #b91c1c; stroke-width: 1.4; stroke-dasharray: 4 3; marker-end: url(#p4f2-arr-r); }
+      .p4f2-el { font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .p4f2-mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #1e293b; }
+    </style>
+  </defs>
+  <g class="p4f2-root">
+    <rect x="2" y="2" width="1076" height="456" rx="10" class="p4f2-bg"/>
+    <text x="28" y="34" class="p4f2-title">跨小时人工审批（HIL）脱水/复水状态机：零协程空占 + 复水后过时状态二次校验</text>
+
+    <!-- Step 1: Worker A Dehydrate -->
+    <rect x="28" y="72" width="246" height="114" rx="8" class="p4f2-node"/>
+    <text x="151" y="98" class="p4f2-t">1. Worker A 脱水挂起</text>
+    <text x="151" y="120" class="p4f2-s">命中高危写工具（如发版 / 退款）</text>
+    <text x="151" y="139" class="p4f2-s">快照落盘 + 记 entity_version=12</text>
+    <text x="151" y="158" class="p4f2-s">发飞书审批卡，立即释放协程与内存</text>
+
+    <path d="M 274 129 L 318 129" class="p4f2-edge"/>
+
+    <!-- Step 2: Suspended -->
+    <rect x="318" y="72" width="234" height="114" rx="8" class="p4f2-sleep"/>
+    <text x="435" y="98" class="p4f2-t" style="fill:#4c1d95;">2. 休眠态（零算力占用）</text>
+    <text x="435" y="120" class="p4f2-s">状态 WAITING_APPROVAL 存库</text>
+    <text x="435" y="139" class="p4f2-s">可跨越 6 小时乃至数天</text>
+    <text x="435" y="158" class="p4f2-s">定时扫描：超时自动催办或取消</text>
+
+    <path d="M 552 129 L 616 129" class="p4f2-edge"/>
+    <text x="584" y="114" text-anchor="middle" class="p4f2-el">Webhook</text>
+
+    <!-- Step 3: Worker B Rehydrate -->
+    <rect x="616" y="72" width="210" height="114" rx="8" class="p4f2-node"/>
+    <text x="721" y="98" class="p4f2-t">3. Worker B 复水唤醒</text>
+    <text x="721" y="120" class="p4f2-s">校验审批签名与单次令牌</text>
+    <text x="721" y="139" class="p4f2-s">拉取完整历史与待决参数</text>
+    <text x="721" y="158" class="p4f2-s">不依赖原 Worker A 存活</text>
+
+    <path d="M 826 129 L 866 129" class="p4f2-edge"/>
+
+    <!-- Step 4: Stale State Check -->
+    <rect x="866" y="72" width="186" height="114" rx="8" class="p4f2-check"/>
+    <text x="959" y="98" class="p4f2-t" style="fill:#92400e;">4. 过时状态核验</text>
+    <text x="959" y="120" class="p4f2-s">重读目标业务对象版本</text>
+    <text x="959" y="140" class="p4f2-mono" style="text-anchor:middle;">cur_ver == 12 ?</text>
+    <text x="959" y="162" class="p4f2-s">防 6 小时内数据已变</text>
+
+    <!-- Branches from Step 4 -->
+    <path d="M 915 186 L 915 244 L 484 244 L 484 274" class="p4f2-edge"/>
+    <text x="698" y="236" text-anchor="middle" class="p4f2-el" style="fill:#15803d;">版本一致（cur_ver == 12）：审批仍有效</text>
+
+    <path d="M 1005 186 L 1005 274" class="p4f2-edge-r"/>
+    <text x="1014" y="238" class="p4f2-el" style="fill:#b91c1c;">版本变化</text>
+
+    <!-- Ok execution -->
+    <rect x="28" y="274" width="540" height="154" rx="8" class="p4f2-ok"/>
+    <text x="48" y="302" class="p4f2-t" style="text-anchor:start;fill:#14532d;">安全执行并推进后续循环</text>
+    <text x="48" y="328" class="p4f2-s" style="text-anchor:start;">1. 携带确定性幂等键 hash(run_id, step_seq, approval_id) 执行写操作，防 Webhook 重复投递。</text>
+    <text x="48" y="352" class="p4f2-s" style="text-anchor:start;">2. 审批人若在卡片中修改了参数（如把退款额从 500 改为 300），以审后参数覆盖原待决参数。</text>
+    <text x="48" y="376" class="p4f2-s" style="text-anchor:start;">3. 把审批人 ID、时间与执行结果写入审计表和 tool_result，继续下一轮推理。</text>
+    <text x="48" y="402" class="p4f2-s" style="text-anchor:start;">4. 全程无长占内存的协程或线程，容器发版重启零影响。</text>
+
+    <!-- Stale abort -->
+    <rect x="600" y="274" width="452" height="154" rx="8" class="p4f2-abort"/>
+    <text x="620" y="302" class="p4f2-t" style="text-anchor:start;fill:#991b1b;">阻断过期审批并触发重规划</text>
+    <text x="620" y="328" class="p4f2-s" style="text-anchor:start;">典型事故：6 小时等待期间订单已被人工取消或金额变更。</text>
+    <text x="620" y="352" class="p4f2-s" style="text-anchor:start;">若盲目按旧审批执行，会触发重复退款或误改最新配置。</text>
+    <text x="620" y="376" class="p4f2-s" style="text-anchor:start;">正确动作：拒绝执行写操作，把最新状态作为 Observation 回注</text>
+    <text x="620" y="398" class="p4f2-s" style="text-anchor:start;">模型重新评估，并向审批人推送「状态已变更、原审批失效」。</text>
+  </g>
+</svg>
