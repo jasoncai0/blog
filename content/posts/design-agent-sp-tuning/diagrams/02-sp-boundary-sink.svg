@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="f2-title f2-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f2-title">SP 膨胀止损与四层职责下沉边界</title>
+  <desc id="f2-desc">把 8000 Token 的臃肿 SP 拆解到四个正确位置：主 SP 常驻区死守 1500-2500 Token，长尾行业美学拆入按需 Skill 与 DESIGN.md，参数枚举收口至 Tool Schema，确定性几何与对比度校验下沉到 Harness 代码拦截器。</desc>
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="420" fill="#f7f7f4"/>
+  <text x="32" y="36" font-size="17" font-weight="700" fill="#1f2a33">止损边界：主 SP 死守 2500 Token 红线，其余三类规则按职责下沉</text>
+  <text x="32" y="58" font-size="12" fill="#5c6b78">靠往主 SP 里无限打补丁修 Badcase 会引发跷跷板效应；确定性算术归代码，长尾知识归按需挂载</text>
+
+  <!-- 左侧：反面教材 臃肿大泥球 SP -->
+  <rect x="32" y="84" width="236" height="304" rx="12" fill="#fff5f5" stroke="#feb2b2"/>
+  <text x="48" y="112" font-size="13.5" font-weight="700" fill="#9b2c2c">反模式：8000+ Token 补丁墙</text>
+  <text x="48" y="131" font-size="11" fill="#742a2a">线上每出一个故障就往主 SP 追加一段</text>
+
+  <rect x="48" y="148" width="204" height="34" rx="6" fill="#fed7d7"/>
+  <text x="58" y="169" font-size="11" fill="#742a2a">30 个行业的配色表与版式枚举</text>
+
+  <rect x="48" y="190" width="204" height="34" rx="6" fill="#fed7d7"/>
+  <text x="58" y="211" font-size="11" fill="#742a2a">15 个生图/修图工具参数互斥说明</text>
+
+  <rect x="48" y="232" width="204" height="34" rx="6" fill="#fed7d7"/>
+  <text x="58" y="253" font-size="11" fill="#742a2a">要求模型心算像素防越界与对比度</text>
+
+  <rect x="48" y="274" width="204" height="34" rx="6" fill="#fed7d7"/>
+  <text x="58" y="295" font-size="11" fill="#742a2a">互相打架的「极简留白」与「信息丰富」</text>
+
+  <text x="48" y="338" font-size="11" font-weight="700" fill="#9b2c2c">后果：注意力中段塌陷（Lost in Middle）</text>
+  <text x="48" y="356" font-size="10.5" fill="#742a2a">修好手指自检，又忘了局部改禁调 T2I</text>
+  <text x="48" y="373" font-size="10.5" fill="#742a2a">每轮固定烧 Token，首包延迟与成本双涨</text>
+
+  <!-- 拆分箭头 -->
+  <line x1="268" y1="132" x2="322" y2="120" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+  <line x1="268" y1="205" x2="322" y2="196" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+  <line x1="268" y1="268" x2="322" y2="274" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+  <line x1="268" y1="330" x2="322" y2="350" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+
+  <!-- 右侧四层分流 -->
+  <!-- 层 1：主 SP 常驻区 -->
+  <rect x="328" y="84" width="620" height="68" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="328" y="84" width="8" height="68" rx="4" fill="#2b6cb0"/>
+  <text x="348" y="109" font-size="13" font-weight="700" fill="#1f2a33">1. 主 SP 常驻区（死守 1500–2500 Token）</text>
+  <text x="805" y="109" font-size="11" font-weight="700" fill="#2b6cb0">每轮常驻 ｜ 全局不变量</text>
+  <text x="348" y="131" font-size="11.5" fill="#4a5568">只留：追问阈值（≤1轮2问）、五层状态优先级、四级工具路由锁、生图五元组与禁否定词、VLM 四项红线</text>
+
+  <!-- 层 2：按需 Skill 与 DESIGN.md -->
+  <rect x="328" y="162" width="620" height="68" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="328" y="162" width="8" height="68" rx="4" fill="#319795"/>
+  <text x="348" y="187" font-size="13" font-weight="700" fill="#1f2a33">2. 垂类 Skill 与品牌契约 DESIGN.md（按需加载）</text>
+  <text x="805" y="187" font-size="11" font-weight="700" fill="#2c7a7b">命中挂载 ｜ 零闲置干扰</text>
+  <text x="348" y="209" font-size="11.5" fill="#4a5568">承载：小红书套图节奏、电商大促主图版式、UI 设计 Token 色板、各行业反套路构图词库与正反 Few-Shot</text>
+
+  <!-- 层 3：Tool Schema 与布局原语 -->
+  <rect x="328" y="240" width="620" height="68" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="328" y="240" width="8" height="68" rx="4" fill="#dd6b20"/>
+  <text x="348" y="265" font-size="13" font-weight="700" fill="#1f2a33">3. Tool Schema 强类型契约与高层布局原语</text>
+  <text x="805" y="265" font-size="11" font-weight="700" fill="#c05621">接口自解释 ｜ 消除心算</text>
+  <text x="348" y="287" font-size="11.5" fill="#4a5568">承载：参考图意图枚举（subject / layout / style）、九宫格与流式栈参数（anchor / gap_px 替代裸算 x,y）</text>
+
+  <!-- 层 4：Harness 后置确定性守卫 -->
+  <rect x="328" y="318" width="620" height="70" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="328" y="318" width="8" height="70" rx="4" fill="#2f855a"/>
+  <text x="348" y="343" font-size="13" font-weight="700" fill="#1f2a33">4. Harness 代码守卫与渲染引擎校验（100% 确定性拦截）</text>
+  <text x="805" y="343" font-size="11" font-weight="700" fill="#276749">代码硬算 ｜ 结构化报错</text>
+  <text x="348" y="365" font-size="11.5" fill="#4a5568">承载：文字图层越界检测、人脸框碰撞检测、WCAG 明暗对比度（&lt;4.5:1 自动微调底色或抛错重排）、宽高比白名单</text>
+</svg>
