@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f1-sub { font-size: 12px; fill: #64748b; }
+    .f1-zone { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
+    .f1-h { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f1-p { font-size: 11px; fill: #334155; }
+    .f1-muted { font-size: 10.5px; fill: #64748b; }
+    .f1-code { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+    .f1-tag { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect class="f1-bg" x="0" y="0" width="1120" height="620" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="619" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f1-title">awesome-design-md（134 个品牌 · 4.08 MB）两代 Schema 演进与三层契约解剖</text>
+  <text x="32" y="56" class="f1-sub">基于 HEAD 990a5dc 全量扫描：从纯自然语言视觉散文演进为「YAML Token 图谱 + 符号插值视觉修辞 + 显式未知边界」</text>
+
+  <!-- Top Contrast Bar: AGENTS.md vs DESIGN.md -->
+  <rect x="28" y="74" width="1064" height="58" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="40" y="84" width="500" height="38" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="52" y="107" class="f1-p"><tspan font-weight="700" fill="#0f172a">AGENTS.md</tspan>（Coding Agent）：定义构建命令、目录拓扑与工程测试红线（How to Build）</text>
+  <rect x="554" y="84" width="526" height="38" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="566" y="107" class="f1-p"><tspan font-weight="700" fill="#1d4ed8">DESIGN.md</tspan>（Design Agent）：定义视觉氛围、Token 阶梯、组件绑定与禁区（How to Feel）</text>
+
+  <!-- Left Column: Corpus & Evolution -->
+  <rect x="28" y="148" width="388" height="444" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="170" class="f1-zone" fill="#334155">全库 134 份样本分布与两代 Schema 演进</text>
+
+  <!-- Gen 1 Card -->
+  <rect x="44" y="184" width="356" height="118" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <rect x="44" y="184" width="356" height="24" rx="8" fill="#64748b"/>
+  <text x="56" y="200" class="f1-tag">一代格式 · 纯 Markdown 九段式（10 个品牌 · 7.5%）</text>
+  <text x="56" y="224" class="f1-p">· 单文件均值 20.5 KB（lovable / spotify / runwayml / tesla）</text>
+  <text x="56" y="244" class="f1-p">· 固定 9 节：Atmosphere → Colors → Typography → Components</text>
+  <text x="56" y="262" class="f1-p">  → Layout → Elevation → Do&apos;s &amp; Don&apos;ts → Responsive → Prompt</text>
+  <text x="56" y="284" class="f1-muted">局限：裸 Hex 色值散落正文，程序难以直接解析校验或联动换肤</text>
+
+  <!-- Evolution Arrow -->
+  <line x1="222" y1="302" x2="222" y2="332" stroke="#2563eb" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+  <text x="234" y="321" class="f1-code" fill="#1d4ed8">结构化升级（占比 92.5%）</text>
+
+  <!-- Gen 2 Card -->
+  <rect x="44" y="336" width="356" height="132" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="44" y="336" width="356" height="24" rx="8" fill="#2563eb"/>
+  <text x="56" y="352" class="f1-tag">二代格式 · YAML + {token} 符号插值（124 个品牌 · 92.5%）</text>
+  <text x="56" y="376" class="f1-p">· 单文件均值 31.0 KB，峰值 44.9 KB（huggingface / mintlify）</text>
+  <text x="56" y="396" class="f1-p">· 头部 YAML 抽离 colors / typography / spacing / components</text>
+  <text x="56" y="416" class="f1-p">· 正文以 {colors.primary} 等符号指针引用，彻底解耦语义与数值</text>
+  <text x="56" y="436" class="f1-p">· Pro 批次（44+ 份）新增 Known Gaps 章节标注观测盲区</text>
+  <text x="56" y="456" class="f1-muted">代表：linear.app / apple / figma / ferrari / openai / dell-1996</text>
+
+  <!-- Cross-category Card -->
+  <rect x="44" y="482" width="356" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="503" class="f1-h">跨品类审美样本覆盖（远超单一 SaaS 模板）</text>
+  <text x="56" y="523" class="f1-p">· 开发者与 AI：Linear 极暗工程风、OpenAI 学术刊物风</text>
+  <text x="56" y="542" class="f1-p">· 创意与奢侈品：Figma 黑白框+粉彩便签、Ferrari 明暗对照留白</text>
+  <text x="56" y="561" class="f1-p">· 复古考古系列：Dell 1996 手剪 GIF 贴纸、Nintendo 2001 金属面板</text>
+
+  <!-- Connector from Gen 2 to Right Anatomy -->
+  <line x1="400" y1="402" x2="444" y2="402" stroke="#2563eb" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+
+  <!-- Right Column: 3-Layer Anatomy of Gen 2 DESIGN.md -->
+  <rect x="448" y="148" width="644" height="444" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="466" y="170" class="f1-zone" fill="#334155">二代 DESIGN.md 单文件内部三层契约解剖（以 Linear / OpenAI 样本为例）</text>
+
+  <!-- Layer 1: YAML Deterministic Tokens -->
+  <rect x="466" y="184" width="608" height="128" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="466" y="184" width="608" height="24" rx="8" fill="#1d4ed8"/>
+  <text x="480" y="200" class="f1-tag">第 1 层 · YAML 确定性 Token 契约层（机器可直读 · Linter 可校验 · 画布属性可绑定）</text>
+
+  <rect x="480" y="218" width="284" height="82" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="492" y="236" class="f1-h">原子视觉阶梯（Atomic Scales）</text>
+  <text x="492" y="254" class="f1-code">colors: canvas(#010102), surface-1..4</text>
+  <text x="492" y="271" class="f1-code">typography: display-xl(80px, -3.0px)</text>
+  <text x="492" y="288" class="f1-code">rounded: 4..24px | spacing: 4px 基准</text>
+
+  <rect x="776" y="218" width="284" height="82" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="788" y="236" class="f1-h">组件符号指针绑定（Component Refs）</text>
+  <text x="788" y="254" class="f1-code">button-primary:</text>
+  <text x="788" y="271" class="f1-code">  backgroundColor: &quot;{colors.primary}&quot;</text>
+  <text x="788" y="288" class="f1-code">  typography: &quot;{typography.button}&quot;</text>
+
+  <!-- Layer 2: Markdown Visual Rhetoric & Anti-Patterns -->
+  <rect x="466" y="324" width="608" height="146" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <rect x="466" y="324" width="608" height="24" rx="8" fill="#0d9488"/>
+  <text x="480" y="340" class="f1-tag">第 2 层 · Markdown 视觉修辞与装配语法层（向 LLM 传递质感、空间节奏与审美禁区）</text>
+
+  <rect x="480" y="358" width="284" height="100" rx="6" fill="#ffffff" stroke="#5eead4"/>
+  <text x="492" y="376" class="f1-h">正向氛围、空间节奏与材质隐喻</text>
+  <text x="492" y="395" class="f1-p">· 留白哲学：极暗画布本身即留白，靠表面抬升分段</text>
+  <text x="492" y="414" class="f1-p">· 深度语法：4 级炭黑阶梯 + 1px 发丝线，拒用投影</text>
+  <text x="492" y="433" class="f1-p">· 字体策略：大标题激进负字距（-3px），眉题正字距</text>
+  <text x="492" y="450" class="f1-muted">补齐纯 JSON 色板丢失的「为什么这么配」</text>
+
+  <rect x="776" y="358" width="284" height="100" rx="6" fill="#ffffff" stroke="#5eead4"/>
+  <text x="788" y="376" class="f1-h">Do&apos;s and Don&apos;ts（负向审美护栏）</text>
+  <text x="788" y="395" class="f1-p">· 禁做浅色背景页，禁用纯黑 #000000 替代 #010102</text>
+  <text x="788" y="414" class="f1-p">· 禁引入第二高饱和色彩，禁把品牌紫铺作卡片底色</text>
+  <text x="788" y="433" class="f1-p">· 禁加弥散渐变光斑，禁将主按钮改成胶囊圆角</text>
+  <text x="788" y="450" class="f1-muted">直接阻断生成模型「讨好式乱加戏」的均值回归</text>
+
+  <!-- Layer 3: Epistemic Boundaries & Iteration Protocol -->
+  <rect x="466" y="482" width="608" height="96" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="466" y="482" width="608" height="24" rx="8" fill="#d97706"/>
+  <text x="480" y="498" class="f1-tag">第 3 层 · 认知边界与局部迭代协议层（防幻觉污染与控制改动爆炸半径）</text>
+  <text x="480" y="525" class="f1-p"><tspan font-weight="700" fill="#92400e">Known Gaps（显式未知边界）：</tspan>声明未捕获的交互态、报错态与登录后页面范围，防止 Agent 将猜测固化为假规范</text>
+  <text x="480" y="546" class="f1-p"><tspan font-weight="700" fill="#92400e">Iteration Guide（局部迭代契约）：</tspan>每次修改仅锁定单一具名组件符号引用，避免牵一发动全身破坏既有版式</text>
+  <text x="480" y="566" class="f1-muted">对应设计 Agent 的两大核心诉求：逆向提取不乱编、局部修订不重绘</text>
+</svg>

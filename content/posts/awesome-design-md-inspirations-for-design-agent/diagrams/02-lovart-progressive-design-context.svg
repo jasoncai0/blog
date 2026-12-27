@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f2-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <style>
+    .f2-bg { fill: #ffffff; }
+    .f2-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f2-sub { font-size: 12px; fill: #64748b; }
+    .f2-zone { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
+    .f2-h { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f2-p { font-size: 11px; fill: #334155; }
+    .f2-muted { font-size: 10.5px; fill: #64748b; }
+    .f2-code { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+    .f2-tag { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect class="f2-bg" x="0" y="0" width="1120" height="640" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="639" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f2-title">面向 Lovart 设计 Agent 的视觉上下文分层披露（L0/L1/L2）与协同画布绑定</text>
+  <text x="32" y="56" class="f2-sub">按 Discovery → Activation → Execution 拆解 31 KB 品牌规范，并通过 {brand.*} 符号指针支撑画布级局部精修</text>
+
+  <!-- Left Source Box: Brand Design Spec -->
+  <rect x="28" y="82" width="234" height="304" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="28" y="82" width="234" height="28" rx="10" fill="#334155"/>
+  <text x="44" y="100" class="f2-tag">跨域 Brand Design Spec 资产</text>
+  <text x="44" y="128" class="f2-h">从 Web 扩展至全平面设计维度</text>
+  <text x="44" y="150" class="f2-p">1. 语义色板与透明度派生阶梯</text>
+  <text x="44" y="170" class="f2-p">2. 中英文字体层级与负字距曲线</text>
+  <text x="44" y="190" class="f2-p">3. 版式网格、出血位与留白密度</text>
+  <text x="44" y="210" class="f2-p">4. 摄影布光、机位与材质渲染词典</text>
+  <text x="44" y="230" class="f2-p">5. 多画幅延展规则（海报/轮播/包装）</text>
+  <text x="44" y="250" class="f2-p">6. Do&apos;s &amp; Don&apos;ts 负向审美禁区</text>
+  <text x="44" y="270" class="f2-p">7. Known Gaps 未定义探索留白区</text>
+
+  <rect x="40" y="290" width="210" height="82" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="50" y="310" class="f2-h" fill="#be123c">为什么不能整份硬塞？</text>
+  <text x="50" y="329" class="f2-p" fill="#9f1239">· 单份 ~31 KB（约 8k–10k tok）</text>
+  <text x="50" y="346" class="f2-p" fill="#9f1239">· 多品牌对比 + 长会话多步套图</text>
+  <text x="50" y="363" class="f2-p" fill="#9f1239">  极易挤占画布状态并稀释注意力</text>
+
+  <!-- Arrows from Left to L0/L1/L2 -->
+  <line x1="262" y1="126" x2="294" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+  <line x1="262" y1="232" x2="294" y2="232" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f2-arr-blue)"/>
+  <line x1="262" y1="336" x2="294" y2="336" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f2-arr-teal)"/>
+
+  <!-- Center Progressive Tiers -->
+  <!-- L0 -->
+  <rect x="298" y="82" width="474" height="88" rx="9" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <rect x="298" y="82" width="474" height="24" rx="9" fill="#475569"/>
+  <text x="312" y="98" class="f2-tag">L0 · Discovery 发现路由态（~80–120 Tokens / 品牌）</text>
+  <text x="312" y="123" class="f2-p"><tspan font-weight="700">载荷：</tspan>调性一句话摘要 + 主色/背景对比度指纹 + 字体气质标签 + 适用媒介品类</text>
+  <text x="312" y="143" class="f2-p"><tspan font-weight="700">职责：</tspan>在数十个团队 Brand Kit 或内置美学先验库中低成本完成意图匹配与风格选型</text>
+  <text x="312" y="161" class="f2-muted">对应 DESIGN.md 的 frontmatter.description + 主色指纹</text>
+
+  <!-- L1 -->
+  <rect x="298" y="184" width="474" height="98" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="298" y="184" width="474" height="24" rx="9" fill="#2563eb"/>
+  <text x="312" y="200" class="f2-tag">L1 · Activation 全案激活态（~600–1000 Tokens · 稳定前缀命中 KV Cache）</text>
+  <text x="312" y="225" class="f2-p"><tspan font-weight="700">载荷：</tspan>核心色彩语义角色表 + 字阶比例总表 + 空间留白原则 + Do&apos;s &amp; Don&apos;ts 负向红线</text>
+  <text x="312" y="245" class="f2-p"><tspan font-weight="700">职责：</tspan>贯穿一次营销战役全案拆解（Logo / 主海报 / 社媒九宫格 / 包装），锁定跨物料一致性</text>
+  <text x="312" y="267" class="f2-muted">固定在会话 System/Context 前缀，多步工具调用零重复计费</text>
+
+  <!-- L2 -->
+  <rect x="298" y="296" width="474" height="90" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="298" y="296" width="474" height="24" rx="9" fill="#0d9488"/>
+  <text x="312" y="312" class="f2-tag">L2 · Execution 执行切片态（按当前步骤与目标画幅动态按需拉取）</text>
+  <text x="312" y="337" class="f2-p">· 生图步：拉取「光影材质与构图几何切片」  |  · 排版步：拉取「字距替换与网格对齐切片」</text>
+  <text x="312" y="357" class="f2-p">· 精修步：拉取「单组件状态 Token 切片」  |  · 延展步：拉取「多尺寸折叠与安全区切片」</text>
+  <text x="312" y="376" class="f2-muted">用完即释放，避免无关组件细则干扰当前步骤的生成精度</text>
+
+  <!-- Arrows from Center to Right Runtime -->
+  <line x1="772" y1="126" x2="806" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#f2-arr)"/>
+  <line x1="772" y1="232" x2="806" y2="232" stroke="#2563eb" stroke-width="1.6" marker-end="url(#f2-arr-blue)"/>
+  <line x1="772" y1="340" x2="806" y2="340" stroke="#0d9488" stroke-width="1.6" marker-end="url(#f2-arr-teal)"/>
+
+  <!-- Right Box: Lovart Agent Runtime -->
+  <rect x="810" y="82" width="282" height="304" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <rect x="810" y="82" width="282" height="28" rx="10" fill="#0f172a"/>
+  <text x="826" y="100" class="f2-tag">Lovart Agent 运行时消费侧</text>
+
+  <rect x="824" y="122" width="254" height="68" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="836" y="142" class="f2-h">风格路由与混血派生器</text>
+  <text x="836" y="160" class="f2-p">扫描 L0 召回 Top-K 先验，支持组合</text>
+  <text x="836" y="176" class="f2-p">派生本次项目专属规范快照</text>
+
+  <rect x="824" y="202" width="254" height="72" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="836" y="222" class="f2-h">Brief-to-Execution 规划器</text>
+  <text x="836" y="240" class="f2-p">驻留 L1 全局视觉骨架，统一规划</text>
+  <text x="836" y="257" class="f2-p">整套交付物的色彩配比与视觉节奏</text>
+
+  <rect x="824" y="286" width="254" height="84" rx="7" fill="#ffffff" stroke="#5eead4"/>
+  <text x="836" y="306" class="f2-h">专业执行子工具（Skill / MCP）</text>
+  <text x="836" y="324" class="f2-p">图像生成 / 矢量排版 / 抠图合成 /</text>
+  <text x="836" y="341" class="f2-p">画布巡检仅挂载各自所需的 L2 切片</text>
+  <text x="836" y="358" class="f2-code" fill="#0f766e">Token 消耗降低 70%+，指令遵循更稳</text>
+
+  <!-- Arrows down to Collaborative Canvas -->
+  <line x1="145" y1="386" x2="145" y2="424" stroke="#0d9488" stroke-width="1.8" marker-end="url(#f2-arr-teal)"/>
+  <line x1="951" y1="386" x2="951" y2="424" stroke="#2563eb" stroke-width="1.8" marker-end="url(#f2-arr-blue)"/>
+  <text x="158" y="410" class="f2-code" fill="#0f766e">YAML Token 树映射为画布样式变量表</text>
+  <text x="720" y="410" class="f2-code" fill="#1d4ed8">Agent 产物带符号指针写入画布节点</text>
+
+  <!-- Bottom Layer: CRDT Collaborative Canvas -->
+  <rect x="28" y="428" width="1064" height="186" rx="10" fill="#f0fdfa" fill-opacity="0.65" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="46" y="450" class="f2-zone" fill="#0f766e">CRDT 协同画布层 · 基于 {brand.*} 符号指针实现「Revise, Don&apos;t Rebuild（局部精修不重绘）」</text>
+
+  <!-- Bottom Card 1 -->
+  <rect x="46" y="464" width="324" height="134" rx="8" fill="#ffffff" stroke="#0d9488"/>
+  <text x="60" y="486" class="f2-h">1. 图层属性符号化绑定（解耦值与角色）</text>
+  <text x="60" y="507" class="f2-p">画布节点（背景板 / 标题层 / CTA / 装饰框）同时记录</text>
+  <text x="60" y="525" class="f2-p">渲染快照与语义指针：</text>
+  <text x="60" y="546" class="f2-code">bg.fill = &quot;{brand.colors.canvas}&quot;</text>
+  <text x="60" y="564" class="f2-code">title.style = &quot;{brand.typography.display}&quot;</text>
+  <text x="60" y="582" class="f2-code">cta.radius = &quot;{brand.rounded.md}&quot;</text>
+
+  <!-- Bottom Card 2 -->
+  <rect x="398" y="464" width="324" height="134" rx="8" fill="#ffffff" stroke="#0d9488"/>
+  <text x="412" y="486" class="f2-h">2. 套图级确定性换肤（零重绘漂移）</text>
+  <text x="412" y="507" class="f2-p">当用户要求「把整组宣发物料从极暗科技风切到暖羊皮纸</text>
+  <text x="412" y="525" class="f2-p">风」时，无需把十余张海报重新丢回生图模型抽卡：</text>
+  <text x="412" y="547" class="f2-p">· 热替换底层 Token 映射表（#010102 → #f7f4ed）</text>
+  <text x="412" y="566" class="f2-p">· 矢量层、文字层、边框与容器圆角毫秒级同步收敛</text>
+  <text x="412" y="585" class="f2-muted">仅主体位图按新光影切片做受控重打光</text>
+
+  <!-- Bottom Card 3 -->
+  <rect x="750" y="464" width="324" height="134" rx="8" fill="#ffffff" stroke="#0d9488"/>
+  <text x="764" y="486" class="f2-h">3. 框选局部重绘的上下文锚定</text>
+  <text x="764" y="507" class="f2-p">用户框选画布上某一个卡片或副标题做局部改稿时：</text>
+  <text x="764" y="529" class="f2-p">· 自动读取父容器表面层级（如 surface-1 之上抬升一级）</text>
+  <text x="764" y="548" class="f2-p">· 自动挂载该节点关联的 L2 局部规范与 Don&apos;ts 禁区</text>
+  <text x="764" y="567" class="f2-p">· 产物写回原坐标，色温、留白、描边粗细与周围零割裂</text>
+  <text x="764" y="585" class="f2-muted">直接兑现 Iteration Guide 的单组件隔离迭代原则</text>
+</svg>

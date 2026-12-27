@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560"
+     font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="f3-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f3-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-bg { fill: #ffffff; }
+    .f3-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 12px; fill: #64748b; }
+    .f3-h { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f3-p { font-size: 11px; fill: #334155; }
+    .f3-muted { font-size: 10.5px; fill: #64748b; }
+    .f3-code { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+    .f3-tag { font-size: 11px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect class="f3-bg" x="0" y="0" width="1120" height="560" rx="12"/>
+  <rect x="0.5" y="0.5" width="1119" height="559" rx="12" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="f3-title">Lovart 设计 Agent 美学自进化飞轮：逆向提取、双层画布巡检与记忆沉淀</text>
+  <text x="32" y="56" class="f3-sub">将 awesome-design-md 的静态社区经验转化为「参考输入反编译 → 套图生成 → 确定性+语义双层校验 → 人工改稿回写」动态闭环</text>
+
+  <!-- Stage 1: Cold Start & Reverse Compiler -->
+  <rect x="28" y="84" width="244" height="310" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="84" width="244" height="28" rx="10" fill="#2563eb"/>
+  <text x="42" y="102" class="f3-tag">① 冷启动路由与逆向审美编译</text>
+
+  <rect x="40" y="124" width="220" height="118" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="50" y="143" class="f3-h">路径 A：模糊 Brief 先验召回</text>
+  <text x="50" y="162" class="f3-p">· 建设跨平面/包装/社媒/Web 的</text>
+  <text x="50" y="179" class="f3-p">  结构化美学先验库（Aesthetic Priors）</text>
+  <text x="50" y="198" class="f3-p">· 支持多风格正交混血（如借某品牌</text>
+  <text x="50" y="215" class="f3-p">  的暖色纸感 + 另一品牌的紧凑字阶）</text>
+  <text x="50" y="233" class="f3-muted">解决非专业用户「说不出术语」痛点</text>
+
+  <rect x="40" y="254" width="220" height="126" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="50" y="273" class="f3-h">路径 B：参考图/URL 逆向编译</text>
+  <text x="50" y="292" class="f3-p">· 视觉聚类提取主辅色、对比度与留白比</text>
+  <text x="50" y="310" class="f3-p">· VLM 归纳氛围叙事、光影与反模式</text>
+  <text x="50" y="328" class="f3-p">· 未观测场景强制写入 Known Gaps，</text>
+  <text x="50" y="345" class="f3-p">  不把单张参考图的偶然特征写死</text>
+  <text x="50" y="368" class="f3-code" fill="#1d4ed8">Reverse Design Compiler Skill</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="272" y1="238" x2="296" y2="238" stroke="#2563eb" stroke-width="1.8" marker-end="url(#f3-arr-blue)"/>
+
+  <!-- Stage 2: Editable Brand Kit & Multi-asset Generation -->
+  <rect x="300" y="84" width="244" height="310" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="300" y="84" width="244" height="28" rx="10" fill="#0d9488"/>
+  <text x="314" y="102" class="f3-tag">② 可编辑规范确认与套图编排</text>
+
+  <rect x="312" y="124" width="220" height="118" rx="7" fill="#ffffff" stroke="#5eead4"/>
+  <text x="322" y="143" class="f3-h">项目级 Editable Brand Kit</text>
+  <text x="322" y="162" class="f3-p">· 在画布侧栏把 DESIGN.md 渲染为</text>
+  <text x="322" y="179" class="f3-p">  可视化色卡、字阶预览与红线开关</text>
+  <text x="322" y="198" class="f3-p">· 人类设计师可在生图前直接微调</text>
+  <text x="322" y="215" class="f3-p">  Token 或增删 Don&apos;ts 条目</text>
+  <text x="322" y="233" class="f3-muted">先对齐审美契约，再启动重算力生成</text>
+
+  <rect x="312" y="254" width="220" height="126" rx="7" fill="#ffffff" stroke="#5eead4"/>
+  <text x="322" y="273" class="f3-h">多物料并发落入协同画布</text>
+  <text x="322" y="292" class="f3-p">· 共享同一份 L1 视觉骨架并发扩展：</text>
+  <text x="322" y="310" class="f3-p">  Logo → 主海报 → 社媒轮播 → 包装</text>
+  <text x="322" y="328" class="f3-p">· 所有版式容器与文字图层自动挂载</text>
+  <text x="322" y="345" class="f3-p">  {brand.*} 语义指针</text>
+  <text x="322" y="368" class="f3-code" fill="#0f766e">Brief-to-Canvas Execution</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="544" y1="220" x2="568" y2="220" stroke="#0d9488" stroke-width="1.8" marker-end="url(#f3-arr-teal)"/>
+
+  <!-- Stage 3: Dual-Layer Canvas Check-Up -->
+  <rect x="572" y="84" width="256" height="310" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="572" y="84" width="256" height="28" rx="10" fill="#d97706"/>
+  <text x="586" y="102" class="f3-tag">③ Canvas Check-Up 双层画布巡检</text>
+
+  <rect x="584" y="124" width="232" height="108" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="594" y="143" class="f3-h">第一道：确定性 Token Linter</text>
+  <text x="594" y="162" class="f3-p">· 零 LLM 成本扫描画布节点树：</text>
+  <text x="594" y="180" class="f3-p">· 捕获色板外野色值、WCAG 对比度不足</text>
+  <text x="594" y="198" class="f3-p">· 校验字号/圆角/边距偏离阶梯及主色超标</text>
+  <text x="594" y="218" class="f3-code" fill="#b45309">毫秒级硬规则拦截</text>
+
+  <rect x="584" y="242" width="232" height="108" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="594" y="261" class="f3-h">第二道：VLM 负向红线 Critic</text>
+  <text x="594" y="280" class="f3-p">· 拿 Do&apos;s &amp; Don&apos;ts 逐条比对画布渲染图</text>
+  <text x="594" y="298" class="f3-p">· 抓出乱加渐变光斑、错误材质肌理、</text>
+  <text x="594" y="316" class="f3-p">  主体拥挤等无法仅靠 CSS 属性判断的漂移</text>
+  <text x="594" y="336" class="f3-code" fill="#b45309">语义级审美纠偏</text>
+
+  <!-- Inner Targeted Revision Loop back from 3 to 2 -->
+  <path d="M 572 366 L 548 366" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#f3-arr-amber)"/>
+  <text x="586" y="374" class="f3-code" fill="#92400e">巡检未过 → 触发局部定向修复</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="828" y1="238" x2="852" y2="238" stroke="#475569" stroke-width="1.8" marker-end="url(#f3-arr)"/>
+
+  <!-- Stage 4: Human Refinement & Memory Write-back -->
+  <rect x="856" y="84" width="236" height="310" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <rect x="856" y="84" width="236" height="28" rx="10" fill="#334155"/>
+  <text x="870" y="102" class="f3-tag">④ 协同改稿捕获与资产自进化</text>
+
+  <rect x="868" y="124" width="212" height="118" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="878" y="143" class="f3-h">人在回路画布 Diff 捕获</text>
+  <text x="878" y="162" class="f3-p">· 对比 Agent 初稿与设计师定稿</text>
+  <text x="878" y="180" class="f3-p">  在协同画布上的属性变更轨迹：</text>
+  <text x="878" y="199" class="f3-p">  字距压缩、饱和度下调、圆角统一、</text>
+  <text x="878" y="216" class="f3-p">  删除多余装饰元素等高频动作</text>
+
+  <rect x="868" y="254" width="212" height="126" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="878" y="273" class="f3-h">增量补丁回写资产树与 Memory</text>
+  <text x="878" y="292" class="f3-p">· 生成增量 Patch 更新团队 Brand Kit</text>
+  <text x="878" y="310" class="f3-p">· 将高频删除项提炼为新 Don&apos;ts 条目</text>
+  <text x="878" y="328" class="f3-p">· 沉淀用户个人审美偏好画像，</text>
+  <text x="878" y="345" class="f3-p">  跨会话自动继承，越用越省改稿轮次</text>
+  <text x="878" y="368" class="f3-code" fill="#334155">Asset Tree + User Memory</text>
+
+  <!-- Flywheel Return Loop at Bottom -->
+  <path d="M 974 394 L 974 476 L 150 476 L 150 398" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f3-arr-blue)"/>
+
+  <rect x="216" y="432" width="688" height="88" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="236" y="458" class="f3-h" fill="#1e3a8a">复利飞轮：把一次性改稿经验固化为可检索、可校验、可演进的品牌视觉资产</text>
+  <text x="236" y="480" class="f3-p" fill="#1e40af">1. 团队空间沉淀：每次战役定稿都让 Brand Design Spec 的 Known Gaps 更少、Don&apos;ts 边界更准</text>
+  <text x="236" y="500" class="f3-p" fill="#1e40af">2. 个人记忆沉淀：设计师无需每开新会话重复强调「不要纯白底、不要胶囊按钮、标题字距收紧」</text>
+</svg>
