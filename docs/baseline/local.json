@@ -233,6 +233,15 @@
   "pre": 6,
   "table": 13
  },
+ "awesome-design-md-inspirations-for-design-agent": {
+  "figure": 3,
+  "h1": 1,
+  "h2": 8,
+  "h3": 0,
+  "hr": 7,
+  "pre": 0,
+  "table": 2
+ },
  "bge-ann-vector-retrieval": {
   "figure": 9,
   "h1": 1,
@@ -296,6 +305,15 @@
   "pre": 7,
   "table": 10
  },
+ "claude-code-compaction-pyramid": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 4,
+  "h3": 6,
+  "hr": 0,
+  "pre": 6,
+  "table": 2
+ },
  "claude-code-deep-research": {
   "figure": 5,
   "h1": 1,
@@ -326,11 +344,38 @@
  "claude-code-interview-25": {
   "figure": 4,
   "h1": 1,
-  "h2": 9,
+  "h2": 10,
   "h3": 32,
   "hr": 0,
   "pre": 2,
-  "table": 4
+  "table": 5
+ },
+ "claude-code-memory-and-prompt-architecture": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 4,
+  "h3": 10,
+  "hr": 0,
+  "pre": 2,
+  "table": 1
+ },
+ "claude-code-query-loop-and-recovery": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 4,
+  "h3": 9,
+  "hr": 0,
+  "pre": 5,
+  "table": 2
+ },
+ "claude-code-skills-and-multi-agent": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 4,
+  "h3": 9,
+  "hr": 0,
+  "pre": 6,
+  "table": 1
  },
  "cli-anything-agent-native-cli": {
   "figure": 4,
@@ -475,6 +520,15 @@
   "hr": 0,
   "pre": 0,
   "table": 14
+ },
+ "design-agent-sp-tuning": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 5,
+  "h3": 12,
+  "hr": 5,
+  "pre": 11,
+  "table": 2
  },
  "design-agent-visual-oss-and-v2-architecture": {
   "figure": 3,
@@ -1573,6 +1627,51 @@
   "hr": 0,
   "pre": 5,
   "table": 2
+ },
+ "openviking-architecture-overview-and-comparison": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 0,
+  "table": 2
+ },
+ "openviking-hierarchical-retrieval-and-vector-engine": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 5,
+  "h3": 13,
+  "hr": 0,
+  "pre": 0,
+  "table": 1
+ },
+ "openviking-server-control-plane-and-pitfalls": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 5,
+  "h3": 0,
+  "hr": 0,
+  "pre": 1,
+  "table": 1
+ },
+ "openviking-session-and-memory-evolution": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 5,
+  "h3": 4,
+  "hr": 0,
+  "pre": 1,
+  "table": 0
+ },
+ "openviking-vfs-and-ingestion-pipeline": {
+  "figure": 2,
+  "h1": 1,
+  "h2": 5,
+  "h3": 12,
+  "hr": 0,
+  "pre": 2,
+  "table": 1
  },
  "orca-agent-orchestration-tutorial": {
   "figure": 5,

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">Claude Code 无向量库双层记忆架构与读写完整闭环</title>
+<desc id="f1-d">左侧为 CLAUDE.md 六级加载、rules 路径匹配与 MEMORY.md 双截断；右侧为 extractMemories Fork 写入与 Sonnet 并行选 Top-5 及 2 天老化核验闭环。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f1-sub { font-size: 12.5px; fill: #475569; }
+  .f1-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f1-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f1-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f1-cb { font-size: 11.5px; fill: #334155; }
+  .f1-cm { font-size: 10.8px; fill: #64748B; }
+  .f1-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f1-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f1-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f1-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f1-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f1-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="759" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f1-title">Claude Code 无向量库双层记忆架构：静态六级声明 + 动态读写闭环</text>
+<text x="32" y="60" class="f1-sub">零 Embedding、零向量库：静态规则靠目录爬树与 Glob 按需挂载，动态经验靠四类型 Schema、Fork 抽取与 Sonnet 阅读选 Top-5</text>
+
+<!-- Left Half: Static Layer (x=28, w=540) -->
+<rect x="28" y="82" width="540" height="626" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="44" y="96" width="260" height="26" rx="13" fill="#1E293B"/>
+<text x="174" y="114" text-anchor="middle" class="f1-badge">A. 静态声明层：CLAUDE.md 六级体系</text>
+
+<!-- 6 Layers Stack -->
+<rect x="44" y="136" width="508" height="236" rx="8" fill="#FFFFFF" stroke="#94A3B8" filter="url(#f1-sh)"/>
+<text x="60" y="160" class="f1-ct">向上爬树至根目录，自顶向下叠加拼入 System Prompt：</text>
+<rect x="60" y="172" width="476" height="28" rx="5" fill="#F1F5F9"/>
+<text x="72" y="190" class="f1-code-sm">L1 Managed   系统受管目录（企业管理员强制安全红线）</text>
+<rect x="60" y="204" width="476" height="28" rx="5" fill="#EFF6FF"/>
+<text x="72" y="222" class="f1-code-sm">L2 User      ~/.claude/CLAUDE.md（跨项目个人全局习惯）</text>
+<rect x="60" y="236" width="476" height="28" rx="5" fill="#EFF6FF"/>
+<text x="72" y="254" class="f1-code-sm">L3 Project   仓库根及子目录 CLAUDE.md（签入 Git 团队共享）</text>
+<rect x="60" y="268" width="476" height="28" rx="5" fill="#F1F5F9"/>
+<text x="72" y="286" class="f1-code-sm">L4 Local     CLAUDE.local.md（不进 Git，本机沙盒私有配置）</text>
+<rect x="60" y="300" width="476" height="28" rx="5" fill="#ECFDF5"/>
+<text x="72" y="318" class="f1-code-sm">L5 AutoMem   ~/.claude/projects/&lt;p&gt;/memory/MEMORY.md 索引</text>
+<rect x="60" y="332" width="476" height="28" rx="5" fill="#ECFDF5"/>
+<text x="72" y="350" class="f1-code-sm">L6 TeamMem   memory/team/（团队共享 AI 学习偏好，开关门控）</text>
+
+<!-- 200-line inflection & .claude/rules -->
+<rect x="44" y="388" width="508" height="156" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="60" y="413" class="f1-ct">注意力稀释拐点与 .claude/rules/ 路径作用域按需加载</text>
+<text x="60" y="437" class="f1-cb">• SFEIR 实测遵守率：单文件 ≤200 行达 92%，超 400 行跌至 70%</text>
+<text x="60" y="459" class="f1-cb">• 拆分为 30 行模块放入 .claude/rules/*.md，遵守率升至 96%：</text>
+<rect x="60" y="471" width="476" height="30" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="72" y="490" class="f1-code-sm">frontmatter: paths: ["**/*.tsx"] → 仅触碰匹配文件时才注入</text>
+<text x="60" y="525" class="f1-cm">• 支持 @AGENTS.md 跨工具单文件复用；每 3–6 个月狠删过时旧规则</text>
+
+<!-- MEMORY.md Dual Truncation -->
+<rect x="44" y="560" width="508" height="132" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#f1-sh)"/>
+<text x="60" y="585" class="f1-ct">MEMORY.md 常驻目录双保险截断（防长行索引炸弹）</text>
+<text x="60" y="609" class="f1-cb">线上实测极端样本：p100 observed = 197KB under 200 lines</text>
+<text x="60" y="633" class="f1-code-sm">MAX_ENTRYPOINT_LINES = 200  |  MAX_ENTRYPOINT_BYTES = 25_000</text>
+<text x="60" y="657" class="f1-cm">索引常驻 System Prompt（仅放标题与一句话指针），正文独立文件按需读；</text>
+<text x="60" y="675" class="f1-cm">任一维度超限即截断并追加 WARNING，防止模型误以为看到了全量目录。</text>
+
+<!-- Right Half: Dynamic Auto-Memory Closed Loop (x=588, w=664) -->
+<rect x="588" y="82" width="664" height="626" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
+<rect x="604" y="96" width="310" height="26" rx="13" fill="#059669"/>
+<text x="759" y="114" text-anchor="middle" class="f1-badge">B. 动态学习层：Auto-Memory 读写双闭环</text>
+
+<!-- Write Path (Top of Right Half) -->
+<rect x="604" y="136" width="632" height="256" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" filter="url(#f1-sh)"/>
+<text x="620" y="161" class="f1-ct">写入链路（每轮主循环 end_turn 后由 stopHook 后台异步触发）</text>
+
+<rect x="620" y="176" width="286" height="96" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="632" y="198" class="f1-code-sm">extractMemories (runForkedAgent)</text>
+<text x="632" y="219" class="f1-cb">字节级复刻主对话，零成本共享父级</text>
+<text x="632" y="239" class="f1-cb">Prompt Cache，主任务不分心不背税；</text>
+<text x="632" y="259" class="f1-cm">hasMemoryWritesSince 防同轮重复写</text>
+
+<line x1="906" y1="224" x2="932" y2="224" stroke="#059669" stroke-width="1.8" marker-end="url(#f1-arr-green)"/>
+
+<rect x="936" y="176" width="284" height="96" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+<text x="948" y="198" class="f1-ct">四类型封闭 Schema（严禁 any）</text>
+<text x="948" y="219" class="f1-code-sm">user · feedback · project · reference</text>
+<text x="948" y="239" class="f1-cb">强制写 Why + How to apply；</text>
+<text x="948" y="259" class="f1-cm">相对日期（周四）强制转 YYYY-MM-DD</text>
+
+<rect x="620" y="286" width="600" height="92" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+<text x="634" y="308" class="f1-ct">五类「活代码可推导信息」严禁入库（防定格成权威的错误）：</text>
+<text x="634" y="330" class="f1-cb">✕ 代码架构与文件路径  ✕ Git 提交历史  ✕ 已入库 Bug 修复方案  ✕ CLAUDE.md 已有项  ✕ 会话临时待办</text>
+<text x="634" y="354" class="f1-cm">跨多会话暴露的错误笔记与同主题碎片 → 交后台 Auto Dream（≥24h + ≥5 会话）离线对账纠错</text>
+
+<!-- Disk Storage Connector -->
+<line x1="920" y1="392" x2="920" y2="424" stroke="#059669" stroke-width="2" marker-end="url(#f1-arr-green)"/>
+<rect x="780" y="400" width="280" height="22" rx="6" fill="#D1FAE5"/>
+<text x="920" y="415" text-anchor="middle" class="f1-code-sm">落盘 *.md (3字段 frontmatter) + 更新索引</text>
+
+<!-- Read & Recall Path (Bottom of Right Half) -->
+<rect x="604" y="428" width="632" height="264" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#f1-sh)"/>
+<text x="620" y="453" class="f1-ct">召回与防过期注入链路（startRelevantMemoryPrefetch 与主模型并行起跑）</text>
+
+<rect x="620" y="468" width="190" height="106" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="632" y="490" class="f1-ct">1. 极速扫头 30 行</text>
+<text x="632" y="511" class="f1-code-sm">scanMemoryFiles()</text>
+<text x="632" y="531" class="f1-cb">只读前 30 行元数据</text>
+<text x="632" y="551" class="f1-cm">按 mtime 取最新 200 个</text>
+
+<line x1="810" y1="521" x2="830" y2="521" stroke="#2563EB" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+
+<rect x="834" y="468" width="196" height="106" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="846" y="490" class="f1-ct">2. Sonnet 严选 Top-5</text>
+<text x="846" y="511" class="f1-code-sm">sideQuery (max 256)</text>
+<text x="846" y="531" class="f1-cb">过滤 alreadySurfaced</text>
+<text x="846" y="551" class="f1-cm">去工具文档、留工具坑点</text>
+
+<line x1="1030" y1="521" x2="1050" y2="521" stroke="#2563EB" stroke-width="1.6" marker-end="url(#f1-arr-blue)"/>
+
+<rect x="1054" y="468" width="166" height="106" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+<text x="1066" y="490" class="f1-ct">3. 老化标签包裹</text>
+<text x="1066" y="511" class="f1-code-sm">system-reminder</text>
+<text x="1066" y="531" class="f1-cb">距今 ≥2 天自动加</text>
+<text x="1066" y="551" class="f1-cm">Stale 快照核验警告</text>
+
+<rect x="620" y="588" width="600" height="88" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="634" y="611" class="f1-ct">动手前核验铁律（Before recommending from memory）：</text>
+<text x="634" y="633" class="f1-cb">「记忆说 X 存在」≠「X 现在还存在」：凡涉及文件路径、函数名或开关，引用前必须先 stat / Grep 现行代码</text>
+<text x="634" y="656" class="f1-cm">时序收益：Sonnet 几百毫秒返回，主模型首轮响应前预取已就绪，端到端几乎零额外感知延迟</text>
+
+<text x="32" y="736" class="f1-foot">源码映射：claudemd.ts · truncateEntrypointContent (200行/25KB) · extractMemories · scanMemoryFiles (0..30行) · findRelevantMemories</text>
+</svg>

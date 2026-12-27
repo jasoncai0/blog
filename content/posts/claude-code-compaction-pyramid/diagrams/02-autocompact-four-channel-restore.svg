@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">Auto-Compact 全量重写与按半衰期分流的四通道状态恢复</title>
+<desc id="f2-d">展示 200 轮历史经 Micro-Compact 抽脂、三明治 9 节摘要、三大缓存清空后，通过 buildPostCompactMessages 与外部配置通道重建完整工作现场。</desc>
+<defs>
+<style>
+  .f2-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f2-sub { font-size: 12.5px; fill: #475569; }
+  .f2-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f2-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f2-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f2-cb { font-size: 11.5px; fill: #334155; }
+  .f2-cm { font-size: 10.8px; fill: #64748B; }
+  .f2-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f2-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f2-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f2-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f2-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f2-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f2-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f2-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="719" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f2-title">Auto-Compact 全量重写与按信息半衰期分流的四通道恢复</text>
+<text x="32" y="60" class="f2-sub">不保留最近 N 条碎片原文：全部历史一刀切重写为 9 节摘要，精确文件、持久规范与最新工具表各走独立通道无损归位</text>
+
+<!-- Stage 1: Left Column (x=28, w=252) -->
+<rect x="28" y="84" width="252" height="588" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="44" y="98" width="220" height="26" rx="6" fill="#334155"/>
+<text x="154" y="116" text-anchor="middle" class="f2-badge">阶段 1：200 轮膨胀历史预处理</text>
+
+<rect x="44" y="140" width="220" height="170" rx="8" fill="#FFFFFF" stroke="#94A3B8" filter="url(#f2-sh)"/>
+<text x="154" y="166" text-anchor="middle" class="f2-ct">压缩前原始 Messages</text>
+<text x="58" y="192" class="f2-cb">• 第 1–180 轮讨论与排错记录</text>
+<text x="58" y="214" class="f2-cb">• 第 181–200 轮近期编辑现场</text>
+<text x="58" y="236" class="f2-cb">• 大量几千行 Read / Grep 输出</text>
+<text x="58" y="262" class="f2-cm">注：全部 200 轮一视同仁送入，</text>
+<text x="58" y="280" class="f2-cm">不保留最近 20 轮半模糊原文</text>
+
+<line x1="154" y1="310" x2="154" y2="346" stroke="#475569" stroke-width="1.8" marker-end="url(#f2-arr)"/>
+
+<rect x="44" y="350" width="220" height="156" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" filter="url(#f2-sh)"/>
+<text x="154" y="376" text-anchor="middle" class="f2-ct">Micro-Compact 前置抽脂</text>
+<text x="58" y="402" class="f2-cb">先清空 Read/Bash/Grep/Edit</text>
+<text x="58" y="422" class="f2-cb">笨重工具体，仅留元数据占位，</text>
+<text x="58" y="442" class="f2-cb">防止摘要器自身被输入撑爆。</text>
+<text x="58" y="470" class="f2-cm">Kairos 模式可选落盘完整</text>
+<text x="58" y="488" class="f2-cm">transcript JSONL 供事后翻查</text>
+
+<!-- Arrow Stage 1 -> Stage 2 -->
+<line x1="280" y1="378" x2="314" y2="378" stroke="#2563EB" stroke-width="2" marker-end="url(#f2-arr-blue)"/>
+
+<!-- Stage 2: Summarizer (x=318, w=346) -->
+<rect x="318" y="84" width="346" height="588" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+<rect x="334" y="98" width="314" height="26" rx="6" fill="#2563EB"/>
+<text x="491" y="116" text-anchor="middle" class="f2-badge">阶段 2：同模型 200 行三明治摘要器</text>
+
+<rect x="334" y="138" width="314" height="54" rx="6" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="491" y="160" text-anchor="middle" class="f2-code-sm">顶部警告：CRITICAL: TEXT ONLY. NO TOOLS!</text>
+<text x="491" y="179" text-anchor="middle" class="f2-cm">防编码模型手痒偷调 Read/Bash 浪费唯一回合</text>
+
+<rect x="334" y="204" width="314" height="72" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="5,3"/>
+<text x="491" y="227" text-anchor="middle" class="f2-code">&lt;analysis&gt; 推理草稿区 &lt;/analysis&gt;</text>
+<text x="491" y="249" text-anchor="middle" class="f2-cb">供模型先梳理重要脉络，写完后直接正则剥离丢弃</text>
+
+<rect x="334" y="288" width="314" height="252" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#f2-sh)"/>
+<text x="491" y="313" text-anchor="middle" class="f2-code">&lt;summary&gt; 强制 9 固定章节 &lt;/summary&gt;</text>
+<text x="350" y="338" class="f2-cb">1. Primary Request &amp; Intent   2. Key Concepts</text>
+<text x="350" y="360" class="f2-cb">3. Files &amp; Code Sections      4. Errors &amp; Fixes</text>
+<text x="350" y="382" class="f2-cb">5. Problem Solving            7. Pending Tasks</text>
+<rect x="346" y="396" width="290" height="58" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+<text x="356" y="416" class="f2-ct">★ 6. All user messages（禁概括，逐条枚举）</text>
+<text x="356" y="437" class="f2-cm">锁死第 30/80/150 轮人类每一次中途改需求与新约束</text>
+<rect x="342" y="462" width="298" height="66" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+<text x="352" y="482" class="f2-ct">★ 8. Current Work（精确到文件与函数行）</text>
+<text x="352" y="503" class="f2-cm">+ 9. Optional Next Step（自动模式下禁塞反问句）</text>
+
+<rect x="334" y="552" width="314" height="44" rx="6" fill="#FEE2E2" stroke="#EF4444"/>
+<text x="491" y="578" text-anchor="middle" class="f2-code-sm">底部包夹：CRITICAL: Respond with TEXT ONLY!</text>
+
+<text x="491" y="624" text-anchor="middle" class="f2-cb">复用当前主模型（如 Opus）：保质量 + 命中 90% 缓存</text>
+
+<!-- Arrow Stage 2 -> Stage 3/4 -->
+<line x1="664" y1="378" x2="698" y2="378" stroke="#059669" stroke-width="2" marker-end="url(#f2-arr-green)"/>
+
+<!-- Stage 3 & 4: Right Column (x=702, w=550) -->
+<rect x="702" y="84" width="550" height="588" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4"/>
+<rect x="718" y="98" width="518" height="26" rx="6" fill="#059669"/>
+<text x="977" y="116" text-anchor="middle" class="f2-badge">阶段 3 &amp; 4：三缓存清空 + 四通道按半衰期重建现场</text>
+
+<!-- Step 3 Cache Flush bar -->
+<rect x="718" y="136" width="518" height="58" rx="8" fill="#FFFBEB" stroke="#F59E0B" filter="url(#f2-sh)"/>
+<text x="734" y="158" class="f2-ct">前置洗牌：清空三大本地状态缓存，逼下一轮从干净基准重装载</text>
+<text x="734" y="180" class="f2-code-sm">clear: readFileState · loadedNestedMemoryPaths · getUserContext</text>
+
+<!-- buildPostCompactMessages 4 segments -->
+<rect x="718" y="208" width="518" height="300" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" filter="url(#f2-sh)"/>
+<text x="734" y="233" class="f2-code">buildPostCompactMessages(result) → 新对话消息链 4 段结构</text>
+
+<rect x="734" y="246" width="486" height="44" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="748" y="266" class="f2-ct">[段 1] boundaryMarker</text>
+<text x="930" y="266" class="f2-cb">记录手动/自动、压前 Token 数与末条消息 ID</text>
+
+<rect x="734" y="298" width="486" height="56" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="748" y="319" class="f2-ct">[段 2] summaryMessages（语义通道）</text>
+<text x="748" y="340" class="f2-cb">包裹「自上下文耗尽处接续」声明 + 9 节摘要 + transcript 回查路径</text>
+
+<rect x="734" y="362" width="486" height="86" rx="6" fill="#ECFDF5" stroke="#34D399"/>
+<text x="748" y="384" class="f2-ct">[段 3] attachments（精确状态通道，并发生成）</text>
+<text x="748" y="405" class="f2-code-sm">• 最近活跃文件：最多 5 个 × 单文件 5K 上限（总额 ≤ 50K Tokens）</text>
+<text x="748" y="426" class="f2-cb">• 已激活 Skills (≤25K) · 当前 Plan 方案 · 后台异步子代理任务进度</text>
+
+<rect x="734" y="456" width="486" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="748" y="480" class="f2-ct">[段 4] hookResults</text>
+<text x="910" y="480" class="f2-cb">压缩生命周期自定义 Hook 执行返回值</text>
+
+<!-- External Persistent Channels -->
+<rect x="718" y="522" width="518" height="134" rx="8" fill="#0F172A" filter="url(#f2-sh)"/>
+<text x="734" y="548" font-size="13" font-weight="700" fill="#38BDF8">消息链之外的两条永久配置通道（绝不塞进摘要占地方）</text>
+<text x="734" y="576" font-size="11.5" fill="#E2E8F0">• CLAUDE.md 永久指令：因 getUserContext 已被清空，下一轮发起时自动从磁盘重读</text>
+<text x="734" y="600" font-size="11.5" fill="#E2E8F0">• System Prompt 操作手册：调 buildEffectiveSystemPrompt 刷入最新工具与 MCP</text>
+<text x="734" y="628" font-size="11" fill="#A7F3D0">结论：语义进摘要、代码状态走附件、永久规范靠清缓存重读、环境配置每轮重刷</text>
+
+<text x="32" y="698" class="f2-foot">源码映射：buildPostCompactMessages · POST_COMPACT_MAX_FILES_TO_RESTORE=5 (5K/50K) · getUserContext · suppressFollowUpQuestions</text>
+</svg>

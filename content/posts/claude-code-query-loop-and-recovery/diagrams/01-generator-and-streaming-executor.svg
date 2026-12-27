@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">四层 yield* 异步生成器管道与 StreamingToolExecutor 读写并发时间线</title>
+<desc id="f1-d">上半部展示 ask 到 queryLoop 的四层异步生成器事件流，下半部对比朴素串行与流式只读并发及写栅栏调度。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f1-sub { font-size: 12.5px; fill: #475569; }
+  .f1-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f1-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f1-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f1-cb { font-size: 11.5px; fill: #334155; }
+  .f1-cm { font-size: 10.8px; fill: #64748B; }
+  .f1-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f1-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f1-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f1-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f1-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f1-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="739" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f1-title">四层 yield* 异步生成器管道与 StreamingToolExecutor 并发时间线</text>
+<text x="32" y="60" class="f1-sub">上半部：全链路 async function* 实现毫秒级逐字冒泡；下半部：流式解析闭合单个 tool_use 即投递后台，遇写操作立栅栏</text>
+
+<!-- Top Section Container -->
+<rect x="28" y="76" width="1224" height="236" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="44" y="90" width="210" height="24" rx="12" fill="#1E293B"/>
+<text x="149" y="106" text-anchor="middle" class="f1-badge">A. 四层异步生成器接力链</text>
+
+<!-- 5 Nodes: Terminal -> ask -> QueryEngine -> query -> queryLoop -->
+<rect x="44" y="130" width="176" height="122" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="132" y="154" text-anchor="middle" class="f1-ct">终端 UI / SDK 调用方</text>
+<text x="132" y="177" text-anchor="middle" class="f1-cb">敲下回车提交 Prompt</text>
+<text x="132" y="198" text-anchor="middle" class="f1-cb">实时消费流式字符分片</text>
+<text x="132" y="222" text-anchor="middle" class="f1-cm">Ctrl+C 广播 AbortSignal</text>
+
+<rect x="260" y="130" width="202" height="122" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="361" y="154" text-anchor="middle" class="f1-code">1. ask(params)</text>
+<text x="361" y="177" text-anchor="middle" class="f1-cb">SDK 单次脚本薄入口</text>
+<text x="361" y="198" text-anchor="middle" class="f1-cb">实例化 QueryEngine</text>
+<text x="361" y="222" text-anchor="middle" class="f1-code-sm">yield* submitMessage()</text>
+
+<rect x="502" y="130" width="242" height="122" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="623" y="154" text-anchor="middle" class="f1-code">2. QueryEngine</text>
+<text x="623" y="177" text-anchor="middle" class="f1-cb">跨轮会话账本：消息/文件缓存</text>
+<text x="623" y="198" text-anchor="middle" class="f1-cb">斜杠命令、拼装 SystemPrompt</text>
+<text x="623" y="222" text-anchor="middle" class="f1-cm">并行拉起记忆预取 Prefetch</text>
+
+<rect x="784" y="130" width="202" height="122" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="885" y="154" text-anchor="middle" class="f1-code">3. query(params)</text>
+<text x="885" y="177" text-anchor="middle" class="f1-cb">生命周期收尾包装层</text>
+<text x="885" y="198" text-anchor="middle" class="f1-cb">隔离 stopHook 与遥测清理</text>
+<text x="885" y="222" text-anchor="middle" class="f1-code-sm">const res = yield* queryLoop</text>
+
+<rect x="1026" y="130" width="208" height="122" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2" filter="url(#f1-sh)"/>
+<text x="1130" y="154" text-anchor="middle" class="f1-code">4. queryLoop (1729行)</text>
+<text x="1130" y="177" text-anchor="middle" class="f1-cb">while(true) 核心五步骨架</text>
+<text x="1130" y="198" text-anchor="middle" class="f1-cb">零业务逻辑，显式 State</text>
+<text x="1130" y="222" text-anchor="middle" class="f1-cm">80% 代码兜底中断/截断/配对</text>
+
+<!-- Call arrows (top) -->
+<line x1="220" y1="168" x2="256" y2="168" stroke="#2563EB" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+<line x1="462" y1="168" x2="498" y2="168" stroke="#2563EB" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+<line x1="744" y1="168" x2="780" y2="168" stroke="#2563EB" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+<line x1="986" y1="168" x2="1022" y2="168" stroke="#2563EB" stroke-width="1.8" marker-end="url(#f1-arr-blue)"/>
+
+<!-- Yield* bubble return arrow (bottom of top box) -->
+<path d="M 1130 254 L 1130 284 L 132 284 L 132 256" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#f1-arr-green)"/>
+<rect x="465" y="272" width="350" height="22" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="640" y="287" text-anchor="middle" class="f1-code-sm">yield* 反向直通冒泡：每个 Token 与工具状态零缓冲刷屏</text>
+
+<!-- Bottom Section Container: Timeline Comparison -->
+<rect x="28" y="328" width="1224" height="370" rx="10" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2"/>
+<rect x="44" y="342" width="330" height="24" rx="12" fill="#B45309"/>
+<text x="209" y="358" text-anchor="middle" class="f1-badge">B. 工具调度时间线对比：朴素串行 vs 流式读写栅栏</text>
+
+<!-- Time Ruler (x=230 to x=1190 => 960px for 10s => 96px/s) -->
+<line x1="230" y1="386" x2="1190" y2="386" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="230" y="379" text-anchor="middle" class="f1-cm">0s</text>
+<text x="422" y="379" text-anchor="middle" class="f1-cm">2s</text>
+<text x="614" y="379" text-anchor="middle" class="f1-cm">4s</text>
+<text x="806" y="379" text-anchor="middle" class="f1-cm">6s (流结束)</text>
+<text x="998" y="379" text-anchor="middle" class="f1-cm">8s</text>
+<text x="1190" y="379" text-anchor="middle" class="f1-cm">10s</text>
+<line x1="806" y1="386" x2="806" y2="672" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+<!-- Track 1: Naive Serial -->
+<rect x="44" y="402" width="172" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="130" y="433" text-anchor="middle" class="f1-ct">朴素两段串行</text>
+<text x="130" y="455" text-anchor="middle" class="f1-cm">总耗时 ≈ 10.0s</text>
+
+<rect x="230" y="412" width="576" height="54" rx="6" fill="#E2E8F0" stroke="#94A3B8"/>
+<text x="518" y="435" text-anchor="middle" class="f1-ct">LLM 流式吐字（依次生成 Read a.ts / Grep auth / Edit a.ts）</text>
+<text x="518" y="454" text-anchor="middle" class="f1-cm">0s–6s 期间磁盘与 CPU 完全干等闲置</text>
+
+<rect x="810" y="412" width="124" height="54" rx="6" fill="#DBEAFE" stroke="#60A5FA"/>
+<text x="872" y="436" text-anchor="middle" class="f1-cb">Read a.ts</text>
+<text x="872" y="454" text-anchor="middle" class="f1-cm">6.0–7.3s</text>
+
+<rect x="938" y="412" width="124" height="54" rx="6" fill="#DBEAFE" stroke="#60A5FA"/>
+<text x="1000" y="436" text-anchor="middle" class="f1-cb">Grep auth</text>
+<text x="1000" y="454" text-anchor="middle" class="f1-cm">7.3–8.6s</text>
+
+<rect x="1066" y="412" width="124" height="54" rx="6" fill="#FEE2E2" stroke="#F87171"/>
+<text x="1128" y="436" text-anchor="middle" class="f1-cb">Edit a.ts</text>
+<text x="1128" y="454" text-anchor="middle" class="f1-cm">8.6–10.0s</text>
+
+<!-- Track 2: StreamingToolExecutor -->
+<rect x="44" y="498" width="172" height="176" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<text x="130" y="535" text-anchor="middle" class="f1-ct">StreamingTool</text>
+<text x="130" y="555" text-anchor="middle" class="f1-ct">Executor 调度</text>
+<text x="130" y="582" text-anchor="middle" class="f1-cb">总耗时 ≈ 7.3s</text>
+<text x="130" y="604" text-anchor="middle" class="f1-cm">重叠模型生成与 I/O</text>
+<text x="130" y="625" text-anchor="middle" class="f1-cm">漏标属性默认串行</text>
+
+<!-- LLM Stream sub-row -->
+<rect x="230" y="502" width="576" height="38" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+<text x="518" y="525" text-anchor="middle" class="f1-cb">LLM 流式吐字：1.2s 闭合块 #1 → 2.4s 闭合块 #2 → 4.8s 闭合块 #3 → 6.0s end</text>
+
+<!-- Parallel Read tool 1 -->
+<line x1="345" y1="540" x2="345" y2="554" stroke="#059669" stroke-width="1.6" marker-end="url(#f1-arr-green)"/>
+<rect x="345" y="556" width="175" height="40" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="1.4"/>
+<text x="432" y="574" text-anchor="middle" class="f1-code-sm">addTool(Read a.ts)</text>
+<text x="432" y="590" text-anchor="middle" class="f1-cm">只读安全：1.2–3.0s 后台完成</text>
+
+<!-- Parallel Read tool 2 -->
+<line x1="460" y1="540" x2="460" y2="604" stroke="#059669" stroke-width="1.6" marker-end="url(#f1-arr-green)"/>
+<rect x="460" y="606" width="195" height="40" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="1.4"/>
+<text x="557" y="624" text-anchor="middle" class="f1-code-sm">addTool(Grep auth)</text>
+<text x="557" y="640" text-anchor="middle" class="f1-cm">只读并发：2.4–4.4s 后台完成</text>
+
+<!-- Write Barrier at t=6.0s (or after prior reads finish + stream closes) -->
+<rect x="688" y="556" width="114" height="90" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-dasharray="4,3"/>
+<text x="745" y="588" text-anchor="middle" class="f1-ct">写操作栅栏</text>
+<text x="745" y="608" text-anchor="middle" class="f1-cm">Edit 非只读</text>
+<text x="745" y="626" text-anchor="middle" class="f1-cm">等待前序落定</text>
+
+<rect x="810" y="556" width="136" height="90" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+<text x="878" y="586" text-anchor="middle" class="f1-code-sm">Edit(a.ts)</text>
+<text x="878" y="607" text-anchor="middle" class="f1-cb">独占串行落盘</text>
+<text x="878" y="627" text-anchor="middle" class="f1-cm">6.0–7.3s 收齐返回</text>
+
+<rect x="962" y="556" width="272" height="90" rx="6" fill="#FFFFFF" stroke="#94A3B8"/>
+<text x="1098" y="584" text-anchor="middle" class="f1-code-sm">getRemainingResults()</text>
+<text x="1098" y="606" text-anchor="middle" class="f1-cb">封装 tool_result 挂入 user 消息</text>
+<text x="1098" y="626" text-anchor="middle" class="f1-cm">节省 ~27% 端到端等待且零写竞态</text>
+
+<text x="32" y="720" class="f1-foot">源码映射：query.ts (ask / QueryEngine / query / queryLoop) · createStreamingToolExecutor · 编译期契约 isReadOnly / isConcurrencySafe (缺省 fail-closed = false)</text>
+</svg>

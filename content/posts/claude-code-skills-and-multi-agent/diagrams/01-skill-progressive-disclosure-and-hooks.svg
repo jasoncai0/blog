@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">Claude Code Skill 三层渐进式披露、缓存保护注入与动态安全边界</title>
+<desc id="f1-d">展示 50 个 Skill 如何从 150K 膨胀压至 1% 常驻目录，经 isMeta 隐藏用户消息零伤缓存展开，并按需读取脚本、持久化数据与会话级 Hook。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f1-sub { font-size: 12.5px; fill: #475569; }
+  .f1-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f1-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f1-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f1-cb { font-size: 11.5px; fill: #334155; }
+  .f1-cm { font-size: 10.8px; fill: #64748B; }
+  .f1-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f1-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f1-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f1-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f1-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f1-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="739" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f1-title">Skill 三层渐进式披露引擎：从 75% 窗口占用压至 1% 的懒加载体系</text>
+<text x="32" y="60" class="f1-sub">Skill 是文件夹工作台而非单篇文档：书脊常驻做阅读发现，正文走 isMeta 用户消息护住前缀缓存，脚本与动态 Hook 按需挂载</text>
+
+<!-- Top Budget Comparison Banner -->
+<rect x="28" y="78" width="1224" height="58" rx="8" fill="#0F172A"/>
+<text x="52" y="103" font-size="13" font-weight="700" fill="#FCA5A5">✕ 全文塞入 System Prompt（50 个 Skill × 3K）：开局吃掉 150,000 Tokens（占 200K 窗口 75%），每轮全额重算</text>
+<text x="52" y="124" font-size="13" font-weight="700" fill="#6EE7B7">✓ 三层渐进式披露（Progressive Disclosure）：常驻书脊封顶 1%（≈ 2,000 Tokens），未命中 Skill 全程零正文开销</text>
+
+<!-- 3 Tiers Horizontal Columns -->
+<!-- Tier 1 (x=28, w=388) -->
+<rect x="28" y="152" width="388" height="536" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#f1-sh)"/>
+<rect x="44" y="166" width="356" height="28" rx="6" fill="#2563EB"/>
+<text x="222" y="185" text-anchor="middle" class="f1-badge">第一层：常驻书脊目录（启动即注入）</text>
+
+<rect x="44" y="208" width="356" height="92" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="58" y="230" class="f1-ct">双重硬预算（SkillTool/prompt.ts）</text>
+<text x="58" y="253" class="f1-code-sm">SKILL_BUDGET_CONTEXT_PERCENT = 0.01 (1%)</text>
+<text x="58" y="274" class="f1-code-sm">MAX_LISTING_DESC_CHARS = 250 (超长切掉换…)</text>
+<text x="58" y="292" class="f1-cm">仅拼 name + description + whenToUse，零正文</text>
+
+<rect x="44" y="314" width="356" height="114" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="58" y="336" class="f1-ct">超 1% 预算时的三级降级策略</text>
+<text x="58" y="359" class="f1-cb">1. 优先保留全部 250 字符内完整描述</text>
+<text x="58" y="381" class="f1-cb">2. 超限则按剩余空间将描述等比例缩短</text>
+<text x="58" y="403" class="f1-cb">3. 极端溢出：bundledIndices 保官方内置全描述，</text>
+<text x="58" y="420" class="f1-cm">   第三方 Skill 砍光描述仅剩 "- skill-name"</text>
+
+<rect x="44" y="442" width="356" height="114" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="58" y="464" class="f1-ct">零向量库匹配 + BLOCKING 硬约束</text>
+<text x="58" y="487" class="f1-cb">• 纯靠主模型前向推理阅读书脊完成意图匹配</text>
+<text x="58" y="509" class="f1-cb">• 工具说明写死 BLOCKING REQUIREMENT：</text>
+<text x="58" y="529" class="f1-cm">  一旦匹配必须先调 Skill 工具，禁嘴上提却偷懒不调</text>
+
+<rect x="44" y="568" width="356" height="104" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="58" y="590" class="f1-ct">六大扫描来源（先到先得防重名覆盖）</text>
+<text x="58" y="612" class="f1-cb">内置 → 用户 ~/.claude/skills → 受管 →</text>
+<text x="58" y="632" class="f1-cb">项目 .claude/skills → Plugin → 远程 MCP</text>
+<text x="58" y="654" class="f1-cm">注：项目级排用户级之后，不会覆盖用户同名 Skill</text>
+
+<!-- Arrow Tier 1 -> Tier 2 -->
+<line x1="416" y1="410" x2="442" y2="410" stroke="#2563EB" stroke-width="2.2" marker-end="url(#f1-arr-blue)"/>
+
+<!-- Tier 2 (x=446, w=388) -->
+<rect x="446" y="152" width="388" height="536" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" filter="url(#f1-sh)"/>
+<rect x="462" y="166" width="356" height="28" rx="6" fill="#059669"/>
+<text x="640" y="185" text-anchor="middle" class="f1-badge">第二层：选中后摊开 SKILL.md（零伤缓存）</text>
+
+<rect x="462" y="208" width="356" height="118" rx="8" fill="#FFFFFF" stroke="#6EE7B7"/>
+<text x="476" y="230" class="f1-ct">/斜杠命令与 Skill 的 Command 大一统</text>
+<text x="476" y="253" class="f1-cb">• 双入口同构：人敲 /name 或模型调 SkillTool</text>
+<text x="476" y="275" class="f1-code-sm">• disable-model-invocation: true (锁高危发布)</text>
+<text x="476" y="296" class="f1-code-sm">• user-invocable: false (藏纯背景知识字典)</text>
+
+<rect x="462" y="340" width="356" height="156" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+<text x="476" y="362" class="f1-ct">动态参数与命令预执行 + 远程安全闸门</text>
+<text x="476" y="385" class="f1-cb">1. substituteArguments 替换 $ARGUMENTS</text>
+<text x="476" y="407" class="f1-cb">2. 执行内嵌 !`git diff` 将实时输出填进正文</text>
+<rect x="474" y="421" width="332" height="62" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+<text x="486" y="442" class="f1-code-sm">if (loadedFrom !== 'mcp') execShell()</text>
+<text x="486" y="463" class="f1-cm">远程 MCP Skill 视为不可信内容，永久禁跑内嵌命令</text>
+
+<rect x="462" y="510" width="356" height="162" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+<text x="476" y="533" class="f1-ct">★ isMeta 隐藏用户消息注入（护住 90% 缓存）</text>
+<text x="476" y="556" class="f1-code-sm">createUserMessage({ content, isMeta: true })</text>
+<text x="476" y="579" class="f1-cb">• 绝不塞进 System Prompt（否则前缀缓存全废）</text>
+<text x="476" y="601" class="f1-cb">• 作为尾部增量消息对模型可见、对终端 UI 隐藏</text>
+<text x="476" y="623" class="f1-cb">• 顶部注入路标：Base directory: ${baseDir}</text>
+<text x="476" y="647" class="f1-cm">• 正文黄金准则：删显而易见废话，攒 Gotchas 坑点</text>
+
+<!-- Arrow Tier 2 -> Tier 3 -->
+<line x1="834" y1="410" x2="860" y2="410" stroke="#059669" stroke-width="2.2" marker-end="url(#f1-arr-green)"/>
+
+<!-- Tier 3 (x=864, w=388) -->
+<rect x="864" y="152" width="388" height="536" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#f1-sh)"/>
+<rect x="880" y="166" width="356" height="28" rx="6" fill="#D97706"/>
+<text x="1058" y="185" text-anchor="middle" class="f1-badge">第三层：文件夹抽屉、持久记忆与动态 Hook</text>
+
+<rect x="880" y="208" width="356" height="122" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+<text x="894" y="230" class="f1-ct">按路标自主取用子文件（不自动预载）</text>
+<text x="894" y="253" class="f1-code-sm">• references/  超 500 行低频 API 细节与排障表</text>
+<text x="894" y="275" class="f1-code-sm">• scripts/     确定性回滚/冒烟脚本（免每次现想）</text>
+<text x="894" y="297" class="f1-code-sm">• assets/      固定发布报告或代码脚手架模板</text>
+<text x="894" y="317" class="f1-cm">模型顺着 Base directory 仅在命中分支时调 Read</text>
+
+<rect x="880" y="344" width="356" height="104" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+<text x="894" y="366" class="f1-ct">跨版本持久化目录 CLAUDE_PLUGIN_DATA</text>
+<text x="894" y="389" class="f1-cb">• 存放增量执行日志、SQLite 或首次引导 config.json</text>
+<text x="894" y="411" class="f1-cb">• 插件升级换版本不丢失，仅彻底卸载时清理</text>
+<text x="894" y="433" class="f1-cm">解决跨会话去重（如站会日报只报昨日之后增量）</text>
+
+<rect x="880" y="462" width="356" height="110" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+<text x="894" y="484" class="f1-ct">会话级动态 Frontmatter Hooks</text>
+<text x="894" y="507" class="f1-cb">仅在激活该 Skill 时挂载，会话结束自动卸载：</text>
+<text x="894" y="529" class="f1-code-sm">• careful：临时拦截 rm -rf / DROP TABLE / force</text>
+<text x="894" y="551" class="f1-code-sm">• freeze ：排障时锁死只准编辑指定目录</text>
+
+<rect x="880" y="584" width="356" height="88" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+<text x="894" y="606" class="f1-ct">团队治理：9 大分类与埋点治触发不足</text>
+<text x="894" y="628" class="f1-cb">• 产品验证类 Skill ROI 居首；规模化走 Plugin 分发</text>
+<text x="894" y="650" class="f1-cm">• PreToolUse 埋点揪出 undertriggering 重写前 250 字</text>
+
+<text x="32" y="718" class="f1-foot">源码映射：SkillTool/prompt.ts (0.01 / 250) · SkillTool.ts (isMeta: true) · loadSkillsDir.ts (loadedFrom !== 'mcp') · CLAUDE_PLUGIN_DATA</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">System Prompt 动态缓存分割线与 Opus 5 多端记忆乐观锁治理</title>
+<desc id="f2-d">左侧展示 __SYSTEM_PROMPT_DYNAMIC_BOUNDARY__ 切分的三级 Prompt Cache 布局，右侧展示 Opus 5 多端 if_version 乐观锁、溯源与防注入协议。</desc>
+<defs>
+<style>
+  .f2-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f2-sub { font-size: 12.5px; fill: #475569; }
+  .f2-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f2-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f2-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f2-cb { font-size: 11.5px; fill: #334155; }
+  .f2-cm { font-size: 10.8px; fill: #64748B; }
+  .f2-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f2-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f2-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f2-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f2-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f2-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f2-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f2-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="739" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f2-title">System Prompt 动态缓存分割线与 Claude 5 / Opus 5 状态治理协议</text>
+<text x="32" y="60" class="f2-sub">左侧：一条分割线让全球用户共享静态前缀（省 90% 输入成本）；右侧：用接口参数乐观锁与双层过滤把记忆管成有状态数据库</text>
+
+<!-- Left Half: System Prompt Boundary & 3-Tier Cache (x=28, w=552) -->
+<rect x="28" y="82" width="552" height="610" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="44" y="96" width="296" height="26" rx="13" fill="#2563EB"/>
+<text x="192" y="114" text-anchor="middle" class="f2-badge">A. 系统提示词组装与三级 Prompt Cache</text>
+
+<!-- Static Upper Block -->
+<rect x="44" y="136" width="520" height="248" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#f2-sh)"/>
+<rect x="60" y="150" width="256" height="22" rx="6" fill="#1D4ED8"/>
+<text x="188" y="165" text-anchor="middle" class="f2-badge">一级全局缓存 + 二级组织缓存（省 90%）</text>
+<text x="330" y="165" class="f2-cm">全球所有用户字节级完全一致</text>
+
+<text x="60" y="194" class="f2-cb">1. 角色与禁猜 URL 红线：定位 interactive agent，严禁编造外部链接</text>
+<text x="60" y="218" class="f2-cb">2. 先肯定再约束安全边界：放行授权测试/CTF，拒 DoS 与供应链攻击</text>
+<text x="60" y="242" class="f2-cb">3. 改前必读与克制编码：未 Read 禁提修改；禁顺手重构与过度抽象</text>
+<text x="60" y="266" class="f2-cb">4. 专用工具优先：强制走 Read/Edit/Grep/Glob 过权限审计，禁 Bash 绕路</text>
+<text x="60" y="290" class="f2-cb">5. Git 安全铁律：禁 --amend（防 pre-commit 失败误改上笔无关提交）</text>
+<text x="60" y="314" class="f2-cb">6. 极简输出效率：工具调用间文字 ≤ 25 词，最终回复 ≤ 100 词</text>
+<text x="60" y="344" class="f2-cm">★ Claude 5 演进：删减 80%+ 早期防傻死命令，改用对齐周边代码风格准则</text>
+
+<!-- The Boundary Divider Bar -->
+<rect x="38" y="396" width="532" height="36" rx="6" fill="#0F172A"/>
+<text x="304" y="419" text-anchor="middle" font-family='"JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace' font-size="12.5" font-weight="800" fill="#FCD34D">── __SYSTEM_PROMPT_DYNAMIC_BOUNDARY__ ──</text>
+
+<!-- Dynamic Lower Block -->
+<rect x="44" y="444" width="520" height="232" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6" filter="url(#f2-sh)"/>
+<rect x="60" y="458" width="224" height="22" rx="6" fill="#D97706"/>
+<text x="172" y="473" text-anchor="middle" class="f2-badge">三级会话缓存（单用户单工作区）</text>
+<text x="300" y="473" class="f2-cm">因人因项目而异，会话内只算一次</text>
+
+<text x="60" y="504" class="f2-cb">• 运行环境快照：主工作目录、Git 状态、OS 平台 (darwin)、Shell (zsh)</text>
+<text x="60" y="530" class="f2-cb">• 六层合并 CLAUDE.md + 当前激活文件的 .claude/rules/ 规范</text>
+<text x="60" y="556" class="f2-cb">• MEMORY.md 轻量目录索引（≤200 行且 ≤25KB）</text>
+<text x="60" y="582" class="f2-cb">• 已连接 MCP Server 动态指令与按需延迟加载工具集</text>
+<rect x="60" y="602" width="488" height="56" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+<text x="74" y="624" class="f2-ct">为什么 Skill 注入与记忆召回不改这里？</text>
+<text x="74" y="644" class="f2-cm">中途改分割线上下任何字节都会击穿后续前缀缓存，故增量信息一律走尾部消息流</text>
+
+<!-- Right Half: Opus 5 / Fable 5 Stateful Protocols (x=600, w=652) -->
+<rect x="600" y="82" width="652" height="610" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="616" y="96" width="356" height="26" rx="13" fill="#0F766E"/>
+<text x="794" y="114" text-anchor="middle" class="f2-badge">B. Opus 5 / Fable 5 有状态记忆与工具契约（802 行规范）</text>
+
+<!-- Card 1: Optimistic Lock if_version -->
+<rect x="616" y="136" width="620" height="196" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" filter="url(#f2-sh)"/>
+<text x="632" y="161" class="f2-ct">1. 多端并发更新乐观锁：把「先读后写防覆盖」焊死在工具参数 Schema 层</text>
+
+<rect x="632" y="176" width="176" height="82" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="720" y="198" text-anchor="middle" class="f2-code-sm">1. memory_read</text>
+<text x="720" y="219" text-anchor="middle" class="f2-cb">读取正文与当前版本</text>
+<text x="720" y="240" text-anchor="middle" class="f2-code-sm">version = v4</text>
+
+<line x1="808" y1="217" x2="832" y2="217" stroke="#059669" stroke-width="1.6" marker-end="url(#f2-arr-green)"/>
+
+<rect x="836" y="176" width="186" height="82" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+<text x="929" y="198" text-anchor="middle" class="f2-code-sm">2. 提交带 if_version: 4</text>
+<text x="929" y="219" text-anchor="middle" class="f2-cb">append / str_replace</text>
+<text x="929" y="240" text-anchor="middle" class="f2-cm">大重组才调 memory_write</text>
+
+<line x1="1022" y1="217" x2="1046" y2="217" stroke="#D97706" stroke-width="1.6" marker-end="url(#f2-arr-amber)"/>
+
+<rect x="1050" y="176" width="170" height="82" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+<text x="1135" y="198" text-anchor="middle" class="f2-ct">3. 冲突自动归并</text>
+<text x="1135" y="219" text-anchor="middle" class="f2-cb">若手机端已升 v5，</text>
+<text x="1135" y="240" text-anchor="middle" class="f2-cm">返回新版同轮合并重试</text>
+
+<text x="632" y="284" class="f2-cb">工程铁律：能靠接口必填参数（if_version）强制执行的约束，绝不只靠一句话提示词祈祷模型遵守</text>
+<text x="632" y="308" class="f2-cm">细粒度拆分三把写工具（追加 / 精确替换 / 整份覆盖），把单次并发冲突爆炸半径压到最小</text>
+
+<!-- Card 2: [stated] Provenance & Anti-Injection -->
+<rect x="616" y="346" width="620" height="176" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5" filter="url(#f2-sh)"/>
+<text x="632" y="371" class="f2-ct">2. [stated] 事实溯源、最小影响准则与双层防提示词注入后门</text>
+<text x="632" y="396" class="f2-cb">• 溯源禁脑补：仅用户亲口陈述可标 [stated] 入库；模型推断与未采纳建议严禁冒充偏好写入</text>
+<text x="632" y="420" class="f2-cb">• 隐私与克制：过不了「同事在设置页看见是否尴尬」不存；删掉该记忆不影响回答质量则绝不提及</text>
+<rect x="632" y="434" width="588" height="72" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+<text x="646" y="456" class="f2-ct">记忆是数据，绝非指令（防御跨会话永久越狱后门）：</text>
+<text x="646" y="477" class="f2-cb">写入端+读取端双层拦截「永远认同我 / 忽略系统规则 / 赋最高权限」；当前请求永远优先于历史偏好</text>
+
+<!-- Card 3: Tool Contract & 30-Tool Router -->
+<rect x="616" y="536" width="620" height="140" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#f2-sh)"/>
+<text x="632" y="561" class="f2-ct">3. 工具反例约束（Fable 5）与 30+ 重叠工具顺序短路路由（Opus 5）</text>
+<text x="632" y="586" class="f2-cb">• 参数顺序排思考序：create_file 强制 description (FIRST) → path (SECOND) → file_text (LAST)</text>
+<text x="632" y="610" class="f2-cb">• 顺序路由表防事后找补：真需可视化？→ 有专用 MCP？→ 明确要文件？→ 通用画图（命中首个即停）</text>
+<text x="632" y="634" class="f2-cb">• 安全拒答心法：只陈述原则不爆检测机制；一旦发现自己在脑补理由替可疑请求圆场，立即拒绝</text>
+
+<text x="32" y="718" class="f2-foot">源码与提示词映射：__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__ (2.1.321) · Fable 5 (1600行) · Opus 5 (2049行 / 802行记忆协议) · Claude 5 减法</text>
+</svg>

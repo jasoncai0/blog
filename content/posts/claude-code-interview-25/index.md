@@ -11,6 +11,19 @@ tags: ["harness", "context-engineering", "memory", "multi-agent"]
 
 使用方式跟前四篇一致：每题第一段是面试时能直接说出口的结论，第二段往后是追问时展开的源码机制、阈值依据与方案取舍。每道题下附 2 条就地追问，每节末尾把多篇重复出现的设问去重合并成「跨题追问」，全文共 25 道主题、50 条就地追问与 52 条跨题追问（合计 102 条追问），文末附合并对照表与答题模板。
 
+## 本系列源码深挖子篇与站内关联导航
+
+本篇作为「25 题全景题库总纲」负责串起七层执行链与高频追问；若需要直接查看各核心子系统的完整 TypeScript 伪代码、状态转换图、定量阈值推导与自建 Agent 踩坑清单，可按模块跳读下方四篇独立深挖子篇及三篇专项拆解：
+
+| 篇目 | 覆盖核心源码机制与定量边界 | 适用场景 |
+|---|---|---|
+| **总纲（本篇）** | 七层执行链 25 题 + 102 条追问 + 答题模板 | 面试速查、建立全局心智地图 |
+| [深挖（一）：主循环 queryLoop、流式并发与异常自愈](/posts/claude-code-query-loop-and-recovery.html) | 四层 `yield*` 生成器、`StreamingToolExecutor` 只读并发与写栅栏、孤立 `tool_use` 假结果修补、8K→64K 升档与 3 次 `nudge` 续写、413 单次被动压缩 | 设计高可靠 Agent 主循环与容错状态机 |
+| [深挖（二）：五层上下文压缩金字塔与分通道恢复](/posts/claude-code-compaction-pyramid.html) | 50KB/200KB 落盘、`HISTORY_SNIP`、60 分钟 `Micro-Compact`、Collapse 互斥、`20K(p99.99) + 13K` 双缓冲、三明治 9 节摘要与 `5×5K/50K` 四通道重建 | 解决百轮长会话爆窗口与压缩后失忆 |
+| [深挖（三）：无向量库双层记忆、缓存分割线与多端乐观锁](/posts/claude-code-memory-and-prompt-architecture.html) | `CLAUDE.md` 六层叠加与 200 行/96% 拐点、`MEMORY.md` 200 行+25KB 双截断、Fork 抽记忆、Sonnet 并行选 Top-5、分割线三级缓存与 Opus 5 `if_version` 乐观锁 | 构建可解释长期记忆、降本 90% 缓存与防注入协议 |
+| [深挖（四）：Skill 三层渐进式披露、多 Agent 隔离与并行编排](/posts/claude-code-skills-and-multi-agent.html) | Skill `1%` 预算与 `250` 字符截断、`isMeta` 零伤缓存注入、动态 Hook、`createSubagentContext` 字段级隔离、120s 转后台与双向信箱、Fork 分身与 Coordinator 扇出 | 扩展数十套团队 SOP 与并发多智能体调度 |
+| [专项：四层地基（2.1.321 二进制拆解）](/posts/claude-code-harness-layers.html) / [做梦机制 Auto Dream](/posts/claude-code-dreaming.html) / [/deep-research 工作流](/posts/claude-code-deep-research.html) | `InboxPoller` 输入队列投递边界、`24h + 5 会话` 后台记忆对账四阶段、442 行内置深度研究编排脚本 | 核对 2.1.321 二进制底层队列、离线记忆对账与官方复杂脚本 |
+
 {{< fig "diagrams/01-architecture-layers.svg" "客户端 51 万行代码按治理层、引擎层、工具层、服务层四级解耦，把推理留给模型内部，把权限、配对修复与缓存边界收归确定性代码。" >}}
 
 ## 一、架构与主循环：51 万行 Harness 怎么转起来

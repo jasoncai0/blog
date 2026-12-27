@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">Claude Code 多 Agent 双维隔离、双线通信与三态编排架构</title>
+<desc id="f2-d">上半部展示 filterToolsForAgent 三道门与 createSubagentContext 字段级隔离；中部对比默认单向 XML 通知与团队模式双向信箱复活；下部对比常规、Fork 与 Coordinator 模式。</desc>
+<defs>
+<style>
+  .f2-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f2-sub { font-size: 12.5px; fill: #475569; }
+  .f2-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f2-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f2-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f2-cb { font-size: 11.5px; fill: #334155; }
+  .f2-cm { font-size: 10.8px; fill: #64748B; }
+  .f2-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f2-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f2-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f2-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f2-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f2-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f2-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f2-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f2-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="779" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f2-title">Claude Code 多 Agent 架构：字段级隔离、双线异步通信与三态编排</text>
+<text x="32" y="60" class="f2-sub">同进程多实例不乱套的根基：工具三道门防递归、上下文按字段切分防污染，配合字节级 Fork 省 90% 缓存与 Coordinator 扁平扇出</text>
+
+<!-- Row 1: Dual Isolation (y=78, h=198) -->
+<rect x="28" y="78" width="598" height="198" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#f2-sh)"/>
+<rect x="44" y="92" width="290" height="24" rx="12" fill="#1E293B"/>
+<text x="189" y="108" text-anchor="middle" class="f2-badge">隔离维度 1：filterToolsForAgent 三道门</text>
+<text x="44" y="138" class="f2-cb">• 门禁 1（全员黑名单 ALL_AGENT_DISALLOWED）：禁派孙代理防无限递归、</text>
+<text x="44" y="159" class="f2-cb">  禁主动向人类提问抢话权、禁切 Plan 模式、禁停其他任务（mcp__* 放行）</text>
+<text x="44" y="184" class="f2-cb">• 门禁 2（自定义加严）：用户写的 Markdown Agent 额外剥离高风险工具</text>
+<text x="44" y="209" class="f2-cb">• 门禁 3（异步白名单 ASYNC_AGENT_ALLOWED）：后台无交互代理默认全禁，</text>
+<text x="44" y="230" class="f2-cm">  仅开放明确圈定的读写搜命令安全子集（Explore 进一步锁死纯只读）</text>
+
+<rect x="646" y="78" width="606" height="198" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4" filter="url(#f2-sh)"/>
+<rect x="662" y="92" width="330" height="24" rx="12" fill="#2563EB"/>
+<text x="827" y="108" text-anchor="middle" class="f2-badge">隔离维度 2：createSubagentContext 按字段决策</text>
+<text x="662" y="138" class="f2-code-sm">1. readFileState    → cloneFileStateCache() 深克隆，防刷乱父级读行游标</text>
+<text x="662" y="164" class="f2-code-sm">2. setAppState      → () =&gt; {} 置空关闭，严禁后台并发改花主终端 React UI</text>
+<text x="662" y="190" class="f2-code-sm">3. setAppStateTasks → 特批保留父引用！防子代理起的后台进程变孤儿泄漏</text>
+<text x="662" y="216" class="f2-code-sm">4. queryTracking    → 独立 agentId + depth + 1（触及深度阈值强制熔断）</text>
+<text x="662" y="244" class="f2-cm">弃用「全共享（污染视图）」与「全清空（丢 Ctrl+C 信号与孤儿进程）」两极端</text>
+
+<!-- Row 2: Two Communication Lines (y=292, h=206) -->
+<!-- Left: Default Mode -->
+<rect x="28" y="292" width="598" height="206" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" filter="url(#f2-sh)"/>
+<rect x="44" y="306" width="316" height="24" rx="12" fill="#D97706"/>
+<text x="202" y="322" text-anchor="middle" class="f2-badge">通信线 A：默认形态（单向完成通知，禁中途插话）</text>
+<text x="44" y="352" class="f2-cb">• 短任务（&lt;120s）：前台阻塞等待，跑完直接作为普通 tool_result 返回</text>
+<text x="44" y="376" class="f2-cb">• 长任务（&gt;120,000ms）：触发 auto-background 自动退入后台释放主代理</text>
+<rect x="44" y="392" width="566" height="90" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+<text x="58" y="414" class="f2-ct">子 → 父回调妙招：拼装 &lt;task-notification&gt; XML 伪装成用户消息入队</text>
+<text x="58" y="436" class="f2-code-sm">&lt;task-id&gt; &lt;output-file&gt; &lt;status&gt; &lt;summary&gt; &lt;usage&gt; → enqueuePending</text>
+<text x="58" y="458" class="f2-cm">零额外回调状态机：主代理下一轮 while 循环像读人类新发言一样自然消费结果</text>
+
+<!-- Right: Agent-Teams Mode -->
+<rect x="646" y="292" width="606" height="206" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" filter="url(#f2-sh)"/>
+<rect x="662" y="306" width="340" height="24" rx="12" fill="#059669"/>
+<text x="832" y="322" text-anchor="middle" class="f2-badge">通信线 B：--agent-teams 团队模式（双向信箱对讲）</text>
+<text x="662" y="352" class="f2-cb">• 解锁 SendMessage 工具，激活档案里的 pendingMessages: string[] 信箱</text>
+<text x="662" y="376" class="f2-cb">• 父 → 子（运行中）：queuePendingMessage 无锁追加字条，子在每轮工具边界自取</text>
+<rect x="662" y="392" width="574" height="90" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+<text x="676" y="414" class="f2-ct">★ 已停止（completed）子代理的原地复活机制：</text>
+<text x="676" y="436" class="f2-code-sm">resumeAgentBackground({ agentId, prompt }) ← 读取磁盘 JSONL transcript</text>
+<text x="676" y="458" class="f2-cm">完整恢复子代理前世对话上下文并拼上新指令续跑；子 → 父仍复用 XML 通知</text>
+
+<!-- Row 3: Three Execution Modes Comparison (y=514, h=222) -->
+<rect x="28" y="514" width="394" height="222" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" filter="url(#f2-sh)"/>
+<rect x="44" y="528" width="196" height="24" rx="6" fill="#475569"/>
+<text x="142" y="544" text-anchor="middle" class="f2-badge">模式 1：常规 Subagent</text>
+<text x="44" y="574" class="f2-cb">• 代表：Explore（预期 &gt;3 次查询时派发）</text>
+<text x="44" y="598" class="f2-cb">• 独立定制 System Prompt + 裁剪工具池</text>
+<text x="44" y="622" class="f2-cb">• 脏活累活留子上下文，主代理只收几百字报告</text>
+<text x="44" y="646" class="f2-cm">• 代价：前缀与父不同，无法复用父级 Prompt</text>
+<text x="44" y="666" class="f2-cm">  Cache，每次启动需重算上万输入 Token</text>
+
+<rect x="442" y="514" width="396" height="222" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" filter="url(#f2-sh)"/>
+<rect x="458" y="528" width="248" height="24" rx="6" fill="#2563EB"/>
+<text x="582" y="544" text-anchor="middle" class="f2-badge">模式 2：Fork Subagent（省 90% 成本）</text>
+<text x="458" y="574" class="f2-cb">• 锁死 CacheSafeParams 五项前缀字节完全一致：</text>
+<text x="458" y="595" class="f2-code-sm">  SysPrompt · UserCtx · SysCtx · Tools · Msgs</text>
+<text x="458" y="619" class="f2-code-sm">• getSystemPrompt: () =&gt; ''（禁重渲染防抖动）</text>
+<text x="458" y="643" class="f2-cb">• 适用：extractMemories 抽记忆、/btw、写 PR 描述</text>
+<text x="458" y="666" class="f2-cm">• 与 Coordinator 模式显式互斥</text>
+
+<rect x="858" y="514" width="394" height="222" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6" filter="url(#f2-sh)"/>
+<rect x="874" y="528" width="248" height="24" rx="6" fill="#7C3AED"/>
+<text x="998" y="544" text-anchor="middle" class="f2-badge">模式 3：Coordinator 协调者集群</text>
+<text x="874" y="574" class="f2-cb">• 主代理退化纯协调者；剥夺 Worker 协调工具</text>
+<text x="874" y="598" class="f2-cb">• 保持「1 协调者 + N 异步 Worker」两层扁平拓扑</text>
+<text x="874" y="622" class="f2-cb">• 四步流水线：并行调研 → 亲自合成写 Spec</text>
+<text x="874" y="644" class="f2-cb">  （严禁当传话筒）→ Worker 实现 → 换新人验证</text>
+<text x="874" y="668" class="f2-cm">• 配合 /batch + git worktree 批量并行出 PR</text>
+
+<text x="32" y="760" class="f2-foot">源码映射：filterToolsForAgent · createSubagentContext · LocalAgentTask (120_000ms) · SendMessageTool · CacheSafeParams · coordinatorMode.ts</text>
+</svg>

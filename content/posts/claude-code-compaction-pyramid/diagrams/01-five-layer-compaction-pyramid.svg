@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif' role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">Claude Code 五层上下文压缩金字塔与 33K 双层固定缓冲机制</title>
+<desc id="f1-d">左侧为从底到顶代价递增的五层压缩阶梯，右侧为 20K(p99.99)+13K 双层固定缓冲标尺及 L4/L5 互斥短路开关。</desc>
+<defs>
+<style>
+  .f1-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+  .f1-sub { font-size: 12.5px; fill: #475569; }
+  .f1-sec { font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f1-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+  .f1-ct { font-size: 13px; font-weight: 700; fill: #0F172A; }
+  .f1-cb { font-size: 11.5px; fill: #334155; }
+  .f1-cm { font-size: 10.8px; fill: #64748B; }
+  .f1-code { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0F172A; font-weight: 600; }
+  .f1-code-sm { font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 10.2px; fill: #334155; }
+  .f1-foot { font-size: 11px; fill: #64748B; }
+</style>
+<filter id="f1-sh" x="-4%" y="-4%" width="108%" height="112%">
+  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+</filter>
+<marker id="f1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+</marker>
+<marker id="f1-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+</marker>
+<marker id="f1-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+</marker>
+<marker id="f1-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+</marker>
+<marker id="f1-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1279" height="759" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" rx="12"/>
+
+<text x="32" y="38" class="f1-title">Claude Code 五层上下文压缩金字塔与 33K 双层固定缓冲</text>
+<text x="32" y="60" class="f1-sub">按「信息折损从小到大、API 开销从零到高」逐级减负；第 4 层读时投影与第 5 层全量重写通过开关严格互斥</text>
+
+<!-- Left Container: 5-Layer Pyramid Stack -->
+<rect x="28" y="80" width="760" height="632" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="50" y="110" class="f1-sec">五级减负阶梯（自底向上触发，90% 日常膨胀在前三层零/低成本化解）</text>
+
+<!-- L5 Apex -->
+<rect x="148" y="128" width="520" height="100" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8" filter="url(#f1-sh)"/>
+<rect x="164" y="142" width="176" height="22" rx="11" fill="#DC2626"/>
+<text x="252" y="157" text-anchor="middle" class="f1-badge">L5 · Auto-Compact</text>
+<text x="352" y="157" class="f1-ct">全量重写摘要 + 四通道状态恢复（最重兜底）</text>
+<text x="164" y="182" class="f1-cb">• 距物理上限约 33K 触发；全部历史送同模型重写为 9 节结构化摘要</text>
+<text x="164" y="204" class="f1-cm">• 开销：1 次同模型 API 调用（复用 Prompt Cache）｜恢复最近 5 文件 (≤50K)</text>
+
+<!-- Mutex badge between L4 and L5 -->
+<rect x="318" y="232" width="180" height="22" rx="11" fill="#7C3AED"/>
+<text x="408" y="247" text-anchor="middle" class="f1-badge">⚡ L4 与 L5 开关二选一互斥</text>
+
+<!-- L4 -->
+<rect x="118" y="258" width="580" height="100" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#f1-sh)"/>
+<rect x="134" y="272" width="190" height="22" rx="11" fill="#7C3AED"/>
+<text x="229" y="287" text-anchor="middle" class="f1-badge">L4 · Context Collapse</text>
+<text x="338" y="287" class="f1-ct">读时投影视图（内部灰度特性，公开发行版剥离）</text>
+<text x="134" y="312" class="f1-cb">• 90% 窗口常规分段折叠，95% 紧急折叠；本地 REPL 原始历史一字不改</text>
+<text x="134" y="334" class="f1-cm">• 启用时直接短路关闭 Auto-Compact (93%)，防全量摘要抢先把细粒度视图掀翻</text>
+
+<!-- L3 -->
+<rect x="88" y="374" width="640" height="104" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#f1-sh)"/>
+<rect x="104" y="388" width="176" height="22" rx="11" fill="#D97706"/>
+<text x="192" y="403" text-anchor="middle" class="f1-badge">L3 · Micro-Compact</text>
+<text x="294" y="403" class="f1-ct">60 分钟时间衰减抽脂（亦作 L5 前置预处理）</text>
+<text x="104" y="428" class="f1-cb">• 距上次请求 >60 分钟（服务端 Cache 已自然过期），清理旧可复现工具输出</text>
+<text x="104" y="450" class="f1-cm">• 零 API 开销｜COMPACTABLE_TOOLS 仅留最近 5 个；永久豁免 AgentTool / TaskTool</text>
+
+<!-- L2 -->
+<rect x="64" y="494" width="688" height="96" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#f1-sh)"/>
+<rect x="80" y="508" width="166" height="22" rx="11" fill="#2563EB"/>
+<text x="163" y="523" text-anchor="middle" class="f1-badge">L2 · HISTORY_SNIP</text>
+<text x="260" y="523" class="f1-ct">搭顺风车裁剪远古失效消息</text>
+<text x="80" y="548" class="f1-cb">• 模型在正常回合顺带按消息 ID 标记无用开局试探，本地移除并插 boundaryMessage</text>
+<text x="80" y="570" class="f1-cm">• 无独立摘要 API 请求｜向 L5 回传 snipTokensFreed 扣减用量，避免两层重复压缩</text>
+
+<!-- L1 Base -->
+<rect x="44" y="606" width="728" height="92" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" filter="url(#f1-sh)"/>
+<rect x="60" y="620" width="246" height="22" rx="11" fill="#059669"/>
+<text x="183" y="635" text-anchor="middle" class="f1-badge">L1 · maybePersistLargeToolResult</text>
+<text x="320" y="635" class="f1-ct">超大工具输出拦截落盘（第一道体检）</text>
+<text x="60" y="660" class="f1-cb">• 单工具结果 >50KB 或单条消息总结果 >200KB：完整落盘，上下文仅留 2KB 预览摘要</text>
+<text x="60" y="682" class="f1-cm">• 零 API 开销、零字节丢失：模型随时可传 offset/limit 重新 Read 磁盘完整文件</text>
+
+<!-- Right Top Panel: 33K Dual Buffer Math -->
+<rect x="806" y="80" width="446" height="330" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="826" y="110" class="f1-sec">为什么不用 80% 比例？33K 双层固定缓冲数学</text>
+<text x="826" y="132" class="f1-cm">以 200K 物理窗口为例（升至 1M 窗口同样只留固定 33K，绝不浪费）</text>
+
+<!-- Stacked vertical bar visualization inside right panel -->
+<rect x="828" y="150" width="124" height="52" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.4"/>
+<text x="890" y="173" text-anchor="middle" class="f1-code-sm">20,000 Tokens</text>
+<text x="890" y="191" text-anchor="middle" class="f1-cm">180K → 200K</text>
+<text x="966" y="170" class="f1-ct">第一层：摘要输出物理槽位</text>
+<text x="966" y="190" class="f1-cm">MAX_OUTPUT_TOKENS_FOR_SUMMARY</text>
+<text x="966" y="206" class="f1-cm">依据：线上摘要 p99.99 = 17,387 tok</text>
+
+<rect x="828" y="212" width="124" height="48" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="890" y="233" text-anchor="middle" class="f1-code-sm">13,000 Tokens</text>
+<text x="890" y="250" text-anchor="middle" class="f1-cm">167K → 180K</text>
+<text x="966" y="231" class="f1-ct">第二层：安全提前缓冲线</text>
+<text x="966" y="250" class="f1-cm">AUTOCOMPACT_BUFFER_TOKENS</text>
+
+<rect x="828" y="270" width="124" height="120" rx="6" fill="#DCFCE7" stroke="#10B981" stroke-width="1.4"/>
+<text x="890" y="324" text-anchor="middle" class="f1-ct">167,000 Tokens</text>
+<text x="890" y="345" text-anchor="middle" class="f1-cm">0 → 167K 可用区</text>
+<text x="966" y="302" class="f1-ct">触发公式：</text>
+<text x="966" y="324" class="f1-code-sm">effective = raw - 20_000</text>
+<text x="966" y="344" class="f1-code-sm">threshold = effective - 13_000</text>
+<text x="966" y="368" class="f1-cm">总缓冲 = 20K + 13K = 33K 固定值</text>
+
+<!-- Right Bottom Panel: Safety Guards -->
+<rect x="806" y="428" width="446" height="284" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4" filter="url(#f1-sh)"/>
+<text x="826" y="458" class="f1-sec">Auto-Compact 三道生产防故障安全阀</text>
+
+<rect x="826" y="476" width="406" height="68" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="840" y="498" class="f1-ct">1. 连续 3 次失败熔断器（Circuit Breaker）</text>
+<text x="840" y="519" class="f1-cb">源自线上 1000+ 异常会话无限重试压缩烧钱事故；</text>
+<text x="840" y="536" class="f1-cm">连续失败满 3 次立即停跳熔断，不再发起摘要请求。</text>
+
+<rect x="826" y="556" width="406" height="64" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="840" y="578" class="f1-ct">2. querySource 递归套娃守卫</text>
+<text x="840" y="600" class="f1-code-sm">if (source === 'compact' || 'session_memory') return false</text>
+
+<rect x="826" y="632" width="406" height="64" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+<text x="840" y="654" class="f1-ct">3. 自动 vs 手动 /compact 行为隔离</text>
+<text x="840" y="675" class="f1-cb">自动触发强制开 suppressFollowUpQuestions 禁反问打断流水线</text>
+
+<text x="32" y="738" class="f1-foot">源码映射：maybePersistLargeToolResult · snipCompactIfNeeded · COMPACTABLE_TOOLS · autoCompact.ts (20_000 + 13_000)</text>
+</svg>
