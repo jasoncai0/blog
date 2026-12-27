@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500">
+  <defs>
+    <marker id="h1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      .h1-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .h1-bg { fill: #fbfbfa; stroke: #e4e4df; stroke-width: 1.2; }
+      .h1-title { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .h1-tbl { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+      .h1-hdr { fill: #1e293b; }
+      .h1-hdr-t { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .h1-col { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #0f172a; }
+      .h1-key { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #9a3412; font-weight: 700; }
+      .h1-idx { font-size: 11px; fill: #0369a1; }
+      .h1-blob { fill: #f0f9ff; stroke: #0369a1; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .h1-edge { fill: none; stroke: #475569; stroke-width: 1.4; marker-end: url(#h1-arr); }
+      .h1-lbl { font-size: 11.5px; font-weight: 600; fill: #475569; }
+      .h1-note { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+  <g class="h1-root">
+    <rect x="2" y="2" width="1076" height="496" rx="10" class="h1-bg"/>
+    <text x="28" y="34" class="h1-title">会话与运行轨迹的四张表：同一会话的数据共用分片键 session_id</text>
+
+    <!-- agent_session -->
+    <rect x="28" y="56" width="300" height="196" rx="6" class="h1-tbl"/>
+    <rect x="28" y="56" width="300" height="28" rx="6" class="h1-hdr"/>
+    <text x="40" y="75" class="h1-hdr-t">agent_session（会话）</text>
+    <text x="40" y="104" class="h1-key">id  BIGINT  PK</text>
+    <text x="40" y="124" class="h1-col">tenant_id, user_id, title</text>
+    <text x="40" y="144" class="h1-col">last_seq, last_preview  ← 冗余</text>
+    <text x="40" y="164" class="h1-col">version  ← 乐观锁</text>
+    <text x="40" y="184" class="h1-col">created_at, updated_at, deleted_at</text>
+    <text x="40" y="212" class="h1-idx">idx (tenant_id, user_id, updated_at, id)</text>
+    <text x="40" y="232" class="h1-idx">列表页 keyset 分页，不回表查消息</text>
+
+    <!-- agent_message -->
+    <rect x="390" y="56" width="300" height="196" rx="6" class="h1-tbl"/>
+    <rect x="390" y="56" width="300" height="28" rx="6" class="h1-hdr"/>
+    <text x="402" y="75" class="h1-hdr-t">agent_message（对话消息）</text>
+    <text x="402" y="102" class="h1-key">id  BIGINT  PK</text>
+    <text x="402" y="121" class="h1-key">session_id, seq  UNIQUE</text>
+    <text x="402" y="140" class="h1-key">session_id, client_msg_id  UNIQUE</text>
+    <text x="402" y="159" class="h1-col">role, token_count</text>
+    <text x="402" y="178" class="h1-col">content (≤16KB) / blob_ref (外置)</text>
+    <text x="402" y="212" class="h1-idx">client_msg_id 防重试重复写；seq 保序</text>
+    <text x="402" y="232" class="h1-idx">翻历史：WHERE session_id=? AND seq &lt; ?</text>
+
+    <!-- agent_run -->
+    <rect x="28" y="290" width="300" height="190" rx="6" class="h1-tbl"/>
+    <rect x="28" y="290" width="300" height="28" rx="6" class="h1-hdr"/>
+    <text x="40" y="309" class="h1-hdr-t">agent_run（一次完整执行）</text>
+    <text x="40" y="338" class="h1-key">id  BIGINT  PK</text>
+    <text x="40" y="358" class="h1-col">session_id, trigger_seq, status, epoch</text>
+    <text x="40" y="378" class="h1-col">model, prompt_version</text>
+    <text x="40" y="398" class="h1-col">input / cached / output_tokens</text>
+    <text x="40" y="418" class="h1-col">cost_micros, started_at, finished_at</text>
+    <text x="40" y="446" class="h1-idx">计费与成本归因只读这张表（不采样）</text>
+    <text x="40" y="466" class="h1-idx">epoch 承接分布式锁的栅栏令牌</text>
+
+    <!-- agent_step -->
+    <rect x="390" y="290" width="300" height="190" rx="6" class="h1-tbl"/>
+    <rect x="390" y="290" width="300" height="28" rx="6" class="h1-hdr"/>
+    <text x="402" y="309" class="h1-hdr-t">agent_step（单步 LLM / 工具）</text>
+    <text x="402" y="338" class="h1-key">id  BIGINT  PK</text>
+    <text x="402" y="358" class="h1-key">run_id, step_seq  UNIQUE</text>
+    <text x="402" y="378" class="h1-key">idempotency_key  UNIQUE</text>
+    <text x="402" y="398" class="h1-col">kind, tool_name, status, latency_ms</text>
+    <text x="402" y="418" class="h1-col">args_payload + schema_version  (只写不查)</text>
+    <text x="402" y="446" class="h1-idx">result_ref 指向对象存储的完整返回</text>
+    <text x="402" y="466" class="h1-idx">写工具重放时先查 idempotency_key</text>
+
+    <!-- edges -->
+    <path d="M 328 150 L 390 150" class="h1-edge"/>
+    <text x="336" y="142" class="h1-lbl">1 : N</text>
+    <path d="M 178 252 L 178 290" class="h1-edge"/>
+    <text x="186" y="276" class="h1-lbl">1 : N</text>
+    <path d="M 328 384 L 390 384" class="h1-edge"/>
+    <text x="336" y="376" class="h1-lbl">1 : N</text>
+
+    <!-- blob store -->
+    <rect x="750" y="56" width="302" height="156" rx="8" class="h1-blob"/>
+    <text x="766" y="82" class="h1-hdr-t" style="fill:#0c4a6e;">对象存储（大字段外置）</text>
+    <text x="766" y="108" class="h1-note">超过 16 KB 的消息正文</text>
+    <text x="766" y="130" class="h1-note">工具完整返回（网页源码、日志）</text>
+    <text x="766" y="152" class="h1-note">按 session_id 前缀组织，便于整体删除</text>
+    <text x="766" y="178" class="h1-note">在线库只存 blob_ref / result_ref</text>
+    <text x="766" y="198" class="h1-note">与上下文工程的 ref_id 是同一个指针</text>
+    <path d="M 690 184 L 750 160" class="h1-edge" style="stroke-dasharray:4 3;"/>
+    <path d="M 690 446 L 722 446 L 722 192 L 750 192" class="h1-edge" style="stroke-dasharray:4 3;"/>
+
+    <!-- notes -->
+    <rect x="750" y="240" width="302" height="240" rx="8" fill="#ffffff" stroke="#d4d4ce" stroke-width="1.2"/>
+    <text x="766" y="266" class="h1-hdr-t" style="fill:#18181b;">三条约束</text>
+    <text x="766" y="294" class="h1-note">1. 不把整段 messages 存成一个 JSON 列：</text>
+    <text x="782" y="314" class="h1-note">每轮整列重写，并发追加互相覆盖，</text>
+    <text x="782" y="334" class="h1-note">也无法按 seq 分页。</text>
+    <text x="766" y="362" class="h1-note">2. 列表页不逐个查最后一条消息：</text>
+    <text x="782" y="382" class="h1-note">写消息时同事务更新 last_preview。</text>
+    <text x="766" y="410" class="h1-note">3. 四张表都按 session_id 分片：</text>
+    <text x="782" y="430" class="h1-note">一次会话的读写落在同一分片，</text>
+    <text x="782" y="450" class="h1-note">冷会话 90 天后整体归档。</text>
+  </g>
+</svg>

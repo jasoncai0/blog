@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" width="1080" height="400">
+  <defs>
+    <marker id="h3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="h3-arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#be123c"/>
+    </marker>
+    <style>
+      .h3-root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .h3-bg { fill: #fcfcfb; stroke: #e4e4df; stroke-width: 1.2; }
+      .h3-title { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .h3-stage { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .h3-shadow { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .h3-t { font-size: 13px; font-weight: 700; fill: #1e1b4b; text-anchor: middle; }
+      .h3-s { font-size: 11.5px; fill: #475569; text-anchor: middle; }
+      .h3-edge { fill: none; stroke: #334155; stroke-width: 1.5; marker-end: url(#h3-arr); }
+      .h3-back { fill: none; stroke: #be123c; stroke-width: 1.4; stroke-dasharray: 4 3; marker-end: url(#h3-arr-r); }
+      .h3-step { fill: #e0e7ff; stroke: #4338ca; stroke-width: 1.2; }
+      .h3-pct { font-size: 13px; font-weight: 700; fill: #312e81; text-anchor: middle; }
+      .h3-rb { font-size: 12px; font-weight: 700; fill: #be123c; }
+      .h3-note { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+  <g class="h3-root">
+    <rect x="2" y="2" width="1076" height="396" rx="10" class="h3-bg"/>
+    <text x="28" y="34" class="h3-title">Prompt / 模型版本上线路径：每一级都有可自动判定的退出条件</text>
+
+    <rect x="28" y="64" width="210" height="110" rx="8" class="h3-stage"/>
+    <text x="133" y="90" class="h3-t">1. 离线评测门禁</text>
+    <text x="133" y="114" class="h3-s">黄金集通过率不降超 1 个点</text>
+    <text x="133" y="134" class="h3-s">单任务成本与 P95 不升超 10%</text>
+    <text x="133" y="154" class="h3-s">安全拒答集零回退</text>
+
+    <path d="M 238 119 L 272 119" class="h3-edge"/>
+
+    <rect x="272" y="64" width="240" height="110" rx="8" class="h3-shadow"/>
+    <text x="392" y="90" class="h3-t" style="fill:#4c1d95;">2. 影子流量 5%</text>
+    <text x="392" y="114" class="h3-s">复制真实请求给新版本，结果不返回用户</text>
+    <text x="392" y="134" class="h3-s">写副作用工具替换为桩，只记录调用意图</text>
+    <text x="392" y="154" class="h3-s">裁判模型成对比较新旧输出</text>
+
+    <path d="M 512 119 L 546 119" class="h3-edge"/>
+
+    <rect x="546" y="64" width="506" height="110" rx="8" class="h3-stage"/>
+    <text x="799" y="90" class="h3-t">3. 按会话粘性灰度</text>
+    <rect x="566" y="104" width="96" height="34" rx="5" class="h3-step"/><text x="614" y="126" class="h3-pct">1%</text>
+    <rect x="682" y="104" width="96" height="34" rx="5" class="h3-step"/><text x="730" y="126" class="h3-pct">10%</text>
+    <rect x="798" y="104" width="96" height="34" rx="5" class="h3-step"/><text x="846" y="126" class="h3-pct">50%</text>
+    <rect x="914" y="104" width="118" height="34" rx="5" class="h3-step"/><text x="973" y="126" class="h3-pct">100%</text>
+    <path d="M 662 121 L 682 121" class="h3-edge"/>
+    <path d="M 778 121 L 798 121" class="h3-edge"/>
+    <path d="M 894 121 L 914 121" class="h3-edge"/>
+    <text x="799" y="160" class="h3-s">每级至少观察 24 小时或 2000 个任务，取先到者</text>
+
+    <!-- rollback -->
+    <path d="M 730 174 C 730 218, 300 218, 300 180" class="h3-back"/>
+    <text x="515" y="236" text-anchor="middle" class="h3-rb">任一触发即自动回滚到上一版本</text>
+
+    <rect x="28" y="256" width="500" height="124" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.2"/>
+    <text x="44" y="282" class="h3-rb">自动回滚条件（与基线同时段对比）</text>
+    <text x="44" y="306" class="h3-note">1. 任务成功率下降超过 2 个百分点</text>
+    <text x="44" y="328" class="h3-note">2. 用户 5 秒内撤销 / 重新生成的比例上升超过 30%</text>
+    <text x="44" y="350" class="h3-note">3. 单任务成本或端到端 P95 延迟上升超过 20%</text>
+    <text x="44" y="372" class="h3-note">4. 工具参数校验失败率或循环熔断率翻倍</text>
+
+    <rect x="552" y="256" width="500" height="124" rx="8" fill="#ffffff" stroke="#d4d4ce" stroke-width="1.2"/>
+    <text x="568" y="282" class="h3-t" style="text-anchor:start;">为什么按会话分流，不按请求分流</text>
+    <text x="568" y="306" class="h3-note">同一会话前后两轮落到不同版本，提示词前缀变化导致</text>
+    <text x="568" y="326" class="h3-note">Prompt Cache 全部失效，模型行为也会前后不一致。</text>
+    <text x="568" y="350" class="h3-note">用 hash(session_id) 决定版本，并把 prompt_version 写进</text>
+    <text x="568" y="370" class="h3-note">agent_run，事后每条坏例都能定位到具体版本。</text>
+  </g>
+</svg>
