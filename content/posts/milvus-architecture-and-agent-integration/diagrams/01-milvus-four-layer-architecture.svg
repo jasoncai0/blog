@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 650" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .m1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .m1-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .m1-sub { font-size: 12px; fill: #52525b; }
+      .m1-layer-acc { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .m1-layer-crd { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.3; }
+      .m1-layer-wrk { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .m1-layer-stg { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1.3; }
+      .m1-lt-acc { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .m1-lt-crd { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .m1-lt-wrk { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+      .m1-lt-stg { font-size: 13.5px; font-weight: 700; fill: #3f3f46; }
+      .m1-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.3; }
+      .m1-box-acc { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .m1-box-crd { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .m1-box-wrk { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .m1-box-stg { fill: #ffffff; stroke: #52525b; stroke-width: 1.5; }
+      .m1-box-dash { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.3; stroke-dasharray: 5 3; }
+      .m1-bt { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .m1-bd { font-size: 11.5px; fill: #52525b; }
+      .m1-tag { fill: #e4e4e7; }
+      .m1-tag-acc { fill: #ccfbf1; }
+      .m1-tag-wrk { fill: #fef3c7; }
+      .m1-tag-t { font-size: 10.5px; font-weight: 600; fill: #27272a; }
+      .m1-edge { stroke: #52525b; stroke-width: 1.5; fill: none; }
+      .m1-edge-ctrl { stroke: #4338ca; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .m1-edge-data { stroke: #d97706; stroke-width: 1.8; fill: none; }
+      .m1-lbl { font-size: 11px; fill: #52525b; font-weight: 500; }
+    </style>
+    <marker id="m1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+    <marker id="m1-arr-ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="m1-arr-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="638" rx="10" class="m1-bg" />
+  <text x="28" y="34" class="m1-h1">Milvus 2.x 四层云原生架构全景（存算分离 + 读写分离 + 日志即数据）</text>
+  <text x="28" y="53" class="m1-sub">实线橙箭头：数据流（WAL / 对象存储） ｜ 虚线蓝箭头：控制流（DDL / 调度 / 心跳） ｜ 实线灰箭头：请求路由</text>
+
+  <!-- Layer 1: Access Layer -->
+  <rect x="24" y="68" width="1032" height="96" rx="8" class="m1-layer-acc" />
+  <text x="40" y="90" class="m1-lt-acc">1. 接入层（Access Layer · 无状态水平扩展）</text>
+  <text x="770" y="90" class="m1-sub">客户端：PyMilvus / Go / Java / RESTful SDK</text>
+
+  <rect x="40" y="102" width="290" height="48" rx="6" class="m1-box-acc" />
+  <text x="54" y="122" class="m1-bt">Proxy 节点集群（gRPC / HTTP）</text>
+  <text x="54" y="140" class="m1-bd">统一入口、参数校验、鉴权与限流</text>
+
+  <rect x="356" y="102" width="324" height="48" rx="6" class="m1-box-acc" />
+  <text x="370" y="122" class="m1-bt">写路由与 TSO 分配</text>
+  <text x="370" y="140" class="m1-bd">按主键哈希路由至 vChannel，向 RootCoord 取 TSO</text>
+
+  <rect x="706" y="102" width="334" height="48" rx="6" class="m1-box-acc" />
+  <text x="720" y="122" class="m1-bt">全局 Reduce 与混合精排</text>
+  <text x="720" y="140" class="m1-bd">归并多 Shard Top-K 结果，执行 RRF / Weighted Rerank</text>
+
+  <!-- Layer 2: Coordinator Service -->
+  <rect x="24" y="186" width="1032" height="122" rx="8" class="m1-layer-crd" />
+  <text x="40" y="208" class="m1-lt-crd">2. 协调服务层（Coordinator Service · 控制面大脑）</text>
+  <rect x="598" y="193" width="442" height="22" rx="4" class="m1-box-dash" />
+  <text x="610" y="208" class="m1-bd">Milvus 2.4+ 默认合并为 MixCoord（单进程部署，主备高可用）</text>
+
+  <rect x="40" y="224" width="236" height="70" rx="6" class="m1-box-crd" />
+  <text x="54" y="245" class="m1-bt">RootCoord</text>
+  <text x="54" y="263" class="m1-bd">DDL（建表/分区）、全局 TSO</text>
+  <text x="54" y="280" class="m1-bd">定时发 TimeTick、RBAC 元数据</text>
+
+  <rect x="294" y="224" width="236" height="70" rx="6" class="m1-box-crd" />
+  <text x="308" y="245" class="m1-bt">DataCoord</text>
+  <text x="308" y="263" class="m1-bd">Segment 分配与状态机管理</text>
+  <text x="308" y="280" class="m1-bd">触发 Flush、Compaction 与 GC</text>
+
+  <rect x="548" y="224" width="236" height="70" rx="6" class="m1-box-crd" />
+  <text x="562" y="245" class="m1-bt">QueryCoord</text>
+  <text x="562" y="263" class="m1-bd">管理 Segment 加载与多副本</text>
+  <text x="562" y="280" class="m1-bd">调度 Handoff 与负载均衡</text>
+
+  <rect x="802" y="224" width="238" height="70" rx="6" class="m1-box-crd" />
+  <text x="816" y="245" class="m1-bt">IndexCoord</text>
+  <text x="816" y="263" class="m1-bd">接收 Sealed Segment 建索引请求</text>
+  <text x="816" y="280" class="m1-bd">调度 IndexNode 并登记索引元数据</text>
+
+  <!-- Layer 3: Worker Nodes -->
+  <rect x="24" y="334" width="1032" height="134" rx="8" class="m1-layer-wrk" />
+  <text x="40" y="356" class="m1-lt-wrk">3. 执行层（Worker Nodes · 无状态计算面，按读/写/索引独立弹性扩缩）</text>
+
+  <rect x="40" y="370" width="320" height="84" rx="6" class="m1-box-wrk" />
+  <text x="54" y="391" class="m1-bt">QueryNode（读路径 / 在线检索）</text>
+  <rect x="278" y="376" width="70" height="18" rx="4" class="m1-tag-wrk" />
+  <text x="287" y="389" class="m1-tag-t">Knowhere</text>
+  <text x="54" y="410" class="m1-bd">• 消费 WAL 维护 Growing Segment（增量实时）</text>
+  <text x="54" y="427" class="m1-bd">• 从对象存储加载 Sealed Segment + 向量索引</text>
+  <text x="54" y="444" class="m1-bd">• 执行向量 ANN + 标量过滤 + BM25 混合检索</text>
+
+  <rect x="380" y="370" width="320" height="84" rx="6" class="m1-box-wrk" />
+  <text x="394" y="391" class="m1-bt">DataNode（写路径 / 落盘与压缩）</text>
+  <text x="394" y="410" class="m1-bd">• 消费 WAL 日志流，在内存按 Segment 攒批</text>
+  <text x="394" y="427" class="m1-bd">• 达阈值后 Flush 为列存 Binlog 写入对象存储</text>
+  <text x="394" y="444" class="m1-bd">• 执行后台 Compaction（合并小段、物理清理删除）</text>
+
+  <rect x="720" y="370" width="320" height="84" rx="6" class="m1-box-wrk" />
+  <text x="734" y="391" class="m1-bt">IndexNode（索引构建 / 计算密集型）</text>
+  <text x="734" y="410" class="m1-bd">• 从对象存储拉取已落盘的 Sealed Segment</text>
+  <text x="734" y="427" class="m1-bd">• 构建 HNSW / IVF / DiskANN / Inverted 索引</text>
+  <text x="734" y="444" class="m1-bd">• 将索引文件写回对象存储，不阻塞在线读写</text>
+
+  <!-- Layer 4: Storage Layer -->
+  <rect x="24" y="494" width="1032" height="130" rx="8" class="m1-layer-stg" />
+  <text x="40" y="516" class="m1-lt-stg">4. 存储层（Storage Layer · 持久化底座，状态全部下沉至此）</text>
+
+  <rect x="40" y="530" width="300" height="80" rx="6" class="m1-box-stg" />
+  <text x="54" y="551" class="m1-bt">Meta Store（etcd）</text>
+  <text x="54" y="570" class="m1-bd">• 存 Collection Schema、分区与索引元数据</text>
+  <text x="54" y="587" class="m1-bd">• 存 Segment Checkpoint 与节点服务发现</text>
+  <text x="54" y="603" class="m1-bd">• 不存向量实体数据（切忌建海量小表撑爆）</text>
+
+  <rect x="366" y="530" width="330" height="80" rx="6" class="m1-box-stg" />
+  <text x="380" y="551" class="m1-bt">Log Broker / WAL（日志即数据中枢）</text>
+  <text x="380" y="570" class="m1-bd">• 分布式：Pulsar / Kafka；2.5+ 内置 Woodpecker</text>
+  <text x="380" y="587" class="m1-bd">• 单机：RocksMQ / NATS</text>
+  <text x="380" y="603" class="m1-bd">• 负责写入持久化、Pub/Sub 解耦与增量同步</text>
+
+  <rect x="722" y="530" width="318" height="80" rx="6" class="m1-box-stg" />
+  <text x="736" y="551" class="m1-bt">Object Storage（S3 / MinIO / OSS）</text>
+  <text x="736" y="570" class="m1-bd">• 存持久化列存文件（Insert / Delete / Stats Binlog）</text>
+  <text x="736" y="587" class="m1-bd">• 存构建完成的向量索引与标量倒排索引文件</text>
+  <text x="736" y="603" class="m1-bd">• 冷热分层与低成本扩展的物理基石</text>
+
+  <!-- Vertical Connectors -->
+  <!-- Access to Coordinator -->
+  <path d="M 185 150 L 185 186" class="m1-edge-ctrl" marker-end="url(#m1-arr-ctrl)" />
+  <text x="192" y="174" class="m1-lbl">DDL / TSO</text>
+
+  <!-- Access to QueryNode (Search RPC) -->
+  <path d="M 870 150 L 870 174 L 1062 174 L 1062 356 L 360 356 L 360 370" class="m1-edge" marker-end="url(#m1-arr)" />
+  <text x="878" y="170" class="m1-lbl">Search / Query RPC</text>
+
+  <!-- Access to WAL (Write Stream) -->
+  <path d="M 518 150 L 518 176 L 14 176 L 14 570 L 366 570" class="m1-edge-data" marker-end="url(#m1-arr-data)" />
+  <text x="20" y="326" class="m1-lbl" fill="#b45309">Insert / Delete</text>
+
+  <!-- Coordinator to Workers -->
+  <path d="M 412 294 L 412 334" class="m1-edge-ctrl" marker-end="url(#m1-arr-ctrl)" />
+  <path d="M 666 294 L 666 334" class="m1-edge-ctrl" marker-end="url(#m1-arr-ctrl)" />
+  <path d="M 920 294 L 920 334" class="m1-edge-ctrl" marker-end="url(#m1-arr-ctrl)" />
+  <text x="420" y="320" class="m1-lbl">调度指令 / Handoff / 建索引任务</text>
+
+  <!-- Workers to Storage -->
+  <path d="M 200 454 L 200 480 L 460 480 L 460 530" class="m1-edge-data" marker-start="url(#m1-arr-data)" />
+  <text x="210" y="476" class="m1-lbl">Sub WAL</text>
+
+  <path d="M 540 454 L 540 530" class="m1-edge-data" marker-start="url(#m1-arr-data)" />
+  <text x="546" y="486" class="m1-lbl">Sub WAL</text>
+
+  <path d="M 620 454 L 620 480 L 820 480 L 820 530" class="m1-edge-data" marker-end="url(#m1-arr-data)" />
+  <text x="646" y="476" class="m1-lbl">Flush Binlog</text>
+
+  <path d="M 880 454 L 880 530" class="m1-edge-data" marker-start="url(#m1-arr-data)" marker-end="url(#m1-arr-data)" />
+  <text x="886" y="486" class="m1-lbl">读 Binlog / 写 Index</text>
+
+  <path d="M 140 454 L 140 486 L 760 486 L 760 530" class="m1-edge" marker-start="url(#m1-arr)" />
+  <text x="148" y="482" class="m1-lbl">Load Sealed</text>
+</svg>

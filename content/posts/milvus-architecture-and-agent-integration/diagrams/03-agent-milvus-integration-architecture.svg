@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .m3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .m3-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .m3-sub { font-size: 12px; fill: #52525b; }
+      .m3-l1 { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.3; }
+      .m3-l2 { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .m3-l3 { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .m3-l4 { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1.3; }
+      .m3-l5 { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.3; }
+      .m3-t1 { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .m3-t2 { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .m3-t3 { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+      .m3-t4 { font-size: 13.5px; font-weight: 700; fill: #3f3f46; }
+      .m3-t5 { font-size: 13.5px; font-weight: 700; fill: #b91c1c; }
+      .m3-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.4; }
+      .m3-box-1 { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .m3-box-2 { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .m3-box-3 { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .m3-box-4 { fill: #ffffff; stroke: #52525b; stroke-width: 1.5; }
+      .m3-box-5 { fill: #ffffff; stroke: #dc2626; stroke-width: 1.5; }
+      .m3-bt { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .m3-bd { font-size: 11px; fill: #52525b; }
+      .m3-edge { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .m3-edge-w { stroke: #d97706; stroke-width: 1.7; fill: none; }
+      .m3-edge-e { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; }
+      .m3-lbl { font-size: 11px; fill: #3f3f46; font-weight: 600; }
+    </style>
+    <marker id="m3-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="m3-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="m3-ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="668" rx="10" class="m3-bg" />
+  <text x="28" y="34" class="m3-h1">业务方与 Agent 接入 Milvus 的五层生产架构体系</text>
+  <text x="28" y="53" class="m3-sub">核心原则：不让业务/Agent 直接操作裸向量与 Schema，统一收口到「检索与记忆网关 + 异步摄取管线」两道边界</text>
+
+  <!-- Layer 1: App & Agent Layer -->
+  <rect x="24" y="68" width="1032" height="98" rx="8" class="m3-l1" />
+  <text x="40" y="90" class="m3-t1">1. 业务与 Agent 编排层（只调用语义工具，不感知向量维度与底层索引）</text>
+
+  <rect x="40" y="102" width="316" height="50" rx="6" class="m3-box-1" />
+  <text x="54" y="122" class="m3-bt">知识问答 / 企业 RAG Agent</text>
+  <text x="54" y="140" class="m3-bd">调用 search_knowledge(query, tenant, acl)</text>
+
+  <rect x="382" y="102" width="316" height="50" rx="6" class="m3-box-1" />
+  <text x="396" y="122" class="m3-bt">长程任务 / 个性化记忆 Agent</text>
+  <text x="396" y="140" class="m3-bd">调用 recall_memory / upsert_memory(user_id)</text>
+
+  <rect x="724" y="102" width="316" height="50" rx="6" class="m3-box-1" />
+  <text x="738" y="122" class="m3-bt">工具路由 / 多模态推荐业务</text>
+  <text x="738" y="140" class="m3-bd">海量 MCP 工具 Top-K 召回、以图搜图、相似单去重</text>
+
+  <!-- Layer 2 (Left): Online Retrieval & Memory Gateway -->
+  <rect x="24" y="192" width="530" height="206" rx="8" class="m3-l2" />
+  <text x="40" y="214" class="m3-t2">2. 在线检索与记忆网关（Read Path · 低延迟 SLA）</text>
+
+  <rect x="40" y="228" width="240" height="68" rx="6" class="m3-box-2" />
+  <text x="52" y="248" class="m3-bt">查询改写与权限注入</text>
+  <text x="52" y="266" class="m3-bd">• 意图拆解 / HyDE / 多路 Query 扩展</text>
+  <text x="52" y="282" class="m3-bd">• 强制拼装 tenant_id &amp; ACL 过滤表达式</text>
+
+  <rect x="298" y="228" width="240" height="68" rx="6" class="m3-box-2" />
+  <text x="310" y="248" class="m3-bt">在线 Embedding 服务</text>
+  <text x="310" y="266" class="m3-bd">• Dense 向量（BGE / Qwen3 / OpenAI）</text>
+  <text x="310" y="282" class="m3-bd">• Sparse / BM25 词项权重 + 结果缓存</text>
+
+  <rect x="40" y="312" width="240" height="72" rx="6" class="m3-box-2" />
+  <text x="52" y="332" class="m3-bt">多路混合召回编排</text>
+  <text x="52" y="350" class="m3-bd">• Dense + Sparse Hybrid Search</text>
+  <text x="52" y="366" class="m3-bd">• 记忆场景叠加时间衰减与重要性加权</text>
+
+  <rect x="298" y="312" width="240" height="72" rx="6" class="m3-box-2" />
+  <text x="310" y="332" class="m3-bt">精排、裁剪与降级</text>
+  <text x="310" y="350" class="m3-bd">• Cross-Encoder Rerank + 去重截断</text>
+  <text x="310" y="366" class="m3-bd">• 组装 Context 预算，超时降级回退</text>
+
+  <!-- Layer 3 (Right): Ingestion & Sync Pipeline -->
+  <rect x="576" y="192" width="480" height="206" rx="8" class="m3-l3" />
+  <text x="592" y="214" class="m3-t3">3. 离线 / 准实时摄取管线（Write Path · 异步解耦）</text>
+
+  <rect x="592" y="228" width="216" height="68" rx="6" class="m3-box-3" />
+  <text x="604" y="248" class="m3-bt">数据源与变更捕获</text>
+  <text x="604" y="266" class="m3-bd">• 文档库 / Wiki / DB Binlog CDC</text>
+  <text x="604" y="282" class="m3-bd">• Agent 对话结束异步提炼记忆</text>
+
+  <rect x="824" y="228" width="216" height="68" rx="6" class="m3-box-3" />
+  <text x="836" y="248" class="m3-bt">解析、切块与元数据抽取</text>
+  <text x="836" y="266" class="m3-bd">• 标题层级切块 / 表格保留</text>
+  <text x="836" y="282" class="m3-bd">• 写入 doc_id / chunk_hash / 权限</text>
+
+  <rect x="592" y="312" width="216" height="72" rx="6" class="m3-box-3" />
+  <text x="604" y="332" class="m3-bt">批量向量化与版本标记</text>
+  <text x="604" y="350" class="m3-bd">• MQ 削峰 + GPU 批量推理</text>
+  <text x="604" y="366" class="m3-bd">• 打 embedding_version 支持双写迁移</text>
+
+  <rect x="824" y="312" width="216" height="72" rx="6" class="m3-box-3" />
+  <text x="836" y="332" class="m3-bt">幂等入库与死信补偿</text>
+  <text x="836" y="350" class="m3-bd">• 500–1000 条批量 Upsert</text>
+  <text x="836" y="366" class="m3-bd">• 旧版本软删 / 失败进 DLQ 重试</text>
+
+  <!-- Layer 4: Milvus & Companion Storage -->
+  <rect x="24" y="424" width="1032" height="114" rx="8" class="m3-l4" />
+  <text x="40" y="446" class="m3-t4">4. 存储与检索引擎层（Milvus 专精向量+混合召回，原文大字段与强事务留在关系库/对象存储）</text>
+
+  <rect x="40" y="460" width="600" height="64" rx="6" class="m3-box-4" />
+  <text x="54" y="481" class="m3-bt">Milvus 集群（Collection 按领域拆分 + Partition Key 多租户隔离）</text>
+  <text x="54" y="499" class="m3-bd">• Collection A：knowledge_chunks（Dense + BM25 + tenant_id + acl_tags）</text>
+  <text x="54" y="515" class="m3-bd">• Collection B：agent_memories（Dense + user_id Partition Key + ts） ｜ Collection C：tool_registry</text>
+
+  <rect x="664" y="460" width="376" height="64" rx="6" class="m3-box-4" />
+  <text x="678" y="481" class="m3-bt">伴生存储（主数据真源 SoT）</text>
+  <text x="678" y="499" class="m3-bd">• MySQL / Postgres：文档元信息、权限表、切块原文</text>
+  <text x="678" y="515" class="m3-bd">• Redis / OSS：高频 Query 缓存、原始 PDF / 图片媒体</text>
+
+  <!-- Layer 5: Eval & Observability -->
+  <rect x="24" y="562" width="1032" height="96" rx="8" class="m3-l5" />
+  <text x="40" y="584" class="m3-t5">5. 评测与可观测闭环（离线回归 + 线上质量监控）</text>
+
+  <rect x="40" y="596" width="316" height="48" rx="6" class="m3-box-5" />
+  <text x="54" y="616" class="m3-bt">离线召回基准评测</text>
+  <text x="54" y="634" class="m3-bd">黄金集测 Recall@K / MRR / NDCG，门禁拦截退化</text>
+
+  <rect x="382" y="596" width="316" height="48" rx="6" class="m3-box-5" />
+  <text x="396" y="616" class="m3-bt">检索链路全量 Trace</text>
+  <text x="396" y="634" class="m3-bd">记录 Query、Filter、召回 ID、分数、最终引用命中</text>
+
+  <rect x="724" y="596" width="316" height="48" rx="6" class="m3-box-5" />
+  <text x="738" y="616" class="m3-bt">集群与索引健康告警</text>
+  <text x="738" y="634" class="m3-bd">Prometheus 监控 QPS、P99、Segment 数、内存水位</text>
+
+  <!-- Connectors -->
+  <path d="M 290 152 L 290 192" class="m3-edge" marker-end="url(#m3-a)" />
+  <text x="298" y="178" class="m3-lbl">在线检索请求</text>
+
+  <path d="M 790 152 L 790 192" class="m3-edge-w" marker-end="url(#m3-aw)" />
+  <text x="798" y="178" class="m3-lbl">异步记忆写入 / 文档变更</text>
+
+  <path d="M 288 398 L 288 424" class="m3-edge" marker-end="url(#m3-a)" />
+  <text x="296" y="416" class="m3-lbl">Hybrid Search</text>
+
+  <path d="M 520 398 L 520 412 L 760 412 L 760 424" class="m3-edge" marker-end="url(#m3-a)" />
+  <text x="530" y="409" class="m3-lbl">回表查原文/权限</text>
+
+  <path d="M 880 398 L 880 412 L 580 412 L 580 424" class="m3-edge-w" marker-end="url(#m3-aw)" />
+  <text x="888" y="416" class="m3-lbl">批量 Upsert</text>
+
+  <path d="M 540 538 L 540 562" class="m3-edge-e" marker-end="url(#m3-ae)" />
+  <text x="548" y="555" class="m3-lbl">指标采集 &amp; 检索日志回流</text>
+</svg>

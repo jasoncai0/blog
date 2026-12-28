@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .m4-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .m4-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .m4-sub { font-size: 12px; fill: #52525b; }
+      .m4-card { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.5; }
+      .m4-card-a { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+      .m4-card-b { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.5; }
+      .m4-card-c { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+      .m4-num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .m4-pill-a { fill: #0f766e; }
+      .m4-pill-b { fill: #4338ca; }
+      .m4-pill-c { fill: #d97706; }
+      .m4-bt { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .m4-bd { font-size: 11.2px; fill: #52525b; }
+      .m4-gate { fill: #f4f4f5; stroke: #a1a1aa; stroke-width: 1; }
+      .m4-gt { font-size: 10.5px; font-weight: 600; fill: #27272a; }
+      .m4-arr { stroke: #52525b; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="m4-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="468" rx="10" class="m4-bg" />
+  <text x="28" y="34" class="m4-h1">业务 / Agent 接入 Milvus 的 7 步标准落地流水线与验收门禁</text>
+  <text x="28" y="53" class="m4-sub">上排：规划与建模（设计期锁定不可逆决策） ｜ 下排：研发、压测与评测上线（工程期建立闭环）</text>
+
+  <!-- Row 1: Step 1 -> Step 2 -> Step 3 -> Step 4 -->
+  <!-- Step 1 -->
+  <rect x="28" y="76" width="232" height="162" rx="8" class="m4-card-b" />
+  <rect x="42" y="90" width="54" height="20" rx="4" class="m4-pill-b" />
+  <text x="51" y="104" class="m4-num">Step 1</text>
+  <text x="104" y="105" class="m4-bt">容量与形态选型</text>
+  <text x="42" y="130" class="m4-bd">• 估算向量规模、维度、增长率</text>
+  <text x="42" y="148" class="m4-bd">• 算内存：N × D × 4B × 膨胀系数</text>
+  <text x="42" y="166" class="m4-bd">• 选型：Standalone / 分布式 / 云</text>
+  <rect x="40" y="190" width="208" height="36" rx="4" class="m4-gate" />
+  <text x="48" y="205" class="m4-gt">门禁：明确 1 年内 QPS 与 P99 目标</text>
+  <text x="48" y="220" class="m4-gt">及单机/集群切换水位线</text>
+
+  <!-- Step 2 -->
+  <rect x="292" y="76" width="232" height="162" rx="8" class="m4-card-b" />
+  <rect x="306" y="90" width="54" height="20" rx="4" class="m4-pill-b" />
+  <text x="315" y="104" class="m4-num">Step 2</text>
+  <text x="368" y="105" class="m4-bt">Schema 与多租户</text>
+  <text x="306" y="130" class="m4-bd">• 定主键、Dense/Sparse、标量字段</text>
+  <text x="306" y="148" class="m4-bd">• 定租户隔离：Partition Key 优先</text>
+  <text x="306" y="166" class="m4-bd">• 预留 embedding_version 字段</text>
+  <rect x="304" y="190" width="208" height="36" rx="4" class="m4-gate" />
+  <text x="312" y="205" class="m4-gt">门禁：高频过滤标量已建倒排索引</text>
+  <text x="312" y="220" class="m4-gt">严禁大正文直接堆进非必要字段</text>
+
+  <!-- Step 3 -->
+  <rect x="556" y="76" width="232" height="162" rx="8" class="m4-card-b" />
+  <rect x="570" y="90" width="54" height="20" rx="4" class="m4-pill-b" />
+  <text x="579" y="104" class="m4-num">Step 3</text>
+  <text x="632" y="105" class="m4-bt">索引与度量选型</text>
+  <text x="570" y="130" class="m4-bd">• 选索引：HNSW / IVF_SQ8 / DiskANN</text>
+  <text x="570" y="148" class="m4-bd">• 选度量：COSINE / IP / L2</text>
+  <text x="570" y="166" class="m4-bd">• 内存紧张评估开启 MMAP</text>
+  <rect x="568" y="190" width="208" height="36" rx="4" class="m4-gate" />
+  <text x="576" y="205" class="m4-gt">门禁：同量级抽样压测确定</text>
+  <text x="576" y="220" class="m4-gt">M / efConstruction / ef 或 nprobe</text>
+
+  <!-- Step 4 -->
+  <rect x="820" y="76" width="232" height="162" rx="8" class="m4-card-c" />
+  <rect x="834" y="90" width="54" height="20" rx="4" class="m4-pill-c" />
+  <text x="843" y="104" class="m4-num">Step 4</text>
+  <text x="896" y="105" class="m4-bt">摄取管线建设</text>
+  <text x="834" y="130" class="m4-bd">• 切块清洗 + 确定性 chunk_id</text>
+  <text x="834" y="148" class="m4-bd">• MQ 削峰 + 500–1000 批量 Upsert</text>
+  <text x="834" y="166" class="m4-bd">• 失败入 DLQ，支持按版本回刷</text>
+  <rect x="832" y="190" width="208" height="36" rx="4" class="m4-gate" />
+  <text x="840" y="205" class="m4-gt">门禁：重复消费幂等，写失败</text>
+  <text x="840" y="220" class="m4-gt">可追踪且不产生碎片小段</text>
+
+  <!-- Arrows Row 1 -->
+  <path d="M 260 157 L 292 157" class="m4-arr" marker-end="url(#m4-a)" />
+  <path d="M 524 157 L 556 157" class="m4-arr" marker-end="url(#m4-a)" />
+  <path d="M 788 157 L 820 157" class="m4-arr" marker-end="url(#m4-a)" />
+
+  <!-- Turn down from Step 4 to Step 5 -->
+  <path d="M 936 238 L 936 266 L 194 266 L 194 290" class="m4-arr" marker-end="url(#m4-a)" />
+
+  <!-- Row 2: Step 5 -> Step 6 -> Step 7 -->
+  <!-- Step 5 -->
+  <rect x="28" y="290" width="320" height="162" rx="8" class="m4-card-a" />
+  <rect x="42" y="304" width="54" height="20" rx="4" class="m4-pill-a" />
+  <text x="51" y="318" class="m4-num">Step 5</text>
+  <text x="104" y="319" class="m4-bt">检索封装与 Agent 工具化</text>
+  <text x="42" y="344" class="m4-bd">• 封装 Dense + BM25 Hybrid Search + Rerank</text>
+  <text x="42" y="362" class="m4-bd">• 服务端强注入租户与 ACL，不信任 Agent 传参</text>
+  <text x="42" y="380" class="m4-bd">• 控制返回字段与 Token 预算，附带引用来源</text>
+  <rect x="40" y="404" width="296" height="36" rx="4" class="m4-gate" />
+  <text x="48" y="419" class="m4-gt">门禁：租户隔离单测 100% 拦截越权</text>
+  <text x="48" y="434" class="m4-gt">空召回 / 低分阈值有明确回退话术</text>
+
+  <!-- Step 6 -->
+  <rect x="380" y="290" width="320" height="162" rx="8" class="m4-card-a" />
+  <rect x="394" y="304" width="54" height="20" rx="4" class="m4-pill-a" />
+  <text x="403" y="318" class="m4-num">Step 6</text>
+  <text x="456" y="319" class="m4-bt">一致性、SLA 与容错加固</text>
+  <text x="394" y="344" class="m4-bd">• 选一致性：RAG 用 Bounded，记忆写后读用 Session</text>
+  <text x="394" y="362" class="m4-bd">• 配置 Replica 多副本与客户端超时/熔断</text>
+  <text x="394" y="380" class="m4-bd">• 限制单次 Top-K 上限与复杂标量过滤耗时</text>
+  <rect x="392" y="404" width="296" height="36" rx="4" class="m4-gate" />
+  <text x="400" y="419" class="m4-gt">门禁：混沌演练验证单 QueryNode 宕机</text>
+  <text x="400" y="434" class="m4-gt">不中断服务，超时触发降级不拖死 Agent</text>
+
+  <!-- Step 7 -->
+  <rect x="732" y="290" width="320" height="162" rx="8" class="m4-card-a" />
+  <rect x="746" y="304" width="54" height="20" rx="4" class="m4-pill-a" />
+  <text x="755" y="318" class="m4-num">Step 7</text>
+  <text x="808" y="319" class="m4-bt">评测回归、监控与蓝绿升级</text>
+  <text x="746" y="344" class="m4-bd">• 黄金评测集跑 Recall@K / MRR / 端到端回答分</text>
+  <text x="746" y="362" class="m4-bd">• 接入 Prometheus 告警：P99 / 内存 / Segment 数</text>
+  <text x="746" y="380" class="m4-bd">• Embedding 升级用 Collection Alias 无损切流</text>
+  <rect x="744" y="404" width="296" height="36" rx="4" class="m4-gate" />
+  <text x="752" y="419" class="m4-gt">门禁：灰度放量无召回退化，Alias 切换</text>
+  <text x="752" y="434" class="m4-gt">支持分钟级回滚</text>
+
+  <!-- Arrows Row 2 -->
+  <path d="M 348 371 L 380 371" class="m4-arr" marker-end="url(#m4-a)" />
+  <path d="M 700 371 L 732 371" class="m4-arr" marker-end="url(#m4-a)" />
+</svg>

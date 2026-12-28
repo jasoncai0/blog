@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .m2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .m2-h1 { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .m2-sub { font-size: 12px; fill: #52525b; }
+      .m2-panel-w { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .m2-panel-r { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .m2-pt-w { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+      .m2-pt-r { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .m2-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.4; }
+      .m2-box-w { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .m2-box-r { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .m2-box-c { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.5; }
+      .m2-bt { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .m2-bd { font-size: 11px; fill: #52525b; }
+      .m2-badge { fill: #fef3c7; }
+      .m2-badge-r { fill: #ccfbf1; }
+      .m2-btxt { font-size: 10px; font-weight: 700; fill: #27272a; }
+      .m2-arr-w { stroke: #d97706; stroke-width: 1.8; fill: none; }
+      .m2-arr-r { stroke: #0f766e; stroke-width: 1.8; fill: none; }
+      .m2-arr-c { stroke: #4338ca; stroke-width: 1.6; stroke-dasharray: 5 3; fill: none; }
+      .m2-lbl { font-size: 11px; fill: #3f3f46; font-weight: 600; }
+    </style>
+    <marker id="m2-aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="m2-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="m2-ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="528" rx="10" class="m2-bg" />
+  <text x="28" y="34" class="m2-h1">Segment 生命周期与读写分离 / Handoff 数据流</text>
+  <text x="28" y="53" class="m2-sub">写入先落 WAL 保证持久与实时可见，后台异步落盘建索引，最后通过 Handoff 无缝切换为高速 Sealed 检索</text>
+
+  <!-- Top Panel: Write & Indexing Path -->
+  <rect x="24" y="68" width="1032" height="206" rx="8" class="m2-panel-w" />
+  <text x="40" y="90" class="m2-pt-w">写路径与异步建索引（Growing → Sealed → Flushed → Indexed）</text>
+
+  <rect x="40" y="108" width="142" height="74" rx="6" class="m2-box-w" />
+  <text x="52" y="130" class="m2-bt">1. Proxy 写入口</text>
+  <text x="52" y="148" class="m2-bd">分配 TSO 时间戳</text>
+  <text x="52" y="164" class="m2-bd">按主键哈希分片</text>
+
+  <rect x="216" y="108" width="150" height="74" rx="6" class="m2-box-w" />
+  <text x="228" y="130" class="m2-bt">2. WAL 日志流</text>
+  <text x="228" y="148" class="m2-bd">Append-Only 持久化</text>
+  <text x="228" y="164" class="m2-bd">写完即向客户端 ACK</text>
+
+  <rect x="400" y="108" width="170" height="74" rx="6" class="m2-box-w" />
+  <text x="412" y="130" class="m2-bt">3. DataNode 消费</text>
+  <text x="412" y="148" class="m2-bd">内存 Buffer 攒批</text>
+  <text x="412" y="164" class="m2-bd">满阈值（如 512MB）封段</text>
+
+  <rect x="604" y="108" width="196" height="74" rx="6" class="m2-box-w" />
+  <text x="616" y="130" class="m2-bt">4. Flush 落对象存储</text>
+  <text x="616" y="148" class="m2-bd">写列存 Binlog（Sealed）</text>
+  <text x="616" y="164" class="m2-bd">后台 Compaction 合并小段</text>
+
+  <rect x="834" y="108" width="204" height="74" rx="6" class="m2-box-w" />
+  <text x="846" y="130" class="m2-bt">5. IndexNode 建索引</text>
+  <text x="846" y="148" class="m2-bd">构建 HNSW / IVF / DiskANN</text>
+  <text x="846" y="164" class="m2-bd">索引文件回写 S3/MinIO</text>
+
+  <!-- Write path arrows -->
+  <path d="M 182 145 L 216 145" class="m2-arr-w" marker-end="url(#m2-aw)" />
+  <path d="M 366 145 L 400 145" class="m2-arr-w" marker-end="url(#m2-aw)" />
+  <path d="M 570 145 L 604 145" class="m2-arr-w" marker-end="url(#m2-aw)" />
+  <path d="M 800 145 L 834 145" class="m2-arr-w" marker-end="url(#m2-aw)" />
+
+  <!-- State pills under write path -->
+  <rect x="40" y="198" width="998" height="60" rx="6" class="m2-box" />
+  <text x="56" y="220" class="m2-bt">Segment 状态演进：</text>
+  <rect x="190" y="205" width="160" height="22" rx="4" class="m2-badge" />
+  <text x="202" y="220" class="m2-btxt">Growing（内存增量）</text>
+  <text x="360" y="220" class="m2-lbl">→</text>
+  <rect x="380" y="205" width="160" height="22" rx="4" class="m2-badge" />
+  <text x="394" y="220" class="m2-btxt">Sealed（封段不再写）</text>
+  <text x="550" y="220" class="m2-lbl">→</text>
+  <rect x="570" y="205" width="176" height="22" rx="4" class="m2-badge" />
+  <text x="582" y="220" class="m2-btxt">Flushed（持久化到 S3）</text>
+  <text x="756" y="220" class="m2-lbl">→</text>
+  <rect x="776" y="205" width="244" height="22" rx="4" class="m2-badge-r" />
+  <text x="788" y="220" class="m2-btxt">Indexed &amp; Loaded（Handoff 切换）</text>
+  <text x="56" y="246" class="m2-bd">关键解耦：WAL 把「写入确认」与「落盘建索引」彻底隔开，写突发不会阻塞在线检索，建索引不抢在线 CPU/内存。</text>
+
+  <!-- Bottom Panel: Read & Handoff Path -->
+  <rect x="24" y="302" width="1032" height="214" rx="8" class="m2-panel-r" />
+  <text x="40" y="324" class="m2-pt-r">读路径与双路合并检索（QueryNode 增量 + 存量并行查）</text>
+
+  <rect x="40" y="344" width="172" height="106" rx="6" class="m2-box-r" />
+  <text x="52" y="366" class="m2-bt">1. Proxy 读请求</text>
+  <text x="52" y="384" class="m2-bd">带一致性级别：</text>
+  <text x="52" y="400" class="m2-bd">Strong / Bounded</text>
+  <text x="52" y="416" class="m2-bd">Session / Eventually</text>
+  <text x="52" y="434" class="m2-bd">计算 Guarantee TS</text>
+
+  <rect x="248" y="344" width="212" height="106" rx="6" class="m2-box-r" />
+  <text x="260" y="366" class="m2-bt">2. Shard Delegator</text>
+  <text x="260" y="384" class="m2-bd">等待 TimeTick ≥ Guarantee TS</text>
+  <text x="260" y="402" class="m2-bd">维护当前活跃的 Segment 视图</text>
+  <text x="260" y="420" class="m2-bd">过滤已 Delete 主键（Bitset）</text>
+  <text x="260" y="438" class="m2-bd">分发给 Growing + Sealed 节点</text>
+
+  <rect x="498" y="344" width="250" height="48" rx="6" class="m2-box-r" />
+  <text x="510" y="364" class="m2-bt">3a. Growing Segment（实时增量）</text>
+  <text x="510" y="382" class="m2-bd">订阅 WAL，暴力/临时小索引查最新数据</text>
+
+  <rect x="498" y="402" width="250" height="48" rx="6" class="m2-box-r" />
+  <text x="510" y="422" class="m2-bt">3b. Sealed Segment（历史存量）</text>
+  <text x="510" y="440" class="m2-bd">Knowhere 加载 HNSW/IVF/BM25 索引加速</text>
+
+  <rect x="786" y="344" width="252" height="106" rx="6" class="m2-box-r" />
+  <text x="798" y="366" class="m2-bt">4. 两级归并返回 Top-K</text>
+  <text x="798" y="386" class="m2-bd">• QueryNode 本地 Reduce（合 Growing+Sealed）</text>
+  <text x="798" y="404" class="m2-bd">• Proxy 全局 Reduce（合所有 Shard）</text>
+  <text x="798" y="422" class="m2-bd">• 多路 Hybrid Search 执行 RRF / 加权融合</text>
+  <text x="798" y="440" class="m2-bd">• 按 Output Fields 回表取标量载荷</text>
+
+  <!-- Read path arrows -->
+  <path d="M 212 397 L 248 397" class="m2-arr-r" marker-end="url(#m2-ar)" />
+  <path d="M 460 380 L 498 368" class="m2-arr-r" marker-end="url(#m2-ar)" />
+  <path d="M 460 414 L 498 426" class="m2-arr-r" marker-end="url(#m2-ar)" />
+  <path d="M 748 368 L 786 382" class="m2-arr-r" marker-end="url(#m2-ar)" />
+  <path d="M 748 426 L 786 412" class="m2-arr-r" marker-end="url(#m2-ar)" />
+
+  <!-- Cross-panel connections: WAL -> Growing, Index -> Handoff -> Sealed -->
+  <path d="M 291 182 L 291 286 L 623 286 L 623 344" class="m2-arr-c" marker-end="url(#m2-ac)" />
+  <rect x="330" y="274" width="194" height="20" rx="4" class="m2-box-c" />
+  <text x="340" y="288" class="m2-btxt">实时订阅 WAL（秒级可见）</text>
+
+  <path d="M 936 182 L 936 286 L 710 286 L 710 402" class="m2-arr-c" marker-end="url(#m2-ac)" />
+  <rect x="748" y="274" width="280" height="20" rx="4" class="m2-box-c" />
+  <text x="758" y="288" class="m2-btxt">Handoff：加载 Sealed 索引并释放 Growing</text>
+
+  <!-- Bottom note -->
+  <text x="40" y="492" class="m2-bd">一致性核心机制：Bounded Staleness（默认推荐）允许读视图比最新写入晚一个固定时间窗（如 2 秒），无需每次查询都向 RootCoord 申请新 TSO，兼顾新鲜度与高 QPS。</text>
+</svg>
