@@ -97,3 +97,11 @@ git:
 industry:
   name: 产业研究
   description: 公司、赛道与竞品的公开信息调研
+
+rust:
+  name: Rust
+  description: Rust 系统编程、异步网络与工程实践
+
+media-engineering:
+  name: 音视频工程
+  description: 流媒体抓包、分片重组、容器封装与编解码管线

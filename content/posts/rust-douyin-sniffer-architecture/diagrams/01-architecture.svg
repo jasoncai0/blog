@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="douyin-sniffer 整体三层架构图">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .f1-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .f1-layer { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 6 4; rx: 10; }
+      .f1-box { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 8; }
+      .f1-box-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; rx: 8; }
+      .f1-box-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 8; }
+      .f1-title { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f1-label { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f1-sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .f1-line { stroke: #475569; stroke-width: 1.6; fill: none; }
+      .f1-line-blue { stroke: #2563eb; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="904" height="364" class="f1-bg"/>
+
+  <!-- Layer 1: Capture -->
+  <rect x="28" y="28" width="250" height="324" class="f1-layer"/>
+  <text x="44" y="54" class="f1-title">1. 入口与本地 HTTPS 代理层</text>
+
+  <rect x="46" y="76" width="214" height="62" class="f1-box"/>
+  <text x="153" y="102" text-anchor="middle" class="f1-label">URL 解析 (url_parser)</text>
+  <text x="153" y="122" text-anchor="middle" class="f1-sub">modal_id / keyword / video URL</text>
+
+  <rect x="46" y="166" width="214" height="68" class="f1-box"/>
+  <text x="153" y="193" text-anchor="middle" class="f1-label">隔离 Chrome 会话</text>
+  <text x="153" y="213" text-anchor="middle" class="f1-sub">--proxy-server=127.0.0.1:port</text>
+
+  <rect x="46" y="262" width="214" height="72" class="f1-box"/>
+  <text x="153" y="290" text-anchor="middle" class="f1-label">MITM 代理 (proxy.rs)</text>
+  <text x="153" y="310" text-anchor="middle" class="f1-sub">hudsucker + rcgen 本地 CA</text>
+
+  <line x1="153" y1="138" x2="153" y2="164" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="153" y1="234" x2="153" y2="260" class="f1-line" marker-end="url(#f1-arr)"/>
+
+  <!-- Layer 2: Sniff & Reassemble -->
+  <rect x="318" y="28" width="268" height="324" class="f1-layer"/>
+  <text x="334" y="54" class="f1-title">2. 媒体流嗅探与分片重组层</text>
+
+  <rect x="336" y="76" width="232" height="70" class="f1-box-amber"/>
+  <text x="452" y="104" text-anchor="middle" class="f1-label">响应流过滤 (sniffer.rs)</text>
+  <text x="452" y="124" text-anchor="middle" class="f1-sub">video/* · audio/mp4 · m3u8</text>
+
+  <rect x="336" y="172" width="232" height="72" class="f1-box-amber"/>
+  <text x="452" y="200" text-anchor="middle" class="f1-label">CDN 归一化 + Range 直写</text>
+  <text x="452" y="220" text-anchor="middle" class="f1-sub">/video/tos/ 哈希 · seek(start)</text>
+
+  <rect x="336" y="270" width="232" height="64" class="f1-box-amber"/>
+  <text x="452" y="296" text-anchor="middle" class="f1-label">全量流式补全 (fetch)</text>
+  <text x="452" y="316" text-anchor="middle" class="f1-sub">分块写盘，不常驻内存</text>
+
+  <line x1="452" y1="146" x2="452" y2="170" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="452" y1="244" x2="452" y2="268" class="f1-line" marker-end="url(#f1-arr)"/>
+
+  <!-- Layer 3: Index & Remux -->
+  <rect x="626" y="28" width="266" height="324" class="f1-layer"/>
+  <text x="642" y="54" class="f1-title">3. 检索索引与无损导出层</text>
+
+  <rect x="644" y="76" width="230" height="74" class="f1-box-green"/>
+  <text x="759" y="104" text-anchor="middle" class="f1-label">SQLite + FTS5 (storage.rs)</text>
+  <text x="759" y="124" text-anchor="middle" class="f1-sub">区间覆盖合并 · 多条件全文检索</text>
+
+  <rect x="644" y="176" width="230" height="68" class="f1-box-green"/>
+  <text x="759" y="203" text-anchor="middle" class="f1-label">轨道分类 (ffprobe)</text>
+  <text x="759" y="223" text-anchor="middle" class="f1-sub">识别 DASH 视频轨 / 音频轨</text>
+
+  <rect x="644" y="270" width="230" height="64" class="f1-box-green"/>
+  <text x="759" y="296" text-anchor="middle" class="f1-label">无损封装 (remux.rs)</text>
+  <text x="759" y="316" text-anchor="middle" class="f1-sub">ffmpeg -c copy +faststart</text>
+
+  <line x1="759" y1="150" x2="759" y2="174" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="759" y1="244" x2="759" y2="268" class="f1-line" marker-end="url(#f1-arr)"/>
+
+  <!-- Cross-layer arrows -->
+  <path d="M 260 298 L 296 298 L 296 111 L 334 111" class="f1-line-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 568 208 L 604 208 L 604 113 L 642 113" class="f1-line-blue" marker-end="url(#f1-arr-blue)"/>
+  <path d="M 568 302 L 642 302" class="f1-line-blue" marker-end="url(#f1-arr-blue)"/>
+</svg>

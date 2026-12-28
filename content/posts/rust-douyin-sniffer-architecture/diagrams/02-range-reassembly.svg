@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" role="img" aria-label="HTTP 206 乱序重叠分片重组与 CDN 节点归一化示意图">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .f2-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .f2-card { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 8; }
+      .f2-seg-a { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; rx: 5; }
+      .f2-seg-b { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; rx: 5; }
+      .f2-seg-c { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.5; rx: 5; }
+      .f2-merged { fill: #dcfce7; stroke: #15803d; stroke-width: 2; rx: 6; }
+      .f2-title { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f2-text { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f2-mono { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .f2-line { stroke: #475569; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="904" height="324" class="f2-bg"/>
+  <text x="30" y="38" class="f2-title">场景：播放器乱序/重叠 206 请求 + 边缘 CDN 节点切换</text>
+
+  <!-- Top: Incoming 206 requests -->
+  <rect x="30" y="56" width="265" height="66" class="f2-card"/>
+  <text x="44" y="79" class="f2-text">请求 1（首片 init segment）</text>
+  <text x="44" y="98" class="f2-mono">v11-weba.douyinvod.com/.../video/tos/...</text>
+  <text x="44" y="114" class="f2-mono">Content-Range: bytes 0-6357/20778868</text>
+
+  <rect x="325" y="56" width="270" height="66" class="f2-card"/>
+  <text x="339" y="79" class="f2-text">请求 2（乱序：先拉后半段）</text>
+  <text x="339" y="98" class="f2-mono">v26-web.douyinvod.com/.../video/tos/...</text>
+  <text x="339" y="114" class="f2-mono">Content-Range: bytes 10M-20778867/20778868</text>
+
+  <rect x="625" y="56" width="265" height="66" class="f2-card"/>
+  <text x="639" y="79" class="f2-text">请求 3（与请求 1/2 重叠）</text>
+  <text x="639" y="98" class="f2-mono">v26-web.douyinvod.com/.../video/tos/...</text>
+  <text x="639" y="114" class="f2-mono">Content-Range: bytes 6000-10.5M/20778868</text>
+
+  <!-- Normalization box -->
+  <rect x="210" y="154" width="500" height="44" class="f2-seg-b"/>
+  <text x="460" y="174" text-anchor="middle" class="f2-text">compute_stream_id() 归一化：剥离边缘节点主机名与签名段</text>
+  <text x="460" y="191" text-anchor="middle" class="f2-mono">SHA256("/video/tos/cn/tos-cn-vd-0026/ok5VBMf...") -> 同一个 stream_id</text>
+
+  <line x1="162" y1="122" x2="310" y2="152" class="f2-line" marker-end="url(#f2-arr)"/>
+  <line x1="460" y1="122" x2="460" y2="152" class="f2-line" marker-end="url(#f2-arr)"/>
+  <line x1="757" y1="122" x2="610" y2="152" class="f2-line" marker-end="url(#f2-arr)"/>
+
+  <!-- Byte range bar -->
+  <text x="30" y="232" class="f2-text">按偏移直写磁盘 + stream_ranges 区间合并：</text>
+
+  <rect x="30" y="244" width="120" height="24" class="f2-seg-a"/>
+  <text x="90" y="260" text-anchor="middle" class="f2-mono">0 .. 6357</text>
+
+  <rect x="130" y="244" width="430" height="24" class="f2-seg-b" fill-opacity="0.85"/>
+  <text x="345" y="260" text-anchor="middle" class="f2-mono">6000 .. 10.5M（重叠自动覆盖）</text>
+
+  <rect x="520" y="244" width="370" height="24" class="f2-seg-c" fill-opacity="0.85"/>
+  <text x="705" y="260" text-anchor="middle" class="f2-mono">10M .. 20778867</text>
+
+  <!-- Merged complete bar -->
+  <rect x="30" y="284" width="860" height="32" class="f2-merged"/>
+  <text x="460" y="305" text-anchor="middle" class="f2-text">合并结果：单连续区间 [0, 20778867] == total_size -> is_complete = true</text>
+</svg>
