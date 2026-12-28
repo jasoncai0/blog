@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" role="img" aria-labelledby="f2-title f2-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f2-title">归因驱动调优的五步通用范式</title>
+  <desc id="f2-desc">五步闭环：1. 证据冻结与失败签名聚类；2. 四出口分流与 G1-G6 上游优先证伪；3. 四层下沉梯度选修改落点；4. 单变量变更集与同题配对重跑；5. 五维护栏、正反配对指标与 Holdout/灰度验收，通过更新冠军，否则拒绝或回滚。</desc>
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4a5568"/>
+    </marker>
+    <marker id="f2-arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2f855a"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="460" fill="#f7f7f4"/>
+  <text x="32" y="36" font-size="17" font-weight="700" fill="#1f2a33">归因驱动调优的五步通用范式（与具体业务解耦）</text>
+  <text x="32" y="58" font-size="12" fill="#5c6b78">核心原则：先证伪再动手、能下沉到代码就不写进 Prompt、一次只动一个变量、用配对护栏防跷跷板</text>
+
+  <!-- Step 1 -->
+  <rect x="32" y="84" width="170" height="230" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="32" y="84" width="170" height="32" rx="10" fill="#2b6cb0"/>
+  <rect x="32" y="106" width="170" height="10" fill="#2b6cb0"/>
+  <text x="117" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">1. 证据冻结与聚类</text>
+  <text x="44" y="138" font-size="11.5" font-weight="700" fill="#1f2a33">输入不可变证据链</text>
+  <text x="44" y="157" font-size="11" fill="#4a5568">• task@rev + seed</text>
+  <text x="44" y="175" font-size="11" fill="#4a5568">• trace + op 流</text>
+  <text x="44" y="193" font-size="11" fill="#4a5568">• artifact 哈希</text>
+  <line x1="44" y1="210" x2="190" y2="210" stroke="#e2e8f0"/>
+  <text x="44" y="230" font-size="11.5" font-weight="700" fill="#2b6cb0">动作</text>
+  <text x="44" y="249" font-size="11" fill="#4a5568">打 failureSignature</text>
+  <text x="44" y="267" font-size="11" fill="#4a5568">按频次排序</text>
+  <text x="44" y="285" font-size="11" fill="#4a5568">只打 Top 1–2 高频类</text>
+
+  <line x1="202" y1="199" x2="218" y2="199" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="220" y="84" width="170" height="230" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="220" y="84" width="170" height="32" rx="10" fill="#319795"/>
+  <rect x="220" y="106" width="170" height="10" fill="#319795"/>
+  <text x="305" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">2. 分流与级联证伪</text>
+  <text x="232" y="138" font-size="11.5" font-weight="700" fill="#1f2a33">先分四出口</text>
+  <text x="232" y="157" font-size="11" fill="#4a5568">env / task / judge 剥离</text>
+  <text x="232" y="175" font-size="11" fill="#4a5568">仅 confirmed agent 进</text>
+  <line x1="232" y1="192" x2="378" y2="192" stroke="#e2e8f0"/>
+  <text x="232" y="212" font-size="11.5" font-weight="700" fill="#2c7a7b">上游优先 G1→G6</text>
+  <text x="232" y="231" font-size="11" fill="#4a5568">召回→路由→工具</text>
+  <text x="232" y="249" font-size="11" fill="#4a5568">→预算→意图→模型</text>
+  <text x="232" y="267" font-size="11" fill="#4a5568">命中即停 + 反例检查</text>
+  <text x="232" y="285" font-size="11" fill="#4a5568">全否进「未知桶」</text>
+
+  <line x1="390" y1="199" x2="406" y2="199" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="408" y="84" width="174" height="230" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="408" y="84" width="174" height="32" rx="10" fill="#dd6b20"/>
+  <rect x="408" y="106" width="174" height="10" fill="#dd6b20"/>
+  <text x="495" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3. 四层下沉选落点</text>
+  <text x="420" y="138" font-size="11.5" font-weight="700" fill="#1f2a33">按确定性从高到低</text>
+  <rect x="420" y="148" width="150" height="28" rx="5" fill="#feebc8"/>
+  <text x="428" y="166" font-size="10.5" font-weight="600" fill="#9c4221">① Harness 代码守卫</text>
+  <rect x="420" y="182" width="150" height="28" rx="5" fill="#fefcbf"/>
+  <text x="428" y="200" font-size="10.5" font-weight="600" fill="#975a16">② Tool Schema 原语</text>
+  <rect x="420" y="216" width="150" height="28" rx="5" fill="#e6fffa"/>
+  <text x="428" y="234" font-size="10.5" font-weight="600" fill="#285e61">③ 按需 Skill / 动作卡</text>
+  <rect x="420" y="250" width="150" height="28" rx="5" fill="#ebf8ff"/>
+  <text x="428" y="268" font-size="10.5" font-weight="600" fill="#2c5282">④ 主 SP (≤2500 Tok)</text>
+  <text x="420" y="298" font-size="10.5" fill="#718096">能下沉就不塞进主 SP</text>
+
+  <line x1="582" y1="199" x2="598" y2="199" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+
+  <!-- Step 4 -->
+  <rect x="600" y="84" width="168" height="230" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="600" y="84" width="168" height="32" rx="10" fill="#805ad5"/>
+  <rect x="600" y="106" width="168" height="10" fill="#805ad5"/>
+  <text x="684" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">4. 单变量配对验证</text>
+  <text x="612" y="138" font-size="11.5" font-weight="700" fill="#1f2a33">变更单元约束</text>
+  <text x="612" y="157" font-size="11" fill="#4a5568">• 1 参数 × 1 方向</text>
+  <text x="612" y="175" font-size="11" fill="#4a5568">• 1 归因依据 + 回滚点</text>
+  <text x="612" y="193" font-size="11" fill="#4a5568">• 对数档步长不网格扫</text>
+  <line x1="612" y1="210" x2="756" y2="210" stroke="#e2e8f0"/>
+  <text x="612" y="230" font-size="11.5" font-weight="700" fill="#6b46c1">与冠军同题配对</text>
+  <text x="612" y="249" font-size="11" fill="#4a5568">固定 judge &amp; 环境</text>
+  <text x="612" y="267" font-size="11" fill="#4a5568">多 trial 看 pass@1</text>
+  <text x="612" y="285" font-size="11" fill="#4a5568">与 pass^k 置信区间</text>
+
+  <line x1="768" y1="199" x2="784" y2="199" stroke="#4a5568" stroke-width="1.5" marker-end="url(#f2-arr)"/>
+
+  <!-- Step 5 -->
+  <rect x="786" y="84" width="162" height="230" rx="10" fill="#ffffff" stroke="#9ae6b4"/>
+  <rect x="786" y="84" width="162" height="32" rx="10" fill="#2f855a"/>
+  <rect x="786" y="106" width="162" height="10" fill="#2f855a"/>
+  <text x="867" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">5. 护栏与灰度验收</text>
+  <text x="798" y="138" font-size="11.5" font-weight="700" fill="#1f2a33">防跷跷板门禁</text>
+  <text x="798" y="157" font-size="11" fill="#4a5568">• L0/L1 硬门禁一票否决</text>
+  <text x="798" y="175" font-size="11" fill="#4a5568">• 正反配对护栏不恶化</text>
+  <text x="798" y="193" font-size="11" fill="#4a5568">• 难度/品类切片无塌陷</text>
+  <line x1="798" y1="210" x2="936" y2="210" stroke="#e2e8f0"/>
+  <text x="798" y="230" font-size="11.5" font-weight="700" fill="#2f855a">防过拟合闭环</text>
+  <text x="798" y="249" font-size="11" fill="#4a5568">Holdout 隔离验收</text>
+  <text x="798" y="267" font-size="11" fill="#4a5568">按租户灰度 + 序贯检验</text>
+  <text x="798" y="285" font-size="11" fill="#4a5568">通过→更新冠军版本</text>
+
+  <!-- 底部隔离护城河说明带 -->
+  <rect x="32" y="342" width="916" height="90" rx="10" fill="#edf2f7" stroke="#cbd5e0"/>
+  <text x="52" y="368" font-size="13" font-weight="700" fill="#1f2a33">三条不可越过的隔离红线（保证调优不是在刷分）</text>
+  <text x="52" y="392" font-size="11.5" fill="#2d3748">1. 优化器与裁判隔离：优化器不能改题集、Rubric、Judge 和 Holdout，且裁判须跨模型家族并定期用锚点集校准。</text>
+  <text x="52" y="414" font-size="11.5" fill="#2d3748">2. 归因器自身被评测：每周人工抽检 100 条归因，一致率 &lt; 80% 先修归因规则；未知桶占比守在 5%–15% 健康带。</text>
+
+  <!-- 闭环反馈线 -->
+  <path d="M867 314 L867 330 L117 330 L117 316" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#f2-arr-green)"/>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="490" viewBox="0 0 980 490" role="img" aria-labelledby="f3-title f3-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f3-title">从设计 Agent 到个人助手的经验迁移矩阵</title>
+  <desc id="f3-desc">设计 Agent 的评测与调优经验迁移到个人助手（Personal Agent）时分为三块：约 70%-80% 的通用骨架可直接平移；约 20%-30% 的域特有部件按映射替换；同时个人助手新增时间面后台循环、不可逆副作用外发闸、n=1 品味与防打扰三类全新挑战。</desc>
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4a5568"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="490" fill="#f7f7f4"/>
+  <text x="32" y="36" font-size="17" font-weight="700" fill="#1f2a33">从设计 Agent 到个人助手：75% 骨架平移，25% 域替换，新增三类硬骨头</text>
+  <text x="32" y="58" font-size="12" fill="#5c6b78">对照设计 Agent（Lovart 实践）与常驻型 Personal Agent（Muse / OpenClaw 形态）的评测调优边界</text>
+
+  <!-- 左栏：可直接平移 -->
+  <rect x="32" y="84" width="296" height="374" rx="12" fill="#ffffff" stroke="#90cdf4"/>
+  <rect x="32" y="84" width="296" height="38" rx="12" fill="#2b6cb0"/>
+  <rect x="32" y="110" width="296" height="12" fill="#2b6cb0"/>
+  <text x="180" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">一、直接平移骨架（70%–80%）</text>
+
+  <rect x="46" y="136" width="268" height="62" rx="8" fill="#ebf8ff"/>
+  <text x="58" y="156" font-size="12" font-weight="700" fill="#2c5282">证据链与统计底座</text>
+  <text x="58" y="174" font-size="11" fill="#4a5568">不可变快照 · 无效 Trial 分离</text>
+  <text x="58" y="190" font-size="11" fill="#4a5568">pass@k / pass^k · 三态门禁</text>
+
+  <rect x="46" y="208" width="268" height="62" rx="8" fill="#ebf8ff"/>
+  <text x="58" y="228" font-size="12" font-weight="700" fill="#2c5282">四出口 + G1–G6 级联证伪</text>
+  <text x="58" y="246" font-size="11" fill="#4a5568">env / task / judge / agent 分流</text>
+  <text x="58" y="262" font-size="11" fill="#4a5568">召回→路由→工具→预算→意图→模型</text>
+
+  <rect x="46" y="280" width="268" height="62" rx="8" fill="#ebf8ff"/>
+  <text x="58" y="300" font-size="12" font-weight="700" fill="#2c5282">四层下沉 + 动作卡治理</text>
+  <text x="58" y="318" font-size="11" fill="#4a5568">Code Guard &gt; Schema &gt; Skill &gt; SP</text>
+  <text x="58" y="334" font-size="11" fill="#4a5568">单变量变更集 · 未知桶 + 判断台账</text>
+
+  <rect x="46" y="352" width="268" height="62" rx="8" fill="#ebf8ff"/>
+  <text x="58" y="372" font-size="12" font-weight="700" fill="#2c5282">分层 Rubric + 防刷分</text>
+  <text x="58" y="390" font-size="11" fill="#4a5568">L0/L1 硬约束不进加权 · 正反配对指标</text>
+  <text x="58" y="406" font-size="11" fill="#4a5568">跨族裁判校准 · Holdout 物理隔离</text>
+
+  <text x="180" y="440" text-anchor="middle" font-size="11" font-weight="600" fill="#2b6cb0">方法论与工程架构几乎零改动复用</text>
+
+  <!-- 中栏：域特有替换 -->
+  <rect x="344" y="84" width="296" height="374" rx="12" fill="#ffffff" stroke="#fbd38d"/>
+  <rect x="344" y="84" width="296" height="38" rx="12" fill="#dd6b20"/>
+  <rect x="344" y="110" width="296" height="12" fill="#dd6b20"/>
+  <text x="492" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">二、域特有替换层（20%–30%）</text>
+
+  <rect x="358" y="136" width="268" height="70" rx="8" fill="#fffaf0" stroke="#feebc8"/>
+  <text x="370" y="156" font-size="12" font-weight="700" fill="#9c4221">状态快照与检索源</text>
+  <text x="370" y="175" font-size="11" fill="#744210">画布 JSON + 品牌资产树</text>
+  <text x="370" y="193" font-size="11" font-weight="600" fill="#c05621">→ 常驻工作区 + 记忆/邮件/日程/连接器</text>
+
+  <rect x="358" y="218" width="268" height="70" rx="8" fill="#fffaf0" stroke="#feebc8"/>
+  <text x="370" y="238" font-size="12" font-weight="700" fill="#9c4221">L0 / L1 确定性硬门禁</text>
+  <text x="370" y="257" font-size="11" fill="#744210">品牌色 ΔE / Logo 安全区 / 文本溢出</text>
+  <text x="370" y="275" font-size="11" font-weight="600" fill="#c05621">→ 三道安全闸 / Tool Head Accuracy / PII</text>
+
+  <rect x="358" y="300" width="268" height="70" rx="8" fill="#fffaf0" stroke="#feebc8"/>
+  <text x="370" y="320" font-size="12" font-weight="700" fill="#9c4221">线上北极星与反指标</text>
+  <text x="370" y="339" font-size="11" fill="#744210">导出率 ↑ + 生图轮次 ↓ + 低编辑量</text>
+  <text x="370" y="357" font-size="11" font-weight="600" fill="#c05621">→ 采纳/开工率 ↑ + 撤回/打扰率 ↓</text>
+
+  <rect x="358" y="382" width="268" height="58" rx="8" fill="#fffaf0" stroke="#feebc8"/>
+  <text x="370" y="402" font-size="12" font-weight="700" fill="#9c4221">L2 / L3 裁判器</text>
+  <text x="370" y="422" font-size="11" fill="#c05621">VLM 视觉成对比较 → 事实溯源 + 行为契约裁判</text>
+
+  <!-- 右栏：个人助手新增硬骨头 -->
+  <rect x="656" y="84" width="292" height="374" rx="12" fill="#ffffff" stroke="#feb2b2"/>
+  <rect x="656" y="84" width="292" height="38" rx="12" fill="#c53030"/>
+  <rect x="656" y="110" width="292" height="12" fill="#c53030"/>
+  <text x="802" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">三、个人助手新增三块硬骨头</text>
+
+  <rect x="670" y="136" width="264" height="94" rx="8" fill="#fff5f5" stroke="#fed7d7"/>
+  <text x="682" y="157" font-size="12" font-weight="700" fill="#9b2c2c">1. 时间面与后台循环评测</text>
+  <text x="682" y="176" font-size="11" fill="#742a2a">• 记忆整理/反思/Ideas/handoff 跨天运行</text>
+  <text x="682" y="194" font-size="11" fill="#742a2a">• 需模拟时钟 + 多阶段时间线回放</text>
+  <text x="682" y="212" font-size="11" fill="#742a2a">• 重点测记忆腐化与后台静默漏报</text>
+
+  <rect x="670" y="242" width="264" height="94" rx="8" fill="#fff5f5" stroke="#fed7d7"/>
+  <text x="682" y="263" font-size="12" font-weight="700" fill="#9b2c2c">2. 不可逆副作用与外发闸</text>
+  <text x="682" y="282" font-size="11" fill="#742a2a">• 画布可 Undo，发邮件/付款不可撤回</text>
+  <text x="682" y="300" font-size="11" fill="#742a2a">• 审批卡由客户端渲染防 Agent 篡改</text>
+  <text x="682" y="318" font-size="11" fill="#742a2a">• L0 必测：未批准前 0 外发、该停就停</text>
+
+  <rect x="670" y="348" width="264" height="94" rx="8" fill="#fff5f5" stroke="#fed7d7"/>
+  <text x="682" y="369" font-size="12" font-weight="700" fill="#9b2c2c">3. n=1 品味与防打扰平衡</text>
+  <text x="682" y="388" font-size="11" fill="#742a2a">• 无公共设计规范，真值来自个人动作</text>
+  <text x="682" y="406" font-size="11" fill="#742a2a">• 提案事实须可溯源，追不到降级问句</text>
+  <text x="682" y="424" font-size="11" fill="#742a2a">• 必配反指标：误报打扰率 &amp; 幻觉事实率</text>
+</svg>
