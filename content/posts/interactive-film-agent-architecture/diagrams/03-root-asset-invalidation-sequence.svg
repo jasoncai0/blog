@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f3-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f3-title { font-size: 15px; font-weight: 700; fill: #18181b; }
+      .f3-sub { font-size: 11.5px; fill: #52525b; }
+      .f3-hdr-c { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.4; }
+      .f3-hdr-p { fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.4; }
+      .f3-hdr-n { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.4; }
+      .f3-hdr-m { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .f3-htxt { font-size: 12px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f3-hsub { font-size: 10.5px; fill: #52525b; text-anchor: middle; }
+      .f3-life { stroke: #d4d4d8; stroke-width: 1.4; stroke-dasharray: 4 4; }
+      .f3-edge-c { stroke: #0f766e; stroke-width: 1.6; fill: none; }
+      .f3-edge-p { stroke: #6d28d9; stroke-width: 1.7; fill: none; }
+      .f3-edge-m { stroke: #d97706; stroke-width: 2.0; fill: none; }
+      .f3-edge-r { stroke: #52525b; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .f3-lbl { font-size: 11px; fill: #18181b; }
+      .f3-lbl-p { font-size: 11px; font-weight: 700; fill: #5b21b6; }
+      .f3-note-box { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 1.3; }
+      .f3-gate-box { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.3; }
+      .f3-gate-txt { font-size: 11px; font-weight: 700; fill: #991b1b; }
+      .f3-wave-box { fill: #ecfdf5; stroke: #059669; stroke-width: 1.3; }
+      .f3-wave-txt { font-size: 11px; font-weight: 700; fill: #065f46; }
+    </style>
+    <marker id="f3-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f3-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#6d28d9" />
+    </marker>
+    <marker id="f3-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="f3-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="598" rx="10" class="f3-bg" />
+  <text x="24" y="32" class="f3-title">根节点资产重构时序：不可变版本 Pin → 领域 Policy 三重剪枝 → 预算熔断 → 波次热修</text>
+  <text x="24" y="50" class="f3-sub">通用底座只存不可变版本与 usage_slot，影视失效裁决完全外置，将 70 镜全量重绘压减至 20 镜分波次局部修复</text>
+
+  <!-- 6 Lifelines (centers: 95, 270, 455, 640, 815, 985) -->
+  <rect x="24" y="64" width="142" height="44" rx="6" class="f3-hdr-c" />
+  <text x="95" y="83" class="f3-htxt">三视图画布</text>
+  <text x="95" y="99" class="f3-hsub">创作者 / 审批人</text>
+
+  <rect x="199" y="64" width="142" height="44" rx="6" class="f3-hdr-m" />
+  <text x="270" y="83" class="f3-htxt">统一对象访问链路</text>
+  <text x="270" y="99" class="f3-hsub">通用不可变资产底座</text>
+
+  <rect x="380" y="64" width="150" height="44" rx="6" class="f3-hdr-p" />
+  <text x="455" y="83" class="f3-htxt">Domain Policy 插件</text>
+  <text x="455" y="99" class="f3-hsub">外置影视失效裁决</text>
+
+  <rect x="569" y="64" width="142" height="44" rx="6" class="f3-hdr-c" />
+  <text x="640" y="83" class="f3-htxt">Canda 编排器</text>
+  <text x="640" y="99" class="f3-hsub">波次灰度调度</text>
+
+  <rect x="744" y="64" width="142" height="44" rx="6" class="f3-hdr-n" />
+  <text x="815" y="83" class="f3-htxt">TGW &amp; Credit 账本</text>
+  <text x="815" y="99" class="f3-hsub">估价 / 熔断 / 预冻结</text>
+
+  <rect x="914" y="64" width="142" height="44" rx="6" class="f3-hdr-m" />
+  <text x="985" y="83" class="f3-htxt">TOS / Sandbox</text>
+  <text x="985" y="99" class="f3-hsub">Vectors / 局部修补</text>
+
+  <!-- Lifelines -->
+  <line x1="95" y1="108" x2="95" y2="588" class="f3-life" />
+  <line x1="270" y1="108" x2="270" y2="588" class="f3-life" />
+  <line x1="455" y1="108" x2="455" y2="588" class="f3-life" />
+  <line x1="640" y1="108" x2="640" y2="588" class="f3-life" />
+  <line x1="815" y1="108" x2="815" y2="588" class="f3-life" />
+  <line x1="985" y1="108" x2="985" y2="588" class="f3-life" />
+
+  <!-- Step 1 -->
+  <line x1="95" y1="138" x2="264" y2="138" class="f3-edge-c" marker-end="url(#f3-arr-c)" />
+  <text x="103" y="132" class="f3-lbl">1. 提交新定妆图 → 签发 char_hero@v2</text>
+  <text x="103" y="152" class="f3-sub">（不覆盖 v1，下游默认继续 Pin v1）</text>
+
+  <!-- Step 2 -->
+  <line x1="270" y1="176" x2="449" y2="176" class="f3-edge-p" marker-end="url(#f3-arr-p)" />
+  <text x="278" y="170" class="f3-lbl-p">2. 事件 AssetVersionCreated(v1→v2)</text>
+
+  <!-- Step 3 -->
+  <line x1="455" y1="206" x2="276" y2="206" class="f3-edge-p" marker-end="url(#f3-arr-p)" />
+  <text x="284" y="200" class="f3-lbl">3. 查血缘 DAG + usage_slot + 景别</text>
+  <line x1="270" y1="230" x2="449" y2="230" class="f3-edge-r" marker-end="url(#f3-arr-r)" />
+  <text x="284" y="224" class="f3-lbl">返回 70 个下游镜头元数据</text>
+
+  <!-- Step 4 -->
+  <line x1="455" y1="258" x2="979" y2="258" class="f3-edge-m" marker-end="url(#f3-arr-m)" />
+  <text x="585" y="252" class="f3-lbl">4. 查 TOS Vectors 计算 v1 vs v2 感知相似度 (ArcFace / CLIP)</text>
+  <line x1="985" y1="280" x2="461" y2="280" class="f3-edge-r" marker-end="url(#f3-arr-r)" />
+  <text x="640" y="274" class="f3-lbl">返回余弦相似度矩阵</text>
+
+  <!-- Step 5: 3-stage pruning box -->
+  <rect x="290" y="294" width="440" height="72" rx="6" class="f3-note-box" />
+  <text x="304" y="313" class="f3-lbl-p">5. 领域 Policy 三重剪枝（70 镜 → 20 镜，直接省 71% 重绘）：</text>
+  <text x="304" y="331" class="f3-lbl">• 槽位过滤：usage_slot 为 depth_layout / audio_track 直接跳过（省 20 镜）</text>
+  <text x="304" y="347" class="f3-lbl">• 感知剪枝：中远景/背影/短镜头保持 Pin v1，视觉无感（省 30 镜）</text>
+  <text x="304" y="362" class="f3-lbl">• 阶梯降级：8 镜走 L0/L1 热修（LUT/Inpaint/C2V），12 镜走 L2 仅重出视频</text>
+
+  <!-- Step 6: Budget Estimate & Circuit Breaker -->
+  <line x1="455" y1="392" x2="809" y2="392" class="f3-edge-p" marker-end="url(#f3-arr-p)" />
+  <text x="505" y="386" class="f3-lbl">6. 生成 impact-plan 请求估算 20 镜 Credit 与耗时</text>
+  <line x1="815" y1="416" x2="101" y2="416" class="f3-edge-r" marker-end="url(#f3-arr-r)" />
+  <rect x="200" y="400" width="490" height="22" rx="4" class="f3-gate-box" />
+  <text x="212" y="415" class="f3-gate-txt">7. Blast-Radius 预演单推送画布（超整片预算 15% 强制熔断，需人工勾选放行）</text>
+
+  <!-- Step 8: Wave 1 Rollout -->
+  <rect x="44" y="438" width="1000" height="136" rx="7" class="f3-wave-box" />
+  <text x="60" y="458" class="f3-wave-txt">8. 波次灰度重绘（Wave 1 先验 3 个核心特写 → 人工确认 v2 优于 v1 → 再放行 Wave 2）</text>
+
+  <line x1="95" y1="484" x2="634" y2="484" class="f3-edge-c" marker-end="url(#f3-arr-c)" />
+  <text x="155" y="478" class="f3-lbl">确认执行 Wave 1（3 个核心特写）</text>
+  <line x1="640" y1="506" x2="809" y2="506" class="f3-edge-c" marker-end="url(#f3-arr-c)" />
+  <text x="650" y="500" class="f3-lbl">预冻结 Wave 1 Credit</text>
+  <line x1="815" y1="528" x2="979" y2="528" class="f3-edge-m" marker-end="url(#f3-arr-m)" />
+  <text x="822" y="522" class="f3-lbl">L1 Inpaint / L2 锁时长</text>
+  <line x1="985" y1="556" x2="276" y2="556" class="f3-edge-r" marker-end="url(#f3-arr-r)" />
+  <text x="455" y="550" class="f3-lbl">落盘 shot@v2（保留原音轨 apad -t），绑定新血缘 char_hero@v2 → 画布验收放行 Wave 2</text>
+</svg>

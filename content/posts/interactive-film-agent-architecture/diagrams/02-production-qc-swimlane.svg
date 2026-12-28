@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f2-title { font-size: 15px; font-weight: 700; fill: #18181b; }
+      .f2-sub { font-size: 11.5px; fill: #52525b; }
+      .f2-hdr-c { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.4; }
+      .f2-hdr-n { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.4; }
+      .f2-hdr-m { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .f2-htxt { font-size: 12px; font-weight: 700; fill: #18181b; text-anchor: middle; }
+      .f2-hsub { font-size: 10.5px; fill: #52525b; text-anchor: middle; }
+      .f2-life { stroke: #d4d4d8; stroke-width: 1.4; stroke-dasharray: 4 4; }
+      .f2-msg-c { stroke: #0f766e; stroke-width: 1.6; fill: none; }
+      .f2-msg-n { stroke: #4338ca; stroke-width: 1.6; fill: none; }
+      .f2-msg-m { stroke: #d97706; stroke-width: 2.3; stroke-dasharray: 6 3; fill: none; }
+      .f2-msg-ret { stroke: #52525b; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .f2-lbl { font-size: 11px; fill: #18181b; }
+      .f2-lbl-b { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .f2-lbl-m { font-size: 11px; font-weight: 700; fill: #b45309; }
+      .f2-mut { fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; }
+      .f2-mut-txt { font-size: 10.5px; font-weight: 700; fill: #92400e; }
+      .f2-gap { fill: #f4f4f5; stroke: #71717a; stroke-width: 1.3; stroke-dasharray: 6 4; }
+      .f2-gap-txt { font-size: 11.5px; font-weight: 700; fill: #3f3f46; text-anchor: middle; }
+      .f2-alt { fill: #f0fdfa; fill-opacity: 0.45; stroke: #0f766e; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .f2-alt-tag { fill: #0f766e; }
+      .f2-alt-ttxt { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="f2-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f2-arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f2-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+    <marker id="f2-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1108" height="728" rx="10" class="f2-bg" />
+  <text x="24" y="32" class="f2-title">七列泳道交互时序：分场并行生产 → L2 确定性门禁 → L3 语义审阅与有界自愈</text>
+  <text x="24" y="50" class="f2-sub">左控制 · 中路由 · 右资产 ｜ 标出三次载荷变形（① 入圈压缩 / ② 出圈解引 / ③ 落盘收敛）与异步挂起断裂带</text>
+
+  <!-- 7 Swimlane Headers (centers: 90, 240, 390, 540, 690, 845, 1015) -->
+  <rect x="24" y="64" width="132" height="44" rx="6" class="f2-hdr-c" />
+  <text x="90" y="83" class="f2-htxt">1. 三端三视图画布</text>
+  <text x="90" y="99" class="f2-hsub">Web / 调试器</text>
+
+  <rect x="174" y="64" width="132" height="44" rx="6" class="f2-hdr-c" />
+  <text x="240" y="83" class="f2-htxt">2. Canda 编排</text>
+  <text x="240" y="99" class="f2-hsub">状态机 / 闸门</text>
+
+  <rect x="324" y="64" width="132" height="44" rx="6" class="f2-hdr-c" />
+  <text x="390" y="83" class="f2-htxt">3. 策略 / Skill</text>
+  <text x="390" y="99" class="f2-hsub">SOP / 自愈策略</text>
+
+  <rect x="474" y="64" width="132" height="44" rx="6" class="f2-hdr-n" />
+  <text x="540" y="83" class="f2-htxt">4. TGW 调度</text>
+  <text x="540" y="99" class="f2-hsub">并发池 / 账本</text>
+
+  <rect x="624" y="64" width="132" height="44" rx="6" class="f2-hdr-n" />
+  <text x="690" y="83" class="f2-htxt">5. AgentKit / Egress</text>
+  <text x="690" y="99" class="f2-hsub">网关 / 专线出网</text>
+
+  <rect x="774" y="64" width="142" height="44" rx="6" class="f2-hdr-m" />
+  <text x="845" y="83" class="f2-htxt">6. 统一对象链路</text>
+  <text x="845" y="99" class="f2-hsub">权限树 / 血缘</text>
+
+  <rect x="934" y="64" width="162" height="44" rx="6" class="f2-hdr-m" />
+  <text x="1015" y="83" class="f2-htxt">7. TOS / Sandbox</text>
+  <text x="1015" y="99" class="f2-hsub">存储 / qc-probe</text>
+
+  <!-- Lifelines -->
+  <line x1="90" y1="108" x2="90" y2="718" class="f2-life" />
+  <line x1="240" y1="108" x2="240" y2="718" class="f2-life" />
+  <line x1="390" y1="108" x2="390" y2="718" class="f2-life" />
+  <line x1="540" y1="108" x2="540" y2="718" class="f2-life" />
+  <line x1="690" y1="108" x2="690" y2="718" class="f2-life" />
+  <line x1="845" y1="108" x2="845" y2="718" class="f2-life" />
+  <line x1="1015" y1="108" x2="1015" y2="718" class="f2-life" />
+
+  <!-- Step 1 -->
+  <line x1="90" y1="136" x2="234" y2="136" class="f2-msg-c" marker-end="url(#f2-arr-c)" />
+  <text x="98" y="130" class="f2-lbl">1. 派发批次生产(480p)</text>
+
+  <!-- Step 2 -->
+  <line x1="240" y1="164" x2="384" y2="164" class="f2-msg-c" marker-end="url(#f2-arr-c)" />
+  <text x="248" y="158" class="f2-lbl">2. 加载 03 Skill + 圣经</text>
+
+  <!-- Step 3: Batch load & Mutation 1 -->
+  <line x1="240" y1="194" x2="839" y2="194" class="f2-msg-c" marker-end="url(#f2-arr-c)" />
+  <text x="410" y="188" class="f2-lbl">3. batch_load(focus_uris, 3500 Tok 上限)</text>
+  <line x1="845" y1="220" x2="246" y2="220" class="f2-msg-ret" marker-end="url(#f2-arr-r)" />
+  <rect x="405" y="203" width="290" height="20" rx="4" class="f2-mut" />
+  <text x="414" y="217" class="f2-mut-txt">① 入圈压缩：MB 原图 → 140 Tok 外观/首尾帧摘要</text>
+
+  <!-- Step 4: Plan DAG -->
+  <line x1="240" y1="252" x2="534" y2="252" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="252" y="246" class="f2-lbl">4. Block 1–4 保 KV Cache 规划请求</text>
+  <line x1="540" y1="252" x2="684" y2="252" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="550" y="246" class="f2-lbl">亲和路由 LLM</text>
+  <line x1="690" y1="278" x2="246" y2="278" class="f2-msg-ret" marker-end="url(#f2-arr-r)" />
+  <text x="355" y="272" class="f2-lbl">返回分场微型 Plan-DAG（含 $step 占位符）</text>
+
+  <!-- Step 5: URI check & Mutation 2 -->
+  <line x1="240" y1="308" x2="839" y2="308" class="f2-msg-c" marker-end="url(#f2-arr-c)" />
+  <text x="395" y="302" class="f2-lbl">5. URI 防幻觉校验 + batch_resolve_l2(ttl=7200)</text>
+  <line x1="845" y1="334" x2="246" y2="334" class="f2-msg-ret" marker-end="url(#f2-arr-r)" />
+  <rect x="415" y="317" width="276" height="20" rx="4" class="f2-mut" />
+  <text x="424" y="331" class="f2-mut-txt">② 出圈解引：asset:// → 2h 只读预签名 URL</text>
+
+  <!-- Step 6: Dispatch parallel & PENDING -->
+  <line x1="240" y1="364" x2="534" y2="364" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="248" y="358" class="f2-lbl">6. 拓扑层并发派单(并发≤4, 预冻结 Credit)</text>
+  <line x1="540" y1="364" x2="684" y2="364" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="550" y="358" class="f2-lbl">I2V/TTS 专线</text>
+  <line x1="540" y1="388" x2="246" y2="388" class="f2-msg-ret" marker-end="url(#f2-arr-r)" />
+  <text x="295" y="382" class="f2-lbl">返回 PENDING + tgw_task_ids</text>
+
+  <!-- Async Suspend Gap -->
+  <rect x="34" y="400" width="1052" height="32" rx="6" class="f2-gap" />
+  <text x="560" y="420" class="f2-gap-txt">⚡ 异步挂起断裂带：Canda 写 Checkpoint + join_barrier 后销毁协程释放内存（分钟级等待，容器无状态可随时重启）</text>
+
+  <!-- Step 7: Webhook & Ingest & L2 QC Probe -->
+  <line x1="690" y1="456" x2="546" y2="456" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="556" y="450" class="f2-lbl">7. Webhook/轮询幂等完成</text>
+  <line x1="540" y1="482" x2="839" y2="482" class="f2-msg-m" marker-end="url(#f2-arr-m)" />
+  <text x="585" y="476" class="f2-lbl-m">8. 转存落盘 + 自动记录 usage_slot 血缘</text>
+  <line x1="845" y1="482" x2="1009" y2="482" class="f2-msg-m" marker-end="url(#f2-arr-m)" />
+  <text x="855" y="476" class="f2-lbl-m">写 TOS + L2 qc-probe</text>
+
+  <rect x="872" y="494" width="218" height="36" rx="5" class="f2-mut" />
+  <text x="882" y="509" class="f2-mut-txt">L2 确定性门禁（0 LLM Token）：</text>
+  <text x="882" y="524" class="f2-lbl">OCR / 嘴部关键点 / 48×27 SSIM / VAD</text>
+
+  <line x1="1015" y1="546" x2="246" y2="546" class="f2-msg-ret" marker-end="url(#f2-arr-r)" />
+  <rect x="425" y="529" width="320" height="20" rx="4" class="f2-mut" />
+  <text x="434" y="543" class="f2-mut-txt">③ 落盘收敛：asset@v1 + L2 QcProbe → 清零屏障唤醒</text>
+
+  <!-- Alt Block: L2/L3 Self-Heal or Publish -->
+  <rect x="34" y="562" width="1052" height="148" rx="7" class="f2-alt" />
+  <rect x="34" y="562" width="186" height="22" rx="4" class="f2-alt-tag" />
+  <text x="44" y="577" class="f2-alt-ttxt">分支：L2/L3 审阅与有界自愈</text>
+
+  <!-- Branch A: Self-heal -->
+  <line x1="240" y1="604" x2="384" y2="604" class="f2-msg-c" marker-end="url(#f2-arr-c)" />
+  <text x="248" y="598" class="f2-lbl-b">A. L2 拦截(如烧字/SSIM&lt;0.4)</text>
+  <line x1="390" y1="624" x2="534" y2="624" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="398" y="618" class="f2-lbl">查 0/1/2 级修法，retry&lt;3 自动局部重跑</text>
+
+  <line x1="48" y1="640" x2="1072" y2="640" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="4 3" />
+
+  <!-- Branch B: L3 VLM -> Pass/Human -->
+  <line x1="240" y1="664" x2="684" y2="664" class="f2-msg-n" marker-end="url(#f2-arr-n)" />
+  <text x="255" y="658" class="f2-lbl-b">B. L2 全过 → 拼 Contact Sheet 送异源 VLM Judge → QcReportV2</text>
+  <line x1="240" y1="692" x2="96" y2="692" class="f2-msg-c" marker-end="url(#f2-arr-c)" />
+  <text x="104" y="686" class="f2-lbl">P0 需人拍板进 L4 PENDING；清零则 cues 回写 StoryGraph 并 SSE 推画布</text>
+</svg>

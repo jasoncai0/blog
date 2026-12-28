@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f4-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f4-title { font-size: 15px; font-weight: 700; fill: #18181b; }
+      .f4-sub { font-size: 11.5px; fill: #52525b; }
+      .f4-col-a { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.2; }
+      .f4-col-b { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.2; }
+      .f4-col-c { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.2; }
+      .f4-col-d { fill: #ecfdf5; stroke: #a7f3d0; stroke-width: 1.2; }
+      .f4-ctitle { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .f4-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.3; }
+      .f4-box-c { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .f4-box-n { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .f4-box-m { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .f4-box-g { fill: #ffffff; stroke: #059669; stroke-width: 1.5; }
+      .f4-btitle { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .f4-bdesc { font-size: 11px; fill: #52525b; }
+      .f4-edge { stroke: #3f3f46; stroke-width: 1.7; fill: none; }
+      .f4-edge-c { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .f4-edge-n { stroke: #4338ca; stroke-width: 1.7; fill: none; }
+      .f4-edge-m { stroke: #d97706; stroke-width: 2.0; fill: none; }
+      .f4-pill { fill: #fef3c7; stroke: #d97706; stroke-width: 1.1; }
+      .f4-ptxt { font-size: 10.5px; font-weight: 700; fill: #92400e; }
+    </style>
+    <marker id="f4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3f3f46" />
+    </marker>
+    <marker id="f4-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f4-arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f4-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="498" rx="10" class="f4-bg" />
+  <text x="24" y="32" class="f4-title">Coding-to-Video 混合轨渲染、子进程隔离组装与双端编译交付管线</text>
+  <text x="24" y="50" class="f4-sub">写实底片与确定性交互图层解耦：改字/换多语言零视频生成成本，L1 蒙特卡洛走局通过后直出 Web 调试包与 Unity 终版</text>
+
+  <!-- Stage 1: Dual Inputs -->
+  <rect x="24" y="68" width="232" height="390" rx="8" class="f4-col-a" />
+  <text x="38" y="90" class="f4-ctitle">1. 分层输入与 Audio-First</text>
+
+  <rect x="38" y="106" width="204" height="96" rx="6" class="f4-box-c" />
+  <text x="50" y="126" class="f4-btitle">Layer 0：无字纯净底片</text>
+  <text x="50" y="145" class="f4-bdesc">• 扩散模型出 480p / 1080p 底片</text>
+  <text x="50" y="162" class="f4-bdesc">• 强约束 no text / no subtitles</text>
+  <text x="50" y="179" class="f4-bdesc">• 人物表演与环境光影锁定</text>
+
+  <rect x="38" y="218" width="204" height="106" rx="6" class="f4-box-c" />
+  <text x="50" y="238" class="f4-btitle">Audio-First 音画锚点</text>
+  <text x="50" y="257" class="f4-bdesc">• 旁白/心声 TTS + 词级时间戳</text>
+  <text x="50" y="274" class="f4-bdesc">• 同期声实测 VAD 区间 (≥0.25s)</text>
+  <text x="50" y="291" class="f4-bdesc">• BGM 120BPM 拍点反推切点</text>
+  <text x="50" y="308" class="f4-bdesc">• Cues 作为台词唯一真源</text>
+
+  <rect x="38" y="340" width="204" height="102" rx="6" class="f4-box-c" />
+  <text x="50" y="360" class="f4-btitle">CRDT 画布变量桥接</text>
+  <text x="50" y="379" class="f4-bdesc">• 文案 / 刻字 / 红签 / 多语言</text>
+  <text x="50" y="396" class="f4-bdesc">• 调 window.__applyVars(vars)</text>
+  <text x="50" y="413" class="f4-bdesc">• 零 LLM 与零视频生成热更</text>
+  <text x="50" y="430" class="f4-bdesc">• Agent 二改保留人工精修</text>
+
+  <!-- Stage 2: Coding-to-Video Sandbox -->
+  <rect x="278" y="68" width="256" height="390" rx="8" class="f4-col-b" />
+  <text x="292" y="90" class="f4-ctitle">2. Coding-to-Video 确定性轨</text>
+
+  <rect x="292" y="106" width="228" height="104" rx="6" class="f4-box-n" />
+  <text x="304" y="126" class="f4-btitle">C2V 子 Agent（MCP 接入）</text>
+  <text x="304" y="145" class="f4-bdesc">• 引擎：Engine-Web2D / WebGL3D</text>
+  <text x="304" y="162" class="f4-bdesc">• 承接：字幕 / 刻字 / 红签 / 图鉴</text>
+  <text x="304" y="179" class="f4-bdesc">  地图推演 / 结局卡 / 动态转场</text>
+  <text x="304" y="196" class="f4-bdesc">• 统一遵守 window.__seekTo(t)</text>
+
+  <rect x="292" y="226" width="228" height="104" rx="6" class="f4-box-n" />
+  <text x="304" y="246" class="f4-btitle">确定性三级校验（最多 3 轮自愈）</text>
+  <text x="304" y="265" class="f4-bdesc">• L1 静态 Lint：禁 Date.now / random</text>
+  <text x="304" y="282" class="f4-bdesc">  禁定时器与运行时 fetch</text>
+  <text x="304" y="299" class="f4-bdesc">• L2 Chromium：黑屏与安全区探针</text>
+  <text x="304" y="316" class="f4-bdesc">• L3 VLM：关键帧排版与清晰度审查</text>
+
+  <rect x="292" y="346" width="228" height="96" rx="6" class="f4-box-n" />
+  <text x="304" y="366" class="f4-btitle">render/hyperframes-c2v@v1</text>
+  <text x="304" y="385" class="f4-bdesc">• 多 Chromium Page 分片并行出帧</text>
+  <text x="304" y="402" class="f4-bdesc">• 出口 A：VP9 Alpha 透明 WebM</text>
+  <text x="304" y="419" class="f4-bdesc">• 出口 B：轻量运行时包（实时渲染）</text>
+
+  <!-- Stage 3: Isolated Assembly & L1 Gate -->
+  <rect x="556" y="68" width="244" height="390" rx="8" class="f4-col-c" />
+  <text x="570" y="90" class="f4-ctitle">3. 隔离组装与全局门禁</text>
+
+  <rect x="570" y="106" width="216" height="154" rx="6" class="f4-box-m" />
+  <text x="582" y="126" class="f4-btitle">media/ffmpeg-transform@v3</text>
+  <text x="582" y="145" class="f4-bdesc">• 强制「一段起一个子进程」</text>
+  <text x="582" y="162" class="f4-bdesc">  彻底规避文件锁自锁死</text>
+  <text x="582" y="179" class="f4-bdesc">• 底片 + Alpha 透明轨叠加合成</text>
+  <text x="582" y="196" class="f4-bdesc">• 三总线混音（人声/环境/BGM）</text>
+  <text x="582" y="213" class="f4-bdesc">• 换原音轨用 apad + -t 锁时长</text>
+  <text x="582" y="230" class="f4-bdesc">• 按数值加载最新 fixN 清单</text>
+  <text x="582" y="247" class="f4-bdesc">• 扫 1080p vs 480p 时长差 ≤0.15s</text>
+
+  <rect x="570" y="280" width="216" height="162" rx="6" class="f4-box-m" />
+  <text x="582" y="300" class="f4-btitle">L1 全局玩法仿真闸门</text>
+  <text x="582" y="319" class="f4-bdesc">• 合并 media.json → 回写剧本</text>
+  <text x="582" y="336" class="f4-bdesc">• 无头蒙特卡洛走局 3–6 万局</text>
+  <text x="582" y="353" class="f4-bdesc">• 验收 11 结局 / 36 死法全可达</text>
+  <text x="582" y="370" class="f4-bdesc">• 校验正确选项位置分布均匀</text>
+  <text x="582" y="387" class="f4-bdesc">  (防 62% 排第一被无脑通关)</text>
+  <text x="582" y="404" class="f4-bdesc">• 状态键剪枝防千万级状态爆炸</text>
+  <rect x="582" y="414" width="192" height="20" rx="4" class="f4-pill" />
+  <text x="598" y="428" class="f4-ptxt">全部 PASS 才允许进入发布</text>
+
+  <!-- Stage 4: Dual Exporters -->
+  <rect x="822" y="68" width="234" height="390" rx="8" class="f4-col-d" />
+  <text x="836" y="90" class="f4-ctitle">4. 双端编译与交付出口</text>
+
+  <rect x="836" y="106" width="206" height="154" rx="6" class="f4-box-g" />
+  <text x="848" y="126" class="f4-btitle">出口 A：Web 审阅调试版</text>
+  <text x="848" y="145" class="f4-bdesc">• 高频日常调试，不走 Unity</text>
+  <text x="848" y="162" class="f4-bdesc">• 数据驱动单页 HTML5 引擎</text>
+  <text x="848" y="179" class="f4-bdesc">• 差量发布（含图鉴等新目录）</text>
+  <text x="848" y="196" class="f4-bdesc">• 统一降码率控单版 ≤256MB</text>
+  <text x="848" y="213" class="f4-bdesc">• 内置调试面板：任意跳节点、</text>
+  <text x="848" y="230" class="f4-bdesc">  改旗标、切版本、看 cues</text>
+
+  <rect x="836" y="280" width="206" height="162" rx="6" class="f4-box-g" />
+  <text x="848" y="300" class="f4-btitle">出口 B：Unity / Steam 终版</text>
+  <text x="848" y="319" class="f4-bdesc">• 仅在 P0 清零 + 1080p 母版</text>
+  <text x="848" y="336" class="f4-bdesc">  全部验收后触发一次</text>
+  <text x="848" y="353" class="f4-bdesc">• 冻结 StoryGraph + 1080p +</text>
+  <text x="848" y="370" class="f4-bdesc">  cues + C2V 浮层资源编译</text>
+  <text x="848" y="387" class="f4-bdesc">• 输出 Steam 上架前置包</text>
+  <text x="848" y="404" class="f4-bdesc">• 付费/税务/协议由人工签发</text>
+
+  <!-- Arrows -->
+  <!-- Layer 0 -> FFmpeg -->
+  <path d="M 242 154 L 266 154 L 266 56 L 678 56 L 678 106" class="f4-edge-c" marker-end="url(#f4-arr-c)" />
+  <!-- Audio-First -> C2V -->
+  <path d="M 242 268 L 292 268" class="f4-edge-n" marker-end="url(#f4-arr-n)" />
+  <!-- CRDT Vars -> C2V -->
+  <path d="M 242 390 L 292 390" class="f4-edge-n" marker-end="url(#f4-arr-n)" />
+  <!-- C2V internal -->
+  <path d="M 406 210 L 406 226" class="f4-edge-n" marker-end="url(#f4-arr-n)" />
+  <path d="M 406 330 L 406 346" class="f4-edge-n" marker-end="url(#f4-arr-n)" />
+  <!-- C2V Alpha -> FFmpeg -->
+  <path d="M 520 394 L 544 394 L 544 182 L 570 182" class="f4-edge-m" marker-end="url(#f4-arr-m)" />
+  <!-- FFmpeg -> L1 Gate -->
+  <path d="M 678 260 L 678 280" class="f4-edge-m" marker-end="url(#f4-arr-m)" />
+  <!-- L1 Gate -> Web & Unity -->
+  <path d="M 786 340 L 808 340 L 808 182 L 836 182" class="f4-edge" marker-end="url(#f4-arr)" />
+  <path d="M 786 360 L 836 360" class="f4-edge" marker-end="url(#f4-arr)" />
+
+  <!-- Footer -->
+  <rect x="24" y="468" width="1032" height="26" rx="5" class="f4-box" />
+  <text x="40" y="485" class="f4-bdesc">演进方向：阶段 1（0–3 月）浮层与信息镜 Coding 化 → 阶段 2（3–9 月）底片与前景解耦 → 阶段 3（9–18 月）WebGPU / Unity 实时可交互剧场</text>
+</svg>

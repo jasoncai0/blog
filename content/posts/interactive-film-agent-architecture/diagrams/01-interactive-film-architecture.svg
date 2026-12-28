@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .f1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .f1-h1 { font-size: 15.5px; font-weight: 700; fill: #18181b; }
+      .f1-sub { font-size: 12px; fill: #52525b; }
+      .f1-lane-ctrl { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .f1-lane-net { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.3; }
+      .f1-lane-med { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .f1-title-c { font-size: 13.5px; font-weight: 700; fill: #0f766e; }
+      .f1-title-n { font-size: 13.5px; font-weight: 700; fill: #3730a3; }
+      .f1-title-m { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+      .f1-box { fill: #ffffff; stroke: #d4d4d8; stroke-width: 1.3; }
+      .f1-box-c { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .f1-box-n { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .f1-box-m { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .f1-box-ext { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .f1-box-ext-m { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .f1-btitle { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .f1-bdesc { font-size: 11.5px; fill: #52525b; }
+      .f1-badge-base { fill: #e4e4e7; }
+      .f1-badge-ext { fill: #ccfbf1; }
+      .f1-badge-ext-m { fill: #fef3c7; }
+      .f1-btxt { font-size: 10px; font-weight: 600; fill: #27272a; }
+      .f1-edge-c { stroke: #0f766e; stroke-width: 1.7; fill: none; }
+      .f1-edge-n { stroke: #4338ca; stroke-width: 1.7; fill: none; }
+      .f1-edge-m { stroke: #d97706; stroke-width: 2.3; stroke-dasharray: 6 3.5; fill: none; }
+      .f1-note { font-size: 11px; fill: #52525b; }
+    </style>
+    <marker id="f1-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="f1-arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#4338ca" />
+    </marker>
+    <marker id="f1-arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="668" rx="10" class="f1-bg" />
+
+  <!-- Top Application Layer: CRDT Three-View Studio -->
+  <rect x="24" y="20" width="1032" height="94" rx="8" class="f1-box" />
+  <text x="42" y="43" class="f1-h1">1. 创作应用层：CRDT 三视图协同工作台（Web / App / 桌面共用）</text>
+  <text x="720" y="43" class="f1-sub">实线框 = 通用底座复用 ｜ 虚线框 = 互动影游领域扩展</text>
+
+  <rect x="42" y="54" width="316" height="48" rx="6" class="f1-box-ext" />
+  <text x="54" y="73" class="f1-btitle">视图 A：分支剧情节点图（StoryGraph）</text>
+  <text x="54" y="91" class="f1-bdesc">拖拽章节 / 选项条件 / 旗标 / 结局，CRDT 并发合并</text>
+
+  <rect x="378" y="54" width="316" height="48" rx="6" class="f1-box-c" />
+  <text x="390" y="73" class="f1-btitle">视图 B：单场镜头与时间轴</text>
+  <text x="390" y="91" class="f1-bdesc">首尾帧 / Cues 台词真源 / C2V 变量热更 / 时空锚点改稿</text>
+
+  <rect x="714" y="54" width="324" height="48" rx="6" class="f1-box-ext" />
+  <text x="726" y="73" class="f1-btitle">视图 C：内嵌可玩 Web 审阅调试器</text>
+  <text x="726" y="91" class="f1-bdesc">任意节点跳转 / 篡改旗标 / 480p-1080p 秒切 / 圈选提单</text>
+
+  <!-- Three Planes Columns -->
+  <!-- Left Lane: Control Plane -->
+  <rect x="24" y="144" width="356" height="480" rx="8" class="f1-lane-ctrl" />
+  <text x="40" y="168" class="f1-title-c">控制编排面（百字节 JSON 与 asset:// 句柄）</text>
+
+  <rect x="40" y="182" width="324" height="122" rx="7" class="f1-box-c" />
+  <text x="54" y="203" class="f1-btitle">Canda 编排系统（底座增强）</text>
+  <rect x="282" y="189" width="70" height="18" rx="4" class="f1-badge-base" />
+  <text x="291" y="202" class="f1-btxt">底座复用+</text>
+  <text x="54" y="224" class="f1-bdesc">• 阶段闸门状态机（大纲→定妆→480p→1080p→打包）</text>
+  <text x="54" y="242" class="f1-bdesc">• 主从多 Agent 编排：单一写入者锁 + 单一派单人</text>
+  <text x="54" y="260" class="f1-bdesc">• 四段保 Prefix KV Cache 上下文栈（含 BibleContract）</text>
+  <text x="54" y="278" class="f1-bdesc">• 异步挂起与 join_barrier 乐观锁唤醒（含人工闸门）</text>
+  <text x="54" y="295" class="f1-bdesc">• URI 防幻觉门禁 + readonly 素材防提示注入</text>
+
+  <rect x="40" y="320" width="324" height="136" rx="7" class="f1-box-ext" />
+  <text x="54" y="341" class="f1-btitle">策略与扩展层（领域外挂插件）</text>
+  <rect x="282" y="327" width="70" height="18" rx="4" class="f1-badge-ext" />
+  <text x="292" y="340" class="f1-btxt">领域外挂</text>
+  <text x="54" y="362" class="f1-bdesc">• InteractiveFilm Skills（01–08 阶段 SOP 与硬规则）</text>
+  <text x="54" y="380" class="f1-bdesc">• StoryGraph 叙事引擎（Cues 单一真源 / 状态剪枝）</text>
+  <text x="54" y="398" class="f1-bdesc">• Domain Invalidation Policy（订阅事件 + 影响面剪枝）</text>
+  <text x="54" y="416" class="f1-bdesc">• Coding-to-Video 子 Agent（MCP 接入，Audio-First）</text>
+  <text x="54" y="434" class="f1-bdesc">• 0/1/2 级零补拍修法路由与波次灰度编排</text>
+
+  <rect x="40" y="472" width="324" height="136" rx="7" class="f1-box-ext" />
+  <text x="54" y="493" class="f1-btitle">L1–L4 分层审阅与有界自愈 Harness</text>
+  <rect x="282" y="479" width="70" height="18" rx="4" class="f1-badge-ext" />
+  <text x="292" y="492" class="f1-btxt">领域外挂</text>
+  <text x="54" y="514" class="f1-bdesc">• L1 静态/仿真：蒙特卡洛 5 万局走局 / 口播配比</text>
+  <text x="54" y="532" class="f1-bdesc">• L2 确定性探针：OCR / 嘴部关键点 / 48×27 SSIM / VAD</text>
+  <text x="54" y="550" class="f1-bdesc">• L3 VLM Judge：联系表审查穿帮 + 最多 3 轮有界自愈</text>
+  <text x="54" y="568" class="f1-bdesc">• L4 人工闸门：大纲冻结 / 定妆脸 / 终审上架（PENDING）</text>
+  <text x="54" y="586" class="f1-bdesc">• 统一输出 QcReportV2 结构化工单（带证据帧与时码）</text>
+
+  <!-- Middle Lane: Model & Egress Plane -->
+  <rect x="398" y="144" width="296" height="480" rx="8" class="f1-lane-net" />
+  <text x="414" y="168" class="f1-title-n">模型路由与安全出网面</text>
+
+  <rect x="414" y="182" width="264" height="156" rx="7" class="f1-box-n" />
+  <text x="428" y="203" class="f1-btitle">TGW 模型调度（底座增强）</text>
+  <rect x="602" y="189" width="66" height="18" rx="4" class="f1-badge-base" />
+  <text x="609" y="202" class="f1-btxt">底座复用+</text>
+  <text x="428" y="224" class="f1-bdesc">• 多模态能力矩阵（I2V / A2V / TTS）</text>
+  <text x="428" y="242" class="f1-bdesc">• 账号级全局并发信号量池（空位即补）</text>
+  <text x="428" y="260" class="f1-bdesc">• A2V 合规拦截自动降级 frames2video</text>
+  <text x="428" y="278" class="f1-bdesc">• 异构 Webhook + 退避轮询幂等去重</text>
+  <text x="428" y="296" class="f1-bdesc">• 两阶段 Credit 账本（预冻结/实扣/退款）</text>
+  <text x="428" y="314" class="f1-bdesc">• impact-plan 预算熔断门禁</text>
+
+  <rect x="414" y="356" width="264" height="114" rx="7" class="f1-box-n" />
+  <text x="428" y="377" class="f1-btitle">AgentKit 模型网关</text>
+  <text x="428" y="398" class="f1-bdesc">• OpenAI 协议归一与结构化输出</text>
+  <text x="428" y="416" class="f1-bdesc">• KMS 原始密钥保险箱 + 令牌桶限流</text>
+  <text x="428" y="434" class="f1-bdesc">• 亲和路由保 Prefix KV Cache 命中率</text>
+  <text x="428" y="452" class="f1-bdesc">• 异源 VLM 裁判路由（防自评偏置）</text>
+
+  <rect x="414" y="488" width="264" height="120" rx="7" class="f1-box-n" />
+  <text x="428" y="509" class="f1-btitle">EgressService 出口网关</text>
+  <text x="428" y="530" class="f1-bdesc">• Host / TLS SNI 零解密域名嗅探</text>
+  <text x="428" y="548" class="f1-bdesc">• 三通道：VPC 私网 / 固定 EIP / 跨境专线</text>
+  <text x="428" y="566" class="f1-bdesc">• 封禁内网与元数据地址（防 SSRF）</text>
+  <text x="428" y="584" class="f1-bdesc">• 云端第三方 MCP 沙箱受控白名单出网</text>
+
+  <!-- Right Lane: Media & Asset Plane -->
+  <rect x="712" y="144" width="344" height="480" rx="8" class="f1-lane-med" />
+  <text x="728" y="168" class="f1-title-m">近存储媒体与资产数据面（零字节进控制面）</text>
+
+  <rect x="728" y="182" width="312" height="132" rx="7" class="f1-box-m" />
+  <text x="742" y="203" class="f1-btitle">统一对象访问链路（通用资产底座）</text>
+  <rect x="964" y="189" width="66" height="18" rx="4" class="f1-badge-base" />
+  <text x="971" y="202" class="f1-btxt">底座复用+</text>
+  <text x="742" y="224" class="f1-bdesc">• 不可变版本 asset@vN + 租户权限树鉴权</text>
+  <text x="742" y="242" class="f1-bdesc">• 通用边 CONTAINS / DERIVED_FROM / REF</text>
+  <text x="742" y="260" class="f1-bdesc">• 工具自动捕获 usage_slot（零人工标注）</text>
+  <text x="742" y="278" class="f1-bdesc">• L0/L1/L2 渐进加载 + 2h 只读预签名解引</text>
+  <text x="742" y="296" class="f1-bdesc">• 发布 AssetVersionCreated 事件驱动 Policy</text>
+
+  <rect x="728" y="330" width="312" height="114" rx="7" class="f1-box-m" />
+  <text x="742" y="351" class="f1-btitle">TOS 多级存储池与原生向量库</text>
+  <text x="742" y="372" class="f1-bdesc">• 临时废片桶（7–30 天自动过期降本）</text>
+  <text x="742" y="390" class="f1-bdesc">• 480p 样片桶 / 1080p 母片桶（永久归档）</text>
+  <text x="742" y="408" class="f1-bdesc">• 720p HLS 代理流桶 + 边缘 CDN 秒开</text>
+  <text x="742" y="426" class="f1-bdesc">• TOS Vectors（关键帧/人脸/风格相似度检索）</text>
+
+  <rect x="728" y="460" width="312" height="148" rx="7" class="f1-box-ext-m" />
+  <text x="742" y="481" class="f1-btitle">AI MediaKit &amp; Sandbox Executor</text>
+  <rect x="962" y="467" width="68" height="18" rx="4" class="f1-badge-ext-m" />
+  <text x="968" y="480" class="f1-btxt">Profile扩展</text>
+  <text x="742" y="502" class="f1-bdesc">• media/ffmpeg-transform（一段一子进程 + apad -t）</text>
+  <text x="742" y="520" class="f1-bdesc">• media/qc-probe（OCR / 口型 / 48×27 SSIM / VAD）</text>
+  <text x="742" y="538" class="f1-bdesc">• render/hyperframes-c2v（Chromium 分片 + Alpha）</text>
+  <text x="742" y="556" class="f1-bdesc">• build/playable-export（Web 差量包 / Unity Steam）</text>
+  <text x="742" y="574" class="f1-bdesc">• 全池无公网出口，同地域 TOS 内网原地加工</text>
+
+  <!-- Connecting Arrows -->
+  <!-- App <-> Canda -->
+  <path d="M 200 114 L 200 182" class="f1-edge-c" marker-start="url(#f1-arr-c)" marker-end="url(#f1-arr-c)" />
+  <text x="208" y="135" class="f1-note">JSON / CRDT / SSE</text>
+
+  <!-- App <-> TOS (Direct Media Stream) -->
+  <path d="M 884 114 L 884 182" class="f1-edge-m" marker-start="url(#f1-arr-m)" marker-end="url(#f1-arr-m)" />
+  <text x="892" y="135" class="f1-note">STS 直传 / HLS 代理流</text>
+
+  <!-- Canda -> TGW -->
+  <path d="M 364 236 L 414 236" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <!-- TGW -> AgentKit -> Egress -->
+  <path d="M 546 338 L 546 356" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <path d="M 546 470 L 546 488" class="f1-edge-n" marker-end="url(#f1-arr-n)" />
+  <!-- TGW -> UOA (ingest) -->
+  <path d="M 678 242 L 728 242" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+  <!-- UOA -> TOS -> Sandbox -->
+  <path d="M 884 314 L 884 330" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+  <path d="M 884 444 L 884 460" class="f1-edge-m" marker-end="url(#f1-arr-m)" />
+
+  <!-- Canda <-> UOA (bottom/mid bridge via dashed control) -->
+  <path d="M 364 388 L 386 388 L 386 129 L 760 129 L 760 182" class="f1-edge-c" marker-start="url(#f1-arr-c)" marker-end="url(#f1-arr-c)" />
+  <text x="470" y="124" class="f1-note">L0/L1 摘要预取 / 血缘查询 / AssetVersionCreated 事件</text>
+
+  <!-- Footer Legend -->
+  <rect x="24" y="634" width="1032" height="28" rx="6" class="f1-box" />
+  <line x1="42" y1="648" x2="72" y2="648" class="f1-edge-c" />
+  <text x="80" y="652" class="f1-note">控制信令 / 句柄 / 事件</text>
+  <line x1="230" y1="648" x2="260" y2="648" class="f1-edge-n" />
+  <text x="268" y="652" class="f1-note">模型路由与安全出网</text>
+  <line x1="418" y1="648" x2="448" y2="648" class="f1-edge-m" />
+  <text x="456" y="652" class="f1-note">物理媒体字节流（隔离在右侧数据面）</text>
+  <text x="720" y="652" class="f1-note">纵向治理切面：账号权限树 / Credit 账本 / 内容安全 / 监控审计</text>
+</svg>
