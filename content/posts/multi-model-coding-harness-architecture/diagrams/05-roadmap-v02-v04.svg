@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="prism-harness V0.2 到 V0.4 分阶段演进 Roadmap 与量化退出门禁">
+  <defs>
+    <style>
+      .f5-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+      .f5-title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .f5-sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f5-c1 { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.5; rx: 10; }
+      .f5-c2 { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 10; }
+      .f5-c3 { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.5; rx: 10; }
+      .f5-gate { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.1; rx: 7; }
+      .f5-h1 { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .f5-h2 { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .f5-h3 { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #047857; }
+      .f5-time { font: 700 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f5-txt { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f5-gt { font: 700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f5-arr { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#f5-a); }
+    </style>
+    <marker id="f5-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="384" class="f5-bg"/>
+  <text x="30" y="40" class="f5-title">prism-harness 演进 Roadmap（V0.2 → V0.4）：每阶段绑定硬退出门禁</text>
+  <text x="30" y="60" class="f5-sub">原则：先修 P0 内核缺陷止血，再拿公开集 G1–G4 帕累托曲线自证 1+1&gt;2，最后上 Best-of-N 与产品化交互</text>
+
+  <!-- Phase V0.2 -->
+  <rect x="28" y="80" width="276" height="292" class="f5-c1"/>
+  <text x="44" y="106" class="f5-h1">V0.2 · 内核止血与加固</text>
+  <text x="44" y="124" class="f5-time">预计周期：3–4 天</text>
+  <text x="44" y="150" class="f5-txt">• 补齐未追踪新文件进 Diff 门控</text>
+  <text x="44" y="170" class="f5-txt">• Hysteresis 高低水位掩码保 KV</text>
+  <text x="44" y="190" class="f5-txt">• 触顶前 1 轮强制收尾 + 兜底审查</text>
+  <text x="44" y="210" class="f5-txt">• 接入真实按分钟 RPM 令牌桶</text>
+  <text x="44" y="230" class="f5-txt">• Shell 45s 静默早停 + 残留检查</text>
+  <text x="44" y="250" class="f5-txt">• CI 解耦 macos 排队防误红</text>
+
+  <rect x="42" y="272" width="248" height="84" class="f5-gate"/>
+  <text x="54" y="292" class="f5-gt">退出门禁（验收标准）</text>
+  <text x="54" y="311" class="f5-txt">✓ 单测 ≥ 20 项全绿、CI 30s 内过</text>
+  <text x="54" y="329" class="f5-txt">✓ Kimi 3-RPM 连跑 10 题零 429</text>
+  <text x="54" y="347" class="f5-txt">✓ 掩码后主车道 KV 命中 ≥ 85%</text>
+
+  <line x1="304" y1="226" x2="338" y2="226" class="f5-arr"/>
+
+  <!-- Phase V0.3 -->
+  <rect x="342" y="80" width="276" height="292" class="f5-c2"/>
+  <text x="358" y="106" class="f5-h2">V0.3 · 基准证明与代码智能</text>
+  <text x="358" y="124" class="f5-time">预计周期：1–2 周</text>
+  <text x="358" y="150" class="f5-txt">• Docker 代理 / Modal 云沙箱打通</text>
+  <text x="358" y="170" class="f5-txt">• 跑通 tb21-code-debug (32 题)</text>
+  <text x="358" y="190" class="f5-txt">• 智谱切 glm-4-plus / glm-5 审查</text>
+  <text x="358" y="210" class="f5-txt">• 跑齐 G1→G2→G3→G4 帕累托</text>
+  <text x="358" y="230" class="f5-txt">• Edit 接 Tree-sitter + 写前快照</text>
+  <text x="358" y="250" class="f5-txt">• AST 符号大纲 + 堆栈上下游打包</text>
+
+  <rect x="356" y="272" width="248" height="84" class="f5-gate"/>
+  <text x="368" y="292" class="f5-gt">退出门禁（验收标准）</text>
+  <text x="368" y="311" class="f5-txt">✓ 产出真实 G1–G4 帕累托曲线</text>
+  <text x="368" y="329" class="f5-txt">✓ 同预算下 Resolve: G3 &gt; G2 &gt; G1</text>
+  <text x="368" y="347" class="f5-txt">✓ 20 题 Diff 最小化盲测胜出</text>
+
+  <line x1="618" y1="226" x2="652" y2="226" class="f5-arr"/>
+
+  <!-- Phase V0.4 -->
+  <rect x="656" y="80" width="276" height="292" class="f5-c3"/>
+  <text x="672" y="106" class="f5-h3">V0.4 · 进阶编排与产品化</text>
+  <text x="672" y="124" class="f5-time">预计周期：2–3 周</text>
+  <text x="672" y="150" class="f5-txt">• 难题 Best-of-N（Worktree 并发）</text>
+  <text x="672" y="170" class="f5-txt">• 支持方案 A/B 运行时平滑切换</text>
+  <text x="672" y="190" class="f5-txt">• 交互式 REPL + L2 审批 TUI</text>
+  <text x="672" y="210" class="f5-txt">• prism resume 断点恢复热前缀</text>
+  <text x="672" y="230" class="f5-txt">• 开放 MCP 接入 + IDE 薄壳复用</text>
+  <text x="672" y="250" class="f5-txt">• 发布首个稳定版 v1.0.0</text>
+
+  <rect x="670" y="272" width="248" height="84" class="f5-gate"/>
+  <text x="682" y="292" class="f5-gt">退出门禁（验收标准）</text>
+  <text x="682" y="311" class="f5-txt">✓ 高难集 Best-of-N 提分 ≥ 8%</text>
+  <text x="682" y="329" class="f5-txt">✓ 中断恢复零 400 / 零副作用残留</text>
+  <text x="682" y="347" class="f5-txt">✓ 开源发布 v1.0.0 与复现文档</text>
+</svg>

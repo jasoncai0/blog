@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="prism-harness 跨模型 Coding Harness 完整系统设计架构图">
+  <defs>
+    <style>
+      .f2-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+      .f2-title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .f2-sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f2-zone-cli { fill: #0f172a; rx: 10; }
+      .f2-zone-main { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 10; }
+      .f2-zone-sub { fill: #faf5ff; stroke: #9333ea; stroke-width: 1.5; rx: 10; }
+      .f2-zone-bb { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 10; }
+      .f2-zone-gw { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.5; rx: 10; }
+      .f2-zone-tool { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 10; }
+      .f2-zone-gov { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; rx: 10; }
+      .f2-card { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 7; }
+      .f2-h-b { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .f2-h-p { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #7e22ce; }
+      .f2-h-o { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b45309; }
+      .f2-h-c { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0369a1; }
+      .f2-h-g { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #047857; }
+      .f2-h-r { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .f2-lbl { font: 700 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f2-lbl-w { font: 700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #f8fafc; }
+      .f2-txt { font: 400 11.2px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .f2-txt-w { font: 400 11.2px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #cbd5e1; }
+      .f2-tag { font: 700 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0369a1; }
+      .f2-line { stroke: #64748b; stroke-width: 1.7; fill: none; marker-end: url(#f2-arr); }
+      .f2-line-bi { stroke: #64748b; stroke-width: 1.7; fill: none; marker-end: url(#f2-arr); marker-start: url(#f2-arr); }
+      .f2-line-r { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; marker-end: url(#f2-arr-r); }
+    </style>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+    <marker id="f2-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1104" height="744" class="f2-bg"/>
+  <text x="32" y="42" class="f2-title">prism-harness 完整系统设计架构图（DeepSeek + 智谱 GLM + Kimi · D1–D8 决策落地版）</text>
+  <text x="32" y="62" class="f2-sub">核心原则：Lane-Sticky 主车道保 90%+ KV Cache · 复杂度/风险门控派发隔离 Sub-Agent · 文件黑板结构化交接 · 原生薄 Adapter 适配国产 API · 三重硬熔断</text>
+
+  <!-- Layer 1 -->
+  <rect x="28" y="78" width="1064" height="62" class="f2-zone-cli"/>
+  <text x="48" y="103" class="f2-lbl-w">1. CLI 交互壳与会话控制器（D1：CLI-First，后续 IDE 插件 / GitHub Bot 复用同一 Core Runtime）</text>
+  <text x="48" y="124" class="f2-txt-w">终端流式渲染 · Ctrl+C / 超时安全收敛（自动补齐 cancelled tool_result 防 400 锁死）· L2 高危命令审批门禁 · 外部文件变更 hash 检测</text>
+
+  <line x1="270" y1="140" x2="270" y2="162" class="f2-line"/>
+  <line x1="770" y1="140" x2="770" y2="162" class="f2-line"/>
+
+  <!-- Layer 2A: Main Lane -->
+  <rect x="28" y="166" width="520" height="178" class="f2-zone-main"/>
+  <text x="44" y="190" class="f2-h-b">2A. 主执行车道 · Main Lane（D2 方案 B：锁定 DeepSeek，保 90%+ KV Cache）</text>
+
+  <rect x="44" y="204" width="236" height="124" class="f2-card"/>
+  <text x="162" y="224" text-anchor="middle" class="f2-lbl">主循环状态机（Coordinator + Coding）</text>
+  <text x="56" y="245" class="f2-txt">• 连续读写改测不切模型，消灭规划→编码断层</text>
+  <text x="56" y="263" class="f2-txt">• 自适应 Thinking Budget（按复杂度分级）</text>
+  <text x="56" y="281" class="f2-txt">• 死循环指纹检测（同报错≥3次 / 振荡修改）</text>
+  <text x="56" y="299" class="f2-txt">• 毒化熔断：连续失败主动放弃缓存重开窗口</text>
+  <text x="56" y="317" class="f2-tag">预留接口：后续可平滑升级为方案 A 独立主控</text>
+
+  <rect x="296" y="204" width="236" height="124" class="f2-card"/>
+  <text x="414" y="224" text-anchor="middle" class="f2-lbl">KV-Cache 友好型上下文管理器</text>
+  <text x="308" y="245" class="f2-txt">• 静态前缀冻结（System + 字典序 Tool Schema）</text>
+  <text x="308" y="263" class="f2-txt">• 半静态区（仓库骨架索引 + Cache Breakpoint）</text>
+  <text x="308" y="281" class="f2-txt">• 动态尾部严格 Append-only（外部修改尾注入）</text>
+  <text x="308" y="299" class="f2-txt">• Observation Masking（V0.2 升级高低水位）</text>
+  <text x="308" y="317" class="f2-txt">• Pinned State Block（否定硬约束永不压缩）</text>
+
+  <!-- Layer 2B: Sub-Agent Pool -->
+  <rect x="568" y="166" width="524" height="178" class="f2-zone-sub"/>
+  <text x="584" y="190" class="f2-h-p">2B. 门控隔离异构子车道 · Sub-Agent Pool（仅过阈值触发，小任务零额外开销）</text>
+
+  <rect x="584" y="204" width="158" height="124" class="f2-card"/>
+  <text x="663" y="224" text-anchor="middle" class="f2-lbl">探索 / 多模态 Worker</text>
+  <text x="663" y="241" text-anchor="middle" class="f2-h-p">Kimi</text>
+  <text x="594" y="262" class="f2-txt">• 门控：文件≥25 或 UI</text>
+  <text x="594" y="279" class="f2-txt">• 仅挂载 L0 只读工具</text>
+  <text x="594" y="296" class="f2-txt">• 2 轮上限防 429 限流</text>
+  <text x="594" y="313" class="f2-txt">• 回传一手行号/符号</text>
+
+  <rect x="752" y="204" width="158" height="124" class="f2-card"/>
+  <text x="831" y="224" text-anchor="middle" class="f2-lbl">独立审查 Worker</text>
+  <text x="831" y="241" text-anchor="middle" class="f2-h-p">智谱 GLM</text>
+  <text x="762" y="262" class="f2-txt">• 门控：≥2文件/≥80行</text>
+  <text x="762" y="279" class="f2-txt">• 仅看需求+Diff+单测</text>
+  <text x="762" y="296" class="f2-txt">• Blocker/Bug/Nit 分级</text>
+  <text x="762" y="313" class="f2-txt">• 仅严重问题打回≤2轮</text>
+
+  <rect x="920" y="204" width="156" height="124" class="f2-card"/>
+  <text x="998" y="224" text-anchor="middle" class="f2-lbl">卸载 / 破局 Worker</text>
+  <text x="998" y="241" text-anchor="middle" class="f2-h-p">轻量 / Best-of-N</text>
+  <text x="930" y="262" class="f2-txt">• 批量机械重构卸载</text>
+  <text x="930" y="279" class="f2-txt">• 长日志错误锚点提取</text>
+  <text x="930" y="296" class="f2-txt">• 死循环升级换脑诊断</text>
+  <text x="930" y="313" class="f2-txt">• V0.4 容器多候选寻优</text>
+
+  <!-- Layer 3: Blackboard & Persistence -->
+  <line x1="288" y1="344" x2="288" y2="366" class="f2-line-bi"/>
+  <line x1="830" y1="344" x2="830" y2="366" class="f2-line-bi"/>
+
+  <rect x="28" y="370" width="1064" height="68" class="f2-zone-bb"/>
+  <text x="46" y="393" class="f2-h-o">3. 共享状态黑板与持久化层（D7：Node 内置 SQLite Event Log + 工作区版本化文件黑板）</text>
+  <text x="46" y="414" class="f2-txt">• 4 字段结构化 Handoff 契约（goal_and_acceptance / hard_constraints / verified_pointers / ruled_out），只传一手指针与证据，不传二手总结</text>
+  <text x="46" y="430" class="f2-txt">• 数据面隔离：严格区分 untrusted_data（外部网页/Issue/日志）与 trusted_instruction，防跨模型 Indirect Prompt Injection · 支持崩溃恢复与轨迹回放</text>
+
+  <!-- Layer 4 -->
+  <line x1="288" y1="438" x2="288" y2="460" class="f2-line-bi"/>
+  <line x1="830" y1="438" x2="830" y2="460" class="f2-line-bi"/>
+
+  <rect x="28" y="464" width="520" height="156" class="f2-zone-gw"/>
+  <text x="44" y="487" class="f2-h-c">4. 原生薄 Provider Adapter 层（D4：直连各家原生 API，不丢关键字段）</text>
+
+  <rect x="44" y="500" width="236" height="106" class="f2-card"/>
+  <text x="162" y="519" text-anchor="middle" class="f2-lbl">Canonical Message IR &amp; 自愈</text>
+  <text x="56" y="538" class="f2-txt">• 双向抹平国产 API 协议差异</text>
+  <text x="56" y="555" class="f2-txt">• 隔离 reasoning_content 不跨车道</text>
+  <text x="56" y="572" class="f2-txt">• 流式 tool_call 碎片拼接 + JSON 自愈</text>
+  <text x="56" y="589" class="f2-txt">• 强制读取服务端真实 usage / cached</text>
+
+  <rect x="296" y="500" width="236" height="106" class="f2-card"/>
+  <text x="414" y="519" text-anchor="middle" class="f2-lbl">限流队列 &amp; 三家模型直连</text>
+  <text x="308" y="538" class="f2-txt">• 主车道优先队列 + 抖动指数退避</text>
+  <text x="308" y="555" class="f2-txt">• 429 非致命显式降级（subagent_degraded）</text>
+  <text x="308" y="572" class="f2-txt">• 模型专属 Prompt Adapter 物理隔离</text>
+  <text x="308" y="589" class="f2-tag">DeepSeek API · 智谱 GLM API · Kimi API</text>
+
+  <rect x="568" y="464" width="524" height="156" class="f2-zone-tool"/>
+  <text x="584" y="487" class="f2-h-g">5. 确定性代码工具与执行沙箱底座（D5 &amp; D6：确定性工具拉高模型下限）</text>
+
+  <rect x="584" y="500" width="242" height="106" class="f2-card"/>
+  <text x="705" y="519" text-anchor="middle" class="f2-lbl">按模型分治 Edit &amp; 检索整形</text>
+  <text x="596" y="538" class="f2-txt">• 精确 Search/Replace + 唯一模糊匹配</text>
+  <text x="596" y="555" class="f2-txt">• 外部文件修改 hash 检测防覆盖用户代码</text>
+  <text x="596" y="572" class="f2-txt">• 忽略 node_modules/.git/二进制 防爆炸</text>
+  <text x="596" y="589" class="f2-txt">• V0.3 接入 Tree-sitter + AST 符号大纲</text>
+
+  <rect x="838" y="500" width="238" height="106" class="f2-card"/>
+  <text x="957" y="519" text-anchor="middle" class="f2-lbl">隔离执行 &amp; 副作用门禁</text>
+  <text x="850" y="538" class="f2-txt">• 本地 Git Worktree + PGID 进程组回收</text>
+  <text x="850" y="555" class="f2-txt">• 非交互 Shell（CI=true / 关 stdin）</text>
+  <text x="850" y="572" class="f2-txt">• 日志截断必保 exit_code + 尾部报错锚点</text>
+  <text x="850" y="589" class="f2-txt">• L0/L1/L2 分级（L2 高危命令硬拦截）</text>
+
+  <!-- Layer 5 -->
+  <line x1="288" y1="620" x2="288" y2="642" class="f2-line-r"/>
+  <line x1="830" y1="620" x2="830" y2="642" class="f2-line-r"/>
+
+  <rect x="28" y="646" width="1064" height="86" class="f2-zone-gov"/>
+  <text x="46" y="670" class="f2-h-r">6. 三重硬熔断、遥测观测与自动化 Eval 证明闭环（D8：Eval 先行，用数据证真 1+1 &gt; 2）</text>
+  <text x="46" y="692" class="f2-txt">• 实时风控：单任务美元预算硬上限（Budget Cap）· 最大墙钟超时 · 死循环指纹熔断 · GitHub Actions CI（ubuntu/macos + gitleaks 全历史扫描）</text>
+  <text x="46" y="712" class="f2-txt">• 离线验证：零 Docker 本地隐藏单测消融台 + Harbor / Inspect AI 容器适配器（PrismG2/G3Agent）· G1–G4 同预算帕累托前沿自动绘图</text>
+</svg>

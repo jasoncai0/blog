@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="prism-harness v0.1.0 门控前后 G2 vs G3 实测耗时、成本与 KV 命中率对比">
+  <defs>
+    <style>
+      .f4-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+      .f4-title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .f4-sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f4-panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; rx: 10; }
+      .f4-hdr { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f4-lbl { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .f4-val { font: 700 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f4-bar-g2 { fill: #3b82f6; rx: 4; }
+      .f4-bar-old { fill: #ef4444; rx: 4; }
+      .f4-bar-new { fill: #10b981; rx: 4; }
+      .f4-bar-kv { fill: #6366f1; rx: 4; }
+      .f4-note { fill: #ecfdf5; stroke: #86efac; stroke-width: 1.2; rx: 8; }
+      .f4-note-t { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #065f46; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="424" class="f4-bg"/>
+  <text x="30" y="40" class="f4-title">v0.1.0 真实 API 消融实测：门控上线如何消除小题负 ROI 并稳住 90%+ KV Cache</text>
+  <text x="30" y="60" class="f4-sub">数据来源：prism-harness 本机隐藏单测消融集（T1–T3，全组 100% PASS）与 Dogfooding 实测遥测</text>
+
+  <!-- Left Panel: Latency Comparison on T1 -->
+  <rect x="28" y="78" width="440" height="252" class="f4-panel"/>
+  <text x="46" y="104" class="f4-hdr">A. 门控上线前后：小题（T1）耗时与成本对比</text>
+
+  <text x="46" y="138" class="f4-lbl">G2 单模型（DeepSeek 基线）</text>
+  <rect x="46" y="146" width="168" height="22" class="f4-bar-g2"/>
+  <text x="222" y="162" class="f4-val">16.8s · $0.0066</text>
+
+  <text x="46" y="196" class="f4-lbl">G3 无门控（无脑开 Kimi + GLM）</text>
+  <rect x="46" y="204" width="278" height="22" class="f4-bar-old"/>
+  <text x="332" y="220" class="f4-val">27.8s · $0.0097 (+47%)</text>
+
+  <text x="46" y="254" class="f4-lbl">G3 门控版（小仓自动跳过子模型）</text>
+  <rect x="46" y="262" width="148" height="22" class="f4-bar-new"/>
+  <text x="202" y="278" class="f4-val">14.8s · $0.0056（降耗 42%）</text>
+
+  <text x="46" y="314" class="f4-sub">T2 改动达 127 行（≥80L 阈值）时，G3 门控自动开启 GLM Critic（32.8s）</text>
+
+  <!-- Right Panel: KV Cache Hit Rate -->
+  <rect x="492" y="78" width="440" height="252" class="f4-panel"/>
+  <text x="510" y="104" class="f4-hdr">B. 主车道 DeepSeek 实测 KV Cache 命中率（%）</text>
+
+  <text x="510" y="138" class="f4-lbl">自举任务 Dogfooding（20 轮 · 235k tokens）</text>
+  <rect x="510" y="146" width="334" height="22" class="f4-bar-kv"/>
+  <text x="852" y="162" class="f4-val">92.9%</text>
+
+  <text x="510" y="192" class="f4-lbl">T2 跨模型 G3（Critic 门控 ON · 127L）</text>
+  <rect x="510" y="200" width="334" height="22" class="f4-bar-kv"/>
+  <text x="852" y="216" class="f4-val">92.8%</text>
+
+  <text x="510" y="246" class="f4-lbl">T3 多文件队列 G3（41L）</text>
+  <rect x="510" y="254" width="331" height="22" class="f4-bar-kv"/>
+  <text x="849" y="270" class="f4-val">92.1%</text>
+
+  <text x="510" y="300" class="f4-lbl">Kimi 隔离探索子车道（2 轮短命冷启动对照）</text>
+  <rect x="510" y="308" width="53" height="14" class="f4-bar-old"/>
+  <text x="572" y="320" class="f4-val">14.6%（实证短命 Worker 冷启动税）</text>
+
+  <!-- Bottom Takeaway -->
+  <rect x="28" y="348" width="904" height="64" class="f4-note"/>
+  <text x="46" y="374" class="f4-note-t">实测结论 1：Lane-Sticky 架构在引入异构子模型后仍保持 90.9%–92.9% 主车道 KV 命中率，零缓存雪崩。</text>
+  <text x="46" y="396" class="f4-note-t">实测结论 2：简单题单模型已 100% 通过，下一步需在 SWE-bench / Terminal-Bench 难题集上证明 G3 &gt; G2 的解决率净增量。</text>
+</svg>

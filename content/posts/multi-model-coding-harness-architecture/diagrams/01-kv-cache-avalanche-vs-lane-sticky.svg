@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="轮次级切模型导致 KV Cache 雪崩与 Lane-Sticky 隔离架构对比">
+  <defs>
+    <style>
+      .f1-bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; rx: 14; }
+      .f1-title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .f1-sec-bad { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .f1-sec-good { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #047857; }
+      .f1-panel-bad { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; rx: 10; }
+      .f1-panel-good { fill: #ecfdf5; stroke: #a7f3d0; stroke-width: 1.2; rx: 10; }
+      .f1-box-a { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.4; rx: 8; }
+      .f1-box-b { fill: #f3e8ff; stroke: #9333ea; stroke-width: 1.4; rx: 8; }
+      .f1-box-c { fill: #fef3c7; stroke: #d97706; stroke-width: 1.4; rx: 8; }
+      .f1-box-w { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 8; }
+      .f1-lbl { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f1-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f1-bad-tag { font: 700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #dc2626; }
+      .f1-good-tag { font: 700 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #059669; }
+      .f1-arrow { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#f1-arr); }
+      .f1-arrow-bad { stroke: #dc2626; stroke-width: 1.8; fill: none; stroke-dasharray: 5 3; marker-end: url(#f1-arr-bad); }
+      .f1-arrow-good { stroke: #059669; stroke-width: 1.8; fill: none; marker-end: url(#f1-arr-good); }
+    </style>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+    <marker id="f1-arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f1-arr-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="504" class="f1-bg"/>
+  <text x="32" y="42" class="f1-title">KV Cache 视角：为什么「轮次级切模型」会退化成 1+1 &lt; 2，而 Lane-Sticky 能守住 90%+ 命中</text>
+
+  <!-- Upper Panel: Anti-Pattern -->
+  <rect x="28" y="62" width="904" height="190" class="f1-panel-bad"/>
+  <text x="46" y="88" class="f1-sec-bad">反模式：单会话轮次级 Ping-Pong 切模型（输入输出比 100:1，每次切换均触发全量冷 Prefill）</text>
+
+  <rect x="46" y="108" width="168" height="72" class="f1-box-a"/>
+  <text x="130" y="132" text-anchor="middle" class="f1-lbl">Turn 1-5 · DeepSeek</text>
+  <text x="130" y="151" text-anchor="middle" class="f1-sub">累计 45k tokens 上下文</text>
+  <text x="130" y="168" text-anchor="middle" class="f1-good-tag">KV 命中 92%</text>
+
+  <line x1="214" y1="144" x2="274" y2="144" class="f1-arrow-bad"/>
+  <text x="244" y="134" text-anchor="middle" class="f1-bad-tag">切模型</text>
+
+  <rect x="278" y="108" width="184" height="72" class="f1-box-b"/>
+  <text x="370" y="132" text-anchor="middle" class="f1-lbl">Turn 6 · 切到 Kimi</text>
+  <text x="370" y="151" text-anchor="middle" class="f1-sub">重算 45k tokens 冷 Prefill</text>
+  <text x="370" y="168" text-anchor="middle" class="f1-bad-tag">KV 命中 0% · 成本/TTFT 飙升</text>
+
+  <line x1="462" y1="144" x2="522" y2="144" class="f1-arrow-bad"/>
+  <text x="492" y="134" text-anchor="middle" class="f1-bad-tag">切回</text>
+
+  <rect x="526" y="108" width="194" height="72" class="f1-box-a"/>
+  <text x="623" y="132" text-anchor="middle" class="f1-lbl">Turn 7 · 切回 DeepSeek</text>
+  <text x="623" y="151" text-anchor="middle" class="f1-sub">中间插入异构回复 / TTL 过期</text>
+  <text x="623" y="168" text-anchor="middle" class="f1-bad-tag">后续前缀全失效 + CoT 断层</text>
+
+  <line x1="720" y1="144" x2="758" y2="144" class="f1-arrow-bad"/>
+
+  <rect x="762" y="108" width="152" height="72" class="f1-box-w"/>
+  <text x="838" y="134" text-anchor="middle" class="f1-bad-tag">最终结果：1+1 &lt; 2</text>
+  <text x="838" y="153" text-anchor="middle" class="f1-sub">更贵 · 更慢 · 风格漂移</text>
+  <text x="838" y="170" text-anchor="middle" class="f1-sub">重复读文件 / 互相推翻</text>
+
+  <text x="46" y="232" class="f1-sub">注：KV Cache 严格绑定单模型权重与推理集群；动态改 Tool 顺序、头部插时间戳同样会导致前缀从第 1 处变化起全部失效。</text>
+
+  <!-- Lower Panel: Best Practice -->
+  <rect x="28" y="272" width="904" height="222" class="f1-panel-good"/>
+  <text x="46" y="298" class="f1-sec-good">正模式：Lane-Sticky 主车道锁定单模型 + 边界派发独立上下文 Sub-Agent（结构化状态回写）</text>
+
+  <!-- Main Lane -->
+  <rect x="46" y="318" width="540" height="74" class="f1-box-a"/>
+  <text x="64" y="341" class="f1-lbl">主执行车道（全程锁定 DeepSeek · 静态前缀冻结 + 尾部 Append-only）</text>
+  <text x="64" y="361" class="f1-sub">Turn 1 → Turn 2 → ... → Turn 20：连续读代码、改文件、跑单测，无模型切换</text>
+  <text x="64" y="380" class="f1-good-tag">持续保持 85%–95% KV Cache 命中率 · 成本打 1 折 · TTFT 降 60%–80%</text>
+
+  <!-- Sub-agent 1 -->
+  <rect x="46" y="416" width="256" height="62" class="f1-box-b"/>
+  <text x="174" y="438" text-anchor="middle" class="f1-lbl">隔离探索/多模态车道（Kimi）</text>
+  <text x="174" y="456" text-anchor="middle" class="f1-sub">独立干净窗口：仓库测绘 / UI 截图比对</text>
+  <text x="174" y="471" text-anchor="middle" class="f1-good-tag">仅回传精简结构化事实（~1k tokens）</text>
+
+  <!-- Sub-agent 2 -->
+  <rect x="330" y="416" width="256" height="62" class="f1-box-c"/>
+  <text x="458" y="438" text-anchor="middle" class="f1-lbl">隔离异构审查车道（GLM / Kimi）</text>
+  <text x="458" y="456" text-anchor="middle" class="f1-sub">独立干净窗口：仅看需求 + Diff + 单测</text>
+  <text x="458" y="471" text-anchor="middle" class="f1-good-tag">无确认偏误 · 仅 Blocker/Bug 触发打回</text>
+
+  <!-- Arrows from Sub-agents to Main Lane -->
+  <line x1="174" y1="416" x2="174" y2="395" class="f1-arrow-good"/>
+  <line x1="458" y1="416" x2="458" y2="395" class="f1-arrow-good"/>
+
+  <!-- Right side Blackboard & Result -->
+  <line x1="586" y1="355" x2="634" y2="355" class="f1-arrow-good"/>
+  <line x1="586" y1="447" x2="634" y2="412" class="f1-arrow-good"/>
+
+  <rect x="638" y="318" width="276" height="160" class="f1-box-w"/>
+  <text x="776" y="344" text-anchor="middle" class="f1-lbl">结构化 Handoff 状态包（替代摘要）</text>
+  <text x="656" y="368" class="f1-sub">• goal：目标与验收标准（Pinned 不可压缩）</text>
+  <text x="656" y="388" class="f1-sub">• verified_facts：已验证文件与精确行号</text>
+  <text x="656" y="408" class="f1-sub">• ruled_out：已排除错误假设（防重踩坑）</text>
+  <text x="656" y="428" class="f1-sub">• artifacts：Git Diff 与单测退出码</text>
+  <text x="776" y="460" text-anchor="middle" class="f1-good-tag">最终结果：真 1+1 &gt; 2（稳赢单模型 DSH）</text>
+</svg>
