@@ -7,7 +7,7 @@ tags: ["architecture", "agent", "evaluation", "lineage"]
 slug: "coding-to-video-vs-diffusion-design-agent"
 ---
 
-做 AI 视频 Agent 一年多，从在百度曦灵做全链路流式数字人渲染，到在 B 站做日均 20 万+ 创意迭代的效果广告素材中心，再到在 LiblibAI（Lovart）从 0 到 1 搭建设计 Agent 的资产权限树、CRDT 协同画布与商业化账本，加上近期落地开源子系统 [coding-to-video-agent](/posts/coding-to-video-agent-architecture.html)，越来越清晰地看到一个事实：**视频生成赛道正在裂变成两条完全不同的工程路线**。
+视频生成赛道正在裂变成两条完全不同的工程路线。
 
 一条是 **Coding-to-Video Agent**（代表：Remotion Agent、HeyGen 开源的 HyperFrames、Manim Agent、Higgsfield Vibe Motion、ReaTV 代码成片，以及我们自建的 `coding-to-video-agent`）；另一条是 **Diffusion 设计/视频生成 Agent**（代表：Lovart、ReaTV 多模态平台，以及基于 Sora / Veo / Kling / Seedance / ComfyUI 编排的影视工作流）。
 
