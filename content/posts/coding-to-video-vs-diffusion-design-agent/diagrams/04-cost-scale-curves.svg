@@ -71,11 +71,11 @@
   <circle class="f4-dot-a" cx="450" cy="284" r="4"/>
   <text class="f4-note" x="320" y="276" fill="#b45309">底片不动，仅改代码层</text>
 
-  <!-- Coding: tiny initial LLM + near-zero CRDT edits -->
+  <!-- Coding: tiny initial LLM + near-zero parametric edits -->
   <polyline class="f4-line-code" points="110,354 195,350 280,348 365,346 450,343"/>
   <circle class="f4-dot-b" cx="110" cy="354" r="4"/>
   <circle class="f4-dot-b" cx="450" cy="343" r="4"/>
-  <text class="f4-note" x="326" y="336" fill="#1d4ed8">CRDT改参0成本 / Patch极低</text>
+  <text class="f4-note" x="326" y="336" fill="#1d4ed8">参数热改0成本 / Patch极低</text>
 
   <text class="f4-lbl" x="40" y="408">结论：多轮精修场景下，纯 Diffusion 成本随修改轮次陡增，Hybrid 与 Coding 快速拉开代差。</text>
 

@@ -69,11 +69,11 @@
 
   <!-- Layer 1: Frontstage -->
   <rect class="f5-z-top" x="20" y="64" width="814" height="86"/>
-  <text class="f5-zt" x="36" y="86">1. Agent 前台：人与 Agent 双层协同画布（CRDT 最终一致）</text>
+  <text class="f5-zt" x="36" y="86">1. Agent 前台：交互工作台与输出承载层</text>
   <rect class="f5-box" x="36" y="98" width="246" height="40"/>
   <text class="f5-t" x="159" y="122" text-anchor="middle">多轮 Chatbox + 意图拆解</text>
   <rect class="f5-box" x="302" y="98" width="256" height="40"/>
-  <text class="f5-t" x="430" y="122" text-anchor="middle">CRDT 画布（变量热改 / 占位预览）</text>
+  <text class="f5-t" x="430" y="122" text-anchor="middle">预览与编辑画布（参数热改 / 占位预览）</text>
   <rect class="f5-box" x="578" y="98" width="240" height="40"/>
   <text class="f5-t" x="698" y="122" text-anchor="middle">三端 Device Profile（Web/App/桌面）</text>
 

@@ -39,15 +39,15 @@
   <text class="f2-hdr" x="520" y="28" text-anchor="middle">同一局部修改需求的三条传播路径对比</text>
   <text class="f2-sub" x="520" y="46" text-anchor="middle">示例需求：「把第 8 秒主标题改成“双 11 狂欢价”，同时把背景整体压暗 20%」</text>
 
-  <!-- Track 1: CRDT Variable Hot-Edit -->
+  <!-- Track 1: Parametric Variable Hot-Edit -->
   <rect class="f2-lane-g" x="20" y="66" width="1000" height="114"/>
-  <rect class="f2-badge-g" x="34" y="78" width="210" height="24"/>
-  <text class="f2-badge-t" x="139" y="94" text-anchor="middle">路径 1：Coding + CRDT 变量槽位直改</text>
+  <rect class="f2-badge-g" x="34" y="78" width="218" height="24"/>
+  <text class="f2-badge-t" x="143" y="94" text-anchor="middle">路径 1：Coding 参数变量槽位直改</text>
   <text class="f2-stat" x="1004" y="94" text-anchor="end">LLM 调用：0 次 ｜ 耗时：&lt;50ms 预览 ｜ 副作用：0%</text>
 
   <rect class="f2-node" x="34" y="114" width="210" height="52"/>
-  <text class="f2-nt" x="139" y="135" text-anchor="middle">画布写入 CRDT Op</text>
-  <text class="f2-ns" x="139" y="153" text-anchor="middle">headline &amp; bgDim 同步收敛</text>
+  <text class="f2-nt" x="139" y="135" text-anchor="middle">更新参数槽位（JSON/属性）</text>
+  <text class="f2-ns" x="139" y="153" text-anchor="middle">headline &amp; bgDim 即时落盘</text>
 
   <rect class="f2-node" x="284" y="114" width="224" height="52"/>
   <text class="f2-nt" x="396" y="135" text-anchor="middle">iframe 热调 __applyVars()</text>
@@ -73,7 +73,7 @@
 
   <rect class="f2-node" x="34" y="246" width="210" height="52"/>
   <text class="f2-nt" x="139" y="267" text-anchor="middle">M1 注入上一轮源码 + Diff</text>
-  <text class="f2-ns" x="139" y="285" text-anchor="middle">保留人工 CRDT 修改不被覆盖</text>
+  <text class="f2-ns" x="139" y="285" text-anchor="middle">保留人工参数微调不被覆盖</text>
 
   <rect class="f2-node" x="284" y="246" width="224" height="52"/>
   <text class="f2-nt" x="396" y="267" text-anchor="middle">M3 定位第 8 秒组件做 Patch</text>

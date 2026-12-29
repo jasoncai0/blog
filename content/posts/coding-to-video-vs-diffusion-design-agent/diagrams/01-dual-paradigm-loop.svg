@@ -48,7 +48,7 @@
 
   <rect class="f1-box" x="46" y="106" width="434" height="52"/>
   <text class="f1-t" x="263" y="128" text-anchor="middle">1. 协议装配与 Audio-First 时间轴锚定</text>
-  <text class="f1-s" x="263" y="146" text-anchor="middle">注入 DESIGN.md / tokens.css + CRDT Diff · TTS 词级时间戳驱动节拍</text>
+  <text class="f1-s" x="263" y="146" text-anchor="middle">注入 DESIGN.md / tokens.css + 人工编辑 Diff · 音频时间戳驱动节拍</text>
 
   <rect class="f1-box-blue" x="46" y="182" width="434" height="56"/>
   <text class="f1-t" x="263" y="204" text-anchor="middle">2. 双模式分流与确定性源码生成（M2 / M3）</text>
@@ -65,7 +65,7 @@
 
   <rect class="f1-box-green" x="278" y="340" width="202" height="60"/>
   <text class="f1-t" x="379" y="362" text-anchor="middle">通过门禁 → 交付</text>
-  <text class="f1-s" x="379" y="380" text-anchor="middle">CRDT 挂载（零成本改参）</text>
+  <text class="f1-s" x="379" y="380" text-anchor="middle">暴露变量槽位（零成本改参）</text>
   <text class="f1-s" x="379" y="394" text-anchor="middle">分片渲染 MP4/WebM</text>
 
   <rect class="f1-box" x="46" y="428" width="434" height="122"/>

@@ -1,7 +1,7 @@
 ---
-title: "Coding-to-Video Agent 与 Diffusion 设计 Agent 的八处分岔：从表征、协同画布、评测门禁到混合架构落地"
+title: "Coding-to-Video Agent 与 Diffusion 设计 Agent 的八处分岔：从表征、局部编辑、评测门禁到混合架构落地"
 date: "2026-12-29T16:10:00+08:00"
-summary: "结合 Lovart 设计 Agent（资产权限树、CRDT 协同画布、Credit 商业化账本）、B 站广告素材批量裂变、百度曦灵流式数字人以及既往多篇架构拆解，从底层世界表征、知识供给、编辑协同、工具状态机、评测门禁、区间血缘、算力计费七大工程视角，系统对比 Coding-to-Video 与 Diffusion 设计 Agent 的本质分岔、各自五大设计难点与 Hybrid 双轨混合落地架构。"
+summary: "结合 Lovart 设计 Agent（资产权限树、Credit 商业化账本）、B 站广告素材批量裂变、百度曦灵流式数字人以及既往多篇架构拆解，从底层世界表征、知识供给、局部编辑、工具状态机、评测门禁、区间血缘、算力计费七大工程视角，系统对比 Coding-to-Video 与 Diffusion 设计 Agent 的本质分岔、各自五大设计难点与 Hybrid 双轨混合落地架构。"
 description: "深度对比 Coding-to-Video Agent（Remotion / HyperFrames / Manim / Vibe Motion / coding-to-video-agent）与 Diffusion 设计生成 Agent（Lovart / LibTV / Veo / Kling / Seedance）：八大维度对照、执行闭环与局部修改传播路径、分层评测门禁、多轮修改与批量裂变成本模型，以及基于 Agent-as-OS 的 Hybrid 双轨融合架构。"
 tags: ["architecture", "agent", "evaluation", "lineage"]
 slug: "coding-to-video-vs-diffusion-design-agent"
@@ -27,7 +27,7 @@ slug: "coding-to-video-vs-diffusion-design-agent"
 | **1. 中间产物（IR）** | 显式代码（HTML/React/Canvas/Python）与时间轴 JSON，天然支持 `git diff` 与版本回退 | Prompt、参考图、ControlNet 控制图（Depth/Pose）、相机轨迹、Seed、隐向量 |
 | **2. 确定性与复现** | 像素级、帧级 100% 确定；同源码同渲染环境输出字节一致 | 概率采样；即便锁死 Seed，微调几个词仍可能引发全局构图与人物外貌漂移 |
 | **3. 知识供给与品牌约束** | 硬契约：`DESIGN.md` + `tokens.css` 逐字注入，违反可被 AST/DOM 静态检出 | 软约束：依靠 Asset Bible（角色三视图、场景空镜）、IP-Adapter 与首尾帧引导逼近 |
-| **4. 局部编辑与协同画布** | CRDT 变量槽位热改（0 次 LLM、0 次重渲）；对话改结构走局部源码 Patch | Mask 局部重绘（Inpainting）或整段 I2V 重采样，易破坏相邻镜头的光影衔接 |
+| **4. 局部编辑与迭代粒度** | 参数化变量槽位热改（0 次 LLM、0 次重渲）；对话改结构走局部源码 Patch | Mask 局部重绘（Inpainting）或整段 I2V 重采样，易破坏相邻镜头的光影衔接 |
 | **5. 工具层与运行状态机** | 隔离沙箱内同步执行或短时分片渲染；编辑态在 iframe 内调用 `window.__seekTo(t)` 实时预览 | `submit → poll → download` 分钟级长异步（60–180s），依赖事件溯源状态机挂起与汇聚屏障 |
 | **6. 纠错闭环与评测门禁** | L1 语法/契约(&lt;5ms) + L2 无头像素/越界断言 + L3 关键帧 VLM，错误可定位到源码行号 | 四层 Rubric（L0 规则 + L1 视觉测量 + L2 VLM 裁判 + L3 人评），多靠 Best-of-N 重抽 |
 | **7. 资产血缘与召回粒度** | 天然挂接代码快照与变量 Diff，在 AssetWiki 形成可复算的 `DERIVED_FROM` 有向无环图 | 必须细化到时间轴半开区间 `[start, end)` 与 90000-tick 时间基，支撑 LoRA/素材渠道召回 |
@@ -49,18 +49,18 @@ slug: "coding-to-video-vs-diffusion-design-agent"
 
 而在 Diffusion 闭环里（详细拆解见 [三端共用的多模态视频 Agent 平台架构](/posts/video-agent-platform-architecture.html) 与 [设计 Agent 的媒体工具](/posts/design-agent-media-tools.html)），一次视频生成动辄耗时 90 到 180 秒，运行时（如 Canda）不能阻塞线程死等，必须把未完成任务记入 `join_barrier` 汇聚屏障后持久化快照、销毁协程，等 Webhook 回调唤醒。更重要的是，像素流严禁以 Base64 进入上下文——10 MB 的 MP4 转成 Base64 相当于数百万 Token，会瞬间撑爆上下文并击穿 Prefix KV Cache，因此上下文里只能传递紧凑的 `asset://` 句柄卡片。当 VLM 质检发现第 3 秒人物多了一根手指或品牌 Logo 扭曲时，Agent 拿不到行号级归因，只能改写 Prompt、调高参考图权重或换 Seed 重新抽卡。
 
-## 3. 局部修改与协同画布上的传播成本
+## 3. 局部修改与迭代传播成本
 
 生产环境里，没有哪条商业视频是一次生成就定稿的。真正决定用户体验与留存的，是**第 2 轮到第 10 轮的局部修改**。
 
 假设用户提出一个极高频的修改指令：「把第 8 秒主标题改成“双 11 狂欢价”，同时把背景整体压暗 20%」。这条指令在三种架构下的传播路径与代价完全不同：
 
-{{< fig "diagrams/02-edit-crdt-sequence.svg" "同一局部修改需求在 CRDT 变量直改、增量改码与纯 Diffusion 重绘三种路径下的耗时、算力与副作用对比" >}}
+{{< fig "diagrams/02-edit-crdt-sequence.svg" "同一局部修改需求在参数变量直改、增量改码与纯 Diffusion 重绘三种路径下的耗时、算力与副作用对比" >}}
 
-在 Lovart 搭建协同画布时，我们把画布元素与属性用 CRDT 建模，承载人与 Agent、人与人的双层并发写入。当 Coding-to-Video 子 Agent 把产物挂载为画布上的 `VideoCompositionNode` 并暴露 `editableVars` 槽位时：
+Coding-to-Video 的底层产物是结构化源码，天然可以把高频改动字段抽成参数槽位（`editableVars`）。当产物落库并挂载到前端预览或编辑画布时（如果画布需要支持多人与 Agent 并发写入，可选配 CRDT 等协同同步算法，但这只是输出画布层的可选实现）：
 
-1. **改文案、改配色、调速率**：用户或运营直接在画布右侧修改 CRDT 变量，iframe 通过 `window.__applyVars(vars)` 在 60fps 下热重绘，**0 次 LLM 调用、0 次服务端渲染算力消耗**；确认导出后，只重渲受影响的 `[7s, 10s)` 分片。
-2. **改排版结构或动画节奏**：进入多轮对话增量改码（`mode = iterate`），M1 先读取人工在 CRDT 画布上的 `HumanEditDiff` 注入上下文（防止 Agent 覆盖设计师刚调好的参数），M3 仅对上一轮源码做局部 Patch，未修改的 99% 时间轴像素保持绝对一致。
+1. **改文案、改配色、调速率**：用户或运营直接在属性面板修改参数槽位，预览端通过 `window.__applyVars(vars)` 在 60fps 下热重绘，**0 次 LLM 调用、0 次服务端渲染算力消耗**；确认导出后，只重渲受影响的 `[7s, 10s)` 分片。
+2. **改排版结构或动画节奏**：进入多轮对话增量改码（`mode = iterate`），M1 先读取人工在编辑态产生的 `HumanEditDiff` 注入上下文（防止 Agent 覆盖设计师刚调好的参数），M3 仅对上一轮源码做局部 Patch，未修改的 99% 时间轴像素保持绝对一致。
 3. **纯 Diffusion 未拆图层**：文字直接烧录在像素流里，改字只能做 Mask 局部重绘或整段 I2V 重采样。不仅每次都要等待 2 分钟并重复扣除高额积分，而且中文汉字极易乱码；更致命的是，重抽片段的尾帧光影一旦发生微小偏移，就会导致与第 9 秒后续镜头的首尾帧衔接断裂，引发级联返工。
 
 ## 4. 评测门禁与自愈闭环的深度对照
@@ -131,7 +131,7 @@ slug: "coding-to-video-vs-diffusion-design-agent"
 
 {{< fig "diagrams/05-hybrid-os-architecture.svg" "基于「Agent 即操作系统」的 Hybrid 双轨融合架构：统一导演与 Audio-First 时间轴中枢，Diffusion 出底片、Coding 管排版合成" >}}
 
-这套融合架构的核心分工只有一条铁律：**严禁让扩散模型直接绘制正文标题、价格数字、数据图表与品牌 Logo**。Diffusion 轨只输出干净的无字底片（Clean Plate）和写实 B-roll；所有需要零错误、高频微调、严格遵循品牌规范的信息图层，全部留在 Coding 轨里，通过 CRDT 画布实现零成本实时改参。
+这套融合架构的核心分工只有一条铁律：**严禁让扩散模型直接绘制正文标题、价格数字、数据图表与品牌 Logo**。Diffusion 轨只输出干净的无字底片（Clean Plate）和写实 B-roll；所有需要零错误、高频微调、严格遵循品牌规范的信息图层，全部留在 Coding 轨里，通过参数化变量槽位实现零成本实时改参。
 
 但双轨融合本身也会引入三个新的工程挑战，立项时必须前置设计：
 
