@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 760" role="img" aria-label="金蝶与用友银企直联AI攻击全流程时序图">
+  <defs>
+    <marker id="f4-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f4-arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="f4-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="f4-arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <style>
+      .f4-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .f4-phase-t0 { fill: #f5f3ff; stroke: #ddd6fe; stroke-width: 1; rx: 8; }
+      .f4-phase-t1 { fill: #eff6ff; stroke: #bfdbfe; stroke-width: 1; rx: 8; }
+      .f4-phase-t2 { fill: #fef2f2; stroke: #fecaca; stroke-width: 1.2; rx: 8; }
+      .f4-phase-t3 { fill: #f0fdf4; stroke: #bbf7d0; stroke-width: 1; rx: 8; }
+      .f4-actor { fill: #ffffff; stroke: #64748b; stroke-width: 1.4; rx: 7; }
+      .f4-actor-atk { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.5; rx: 7; }
+      .f4-actor-bank { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; rx: 7; }
+      .f4-lifeline { stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 5; }
+      .f4-act-label { font: 700 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f4-act-sub { font: 400 10px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f4-phase-tag { font: 700 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f4-phase-tag-red { font: 700 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+      .f4-msg { font: 500 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f4-msg-red { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .f4-msg-purple { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #5b21b6; }
+      .f4-msg-green { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #166534; }
+      .f4-line { stroke: #475569; stroke-width: 1.5; fill: none; }
+      .f4-line-purple { stroke: #7c3aed; stroke-width: 1.6; fill: none; }
+      .f4-line-red { stroke: #dc2626; stroke-width: 1.8; fill: none; }
+      .f4-line-green { stroke: #15803d; stroke-width: 1.6; fill: none; }
+      .f4-line-dash { stroke: #64748b; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+      .f4-note { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.2; rx: 6; }
+      .f4-note-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.2; rx: 6; }
+      .f4-note-txt { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #92400e; }
+      .f4-note-txt-red { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="964" height="744" class="f4-bg"/>
+
+  <!-- Phase Background Bands -->
+  <rect x="20" y="96" width="940" height="148" class="f4-phase-t0"/>
+  <rect x="20" y="254" width="940" height="114" class="f4-phase-t1"/>
+  <rect x="20" y="378" width="940" height="248" class="f4-phase-t2"/>
+  <rect x="20" y="636" width="940" height="102" class="f4-phase-t3"/>
+
+  <!-- Phase Labels -->
+  <text x="32" y="116" class="f4-phase-tag">T0 潜伏打点期（自动化扫描与驻留）</text>
+  <text x="32" y="274" class="f4-phase-tag">T1 代码审计期（AI 读懂定制 ERP 逻辑）</text>
+  <text x="32" y="398" class="f4-phase-tag-red">T2 深夜/平安夜作案窗口（如 12-24 23:00–03:00，财务离线）</text>
+  <text x="32" y="656" class="f4-phase-tag">T3 暴露与应急处置（次日对账发现异常）</text>
+
+  <!-- Actors (x centers: 95, 255, 425, 595, 765, 900) -->
+  <rect x="30" y="24" width="130" height="52" class="f4-actor-atk"/>
+  <text x="95" y="46" text-anchor="middle" class="f4-act-label">黑客 / AI Agent</text>
+  <text x="95" y="63" text-anchor="middle" class="f4-act-sub">自动化渗透集群</text>
+
+  <rect x="190" y="24" width="130" height="52" class="f4-actor"/>
+  <text x="255" y="46" text-anchor="middle" class="f4-act-label">公网边界 / WAF</text>
+  <text x="255" y="63" text-anchor="middle" class="f4-act-sub">外网入口与防火墙</text>
+
+  <rect x="355" y="24" width="140" height="52" class="f4-actor"/>
+  <text x="425" y="46" text-anchor="middle" class="f4-act-label">企业 ERP / OA</text>
+  <text x="425" y="63" text-anchor="middle" class="f4-act-sub">金蝶 / 用友应用服务</text>
+
+  <rect x="520" y="24" width="150" height="52" class="f4-actor"/>
+  <text x="595" y="46" text-anchor="middle" class="f4-act-label">银企直联前置机</text>
+  <text x="595" y="63" text-anchor="middle" class="f4-act-sub">合法私钥 / 免按键U盾</text>
+
+  <rect x="695" y="24" width="140" height="52" class="f4-actor-bank"/>
+  <text x="765" y="46" text-anchor="middle" class="f4-act-label">银行核心系统</text>
+  <text x="765" y="63" text-anchor="middle" class="f4-act-sub">验签网关与结算账户</text>
+
+  <rect x="850" y="24" width="102" height="52" class="f4-actor"/>
+  <text x="901" y="46" text-anchor="middle" class="f4-act-label">财务 / 运维</text>
+  <text x="901" y="63" text-anchor="middle" class="f4-act-sub">人工值班</text>
+
+  <!-- Lifelines -->
+  <line x1="95" y1="76" x2="95" y2="736" class="f4-lifeline"/>
+  <line x1="255" y1="76" x2="255" y2="736" class="f4-lifeline"/>
+  <line x1="425" y1="76" x2="425" y2="736" class="f4-lifeline"/>
+  <line x1="595" y1="76" x2="595" y2="736" class="f4-lifeline"/>
+  <line x1="765" y1="76" x2="765" y2="736" class="f4-lifeline"/>
+  <line x1="901" y1="76" x2="901" y2="736" class="f4-lifeline"/>
+
+  <!-- T0 Messages -->
+  <line x1="95" y1="142" x2="252" y2="142" class="f4-line-purple" marker-end="url(#f4-arr-purple)"/>
+  <text x="174" y="136" text-anchor="middle" class="f4-msg-purple">1. 批量扫指纹 + 反序列化试探</text>
+
+  <line x1="255" y1="168" x2="98" y2="168" class="f4-line-dash" marker-end="url(#f4-arr)"/>
+  <text x="174" y="162" text-anchor="middle" class="f4-msg">WAF 拦截报错 → AI 改写编码绕过</text>
+
+  <line x1="95" y1="196" x2="422" y2="196" class="f4-line-purple" marker-end="url(#f4-arr-purple)"/>
+  <text x="260" y="190" text-anchor="middle" class="f4-msg-purple">2. RCE 打穿应用，直接向 JVM/运行时注入无文件内存马</text>
+
+  <rect x="442" y="206" width="268" height="28" class="f4-note"/>
+  <text x="576" y="224" text-anchor="middle" class="f4-note-txt">不落盘写文件，传统杀软/EDR 无告警</text>
+
+  <!-- T1 Messages -->
+  <line x1="95" y1="302" x2="422" y2="302" class="f4-line-purple" marker-end="url(#f4-arr-purple)"/>
+  <text x="260" y="296" text-anchor="middle" class="f4-msg-purple">3. AI 读取内网配置 + 反编译二开插件，定位付款与审批源码</text>
+
+  <line x1="425" y1="336" x2="592" y2="336" class="f4-line" marker-end="url(#f4-arr)"/>
+  <text x="508" y="330" text-anchor="middle" class="f4-msg">4. 探测前置机连通性与报文协议</text>
+
+  <rect x="612" y="318" width="332" height="36" class="f4-note"/>
+  <text x="778" y="333" text-anchor="middle" class="f4-note-txt">确认致命条件：7×24 自动签名</text>
+  <text x="778" y="348" text-anchor="middle" class="f4-note-txt">且银行端未开启「网银二次人工复核」</text>
+
+  <!-- T2 Messages -->
+  <rect x="820" y="408" width="132" height="34" class="f4-note-red"/>
+  <text x="886" y="422" text-anchor="middle" class="f4-note-txt-red">财务/运维离线</text>
+  <text x="886" y="436" text-anchor="middle" class="f4-note-txt-red">无人工盯盘</text>
+
+  <line x1="95" y1="432" x2="422" y2="432" class="f4-line-red" marker-end="url(#f4-arr-red)"/>
+  <text x="260" y="426" text-anchor="middle" class="f4-msg-red">5. 触发篡改：改写代码/内存，替换收款账号与金额</text>
+
+  <rect x="275" y="446" width="296" height="28" class="f4-note-red"/>
+  <text x="423" y="464" text-anchor="middle" class="f4-note-txt-red">关键断点 ①：篡改发生在数字签名生成之前</text>
+
+  <line x1="425" y1="496" x2="592" y2="496" class="f4-line-red" marker-end="url(#f4-arr-red)"/>
+  <text x="508" y="490" text-anchor="middle" class="f4-msg-red">6. 推送伪造的「合法付款单」</text>
+
+  <line x1="595" y1="532" x2="762" y2="532" class="f4-line-red" marker-end="url(#f4-arr-red)"/>
+  <text x="678" y="526" text-anchor="middle" class="f4-msg-red">7. 私钥自动签名 → 发往银行</text>
+
+  <rect x="528" y="544" width="294" height="28" class="f4-note-red"/>
+  <text x="675" y="562" text-anchor="middle" class="f4-note-txt-red">关键断点 ②：签名 100% 有效，但业务意图为假</text>
+
+  <line x1="765" y1="596" x2="598" y2="596" class="f4-line-red" marker-end="url(#f4-arr-red)"/>
+  <text x="682" y="590" text-anchor="middle" class="f4-msg-red">8. 验签绿灯 + 无二次复核 → 自动扣款成功</text>
+
+  <line x1="595" y1="612" x2="98" y2="612" class="f4-line-dash" marker-end="url(#f4-arr)"/>
+  <text x="346" y="608" text-anchor="middle" class="f4-msg">回执确认成功 → AI 并发向下一批目标重复划转</text>
+
+  <!-- T3 Messages -->
+  <line x1="901" y1="684" x2="598" y2="684" class="f4-line-green" marker-end="url(#f4-arr-green)"/>
+  <text x="750" y="678" text-anchor="middle" class="f4-msg-green">9. 发现异常资损 → 物理拔网线 / 拔 U 盾（禁重启，保留内存马证据）</text>
+
+  <line x1="901" y1="718" x2="768" y2="718" class="f4-line-green" marker-end="url(#f4-arr-green)"/>
+  <text x="834" y="712" text-anchor="middle" class="f4-msg-green">10. 停证书止付 + 110 报警</text>
+</svg>
