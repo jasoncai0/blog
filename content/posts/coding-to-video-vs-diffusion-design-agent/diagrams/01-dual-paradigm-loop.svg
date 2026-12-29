@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 590" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="f1-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="f1-arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <style>
+    .f1-bg { fill: #ffffff; }
+    .f1-header { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .f1-subhead { font-size: 11.5px; fill: #64748b; }
+    .f1-zone-left { fill: #f8fafc; stroke: #93c5fd; stroke-width: 1.6; rx: 12; }
+    .f1-zone-right { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.6; rx: 12; }
+    .f1-zone-title-l { font-size: 13.5px; font-weight: 700; fill: #1d4ed8; }
+    .f1-zone-title-r { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+    .f1-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.3; rx: 8; }
+    .f1-box-blue { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 8; }
+    .f1-box-amber { fill: #fff7ed; stroke: #d97706; stroke-width: 1.5; rx: 8; }
+    .f1-box-green { fill: #ecfdf5; stroke: #059669; stroke-width: 1.5; rx: 8; }
+    .f1-box-rose { fill: #fff1f2; stroke: #e11d48; stroke-width: 1.4; rx: 8; }
+    .f1-t { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .f1-s { font-size: 11px; fill: #475569; }
+    .f1-tag { font-size: 10.5px; font-weight: 700; }
+    .f1-edge { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .f1-edge-blue { stroke: #2563eb; stroke-width: 1.6; fill: none; }
+    .f1-edge-amber { stroke: #d97706; stroke-width: 1.6; fill: none; }
+    .f1-edge-rose { stroke: #e11d48; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .f1-lbl { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    .f1-lbl-rose { font-size: 10.5px; font-weight: 600; fill: #be123c; }
+    .f1-lbl-blue { font-size: 10.5px; font-weight: 600; fill: #1d4ed8; }
+  </style>
+
+  <rect class="f1-bg" width="1040" height="590" rx="12"/>
+  <text class="f1-header" x="520" y="28" text-anchor="middle">两类视频 Agent 的核心执行闭环与错误归因机制对比</text>
+  <text class="f1-subhead" x="520" y="46" text-anchor="middle">根本分歧：确定性代码函数 frame = f(t, vars) vs. 隐空间概率采样 pixels ~ p(x | prompt, refs, seed)</text>
+
+  <!-- Left Panel: Coding-to-Video -->
+  <rect class="f1-zone-left" x="20" y="62" width="486" height="508"/>
+  <text class="f1-zone-title-l" x="40" y="88">A. Coding-to-Video Agent（确定性代码闭环）</text>
+
+  <rect class="f1-box" x="46" y="106" width="434" height="52"/>
+  <text class="f1-t" x="263" y="128" text-anchor="middle">1. 协议装配与 Audio-First 时间轴锚定</text>
+  <text class="f1-s" x="263" y="146" text-anchor="middle">注入 DESIGN.md / tokens.css + CRDT Diff · TTS 词级时间戳驱动节拍</text>
+
+  <rect class="f1-box-blue" x="46" y="182" width="434" height="56"/>
+  <text class="f1-t" x="263" y="204" text-anchor="middle">2. 双模式分流与确定性源码生成（M2 / M3）</text>
+  <text class="f1-s" x="263" y="222" text-anchor="middle">template_deck（组件槽位）或 visual_scene（Canvas/WebGL）· 遵守 __seekTo(t)</text>
+
+  <rect class="f1-box" x="46" y="262" width="434" height="52"/>
+  <text class="f1-t" x="263" y="284" text-anchor="middle">3. 虚拟时钟沙箱执行与分层快检（M4）</text>
+  <text class="f1-s" x="263" y="302" text-anchor="middle">L1 AST/语法(&lt;5ms) → L2 无头浏览器越界/运动检测 → L3 关键帧 VLM</text>
+
+  <rect class="f1-box-rose" x="46" y="340" width="212" height="60"/>
+  <text class="f1-t" x="152" y="362" text-anchor="middle">精准归因：定位到行</text>
+  <text class="f1-s" x="152" y="380" text-anchor="middle">行号报错 / scrollWidth 溢出</text>
+  <text class="f1-s" x="152" y="394" text-anchor="middle">局部 Diff 自愈（上限 3 轮）</text>
+
+  <rect class="f1-box-green" x="278" y="340" width="202" height="60"/>
+  <text class="f1-t" x="379" y="362" text-anchor="middle">通过门禁 → 交付</text>
+  <text class="f1-s" x="379" y="380" text-anchor="middle">CRDT 挂载（零成本改参）</text>
+  <text class="f1-s" x="379" y="394" text-anchor="middle">分片渲染 MP4/WebM</text>
+
+  <rect class="f1-box" x="46" y="428" width="434" height="122"/>
+  <text class="f1-t" x="62" y="450">闭环特征（软件工程范式）</text>
+  <text class="f1-s" x="62" y="472">• 确定性：同源码同输入 100% 复现，支持 git diff 与代码回滚</text>
+  <text class="f1-s" x="62" y="492">• 编辑态算力为 0：iframe 内热更新 editableVars 即可实时预览</text>
+  <text class="f1-s" x="62" y="512">• 血缘清晰：代码快照 + 变量值天然构成可复算的 DERIVED_FROM 边</text>
+  <text class="f1-s" x="62" y="532">• 瓶颈：VLM 发现视觉瑕疵后精准改码闭环率约 70–76%，且缺写实质感</text>
+
+  <!-- Left arrows -->
+  <line class="f1-edge-blue" x1="263" y1="158" x2="263" y2="180" marker-end="url(#f1-arr-blue)"/>
+  <line class="f1-edge-blue" x1="263" y1="238" x2="263" y2="260" marker-end="url(#f1-arr-blue)"/>
+  <path class="f1-edge-rose" d="M 180 314 L 180 338" marker-end="url(#f1-arr-rose)"/>
+  <path class="f1-edge-blue" d="M 350 314 L 350 338" marker-end="url(#f1-arr-blue)"/>
+  <path class="f1-edge-rose" d="M 46 370 L 30 370 L 30 210 L 44 210" marker-end="url(#f1-arr-rose)"/>
+  <text class="f1-lbl-rose" x="190" y="330">失败回灌</text>
+  <text class="f1-lbl-blue" x="360" y="330">通过</text>
+
+  <!-- Right Panel: Diffusion Agent -->
+  <rect class="f1-zone-right" x="534" y="62" width="486" height="508"/>
+  <text class="f1-zone-title-r" x="554" y="88">B. Diffusion 设计/视频 Agent（概率采样闭环）</text>
+
+  <rect class="f1-box" x="560" y="106" width="434" height="52"/>
+  <text class="f1-t" x="777" y="128" text-anchor="middle">1. 剧本分镜与 Asset Bible 一致性锚定</text>
+  <text class="f1-s" x="777" y="146" text-anchor="middle">媒体面隔离 tokens.css · 注入角色三视图 / 场景空镜 / 风格参考图</text>
+
+  <rect class="f1-box-amber" x="560" y="182" width="434" height="56"/>
+  <text class="f1-t" x="777" y="204" text-anchor="middle">2. 条件编排与异步长任务派发（TGW / Canda）</text>
+  <text class="f1-s" x="777" y="222" text-anchor="middle">动态能力 Schema + 首尾帧/ControlNet · 挂起协程入 join_barrier 等回调</text>
+
+  <rect class="f1-box" x="560" y="262" width="434" height="52"/>
+  <text class="f1-t" x="777" y="284" text-anchor="middle">3. 扩散模型推理采样与 artifact 落盘</text>
+  <text class="f1-s" x="777" y="302" text-anchor="middle">Veo / Kling / Seedance / ComfyUI 批量出候选 · 返回 asset:// 句柄</text>
+
+  <rect class="f1-box-rose" x="560" y="340" width="212" height="60"/>
+  <text class="f1-t" x="666" y="362" text-anchor="middle">软归因：Best-of-N 重抽</text>
+  <text class="f1-s" x="666" y="380" text-anchor="middle">VLM 判崩坏 / 人脸漂移</text>
+  <text class="f1-s" x="666" y="394" text-anchor="middle">改 Prompt / 换 Seed / 降级兜底</text>
+
+  <rect class="f1-box-green" x="792" y="340" width="202" height="60"/>
+  <text class="f1-t" x="893" y="362" text-anchor="middle">择优入选 → 后期合成</text>
+  <text class="f1-s" x="893" y="380" text-anchor="middle">超分 / 插帧 / 剪辑卡点</text>
+  <text class="f1-s" x="893" y="394" text-anchor="middle">写入区间级时间轴血缘</text>
+
+  <rect class="f1-box" x="560" y="428" width="434" height="122"/>
+  <text class="f1-t" x="576" y="450">闭环特征（概率工作流编排范式）</text>
+  <text class="f1-s" x="576" y="472">• 非确定性：反馈难以映射回精确变量，纠错依赖预算内重采样</text>
+  <text class="f1-s" x="576" y="492">• 长耗时异步：单镜头 60–180 秒，运行时必须事件溯源挂起与崩溃恢复</text>
+  <text class="f1-s" x="576" y="512">• 像素不进上下文：只传递 asset:// 摘要卡，防 Base64 撑爆 KV Cache</text>
+  <text class="f1-s" x="576" y="532">• 瓶颈：跨镜头一致性、文字图表乱码、单次重抽即触发高额积分扣减</text>
+
+  <!-- Right arrows -->
+  <line class="f1-edge-amber" x1="777" y1="158" x2="777" y2="180" marker-end="url(#f1-arr-amber)"/>
+  <line class="f1-edge-amber" x1="777" y1="238" x2="777" y2="260" marker-end="url(#f1-arr-amber)"/>
+  <path class="f1-edge-rose" d="M 694 314 L 694 338" marker-end="url(#f1-arr-rose)"/>
+  <path class="f1-edge-amber" d="M 864 314 L 864 338" marker-end="url(#f1-arr-amber)"/>
+  <path class="f1-edge-rose" d="M 560 370 L 544 370 L 544 210 L 558 210" marker-end="url(#f1-arr-rose)"/>
+  <text class="f1-lbl-rose" x="704" y="330">质检淘汰</text>
+  <text class="f1-lbl" x="874" y="330">入选</text>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f4-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <style>
+    .f4-bg { fill: #ffffff; }
+    .f4-hdr { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .f4-sub { font-size: 11.5px; fill: #64748b; }
+    .f4-card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; rx: 10; }
+    .f4-ct { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .f4-axis { stroke: #64748b; stroke-width: 1.5; }
+    .f4-grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4 3; }
+    .f4-lbl { font-size: 10.5px; fill: #475569; }
+    .f4-line-diff { stroke: #e11d48; stroke-width: 2.8; fill: none; }
+    .f4-line-hyb { stroke: #d97706; stroke-width: 2.6; stroke-dasharray: 6 3; fill: none; }
+    .f4-line-code { stroke: #2563eb; stroke-width: 2.8; fill: none; }
+    .f4-dot-r { fill: #e11d48; }
+    .f4-dot-a { fill: #d97706; }
+    .f4-dot-b { fill: #2563eb; }
+    .f4-note { font-size: 10.5px; font-weight: 600; }
+  </style>
+
+  <rect class="f4-bg" width="1040" height="440" rx="12"/>
+  <text class="f4-hdr" x="520" y="28" text-anchor="middle">多轮局部修改与批量素材裂变下的累计成本分岔（相对量级模型）</text>
+  <text class="f4-sub" x="520" y="46" text-anchor="middle">参考真实定价锚点：Diffusion 单条 10s 视频 40–280 积分（× 候选数与重试），Coding 模板渲染仅耗 CPU 光栅化（美分级）</text>
+
+  <!-- Legend -->
+  <line class="f4-line-diff" x1="250" y1="68" x2="282" y2="68"/>
+  <text class="f4-lbl" x="288" y="72" font-weight="700" fill="#be123c">纯 Diffusion Agent（高 GPU 边际成本）</text>
+
+  <line class="f4-line-hyb" x1="518" y1="68" x2="550" y2="68"/>
+  <text class="f4-lbl" x="556" y="72" font-weight="700" fill="#b45309">Hybrid 混合架构（复用底片 + 代码换版）</text>
+
+  <line class="f4-line-code" x1="786" y1="68" x2="818" y2="68"/>
+  <text class="f4-lbl" x="824" y="72" font-weight="700" fill="#1d4ed8">Coding-to-Video（模板化趋近零边际）</text>
+
+  <!-- Left Chart: Multi-turn Iterative Editing (1 -> 5 rounds) -->
+  <rect class="f4-card" x="20" y="88" width="486" height="332"/>
+  <text class="f4-ct" x="263" y="114" text-anchor="middle">场景 A：单条 30s 视频经历 1 → 5 轮局部修改（累计成本）</text>
+
+  <!-- Grid Left -->
+  <line class="f4-grid" x1="80" y1="150" x2="474" y2="150"/>
+  <line class="f4-grid" x1="80" y1="205" x2="474" y2="205"/>
+  <line class="f4-grid" x1="80" y1="260" x2="474" y2="260"/>
+  <line class="f4-grid" x1="80" y1="315" x2="474" y2="315"/>
+  <line class="f4-axis" x1="80" y1="370" x2="480" y2="370" marker-end="url(#f4-arr)"/>
+  <line class="f4-axis" x1="80" y1="370" x2="80" y2="132" marker-end="url(#f4-arr)"/>
+
+  <text class="f4-lbl" x="72" y="154" text-anchor="end">高 (10x)</text>
+  <text class="f4-lbl" x="72" y="264" text-anchor="end">中 (5x)</text>
+  <text class="f4-lbl" x="72" y="370" text-anchor="end">低 (0)</text>
+
+  <text class="f4-lbl" x="110" y="388" text-anchor="middle">首稿</text>
+  <text class="f4-lbl" x="195" y="388" text-anchor="middle">改第1轮</text>
+  <text class="f4-lbl" x="280" y="388" text-anchor="middle">改第2轮</text>
+  <text class="f4-lbl" x="365" y="388" text-anchor="middle">改第3轮</text>
+  <text class="f4-lbl" x="450" y="388" text-anchor="middle">改第5轮</text>
+
+  <!-- Curves Left -->
+  <!-- Diffusion: steep linear/superlinear due to retries & chaining -->
+  <polyline class="f4-line-diff" points="110,310 195,265 280,220 365,180 450,145"/>
+  <circle class="f4-dot-r" cx="110" cy="310" r="4"/>
+  <circle class="f4-dot-r" cx="450" cy="145" r="4"/>
+  <text class="f4-note" x="345" y="146" fill="#be123c">每轮重抽+衔接返工</text>
+
+  <!-- Hybrid: initial diffusion cost, then flat code edits -->
+  <polyline class="f4-line-hyb" points="110,315 195,305 280,298 365,292 450,284"/>
+  <circle class="f4-dot-a" cx="110" cy="315" r="4"/>
+  <circle class="f4-dot-a" cx="450" cy="284" r="4"/>
+  <text class="f4-note" x="320" y="276" fill="#b45309">底片不动，仅改代码层</text>
+
+  <!-- Coding: tiny initial LLM + near-zero CRDT edits -->
+  <polyline class="f4-line-code" points="110,354 195,350 280,348 365,346 450,343"/>
+  <circle class="f4-dot-b" cx="110" cy="354" r="4"/>
+  <circle class="f4-dot-b" cx="450" cy="343" r="4"/>
+  <text class="f4-note" x="326" y="336" fill="#1d4ed8">CRDT改参0成本 / Patch极低</text>
+
+  <text class="f4-lbl" x="40" y="408">结论：多轮精修场景下，纯 Diffusion 成本随修改轮次陡增，Hybrid 与 Coding 快速拉开代差。</text>
+
+  <!-- Right Chart: Batch Campaign Variation (1 -> 100 ads) -->
+  <rect class="f4-card" x="534" y="88" width="486" height="332"/>
+  <text class="f4-ct" x="777" y="114" text-anchor="middle">场景 B：效果广告批量裂变 1 → 100 条变体（单条边际成本）</text>
+
+  <!-- Grid Right -->
+  <line class="f4-grid" x1="594" y1="150" x2="988" y2="150"/>
+  <line class="f4-grid" x1="594" y1="205" x2="988" y2="205"/>
+  <line class="f4-grid" x1="594" y1="260" x2="988" y2="260"/>
+  <line class="f4-grid" x1="594" y1="315" x2="988" y2="315"/>
+  <line class="f4-axis" x1="594" y1="370" x2="994" y2="370" marker-end="url(#f4-arr)"/>
+  <line class="f4-axis" x1="594" y1="370" x2="594" y2="132" marker-end="url(#f4-arr)"/>
+
+  <text class="f4-lbl" x="586" y="154" text-anchor="end">高 (100%)</text>
+  <text class="f4-lbl" x="586" y="264" text-anchor="end">中 (50%)</text>
+  <text class="f4-lbl" x="586" y="370" text-anchor="end">趋近 0</text>
+
+  <text class="f4-lbl" x="624" y="388" text-anchor="middle">1 条</text>
+  <text class="f4-lbl" x="710" y="388" text-anchor="middle">10 条</text>
+  <text class="f4-lbl" x="796" y="388" text-anchor="middle">30 条</text>
+  <text class="f4-lbl" x="882" y="388" text-anchor="middle">60 条</text>
+  <text class="f4-lbl" x="964" y="388" text-anchor="middle">100 条</text>
+
+  <!-- Curves Right (Marginal Cost per Video) -->
+  <!-- Diffusion: flat high marginal cost -->
+  <polyline class="f4-line-diff" points="624,165 710,165 796,165 882,165 964,165"/>
+  <circle class="f4-dot-r" cx="624" cy="165" r="4"/>
+  <circle class="f4-dot-r" cx="964" cy="165" r="4"/>
+  <text class="f4-note" x="780" y="156" fill="#be123c">每条重复扣 GPU 推理与候选费</text>
+
+  <!-- Hybrid: amortized diffusion B-roll + cheap code variations -->
+  <polyline class="f4-line-hyb" points="624,180 710,245 796,295 882,322 964,335"/>
+  <circle class="f4-dot-a" cx="624" cy="180" r="4"/>
+  <circle class="f4-dot-a" cx="964" cy="335" r="4"/>
+  <text class="f4-note" x="775" y="286" fill="#b45309">母片一次生成，代码批换文案/价格/比例</text>
+
+  <!-- Coding: template amortized to near-zero CPU render -->
+  <polyline class="f4-line-code" points="624,295 710,342 796,356 882,360 964,362"/>
+  <circle class="f4-dot-b" cx="624" cy="295" r="4"/>
+  <circle class="f4-dot-b" cx="964" cy="362" r="4"/>
+  <text class="f4-note" x="795" y="352" fill="#1d4ed8">模板沉淀后仅耗无头 CPU 渲染</text>
+
+  <text class="f4-lbl" x="554" y="408">结论：面向信息流投放的多尺寸/多卖点裂变，必须把扩散资产沉淀为可参数化复用的母片。</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <style>
+    .f3-bg { fill: #ffffff; }
+    .f3-hdr { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .f3-sub { font-size: 11.5px; fill: #64748b; }
+    .f3-col-l { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 12; }
+    .f3-col-r { fill: #fdf4ff; stroke: #d8b4fe; stroke-width: 1.5; rx: 12; }
+    .f3-ct-l { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .f3-ct-r { font-size: 13.5px; font-weight: 700; fill: #7e22ce; }
+    .f3-layer { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; rx: 8; }
+    .f3-l0 { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.4; rx: 8; }
+    .f3-l1 { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.4; rx: 8; }
+    .f3-l2 { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.4; rx: 8; }
+    .f3-l3 { fill: #fff1f2; stroke: #f43f5e; stroke-width: 1.4; rx: 8; }
+    .f3-t { font-size: 12px; font-weight: 700; fill: #0f172a; }
+    .f3-s { font-size: 10.8px; fill: #475569; }
+    .f3-pill { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    .f3-foot { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; rx: 10; }
+    .f3-ft { font-size: 12px; font-weight: 700; fill: #0f766e; }
+    .f3-fs { font-size: 11px; fill: #115e59; }
+  </style>
+
+  <rect class="f3-bg" width="1040" height="520" rx="12"/>
+  <text class="f3-hdr" x="520" y="28" text-anchor="middle">两类 Agent 的分层评测门禁与反馈闭环对照</text>
+  <text class="f3-sub" x="520" y="46" text-anchor="middle">从「毫秒级确定性硬断言」向「概率视觉裁判」递进：越往上层成本越高、归因越模糊</text>
+
+  <!-- Left: Coding-to-Video Gate -->
+  <rect class="f3-col-l" x="20" y="64" width="486" height="360"/>
+  <text class="f3-ct-l" x="40" y="90">Coding-to-Video：L1–L3 出片前有界自愈门禁</text>
+
+  <rect class="f3-l0" x="40" y="106" width="446" height="66"/>
+  <rect x="52" y="116" width="70" height="20" rx="4" fill="#059669"/>
+  <text class="f3-pill" x="87" y="130" text-anchor="middle">L1 静态门禁</text>
+  <text class="f3-t" x="132" y="131">AST 契约 + new Function() 语法校验（&lt;5ms，0 成本）</text>
+  <text class="f3-s" x="52" y="156">拦截 Date.now / Math.random / fetch / 截断报错，直接定位源码行号</text>
+
+  <rect class="f3-l1" x="40" y="184" width="446" height="68"/>
+  <rect x="52" y="194" width="70" height="20" rx="4" fill="#2563eb"/>
+  <text class="f3-pill" x="87" y="208" text-anchor="middle">L2 渲染断言</text>
+  <text class="f3-t" x="132" y="209">Headless Chromium 布局与像素活性检测（1–3s）</text>
+  <text class="f3-s" x="52" y="234">DOM 安全区越界、文字溢出、Canvas 色桶数(&lt;6 判空白)、双帧运动差</text>
+
+  <rect class="f3-l2" x="40" y="264" width="446" height="68"/>
+  <rect x="52" y="274" width="70" height="20" rx="4" fill="#d97706"/>
+  <text class="f3-pill" x="87" y="288" text-anchor="middle">L3 视觉审查</text>
+  <text class="f3-t" x="132" y="289">关键帧抽样 VLM 评分（入场/高潮/退场，5–10s）</text>
+  <text class="f3-s" x="52" y="314">检查视觉遮挡、构图失衡、品牌色合规；失败回灌 M3，上限 3 轮自愈</text>
+
+  <rect class="f3-layer" x="40" y="344" width="446" height="66"/>
+  <text class="f3-t" x="52" y="366">行业基准瓶颈（Code2Video / Tempo Eval 实测观察）</text>
+  <text class="f3-s" x="52" y="386">• L1/L2 可达 95%+ 拦截率；L3 VLM 能发现问题但精准改码不破坏邻层仅约 70–76%</text>
+  <text class="f3-s" x="52" y="402">• CI 离线基准（如 8 题 Tempo 评测 + 关键项封顶 59 分）可低成本随每次 PR 全量回归</text>
+
+  <!-- Right: Diffusion Design Agent Gate -->
+  <rect class="f3-col-r" x="534" y="64" width="486" height="360"/>
+  <text class="f3-ct-r" x="554" y="90">Diffusion 设计 Agent：四层 Rubric + 离线/在线双闭环</text>
+
+  <rect class="f3-l0" x="554" y="106" width="446" height="66"/>
+  <rect x="566" y="116" width="70" height="20" rx="4" fill="#059669"/>
+  <text class="f3-pill" x="601" y="130" text-anchor="middle">L0 硬规则</text>
+  <text class="f3-t" x="646" y="131">画幅/时长/安全审查/必调工具与禁用动作检查</text>
+  <text class="f3-s" x="566" y="156">校验 must_call / forbid（如禁止 overwrite_user_layer）、文件头与时长</text>
+
+  <rect class="f3-l1" x="554" y="184" width="446" height="68"/>
+  <rect x="566" y="194" width="70" height="20" rx="4" fill="#2563eb"/>
+  <text class="f3-pill" x="601" y="208" text-anchor="middle">L1 视觉测量</text>
+  <text class="f3-t" x="646" y="209">像素/特征级量化检测（人脸相似度、色差、光流）</text>
+  <text class="f3-s" x="566" y="234">角色跨镜头 ID 相似度、品牌色 ΔE ≤ 3、画面闪烁率、运动幅度下限</text>
+
+  <rect class="f3-l2" x="554" y="264" width="446" height="68"/>
+  <rect x="566" y="274" width="70" height="20" rx="4" fill="#d97706"/>
+  <text class="f3-pill" x="601" y="288" text-anchor="middle">L2 VLM裁判</text>
+  <text class="f3-t" x="646" y="289">多评委 Rubric（Design Jury）与物理一致性打分</text>
+  <text class="f3-s" x="566" y="314">critic / brand / copy 多维加权；需定期与人评样本校准防尺子漂移</text>
+
+  <rect class="f3-l3" x="554" y="344" width="446" height="66"/>
+  <rect x="566" y="354" width="70" height="20" rx="4" fill="#e11d48"/>
+  <text class="f3-pill" x="601" y="368" text-anchor="middle">L3 人评/归因</text>
+  <text class="f3-t" x="646" y="369">盲测 Elo + 线上退回样本回流 Case 池归因</text>
+  <text class="f3-s" x="566" y="394">一轮全量回测耗费数百元：PR 仅跑冒烟，全量多 trial 放夜间离线定时跑</text>
+
+  <!-- Bottom Shared Insight -->
+  <rect class="f3-foot" x="20" y="440" width="1000" height="64"/>
+  <text class="f3-ft" x="40" y="464">共性工程底线（来自 AI Native 实践与评测系统落地经验）</text>
+  <text class="f3-fs" x="40" y="486">评测的复利不在单次排行榜，而在「冻结输入包（brief + canvas_rev + asset_rev + memory_rev）+ 分层标定尺子 + 线上 Badcase 归因回流」。</text>
+</svg>
