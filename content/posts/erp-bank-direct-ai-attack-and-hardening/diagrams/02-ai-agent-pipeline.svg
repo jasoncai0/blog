@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="传统手工渗透与AI Agent自动化攻击流水线对比">
+  <defs>
+    <marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f2-arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .f2-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .f2-panel { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 10; }
+      .f2-step-old { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.3; rx: 8; }
+      .f2-step-ai { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.6; rx: 8; }
+      .f2-step-key { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.8; rx: 8; }
+      .f2-title { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f2-title-ai { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #5b21b6; }
+      .f2-label { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f2-label-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+      .f2-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f2-mono { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .f2-line { stroke: #64748b; stroke-width: 1.5; fill: none; }
+      .f2-line-ai { stroke: #7c3aed; stroke-width: 1.8; fill: none; }
+      .f2-tag { fill: #ede9fe; stroke: #8b5cf6; stroke-width: 1; rx: 6; }
+      .f2-tag-txt { font: 600 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #5b21b6; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="384" class="f2-bg"/>
+
+  <!-- Row 1: Traditional -->
+  <rect x="24" y="24" width="912" height="132" class="f2-panel"/>
+  <text x="42" y="48" class="f2-title">传统红队/黑客渗透：依赖人工分析，难以规模化通杀异构二开 ERP</text>
+
+  <rect x="42" y="66" width="192" height="72" class="f2-step-old"/>
+  <text x="138" y="92" text-anchor="middle" class="f2-label">脚本扫描 + 手工筛选</text>
+  <text x="138" y="112" text-anchor="middle" class="f2-sub">固定 PoC 易被 WAF 拦截</text>
+  <text x="138" y="128" text-anchor="middle" class="f2-sub">耗时：数天</text>
+
+  <rect x="268" y="66" width="192" height="72" class="f2-step-old"/>
+  <text x="364" y="92" text-anchor="middle" class="f2-label">落盘 Webshell 维持</text>
+  <text x="364" y="112" text-anchor="middle" class="f2-sub">文件落地易触发杀软/EDR</text>
+  <text x="364" y="128" text-anchor="middle" class="f2-sub">隐蔽性弱</text>
+
+  <rect x="494" y="66" width="204" height="72" class="f2-step-old"/>
+  <text x="596" y="92" text-anchor="middle" class="f2-label">人工读代码找付款逻辑</text>
+  <text x="596" y="112" text-anchor="middle" class="f2-sub">每家二开 ERP 结构都不同</text>
+  <text x="596" y="128" text-anchor="middle" class="f2-sub">瓶颈：单次需数周，难并发</text>
+
+  <rect x="732" y="66" width="186" height="72" class="f2-step-old"/>
+  <text x="825" y="92" text-anchor="middle" class="f2-label">单点定向作案</text>
+  <text x="825" y="112" text-anchor="middle" class="f2-sub">人力成本高，仅盯少数大户</text>
+  <text x="825" y="128" text-anchor="middle" class="f2-sub">规模有限</text>
+
+  <line x1="234" y1="102" x2="266" y2="102" class="f2-line" marker-end="url(#f2-arr)"/>
+  <line x1="460" y1="102" x2="492" y2="102" class="f2-line" marker-end="url(#f2-arr)"/>
+  <line x1="698" y1="102" x2="730" y2="102" class="f2-line" marker-end="url(#f2-arr)"/>
+
+  <!-- Row 2: AI Agent Pipeline -->
+  <rect x="24" y="174" width="912" height="202" class="f2-panel"/>
+  <text x="42" y="200" class="f2-title-ai">AI Agent 自动化攻击流水线：代码理解 + 工具编排，把定向攻击变成并发饱和扫荡</text>
+
+  <rect x="42" y="220" width="192" height="106" class="f2-step-ai"/>
+  <text x="138" y="244" text-anchor="middle" class="f2-label">1. 饱和测绘与漏洞探测</text>
+  <text x="138" y="264" text-anchor="middle" class="f2-sub">识别 ERP/OA 指纹与版本</text>
+  <text x="138" y="282" text-anchor="middle" class="f2-sub">批量探测反序列化 / RCE</text>
+  <text x="138" y="300" text-anchor="middle" class="f2-sub">根据报错动态改写绕过 WAF</text>
+
+  <rect x="268" y="220" width="192" height="106" class="f2-step-ai"/>
+  <text x="364" y="244" text-anchor="middle" class="f2-label">2. 无文件内存马驻留</text>
+  <text x="364" y="264" text-anchor="middle" class="f2-sub">JVM/运行时注入 Filter</text>
+  <text x="364" y="282" text-anchor="middle" class="f2-sub">不写磁盘，绕过文件杀软</text>
+  <text x="364" y="300" text-anchor="middle" class="f2-sub">自动内网凭据收集与横向</text>
+
+  <rect x="494" y="220" width="204" height="106" class="f2-step-key"/>
+  <text x="596" y="244" text-anchor="middle" class="f2-label-red">3. 自主代码审计与篡改</text>
+  <text x="596" y="264" text-anchor="middle" class="f2-sub">自动读配置、反编译业务插件</text>
+  <text x="596" y="282" text-anchor="middle" class="f2-sub">定位审批流与直联报文组装点</text>
+  <text x="596" y="300" text-anchor="middle" class="f2-sub">签名前精准改写收款方与金额</text>
+
+  <rect x="732" y="220" width="186" height="106" class="f2-step-ai"/>
+  <text x="825" y="244" text-anchor="middle" class="f2-label">4. 择时批量触发变现</text>
+  <text x="825" y="264" text-anchor="middle" class="f2-sub">专挑深夜 / 周末 / 平安夜</text>
+  <text x="825" y="282" text-anchor="middle" class="f2-sub">同时向数十个目标下发指令</text>
+  <text x="825" y="300" text-anchor="middle" class="f2-sub">利用财务值班空窗完成划转</text>
+
+  <line x1="234" y1="273" x2="266" y2="273" class="f2-line-ai" marker-end="url(#f2-arr-purple)"/>
+  <line x1="460" y1="273" x2="492" y2="273" class="f2-line-ai" marker-end="url(#f2-arr-purple)"/>
+  <line x1="698" y1="273" x2="730" y2="273" class="f2-line-ai" marker-end="url(#f2-arr-purple)"/>
+
+  <rect x="494" y="338" width="204" height="24" class="f2-tag"/>
+  <text x="596" y="354" text-anchor="middle" class="f2-tag-txt">质变点：AI 看懂了定制业务代码</text>
+</svg>

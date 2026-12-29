@@ -105,3 +105,7 @@ rust:
 media-engineering:
   name: 音视频工程
   description: 流媒体抓包、分片重组、容器封装与编解码管线
+
+security:
+  name: 安全攻防
+  description: 漏洞原理、AI 自动化攻击链与系统纵深加固

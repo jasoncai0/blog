@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="银企直联正常流程与签名前篡改攻击链对比">
+  <defs>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="f1-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <style>
+      .f1-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .f1-lane-ok { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 6 4; rx: 10; }
+      .f1-lane-atk { fill: #fffbfb; stroke: #fca5a5; stroke-width: 1.3; stroke-dasharray: 6 4; rx: 10; }
+      .f1-box { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 8; }
+      .f1-box-green { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; rx: 8; }
+      .f1-box-red { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.6; rx: 8; }
+      .f1-box-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; rx: 8; }
+      .f1-title { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f1-title-red { font: 700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+      .f1-label { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f1-label-red { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+      .f1-sub { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+      .f1-sub-red { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #b91c1c; }
+      .f1-line { stroke: #475569; stroke-width: 1.6; fill: none; }
+      .f1-line-red { stroke: #dc2626; stroke-width: 1.8; fill: none; }
+      .f1-badge { fill: #fee2e2; stroke: #ef4444; stroke-width: 1; rx: 10; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="424" class="f1-bg"/>
+
+  <!-- Top Lane: Normal Flow -->
+  <rect x="24" y="24" width="912" height="162" class="f1-lane-ok"/>
+  <text x="42" y="50" class="f1-title">正常银企直联链路：系统自动信任假设（无网银二次复核）</text>
+
+  <rect x="42" y="72" width="180" height="86" class="f1-box"/>
+  <text x="132" y="102" text-anchor="middle" class="f1-label">企业 ERP / OA / 司库</text>
+  <text x="132" y="122" text-anchor="middle" class="f1-sub">财务审批付款单</text>
+  <text x="132" y="140" text-anchor="middle" class="f1-sub">生成明文指令</text>
+
+  <rect x="272" y="72" width="196" height="86" class="f1-box"/>
+  <text x="370" y="102" text-anchor="middle" class="f1-label">银企直联前置机</text>
+  <text x="370" y="122" text-anchor="middle" class="f1-sub">7×24 自动调用合法私钥</text>
+  <text x="370" y="140" text-anchor="middle" class="f1-sub">U盾 / 软证书 / 加密机签名</text>
+
+  <rect x="518" y="72" width="176" height="86" class="f1-box-amber"/>
+  <text x="606" y="102" text-anchor="middle" class="f1-label">支付通道 / 代理</text>
+  <text x="606" y="122" text-anchor="middle" class="f1-sub">专线 / 第三方支付</text>
+  <text x="606" y="140" text-anchor="middle" class="f1-sub">或第四方代理转发</text>
+
+  <rect x="744" y="72" width="174" height="86" class="f1-box-green"/>
+  <text x="831" y="102" text-anchor="middle" class="f1-label">银行核心验签放款</text>
+  <text x="831" y="122" text-anchor="middle" class="f1-sub">证书有效 + 报文完整</text>
+  <text x="831" y="140" text-anchor="middle" class="f1-sub">默认真实意愿 → 划款</text>
+
+  <line x1="222" y1="115" x2="270" y2="115" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="468" y1="115" x2="516" y2="115" class="f1-line" marker-end="url(#f1-arr)"/>
+  <line x1="694" y1="115" x2="742" y2="115" class="f1-line" marker-end="url(#f1-arr)"/>
+
+  <!-- Bottom Lane: Attack Flow -->
+  <rect x="24" y="206" width="912" height="210" class="f1-lane-atk"/>
+  <text x="42" y="232" class="f1-title-red">本次攻击链路：「签名之前篡改」绕过银行加密校验（银行核心未被攻破）</text>
+
+  <rect x="42" y="256" width="180" height="94" class="f1-box-red"/>
+  <text x="132" y="284" text-anchor="middle" class="f1-label-red">1. AI 攻破企业侧</text>
+  <text x="132" y="304" text-anchor="middle" class="f1-sub-red">反序列化/RCE 拿权限</text>
+  <text x="132" y="322" text-anchor="middle" class="f1-sub-red">植入内存马 + 篡改代码</text>
+  <text x="132" y="340" text-anchor="middle" class="f1-sub-red">替换收款人/金额</text>
+
+  <rect x="272" y="256" width="196" height="94" class="f1-box-amber"/>
+  <text x="370" y="284" text-anchor="middle" class="f1-label">2. 前置机「照常签名」</text>
+  <text x="370" y="304" text-anchor="middle" class="f1-sub">篡改发生在签名动作之前</text>
+  <text x="370" y="322" text-anchor="middle" class="f1-sub">合法私钥对恶意报文签名</text>
+  <text x="370" y="340" text-anchor="middle" class="f1-sub-red">产出的数字签名 100% 有效</text>
+
+  <rect x="518" y="256" width="176" height="94" class="f1-box-amber"/>
+  <text x="606" y="284" text-anchor="middle" class="f1-label">3. 加密通道正常转发</text>
+  <text x="606" y="304" text-anchor="middle" class="f1-sub">IP 白名单 / 格式全合规</text>
+  <text x="606" y="322" text-anchor="middle" class="f1-sub">深夜/节假日低值班窗口</text>
+  <text x="606" y="340" text-anchor="middle" class="f1-sub">无异常网络特征</text>
+
+  <rect x="744" y="256" width="174" height="94" class="f1-box-red"/>
+  <text x="831" y="284" text-anchor="middle" class="f1-label-red">4. 银行验签通过放行</text>
+  <text x="831" y="304" text-anchor="middle" class="f1-sub-red">技术校验全部绿灯</text>
+  <text x="831" y="322" text-anchor="middle" class="f1-sub-red">未开网银二次人工复核</text>
+  <text x="831" y="340" text-anchor="middle" class="f1-sub-red">资金被自动盗划</text>
+
+  <line x1="222" y1="303" x2="270" y2="303" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+  <line x1="468" y1="303" x2="516" y2="303" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+  <line x1="694" y1="303" x2="742" y2="303" class="f1-line-red" marker-end="url(#f1-arr-red)"/>
+
+  <!-- Highlight callout -->
+  <rect x="150" y="368" width="660" height="32" class="f1-badge"/>
+  <text x="480" y="389" text-anchor="middle" class="f1-sub-red">核心盲区：密码学只能证明「报文来自企业私钥且传输未被改」，不能证明「签名之前的业务意图来自真人」</text>
+</svg>

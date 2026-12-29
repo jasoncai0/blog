@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-label="对抗AI自动化攻击的四层纵深防御架构">
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .f3-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 12; }
+      .f3-col { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 4; rx: 10; }
+      .f3-col-core { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.6; rx: 10; }
+      .f3-card { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.3; rx: 8; }
+      .f3-card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.3; rx: 8; }
+      .f3-card-green { fill: #dcfce7; stroke: #15803d; stroke-width: 1.4; rx: 8; }
+      .f3-card-slate { fill: #f1f5f9; stroke: #475569; stroke-width: 1.3; rx: 8; }
+      .f3-title { font: 700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f3-title-green { font: 700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #166534; }
+      .f3-label { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f3-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f3-line { stroke: #475569; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="394" class="f3-bg"/>
+
+  <!-- Layer 1 -->
+  <rect x="24" y="26" width="208" height="358" class="f3-col"/>
+  <text x="128" y="52" text-anchor="middle" class="f3-title">第 1 层：边界与暴露面</text>
+
+  <rect x="38" y="72" width="180" height="82" class="f3-card"/>
+  <text x="128" y="98" text-anchor="middle" class="f3-label">收敛公网入口</text>
+  <text x="128" y="118" text-anchor="middle" class="f3-sub">ERP/OA/前置机禁直连公网</text>
+  <text x="128" y="136" text-anchor="middle" class="f3-sub">强制 VPN / 零信任 + 白名单</text>
+
+  <rect x="38" y="174" width="180" height="82" class="f3-card"/>
+  <text x="128" y="200" text-anchor="middle" class="f3-label">清退补丁债</text>
+  <text x="128" y="220" text-anchor="middle" class="f3-sub">淘汰停服 OS 与老旧中间件</text>
+  <text x="128" y="238" text-anchor="middle" class="f3-sub">建立高危 CVE 紧急修补 SLA</text>
+
+  <rect x="38" y="276" width="180" height="86" class="f3-card"/>
+  <text x="128" y="302" text-anchor="middle" class="f3-label">隔离外包/代理链路</text>
+  <text x="128" y="322" text-anchor="middle" class="f3-sub">第三方/第四方接口独立分区</text>
+  <text x="128" y="340" text-anchor="middle" class="f3-sub">最小权限 + 双向 TLS 校验</text>
+
+  <!-- Layer 2 -->
+  <rect x="256" y="26" width="208" height="358" class="f3-col"/>
+  <text x="360" y="52" text-anchor="middle" class="f3-title">第 2 层：应用与运行时</text>
+
+  <rect x="270" y="72" width="180" height="82" class="f3-card-amber"/>
+  <text x="360" y="98" text-anchor="middle" class="f3-label">根治反序列化入口</text>
+  <text x="360" y="118" text-anchor="middle" class="f3-sub">禁用原生不安全反序列化</text>
+  <text x="360" y="136" text-anchor="middle" class="f3-sub">改用 JSON + 显式类白名单</text>
+
+  <rect x="270" y="174" width="180" height="82" class="f3-card-amber"/>
+  <text x="360" y="200" text-anchor="middle" class="f3-label">运行时内存马检测</text>
+  <text x="360" y="220" text-anchor="middle" class="f3-sub">部署 RASP 监控动态注册</text>
+  <text x="360" y="238" text-anchor="middle" class="f3-sub">拦截异常 Filter/字节码注入</text>
+
+  <rect x="270" y="276" width="180" height="86" class="f3-card-amber"/>
+  <text x="360" y="302" text-anchor="middle" class="f3-label">只读代码与防篡改</text>
+  <text x="360" y="322" text-anchor="middle" class="f3-sub">容器/应用目录只读挂载</text>
+  <text x="360" y="340" text-anchor="middle" class="f3-sub">运行进程无写代码与改库权</text>
+
+  <!-- Layer 3 (Core) -->
+  <rect x="488" y="26" width="212" height="358" class="f3-col-core"/>
+  <text x="594" y="52" text-anchor="middle" class="f3-title-green">第 3 层：人机隔离（核心兜底）</text>
+
+  <rect x="502" y="72" width="184" height="86" class="f3-card-green"/>
+  <text x="594" y="98" text-anchor="middle" class="f3-label">带外二次人工确认</text>
+  <text x="594" y="118" text-anchor="middle" class="f3-sub">银行/上游端强制人工复核</text>
+  <text x="594" y="136" text-anchor="middle" class="f3-sub">应用失陷也无法单边放行</text>
+
+  <rect x="502" y="176" width="184" height="84" class="f3-card-green"/>
+  <text x="594" y="202" text-anchor="middle" class="f3-label">打破 7×24 自动签名</text>
+  <text x="594" y="222" text-anchor="middle" class="f3-sub">非业务时段物理拔盾/断网</text>
+  <text x="594" y="240" text-anchor="middle" class="f3-sub">取消免按键长期在线签名</text>
+
+  <rect x="502" y="278" width="184" height="84" class="f3-card-green"/>
+  <text x="594" y="304" text-anchor="middle" class="f3-label">私钥硬件隔离 (HSM)</text>
+  <text x="594" y="324" text-anchor="middle" class="f3-sub">密钥不出加密机/KMS</text>
+  <text x="594" y="342" text-anchor="middle" class="f3-sub">签名调用强绑定审批令牌</text>
+
+  <!-- Layer 4 -->
+  <rect x="724" y="26" width="212" height="358" class="f3-col"/>
+  <text x="830" y="52" text-anchor="middle" class="f3-title">第 4 层：风控与应急止损</text>
+
+  <rect x="738" y="72" width="184" height="86" class="f3-card-slate"/>
+  <text x="830" y="98" text-anchor="middle" class="f3-label">目标白名单 + 冷静期</text>
+  <text x="830" y="118" text-anchor="middle" class="f3-sub">收款账户/高危目标白名单</text>
+  <text x="830" y="136" text-anchor="middle" class="f3-sub">新增白名单需独立复核生效</text>
+
+  <rect x="738" y="176" width="184" height="84" class="f3-card-slate"/>
+  <text x="830" y="202" text-anchor="middle" class="f3-label">限额 + 时段硬熔断</text>
+  <text x="830" y="222" text-anchor="middle" class="f3-sub">单笔/日累计金额硬上限</text>
+  <text x="830" y="240" text-anchor="middle" class="f3-sub">夜间与节假日自动关通道</text>
+
+  <rect x="738" y="278" width="184" height="84" class="f3-card-slate"/>
+  <text x="830" y="304" text-anchor="middle" class="f3-label">只读审计 + 留证应急</text>
+  <text x="830" y="324" text-anchor="middle" class="f3-sub">日志实时外发不可篡改</text>
+  <text x="830" y="342" text-anchor="middle" class="f3-sub">异常先断网止付，禁重启</text>
+
+  <!-- Connecting arrows between layers -->
+  <line x1="232" y1="205" x2="254" y2="205" class="f3-line" marker-end="url(#f3-arr)"/>
+  <line x1="464" y1="205" x2="486" y2="205" class="f3-line" marker-end="url(#f3-arr)"/>
+  <line x1="700" y1="205" x2="722" y2="205" class="f3-line" marker-end="url(#f3-arr)"/>
+</svg>
