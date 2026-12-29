@@ -30,9 +30,9 @@
 
   <rect class="f3-bg" width="1040" height="440" rx="12"/>
 
-  <!-- Top Lane: Code & CRDT Evolution -->
+  <!-- Top Lane: Code & Vars Evolution -->
   <rect class="f3-lane" x="20" y="18" width="1000" height="162"/>
-  <text class="f3-lane-title" x="36" y="40">代码快照与 CRDT 协同演化链路（编辑态 iframe 60fps 零服务端算力预览）</text>
+  <text class="f3-lane-title" x="36" y="40">代码快照与参数槽位演化链路（编辑态 iframe 60fps 零服务端算力预览）</text>
 
   <rect class="f3-node" x="36" y="64" width="184" height="74"/>
   <text class="f3-title" x="128" y="88" text-anchor="middle">Turn 1 首次生成</text>
@@ -40,7 +40,7 @@
   <text class="f3-sub" x="128" y="122" text-anchor="middle">snap_t1 · 3 槽位变量</text>
 
   <rect class="f3-node-crdt" x="284" y="64" width="192" height="74"/>
-  <text class="f3-title" x="380" y="88" text-anchor="middle">人工 CRDT 画布微调</text>
+  <text class="f3-title" x="380" y="88" text-anchor="middle">人工参数槽位微调</text>
   <text class="f3-sub" x="380" y="106" text-anchor="middle">改 headline / accentColor</text>
   <text class="f3-sub" x="380" y="122" text-anchor="middle">产出 HumanEditDiff (0 LLM)</text>
 

@@ -16,7 +16,7 @@ Coding-to-Video 子 Agent 解决的不是「把视频画得更写实」，而是
 | 维度 | 扩散视频模型 | Coding-to-Video 子 Agent |
 |---|---|---|
 | 渲染机理 | 像素空间概率采样 | 确定性函数 `frame = f(t)` |
-| 局部修改成本 | 重抽或局部重绘，易牵连周边像素 | CRDT 改变量 0 次 LLM 调用；对话改结构基于上一轮代码增量 Patch |
+| 局部修改成本 | 重抽或局部重绘，易牵连周边像素 | 改参数槽位 0 次 LLM 调用；对话改结构基于上一轮代码增量 Patch |
 | 质量门禁 | 出片后人工肉眼筛查 | 出片前 L1 语法/契约 + L2 无头浏览器像素/布局 + L3 视觉审查 |
 | 批量裂变成本 | 每条重复消耗 GPU 推理 | 沉淀为参数化模板后，换数据批量渲染仅耗 CPU 算力 |
 
@@ -26,13 +26,13 @@ Coding-to-Video 子 Agent 解决的不是「把视频画得更写实」，而是
 
 {{< fig "diagrams/01-system-topology.svg" "Coding-to-Video 子 Agent 的双入口拓扑、M1–M7 核心流水线及与外部底座的依赖边界" >}}
 
-1. **M1 协议装配与权限校验（`m1-context-adapter.ts`）。** 校验租户对引用资产的访问权限，跨租户访问直接抛 `PERMISSION_DENIED` 并触发 M7 全额退还预冻结额度；若是二改任务，先读取 CRDT 画布的 `HumanEditDiff` 注入上下文。
+1. **M1 协议装配与权限校验（`m1-context-adapter.ts`）。** 校验租户对引用资产的访问权限，跨租户访问直接抛 `PERMISSION_DENIED` 并触发 M7 全额退还预冻结额度；若是二改任务，先读取上一轮人工修改产生的 `HumanEditDiff` 注入上下文。
 2. **M2.5 Audio-First 音画先行（`m25-audio-pipeline.ts`）。** 有旁白时先合成音频并做 `-14 LUFS` 响度归一化，用 `ffprobe` 反推真实时长与词级时间戳，把场景切点吸附到 120BPM（0.5 秒）节拍网格，避免画面和配音长度打架。
 3. **M2 双模式分流与思考分档（`m2-spec-planner.ts`）。** 自动区分 `template_deck`（发布会/数据图表/KPI/CLI 卡片）与 `visual_scene`（具象角色与风景动画），并按 `fast / standard / pro` 将任务路由到不同模型档位（DeepSeek 对应 `deepseek-chat` 与 `deepseek-reasoner`）。
 4. **M3 多引擎确定性代码生成（`m3-codegen-engine.ts` / `m3-scene-codegen.ts` / `m3-webgl3d-engine.ts`）。** 所有产物统一遵守 Render Contract：画面完全由 `window.__seekTo(t)` 驱动，变量槽位通过 `window.__applyVars(vars)` 在 60fps 下热更新，严禁 `Date.now()`、无种子 `Math.random()`、定时器和运行时 `fetch`。
 5. **M4 三级校验与有界自愈（`m4-verifier.ts`）。** L1 做静态禁用 API 与 `new Function()` 语法检查（耗时 5 毫秒内）；L2 启 Headless Chromium 检查安全区越界、JS 运行时报错、Canvas 像素活跃度与帧间运动；L3 截取关键帧送 VLM 视觉打分。任一层失败回灌 M3，最多自愈 3 轮。
 
-支撑层由 M5–M7 与可观测模块补齐：M5（`m5-renderer.ts`）按并发分片启动多个 Chromium Page 并行截帧，由 FFmpeg 封装带 AAC 音轨的 H.264 MP4 与带透明通道的 VP9 WebM；M6 负责 CRDT 画布挂载（`m6-crdt-bridge.ts`）与 `asset-llm-wiki` 血缘入库（`m6-wiki-bridge.ts`）；M7（`m7-credit-ledger.ts`）管 Credit 预冻结、幂等结算与异常退款。
+支撑层由 M5–M7 与可观测模块补齐：M5（`m5-renderer.ts`）按并发分片启动多个 Chromium Page 并行截帧，由 FFmpeg 封装带 AAC 音轨的 H.264 MP4 与带透明通道的 VP9 WebM；M6 负责将产物落库到画布节点（`m6-crdt-bridge.ts`，画布仅是产物承载形态之一，若宿主画布需要多人实时协同，CRDT 可作为可选协同算法）与 `asset-llm-wiki` 血缘入库（`m6-wiki-bridge.ts`）；M7（`m7-credit-ledger.ts`）管 Credit 预冻结、幂等结算与异常退款。
 
 ## 为什么必须拆出「双创作模式」
 
@@ -70,16 +70,16 @@ runTask(task):
 
 这段主干说明两点：一是 `PREVIEW_READY` 是对外的原子发布屏障，此前我们在调用 `commitVideoArtifact` 之前就切了状态，导致 E2E 轮询在 20 毫秒窗口内读到空的 `wikiAsset`；二是所有同步进度与最终 `100%` 事件都通过 `GET /api/sessions/:id/events` 推送，晚订阅的前端会自动回放历史进度事件。
 
-## 数据链路、CRDT 双向协同与 AssetWiki 血缘闭环
+## 数据链路、参数微调与 AssetWiki 血缘闭环
 
-视频在编辑态和发布态走两条独立的数据链路：编辑态通过前端受控 iframe 直接调用 `window.__seekTo(t)` 拖拽预览，右侧修改 `headline`、`accentColor`、`speed` 直接更新 CRDT 变量槽位并热重绘，服务端渲染算力消耗为 0；确认成片后才触发 M5 并行分片导出。
+视频在编辑态和发布态走两条独立的数据链路：编辑态通过前端受控 iframe 直接调用 `window.__seekTo(t)` 拖拽预览，右侧修改 `headline`、`accentColor`、`speed` 直接更新节点变量槽位（`editableVars`）并热重绘，服务端渲染算力消耗为 0；画布只是产物的一种落库承载形态，确认成片后才触发 M5 并行分片导出。
 
-{{< fig "diagrams/03-data-lineage-flow.svg" "代码快照、CRDT 人工微调 Catch-up 与 AssetWiki OS MySQL 血缘有向无环图的数据流转" >}}
+{{< fig "diagrams/03-data-lineage-flow.svg" "代码快照、人工参数微调 Catch-up 与 AssetWiki OS MySQL 血缘有向无环图的数据流转" >}}
 
 资产沉淀直接对接了同一套生态里的 `asset-llm-wiki`（Java Spring Boot + MySQL，端口 `18080`）：
 
 1. **自动发现上游锚点。** 首次入库前通过 `GET /api/v1/wiki/discover` 查出租户可见的 `SPACE` 目录与上游 `BRAND_SPEC` 节点。
-2. **幂等写入产物与血缘边。** 调用 `POST /api/v1/wiki/artifacts` 写入 `AGENT_ARTIFACT` 节点，正文记录 `Task ID`、`Trace ID`、`Snapshot ID`、CRDT 参数、成片路径与核心渲染代码；`derivedFromSlugs` 在 Turn 1 指向上游 `BRAND_SPEC`，在 Turn 2+ 指向 Turn 1 的产物 `slug`，在 MySQL `asset_wiki_link` 表里形成连续的 `DERIVED_FROM` 有向无环图。
+2. **幂等写入产物与血缘边。** 调用 `POST /api/v1/wiki/artifacts` 写入 `AGENT_ARTIFACT` 节点，正文记录 `Task ID`、`Trace ID`、`Snapshot ID`、可编辑参数槽位、成片路径与核心渲染代码；`derivedFromSlugs` 在 Turn 1 指向上游 `BRAND_SPEC`，在 Turn 2+ 指向 Turn 1 的产物 `slug`，在 MySQL `asset_wiki_link` 表里形成连续的 `DERIVED_FROM` 有向无环图。
 3. **跨服务 Trace 透传与离线降级。** 请求头携带 `X-Trace-Id` 贯通 Node 子 Agent 与 Java AssetWiki 日志；当 `asset-llm-wiki` 离线时自动退回本地血缘记录，不影响生成与预览。
 
 ## 可观测 Trace、评测基准与 5 个实测踩坑
@@ -87,7 +87,7 @@ runTask(task):
 参考 Tempo 的可观测与评测设计，系统内置了两张 SQLite 表：
 
 1. **类 Langfuse Trace（`trace-store.ts`）。** 基于 `AsyncLocalStorage` 自动维护 `Session → Turn → Step → LLM` 嵌套树，透明拦截 `LlmProvider` 记录完整的 System Prompt、User Prompt、模型原始返回与 Token 消耗，入库前自动脱敏 `sk-...` 与 `Bearer ...`；页面「Trace 追踪」页签提供三栏瀑布检查器。
-2. **Tempo 风格 8 题基准评测（`src/eval/`）。** 覆盖 Web2D 编码、数据图表、CLI 演示、WebGL3D、Audio-First 拍点对齐、CRDT 不覆盖、L1 拦截自愈、跨租户 ACL 退款 8 个用例，采用加权计分与关键项失败封顶 59 分规则，记录源码 SHA256 构建指纹。在 DeepSeek `deepseek-chat` 在线模式与离线规则基线下均实测 100/100（8/8 通过，0 关键失败）。
+2. **Tempo 风格 8 题基准评测（`src/eval/`）。** 覆盖 Web2D 编码、数据图表、CLI 演示、WebGL3D、Audio-First 拍点对齐、人工微调不覆盖、L1 拦截自愈、跨租户 ACL 退款 8 个用例，采用加权计分与关键项失败封顶 59 分规则，记录源码 SHA256 构建指纹。在 DeepSeek `deepseek-chat` 在线模式与离线规则基线下均实测 100/100（8/8 通过，0 关键失败）。
 
 联调和 E2E 过程中，Trace 和测试门禁抓出了 5 个真实问题，全部已落盘为回归用例：
 

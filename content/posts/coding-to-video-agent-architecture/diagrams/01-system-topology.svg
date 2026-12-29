@@ -35,7 +35,7 @@
   <text class="f1-zone-title" x="42" y="42">双入口层（Dual-Entry）：嵌入设计主 Agent 与独立交互工作台</text>
 
   <rect class="f1-box-blue" x="44" y="54" width="290" height="46"/>
-  <text class="f1-title" x="189" y="74" text-anchor="middle">多轮 Chatbox + CRDT 实时画布 (:4177)</text>
+  <text class="f1-title" x="189" y="74" text-anchor="middle">多轮 Chatbox + 实时预览画布 (:4177)</text>
   <text class="f1-sub" x="189" y="91" text-anchor="middle">SSE 实时进度流 · 版本回看 · 零成本改参</text>
 
   <rect class="f1-box-blue" x="374" y="54" width="290" height="46"/>
@@ -54,7 +54,7 @@
   <rect class="f1-box" x="44" y="176" width="184" height="68"/>
   <text class="f1-title" x="136" y="198" text-anchor="middle">M1 协议与上下文装配</text>
   <text class="f1-sub" x="136" y="216" text-anchor="middle">租户资产鉴权 · 额度预冻结</text>
-  <text class="f1-sub" x="136" y="232" text-anchor="middle">读取 CRDT HumanEditDiff</text>
+  <text class="f1-sub" x="136" y="232" text-anchor="middle">读取人工编辑 HumanEditDiff</text>
 
   <rect class="f1-box" x="256" y="176" width="184" height="68"/>
   <text class="f1-title" x="348" y="198" text-anchor="middle">M2.5 Audio-First 管线</text>
@@ -73,7 +73,7 @@
 
   <!-- Row 2 of Core: M6 <- M4 -->
   <rect class="f1-box-green" x="44" y="286" width="440" height="70"/>
-  <text class="f1-title" x="264" y="308" text-anchor="middle">M6 CRDT 双向画布桥 &amp; AssetWiki 血缘桥</text>
+  <text class="f1-title" x="264" y="308" text-anchor="middle">M6 产物落库（画布节点）&amp; AssetWiki 血缘桥</text>
   <text class="f1-sub" x="264" y="326" text-anchor="middle">挂载 VideoCompositionNode (editableVars 零成本直改)</text>
   <text class="f1-sub" x="264" y="342" text-anchor="middle">入库 AGENT_ARTIFACT 并写 DERIVED_FROM → 原子切 PREVIEW_READY</text>
 
