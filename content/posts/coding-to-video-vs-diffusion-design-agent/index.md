@@ -2,14 +2,14 @@
 title: "Coding-to-Video Agent 与 Diffusion 设计 Agent 的八处分岔：从表征、协同画布、评测门禁到混合架构落地"
 date: "2026-12-29T16:10:00+08:00"
 summary: "结合 Lovart 设计 Agent（资产权限树、CRDT 协同画布、Credit 商业化账本）、B 站广告素材批量裂变、百度曦灵流式数字人以及既往多篇架构拆解，从底层世界表征、知识供给、编辑协同、工具状态机、评测门禁、区间血缘、算力计费七大工程视角，系统对比 Coding-to-Video 与 Diffusion 设计 Agent 的本质分岔、各自五大设计难点与 Hybrid 双轨混合落地架构。"
-description: "深度对比 Coding-to-Video Agent（Remotion / HyperFrames / Manim / Vibe Motion / coding-to-video-agent）与 Diffusion 设计生成 Agent（Lovart / ReaTV / Veo / Kling / Seedance）：八大维度对照、执行闭环与局部修改传播路径、分层评测门禁、多轮修改与批量裂变成本模型，以及基于 Agent-as-OS 的 Hybrid 双轨融合架构。"
+description: "深度对比 Coding-to-Video Agent（Remotion / HyperFrames / Manim / Vibe Motion / coding-to-video-agent）与 Diffusion 设计生成 Agent（Lovart / LibTV / Veo / Kling / Seedance）：八大维度对照、执行闭环与局部修改传播路径、分层评测门禁、多轮修改与批量裂变成本模型，以及基于 Agent-as-OS 的 Hybrid 双轨融合架构。"
 tags: ["architecture", "agent", "evaluation", "lineage"]
 slug: "coding-to-video-vs-diffusion-design-agent"
 ---
 
 视频生成赛道正在裂变成两条完全不同的工程路线。
 
-一条是 **Coding-to-Video Agent**（代表：Remotion Agent、HeyGen 开源的 HyperFrames、Manim Agent、Higgsfield Vibe Motion、ReaTV 代码成片，以及我们自建的 `coding-to-video-agent`）；另一条是 **Diffusion 设计/视频生成 Agent**（代表：Lovart、ReaTV 多模态平台，以及基于 Sora / Veo / Kling / Seedance / ComfyUI 编排的影视工作流）。
+一条是 **Coding-to-Video Agent**（代表：Remotion Agent、HeyGen 开源的 HyperFrames、Manim Agent、Higgsfield Vibe Motion、LibTV 代码成片，以及我们自建的 `coding-to-video-agent`）；另一条是 **Diffusion 设计/视频生成 Agent**（代表：Lovart、LibTV 多模态平台，以及基于 Sora / Veo / Kling / Seedance / ComfyUI 编排的影视工作流）。
 
 如果按「Agent 即操作系统」的视角看（LLM 是 CPU，Context/Memory 是主存，资产与 RAG 是外存，Skill 与 Tool 是系统调用），两者的所有工程分歧，追根溯源都来自**底层世界表征与渲染内核的本质不同**：
 
@@ -37,7 +37,7 @@ slug: "coding-to-video-vs-diffusion-design-agent"
 
 - **Remotion（React 生态）**：用 `useCurrentFrame()` 把每帧映射为 React 状态，配合 Agent Skills 与 AWS Lambda 分布式渲染，强在复杂数据面板与企业级批量个性化视频。
 - **HyperFrames（HTML/CSS/GSAP）**：由 HeyGen 面向 AI Agent 开源（Apache-2.0），去掉 React 样板代码，直接用原始 HTML 与 GSAP 时间轴描述动效，让大模型首轮生成通过率显著提升。
-- **Manim（Python 数学引擎）与 Canvas/WebGL 混合引擎**：Manim 统治算法推导与科普动画；而像 Higgsfield Vibe Motion、ReaTV 代码成片及我们的 `coding-to-video-agent`，则通过 Web/Canvas/WebGL3D + 透明通道 WebM 导出，把代码渲染直接嵌进设计画布。
+- **Manim（Python 数学引擎）与 Canvas/WebGL 混合引擎**：Manim 统治算法推导与科普动画；而像 Higgsfield Vibe Motion、LibTV 代码成片及我们的 `coding-to-video-agent`，则通过 Web/Canvas/WebGL3D + 透明通道 WebM 导出，把代码渲染直接嵌进设计画布。
 
 ## 2. 执行闭环与错误归因的本质分歧
 
@@ -127,7 +127,7 @@ slug: "coding-to-video-vs-diffusion-design-agent"
 - **纯氛围短片、概念先导片、艺术风格探索、几乎不做像素级文案微调**：直接上 **Diffusion 编排 Agent**。
 - **绝大多数商业营销片、品牌发布会、电商带货、知识科普长视频**：必然走向 **Hybrid 双轨混合架构**。
 
-把我们在 Lovart 实践的「Agent 即操作系统」架构语言、ReaTV 的三平面隔离、以及 `coding-to-video-agent` 的确定性渲染结合起来，工业级 Hybrid 视频 Agent 的完整形态如下：
+把我们在 Lovart 实践的「Agent 即操作系统」架构语言、LibTV 的三平面隔离、以及 `coding-to-video-agent` 的确定性渲染结合起来，工业级 Hybrid 视频 Agent 的完整形态如下：
 
 {{< fig "diagrams/05-hybrid-os-architecture.svg" "基于「Agent 即操作系统」的 Hybrid 双轨融合架构：统一导演与 Audio-First 时间轴中枢，Diffusion 出底片、Coding 管排版合成" >}}
 
