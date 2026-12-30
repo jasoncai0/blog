@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="prism-harness v0.4 40 容器 10 题 Harbor 实测对比图">
+  <defs>
+    <style>
+      .f6-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+      .f6-title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .f6-sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+      .f6-panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; rx: 10; }
+      .f6-hdr { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e293b; }
+      .f6-lbl { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+      .f6-val { font: 700 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+      .f6-bar-g2 { fill: #3b82f6; rx: 4; }
+      .f6-bar-g3 { fill: #10b981; rx: 4; }
+      .f6-bar-kimi { fill: #8b5cf6; rx: 4; }
+      .f6-bar-warn { fill: #ef4444; rx: 4; }
+      .f6-note { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.2; rx: 8; }
+      .f6-note-t { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #1e3a8a; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="404" class="f6-bg"/>
+  <text x="30" y="40" class="f6-title">v0.4.2 阶段实测：40 个独立 Harbor Docker 容器（10 题 prism-bench）四组消融结果</text>
+  <text x="30" y="60" class="f6-sub">隔离 Node v22.24.0 Linux 容器 + 隐藏 /tests/test.sh 验真 · 实证 G3 +10.0pp 净增量与弱 Critic 过度挑刺反例</text>
+
+  <!-- Left Panel: Resolve Rate -->
+  <rect x="28" y="78" width="440" height="236" class="f6-panel"/>
+  <text x="46" y="104" class="f6-hdr">A. 10 题解决率（Resolve Rate %）</text>
+
+  <text x="46" y="136" class="f6-lbl">G2 单模型（DeepSeek + Prism）</text>
+  <rect x="46" y="144" width="256" height="20" class="f6-bar-g2"/>
+  <text x="310" y="159" class="f6-val">80.0%（8/10）</text>
+
+  <text x="46" y="186" class="f6-lbl">G3 标准门控（80L/2文件 + GLM）</text>
+  <rect x="46" y="194" width="288" height="20" class="f6-bar-g3"/>
+  <text x="342" y="209" class="f6-val">90.0%（9/10 · +10pp）</text>
+
+  <text x="46" y="236" class="f6-lbl">G3 保守门控（60L + kimi-k3）</text>
+  <rect x="46" y="244" width="256" height="20" class="f6-bar-kimi"/>
+  <text x="310" y="259" class="f6-val">80.0%（8/10 · 0 异常）</text>
+
+  <text x="46" y="286" class="f6-lbl">G3 激进门控（25L + glm-4-flash）</text>
+  <rect x="46" y="294" width="256" height="14" class="f6-bar-warn"/>
+  <text x="310" y="305" class="f6-val">80.0%（过度挑刺 + 1 超时）</text>
+
+  <!-- Right Panel: Avg Cost & KV Hit -->
+  <rect x="492" y="78" width="440" height="236" class="f6-panel"/>
+  <text x="510" y="104" class="f6-hdr">B. 平均单题成本（USD）与实测 KV Cache 命中率</text>
+
+  <text x="510" y="136" class="f6-lbl">G2 单模型 · KV 命中 92.0%</text>
+  <rect x="510" y="144" width="102" height="20" class="f6-bar-g2"/>
+  <text x="620" y="159" class="f6-val">$0.0041 / 题（2m 14s）</text>
+
+  <text x="510" y="186" class="f6-lbl">G3 标准门控 · KV 命中 91.4%</text>
+  <rect x="510" y="194" width="270" height="20" class="f6-bar-g3"/>
+  <text x="788" y="209" class="f6-val">$0.0108 / 题（最优）</text>
+
+  <text x="510" y="236" class="f6-lbl">G3 kimi-k3 · KV 命中 93.7%</text>
+  <rect x="510" y="244" width="160" height="20" class="f6-bar-kimi"/>
+  <text x="678" y="259" class="f6-val">$0.0064 / 题（最高缓存）</text>
+
+  <text x="510" y="286" class="f6-lbl">G3 激进 25L · KV 命中 91.9%</text>
+  <rect x="510" y="294" width="302" height="14" class="f6-bar-warn"/>
+  <text x="820" y="305" class="f6-val">$0.0121（负 ROI）</text>
+
+  <!-- Bottom Takeaway -->
+  <rect x="28" y="332" width="904" height="62" class="f6-note"/>
+  <text x="46" y="357" class="f6-note-t">实证 1（1+1 &gt; 2）：在 t6-trie-router 上，非 Git 快照 Diff 兜底触发 GLM Critic 揪出路由边界 Bug，把 G2 失败题翻盘跑过（80% → 90%）。</text>
+  <text x="46" y="379" class="f6-note-t">实证 2（数据校准门控）：把门槛激进压到 25L 让弱模型频繁审查，反而把 90% 拉回 80%——门控阈值必须靠 Eval 校准而非拍脑袋。</text>
+</svg>

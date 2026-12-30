@@ -166,3 +166,61 @@ Harbor + Inspect AI 容器评测适配器（`PrismG2Agent` / `PrismG3Agent`、`r
 1. **V0.2 内核止血与加固（3–4 天）**：修完 3 个 P0（含新文件统计的门控、Hysteresis 高低水位掩码、触顶收尾与兜底审查）+ 真实 RPM 令牌桶 + Shell 静默早停 + CI 解耦。退出门禁：单测 ≥ 20 项全绿、CI 30s 内过、Kimi 3-RPM 下连跑 10 题零 429。
 2. **V0.3 基准证明与代码智能（1–2 周）**：打通 Docker 代理或 Modal/Daytona 云沙箱，智谱切 `glm-4-plus` / `glm-5`，在 `NovitaAI/tb21-code-debug`（32 题）+ `Multi-SWE-bench`（20 题）跑齐 **G1（mini-swe/DSH）→ G2 → G3 → G4（Claude Code）**；同步落地 Tree-sitter 写后校验、写前快照与 AST 符号大纲检索。退出门禁：产出真实 G1–G4 同预算帕累托曲线且 `Resolve Rate(G3) > G2 > G1`。
 3. **V0.4 进阶编排与产品化（2–3 周）**：上线难题专用 Best-of-N（Worktree/容器并发 + 裁判择优）、支持方案 A/B 运行时切换、交互式 REPL + L2 审批 TUI + `prism resume` 断点恢复、开放 MCP 接入并发布 `v1.0.0`。
+
+---
+
+## 八、异构多车道架构的 5 大核心设计难点复盘
+
+把原型从 v0.1 一路迭代到 v0.4.2 并在真实 Harbor 容器里跑完 40 个 trial 后，可以很清晰地看到：异构多车道架构的真正难点，在于同时平衡 **5 组互相拉扯的系统级矛盾**，而远不只是写好一个 Handoff 结构体：
+
+1. **KV Cache 命中率 vs 上下文治理的两头挤压**：
+   - 隔离上下文消灭了主线程来回切模型的缓存雪崩，却引入了**短命 Worker 冷启动 Prefill 税**（实测 Kimi 2 轮探索命中率仅 **14.6%**；强行拆出独立规划跳数的方案 A 单题成本是方案 B 的 **2.9 倍**、KV 命中率低 6.8pp）。
+   - 长会话里，原地改写历史消息做压缩会每轮击穿前缀，死活不压缩又会触发上下文毒化；必须做成**高低水位 Hysteresis 批量掩码 + 冷却轮数**，并在死循环时果断放弃缓存从 Checkpoint 重开窗口。
+2. **Handoff 的难点在「一手证据保真」与「信任域隔离」**：
+   - 4 字段结构体本身很简单，真正难的是减少“二手自然语言转述损耗”（必须传一手 `file:line`、符号名、原始报错栈和真实 Diff，高耦合的“读懂+重构”环节尽量不拆跳数）；
+   - 同时黑板必须在数据结构层强隔离 `untrusted_data` 与 `trusted_instruction`，防外部文本经探索模型洗白后触发 Indirect Prompt Injection；
+   - 在非 Git 容器环境里，传统 `git diff` 交接会直接变空，必须靠 `L1 rollbackSnapshots` 在内存合成 Diff 兜底。
+3. **调度必须贴合各家模型的「协议怪癖、限流脾气与能力位阶」**：
+   - 国产 API 表面 OpenAI 兼容，底层流式 `tool_calls` 拆包、`reasoning_content` 回传规则、`cached_tokens` 字段名各不相同；
+   - Kimi 起步档 `RPM=3`，只限并发数挡不住串行突发 429，必须上按 Provider 的滑动窗口 RPM 令牌桶 + 主车道优先队列 + 非致命显式降级；
+   - 能力位阶错配会引发反噬：弱模型高频审查强模型代码会触发过度挑刺与误打回（见下文 25L 门控反例）。
+4. **门控路由的「ROI 临界点」极难拍准**：
+   - 无脑开跨模型在小题上是负 ROI；门控太松会烧钱且引发弱 Critic 误打回；门控太紧又会漏审单文件高密度解析器/状态机逻辑。门控阈值只能绑死自动化 Eval 持续校准。
+5. **确定性执行底座与副作用隔离**：
+   - `Ctrl+C` 悬空 `tool_use` 导致 400 锁死、交互式命令 TTY 死锁、Linux 容器缺 `zsh` 直接崩溃、Best-of-N 导出 patch 漏掉未追踪新文件、外部手改文件被旧快照覆盖——底座漏一条就会把多模型带来的增益全部吞掉。
+
+---
+
+## 九、最新进展（v0.4.2）：演进落地、40 容器 Harbor 实测与业界横向对比
+
+### 1. V0.2 → V0.4.2 全部核心能力已落地
+
+截至 commit `842b284`（[jasoncai0/prism-harness](https://github.com/jasoncai0/prism-harness)，`tsc --noEmit` 0 错、`vitest` 14/14 通过、GitHub Actions `ubuntu-latest` + `gitleaks` 全绿），前期 Review 暴露的 3 个 P0 与二次复审的 5 项遗留不足已全部收口：
+- **V0.2 内核加固**：`inspectGitDiffStats()` 合并未追踪新文件并支持非 Git 容器 `L1 rollbackSnapshots` 兜底；`LaneContext` 升级为高低水位 Hysteresis 冷却掩码；`maxMainTurns` 触顶前 1 轮强制收尾并兜底 Critic；`PriorityRateLimiter` 接入滑动窗口 RPM 令牌桶；`shell.ts` 增加 45s 静默早停与 Linux `/bin/bash -> /bin/sh` 兼容。
+- **V0.3 代码智能与事务编辑**：新增 `code_outline` L0 符号大纲工具；`verifyFileSyntax()` 实现 JSON / JS / Python 与 <20ms 真实 TypeScript（`ts.transpileModule`）写后语法报错拦截；`L1` 写操作自动记快照支持事务回滚。
+- **V0.4 进阶编排与模型升级**：落地 Git Worktree 隔离的 `runBestOfN()`（`git add -N` 完整纳入新建文件）、`--scheme-a` 方案 A/B 运行时切换、SQLite `--resume` 断点恢复、`PRISM_CRITIC_PROVIDER=glm|kimi` 动态切换；智谱 Critic 已升级至 **`glm-4-plus`**（实测 `TTFT=332ms`，`glm-5` 亦验证 `HTTP 200` 可用）。
+
+### 2. 40 个独立 Harbor Docker 容器实测（10 题 `prism-bench`）
+
+将本地 Harbor 容器题集从 3 题扩充至 10 题（覆盖 TTL+LRU、SemVer、并发队列、DAG 拓扑判环、RFC 6902 JSON Patch、Trie 路由、RFC 4180 CSV、TokenBucket、5 字段 Cron、通配符 EventBus），在隔离 Node v22.24.0 Linux 容器内平跑 4 组共 40 个 trial：
+
+| Harbor Job / 配置 | 题数 | 通过 | 异常 | Resolve Rate | 平均成本 (USD) | KV Cache 命中率 | 关键结论 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `G2-prism-10task`（DeepSeek 单模型） | 10 | 8 | 0 | 80.0% | \$0.0041 | 92.0% | 单模型基线 |
+| **`G3-prism-10task`（标准门控 `80L/2文件` + GLM）** | 10 | **9** | 0 | **90.0% (+10pp)** | **\$0.0108** | 91.4% | **最优**：非 Git 快照 Diff 触发 Critic 在 `t6-trie-router` 揪出边界 Bug 翻盘 |
+| `G3-kimi-critic-hard2`（保守门控 `60L` + `kimi-k3`） | 10 | 8 | 0 | 80.0% | \$0.0064 | **93.7%** | 0 异常，主车道缓存命中最高 |
+| `G3-prism-10task-v042`（激进门控 `25L` + `glm-4-flash`） | 10 | 8 | 1 | 80.0% | \$0.0121 | 91.9% | **负例实证**：弱 Critic 过度挑刺引发返工与 1 次超时，已回调默认阈值至 `60L` |
+
+{{< fig "diagrams/06-harbor-10task-v04-results.svg" "prism-harness v0.4.2 40 容器 10 题 Harbor 实测对比（解决率、单题成本与 KV 命中率）" >}}
+
+### 3. 与业界 6 大主流 Harness 横向对比
+
+| 维度 | **prism-harness (v0.4.2)** | **Claude Code** | **Codex CLI** | **DSH** | **OpenHands** | **Aider** | **mini-SWE-agent** |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **多模型编排** | **原生异构多车道**（DeepSeek + Kimi + GLM + Best-of-N） | 单厂商家族 | 单厂商家族 | 单模型 DeepSeek | 默认单模型 | 双模型 Architect+Editor | 单模型 |
+| **KV Cache 纪律** | **强**（实测 91.4%–93.7%） | 极强（原厂 Co-design） | 极强（原厂缓存） | 中–强 | 中 | 中 | 低–中 |
+| **编辑与副作用底座** | 唯一模糊 Edit + TS/JS/Py 语法检查 + L1 快照 + PGID/L2 门禁 | 极强（RL 内化 + 沙箱） | 极强（OS 级沙箱） | 中 | 强（Docker） | 强（多格式 Edit） | 弱（纯 bash） |
+| **单题典型成本量级** | **\$0.004 – \$0.011**（10 题实测） | \$0.30 – \$2.50+ | \$0.25 – \$2.00+ | \$0.005 – \$0.05 | \$0.02 – \$0.15 | \$0.01 – \$0.20 | 极低但重试率高 |
+| **Harbor 评测** | 原生接入（`G1/G2/G3/G3A`） | 原生内置 | 原生内置 | 原生内置 | 原生内置 | 原生内置 | 原生内置 |
+
+下一步只需在已配通代理的 Docker 环境中执行 `bash eval/harbor/run_g1_g4.sh NovitaAI/tb21-code-debug 32`，即可用升级后的 `glm-4-plus` 补齐公开 32 题集上 `G1 / DSH / G2 / G3` 的正式四线帕累托曲线。
