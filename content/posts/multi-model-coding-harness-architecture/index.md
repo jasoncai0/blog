@@ -224,3 +224,59 @@ Harbor + Inspect AI 容器评测适配器（`PrismG2Agent` / `PrismG3Agent`、`r
 | **Harbor 评测** | 原生接入（`G1/G2/G3/G3A`） | 原生内置 | 原生内置 | 原生内置 | 原生内置 | 原生内置 | 原生内置 |
 
 下一步只需在已配通代理的 Docker 环境中执行 `bash eval/harbor/run_g1_g4.sh NovitaAI/tb21-code-debug 32`，即可用升级后的 `glm-4-plus` 补齐公开 32 题集上 `G1 / DSH / G2 / G3` 的正式四线帕累托曲线。
+
+---
+
+## 十、公开 32 题三方对决（v0.4.3 → v0.5.1）：从落后 DSH 到追平满分且更快
+
+考虑到本地拉取海外 Docker 镜像受限（带宽约 100 KB/s），我们将权威公开基准切换为零镜像依赖、本地原生可跑的官方 [**Aider-AI/polyglot-benchmark**](https://github.com/Aider-AI/polyglot-benchmark)（评测前强制还原官方原始测试集、剥离 `.meta/` 标准答案），先取 32 题（16 Python + 16 Go）拉齐 **官方 `DSH`（`deepseek-harness`） vs `Prism G2`（单模型 `deepseek-chat`） vs `Prism G3`（跨模型 + `glm-4-plus`）** 做三方正面实测。
+
+### 1. 第一轮实测（v0.4.3）：暴露「弱底座劣化」与 Critic 回归
+
+上线 **Pre-Critic 事务回滚守卫**（`src/core/checkpoint.ts`，确保 Critic 返工绝不会把原本已通过的代码改挂）后，第一轮 32 题三方实测结果如下：
+
+| 组别（v0.4.3） | 总通过率 | Python (16) | Go (16) | 均成本 (USD) | 均耗时 | DeepSeek KV 命中 | Critic (回滚) |
+| :--- | :---: | :---: | :---: | ---: | ---: | ---: | :---: |
+| `DSH_OFFICIAL`（官方 `dsh`） | **32/32 (100.0%)** | 16/16 | 16/16 | N/A | 13.8s | N/A | 0 |
+| `G2_SINGLE_DEEPSEEK`（`deepseek-chat`） | 28/32 (87.5%) | 14/16 | 14/16 | \$0.0055 | **10.5s** | 90.7% | 0 |
+| `G3_CROSS_GLM4PLUS`（`chat` + `glm-4-plus`） | 30/32 (93.8%) | 15/16 | 15/16 | \$0.0059 | 10.8s | 90.5% | 8 (rb=0) |
+
+这组真实数据暴露出一个残酷但极具价值的工程事实：
+- **跨模型编排层是正收益（G3 30/32 vs G2 28/32，+6.3pp，仅增 \$0.0004/题）**；
+- **但整体相对官方 `DSH` 仍处于劣化状态（93.8% vs 100.0%）**——「弱底座 + 跨模型编排」打不过「强底座官方单模型」。
+
+### 2. Trace 逐层归因（Worker / 调度 / Tool 三层铁证）
+
+为彻底查清劣化究竟发生在哪一层，我们在 Harness 中内建了类 Langfuse 统一结构化 Span 采集器（`src/core/trace.ts`，schema `prism.trace.v1`，同时归一化 `dsh headless --json` 与 `PrismEngine` 事件），对 `python/bowling`、`go/dominoes`、`go/alphametics`、`python/forth` 4 道差距题做了 12 组全量树形 Trace 对比，精准定位出 4 个根因：
+
+| 层级 | 占比 | Trace 中的直接证据 |
+| :--- | :---: | :--- |
+| **Worker 推理模式层** | ~55% | `DSH` 默认走 `deepseek-reasoner`，单步产出 4,000–8,200 字符 `thinking` 后 5–7 步一次收尾；`Prism` 走无推理链的 `deepseek-chat`，被迫用「连续 3 次整文件 `write_file`（`python/forth`）」或「7 轮 `python3 -c` 打印调试（`python/bowling`）」充当外部草稿纸。 |
+| **调度编排层 Bug** | ~20% | `python/bowling` 撞满 `maxMainTurns=14` 退出循环后，`engine.ts` 才跑 wrap-up Critic；**`glm-4-plus` 精准查出了 `bowling.py:40` 的真实 Blocker**，但因循环已结束，返回值被直接丢弃，0 轮返工。 |
+| **Tool 工具层 Bug** | ~15% | `shell.ts` 未开 `set -o pipefail`，模型习惯跑 `unittest ... 2>&1 \| tail -40` 时，管道吞掉非零退出码返回 `exit_code=0`，导致 `TaskLedger` 死循环熔断器全程失明。 |
+| **Prompt 与轮次损耗** | ~10% | 未注入 `cwd` 导致幻觉 `cd /Users/agent` 浪费轮次；测试全绿后模型自发重写引入风险；`go/alphametics` 拆成 3 次碎片 `read_file` 读 165 行文件撞 14 轮截断。 |
+
+### 3. P0 修复与第二轮复测（v0.5 → v0.5.1）：32/32 追平 DSH 且更快
+
+针对上述 4 个根因，我们落地了 3 项 P0 + 底座共性优化（commit `29d1c36` → `b57c045`，16/16 单测全绿）：
+1. **Tool 层强制 `pipefail`**（`shell.ts`）：`/bin/bash -o pipefail -c`，管道命令真实透传非零退出码。
+2. **调度层 Wrap-Up Critic 返工逃生**（`engine.ts`）：撞满轮次触发 Critic 发现 Blocker/Bug 时自动授予 `+2` 轮返工预算，不再丢弃 Critic 反馈。
+3. **快慢双系统自适应升级 `deepseek-reasoner`**：默认仍用低成本高速 `deepseek-chat` 起手；仅当连续 2 次 shell 失败、触发死循环或退出前 `verifyCommand` 仍未通过时，自动切 `deepseek-reasoner` 补救（并配套纯 Harness 级 `stuck_coach` 反盲调提示）。
+4. **KV Cache 前缀还原**：把动态 `workspaceDir` 从 `staticSystem` 移到首条 `user` 消息，恢复 88%–95% 跨任务 DeepSeek KV 命中率；统一对齐 `maxMainTurns=20`。
+
+第二轮 32 题三方实测结果：
+
+| 组别（v0.5 P0） | 优化前 (v0.4.3) | 优化后 (v0.5 P0) | Python (16) | Go (16) | 均成本 (USD) | 均耗时 | Critic / 升级统计 |
+| :--- | :---: | :---: | :---: | :---: | ---: | ---: | :---: |
+| `DSH_OFFICIAL` | 32/32 (100.0%) | **32/32 (100.0%)** | 16/16 | 16/16 | N/A | 11.7s | - |
+| `G2_SINGLE_DEEPSEEK` | 28/32 (87.5%) / 10.5s | **30/32 (93.8%) / 7.7s** | 16/16 | 14/16 | \$0.0052 | **7.7s** | 0 |
+| **`G3_CROSS_GLM4PLUS`** | 30/32 (93.8%) / 10.8s | **32/32 (100.0%) / 10.9s** | **16/16** | **16/16** | **\$0.0071** | **10.9s** | `critic=7, rb=0, R1=4` |
+
+关键结论：
+- **为什么主泳道不直接全程改 `deepseek-reasoner`？** 32 题中 **28/32（87.5%）** 根本不需要思考链（例如 `go/counter`，DSH 跑 39.6s–76.3s，Prism `deepseek-chat` 仅 1.7s），仅 4 题需要按需升级 `R1`。快慢双系统分层让 **G3 在追平 DSH 100.0% 解决率的同时，均耗时比 DSH 快 6.8%（10.9s vs 11.7s），单题成本压在 \$0.0071**。
+- 随后对 G2 仅剩的 `go/alphametics` 与 `go/forth` 补齐 `maxMainTurns=20` 与 KV 前缀修复（v0.5.1）后，两题在纯 `deepseek-chat` 底座上也均复测 `PASS`（KV 命中率 88.3% / 94.8%）。
+
+### 4. 后续演进 Roadmap（V0.6+）
+
+1. **放量完备评测集（32 题 → 73 题 → 225 题全量 Polyglot）**：当前 32 题基数偏小且 DSH 与 G3 均已触顶满分，难以区分高难上限。接下来先放量跑完本地全量 **Python (34) + Go (39) = 73 题**（支持断点续跑与全量 `prism.trace.v1` 落盘），再逐步扩展至 JavaScript (49) / Rust (30) / Java (47) / C++ (26)，在高难度失分区间持续拉齐与反超对比。
+2. **双入口策略（Dual-Entry Routing · 待完备评测门禁后上线）**：在默认「`deepseek-chat` 起手 + 失败升级 `reasoner`」之外，规划入口复杂度分类器——对高密度算法、跨 ≥3 文件架构重构、复杂状态机/并发任务直接从第 1 步走 `deepseek-reasoner` 直通档（省去前 2 次试错延迟）。**硬性上线门禁**：必须在放量评测集上验证「解决率不降且总耗时/成本帕累托更优」后方可合入默认策略。
