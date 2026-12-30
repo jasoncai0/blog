@@ -1451,11 +1451,11 @@
  "multi-model-coding-harness-architecture": {
   "figure": 6,
   "h1": 1,
-  "h2": 10,
-  "h3": 17,
-  "hr": 10,
+  "h2": 11,
+  "h3": 20,
+  "hr": 11,
   "pre": 0,
-  "table": 10
+  "table": 11
  },
  "open-design-architecture": {
   "figure": 3,
@@ -1924,6 +1924,15 @@
   "hr": 0,
   "pre": 3,
   "table": 3
+ },
+ "typescript-for-java-devs": {
+  "figure": 0,
+  "h1": 1,
+  "h2": 7,
+  "h3": 14,
+  "hr": 7,
+  "pre": 16,
+  "table": 2
  },
  "vector-engine-milvus-es-pg": {
   "figure": 4,
