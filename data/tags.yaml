@@ -109,3 +109,7 @@ media-engineering:
 security:
   name: 安全攻防
   description: 漏洞原理、AI 自动化攻击链与系统纵深加固
+
+typescript:
+  name: TypeScript
+  description: TypeScript 语法、类型系统、工程配置与代码评审要点
