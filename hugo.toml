@@ -8,6 +8,9 @@ disableKinds = ["section"]
 [taxonomies]
   tag = "tags"
 
+[frontmatter]
+  lastmod = ["lastmod", "date", ":default"]
+
 [outputs]
   home = ["HTML", "RSS"]
 

@@ -20,8 +20,10 @@
 </nav>
 
 <ul class="posts">
-{{- range $pages.ByDate.Reverse }}
-<li data-date="{{ .Date.Format "2006-01-02" }}" data-ts="{{ .Date.Unix }}" data-progress-post="{{ .File.ContentBaseName }}"><time>{{ .Date.Format "2006-01-02" }}</time><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p><div class="post-foot">{{ partial "tag-chips.html" . }}<span class="read-mark"></span><span class="note-mark"></span></div></div></li>
+{{- range $pages.ByLastmod.Reverse }}
+{{- $pub := .Date.Format "2006-01-02" }}
+{{- $upd := .Lastmod.Format "2006-01-02" }}
+<li data-date="{{ $pub }}" data-updated="{{ $upd }}" data-ts="{{ .Lastmod.Unix }}" data-progress-post="{{ .File.ContentBaseName }}"><div class="post-dates"><time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" title="发布 {{ $pub }} · 更新 {{ $upd }}">{{ $upd }}</time>{{ if ne $upd $pub }}<span class="published-at">发布 {{ $pub }}</span>{{ end }}</div><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p><div class="post-foot">{{ partial "tag-chips.html" . }}<span class="read-mark"></span><span class="note-mark"></span></div></div></li>
 {{- end }}
 </ul>
 </div>

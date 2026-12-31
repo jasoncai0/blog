@@ -5,8 +5,10 @@
 <p class="tagline">{{ with index hugo.Data.tags .Data.Term }}{{ .description }}{{ end }} · 共 <span data-tag-count>{{ len $pages }}</span> 篇</p>
 
 <ul class="posts" data-tag-term="{{ .Data.Term }}">
-{{- range $pages.ByDate.Reverse }}
-<li data-date="{{ .Date.Format "2006-01-02" }}" data-ts="{{ .Date.Unix }}"><time>{{ .Date.Format "2006-01-02" }}</time><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p>{{ partial "tag-chips.html" . }}</div></li>
+{{- range $pages.ByLastmod.Reverse }}
+{{- $pub := .Date.Format "2006-01-02" }}
+{{- $upd := .Lastmod.Format "2006-01-02" }}
+<li data-date="{{ $pub }}" data-updated="{{ $upd }}" data-ts="{{ .Lastmod.Unix }}"><div class="post-dates"><time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" title="发布 {{ $pub }} · 更新 {{ $upd }}">{{ $upd }}</time>{{ if ne $upd $pub }}<span class="published-at">发布 {{ $pub }}</span>{{ end }}</div><div class="entry"><a href="{{ .RelPermalink }}">{{ .Title }}</a><p class="summary">{{ .Params.summary }}</p>{{ partial "tag-chips.html" . }}</div></li>
 {{- end }}
 </ul>
 {{ end }}

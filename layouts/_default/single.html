@@ -7,7 +7,9 @@
   "title" .Title
   "date" (.Date.Format "2006-01-02")
   "iso_date" (.Date.Format "2006-01-02T15:04:05-07:00")
-  "ts" .Date.Unix
+  "updated" (.Lastmod.Format "2006-01-02")
+  "iso_updated" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+  "ts" .Lastmod.Unix
   "summary" (.Params.summary | default "")
   "rel_permalink" .RelPermalink
   "tags" (.Params.tags | default (slice))
@@ -34,7 +36,7 @@
 <div class="main-col">
 <p class="back"><a href="{{ "/" | relURL }}">← 返回首页</a></p>
 <h1>{{ .Title }}</h1>
-<p class="post-meta">{{ .Date.Format "2006-01-02" }}</p>
+<p class="post-meta"><span class="meta-published">发布 <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02" }}</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-updated">更新 <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">{{ .Lastmod.Format "2006-01-02" }}</time></span></p>
 {{ partial "source-session.html" . }}
 {{ partial "tag-chips.html" . }}
 <div class="post-body" data-progress-post="{{ .File.ContentBaseName }}">

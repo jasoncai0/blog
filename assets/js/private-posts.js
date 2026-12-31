@@ -72,12 +72,22 @@ async function hydratePrivateArticle(shell) {
 
     const meta = document.createElement("p");
     meta.className = "post-meta";
-    const dateSpan = document.createElement("span");
-    dateSpan.textContent = post.date || "";
+    const pubDate = post.date || "";
+    const updDate = post.updated || pubDate;
+    const pubSpan = document.createElement("span");
+    pubSpan.className = "meta-published";
+    pubSpan.textContent = `发布 ${pubDate}`;
+    const sepSpan = document.createElement("span");
+    sepSpan.className = "meta-sep";
+    sepSpan.setAttribute("aria-hidden", "true");
+    sepSpan.textContent = "·";
+    const updSpan = document.createElement("span");
+    updSpan.className = "meta-updated";
+    updSpan.textContent = `更新 ${updDate}`;
     const badge = document.createElement("span");
     badge.className = "private-badge";
     badge.textContent = "私有 · 仅 Root 可见";
-    meta.append(dateSpan, " ", badge);
+    meta.append(pubSpan, sepSpan, updSpan, " ", badge);
 
     mainCol.append(back, h1, meta);
 
@@ -172,19 +182,35 @@ function parseTimestamp(value) {
 function itemTimestamp(li) {
   const fromTs = parseTimestamp(li.dataset.ts);
   if (Number.isFinite(fromTs)) return fromTs;
-  return parseTimestamp(li.dataset.date);
+  return parseTimestamp(li.dataset.updated || li.dataset.date);
 }
 
 function makePrivateListItem(post) {
+  const pubDate = post.date || "";
+  const updDate = post.updated || pubDate;
   const li = document.createElement("li");
-  li.dataset.date = post.date || "";
-  const ts = parseTimestamp(post.ts ?? post.iso_date ?? post.date);
+  li.dataset.date = pubDate;
+  li.dataset.updated = updDate;
+  const ts = parseTimestamp(post.ts ?? post.iso_updated ?? post.updated ?? post.iso_date ?? post.date);
   if (Number.isFinite(ts)) li.dataset.ts = String(ts);
   li.dataset.progressPost = post.slug;
   li.dataset.private = "1";
 
+  const datesWrap = document.createElement("div");
+  datesWrap.className = "post-dates";
   const timeEl = document.createElement("time");
-  timeEl.textContent = post.date || "";
+  if (post.iso_updated || post.iso_date) {
+    timeEl.setAttribute("datetime", post.iso_updated || post.iso_date);
+  }
+  timeEl.title = `发布 ${pubDate} · 更新 ${updDate}`;
+  timeEl.textContent = updDate;
+  datesWrap.append(timeEl);
+  if (updDate && pubDate && updDate !== pubDate) {
+    const pubEl = document.createElement("span");
+    pubEl.className = "published-at";
+    pubEl.textContent = `发布 ${pubDate}`;
+    datesWrap.append(pubEl);
+  }
 
   const entry = document.createElement("div");
   entry.className = "entry";
@@ -217,19 +243,20 @@ function makePrivateListItem(post) {
   foot.append(readMark, noteMark);
 
   entry.append(link, " ", badge, summary, foot);
-  li.append(timeEl, entry);
+  li.append(datesWrap, entry);
   return li;
 }
 
 function insertByDate(list, li) {
   const siblings = [...list.querySelectorAll("li[data-date]")];
   const targetTs = itemTimestamp(li);
+  const targetKey = li.dataset.updated || li.dataset.date || "";
   const before = siblings.find((item) => {
     const itemTs = itemTimestamp(item);
     if (Number.isFinite(targetTs) && Number.isFinite(itemTs) && itemTs !== targetTs) {
       return itemTs < targetTs;
     }
-    return (item.dataset.date || "") < (li.dataset.date || "");
+    return (item.dataset.updated || item.dataset.date || "") < targetKey;
   });
   if (before) list.insertBefore(li, before);
   else list.append(li);

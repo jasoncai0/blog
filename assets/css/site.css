@@ -379,6 +379,7 @@ figcaption {
   text-transform: uppercase;
   color: var(--soft);
 }
+.post-meta .meta-sep { margin: 0 6px; opacity: 0.65; }
 .post-tags { margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 6px; }
 .tag-chip {
   font-family: var(--mono);
@@ -466,13 +467,27 @@ ul.posts li {
   padding: 14px 0;
   border-bottom: 1px solid var(--rule);
 }
-ul.posts time {
-  flex: 0 0 5.6rem;
-  color: var(--soft);
+ul.posts .post-dates {
+  flex: 0 0 6.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+ul.posts time {
+  color: var(--soft);
   font-size: 11px;
   letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+ul.posts .published-at {
+  color: var(--soft);
+  opacity: 0.72;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 ul.posts .entry { flex: 1; min-width: 0; }
 ul.posts .entry > a { color: var(--ink); font-weight: 600; text-decoration: none; }
@@ -480,6 +495,7 @@ ul.posts .entry > a:hover { color: var(--accent); }
 ul.posts .summary { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 @media (max-width: 720px) {
   ul.posts li { flex-direction: column; gap: 4px; }
+  ul.posts .post-dates { flex: none; flex-direction: row; align-items: baseline; gap: 8px; }
 }
 
 /* ---- 列表分页（纸感风格，与阅读状态筛选保持一致） ---- */

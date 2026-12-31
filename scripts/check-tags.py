@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+from datetime import datetime
 import re
 import sys
 from pathlib import Path
@@ -109,6 +110,14 @@ def parse_date(front: list[str]) -> str | None:
     return None
 
 
+def parse_lastmod(front: list[str]) -> str | None:
+    for line in front:
+        match = re.match(r"^lastmod:\s*(.*)$", line)
+        if match:
+            return match.group(1).strip().strip("'\"").strip()
+    return None
+
+
 def has_private_flag(front: list[str]) -> bool:
     return any(re.match(r"^private:\s*true\s*$", line.strip(), re.I) for line in front)
 
@@ -148,6 +157,18 @@ def check_tags(posts_dir: Path, vocab_path: Path, extra_private_dirs: list[Path]
             problems.append(f"{name}: 缺少 date 字段")
         elif not DATETIME_RE.match(date_val):
             problems.append(f"{name}: date `{date_val}` 缺少时分时间戳（需类似 2026-12-23T23:00:00+08:00）")
+        lastmod_val = parse_lastmod(front)
+        if lastmod_val is not None:
+            if not lastmod_val or not DATETIME_RE.match(lastmod_val):
+                problems.append(f"{name}: lastmod `{lastmod_val}` 缺少时分时间戳（需类似 2026-12-23T23:00:00+08:00）")
+            elif date_val and DATETIME_RE.match(date_val):
+                try:
+                    dt_pub = datetime.fromisoformat(date_val.replace("Z", "+00:00"))
+                    dt_upd = datetime.fromisoformat(lastmod_val.replace("Z", "+00:00"))
+                    if dt_upd < dt_pub:
+                        problems.append(f"{name}: lastmod `{lastmod_val}` 早于发布时间 `{date_val}`")
+                except ValueError:
+                    pass
         tags = parse_tags(front)
         if tags is None:
             problems.append(f"{name}: 缺少 tags 字段")

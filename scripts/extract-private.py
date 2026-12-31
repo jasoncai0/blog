@@ -79,6 +79,8 @@ def extract_private(public_dir: Path, out_dir: Path, content_dir: Path | None = 
                     "title": payload.get("title", ""),
                     "date": payload.get("date", ""),
                     "iso_date": payload.get("iso_date", ""),
+                    "updated": payload.get("updated") or payload.get("date", ""),
+                    "iso_updated": payload.get("iso_updated") or payload.get("iso_date", ""),
                     "ts": payload.get("ts"),
                     "summary": payload.get("summary", ""),
                     "rel_permalink": payload.get("rel_permalink", f"/posts/{slug}.html"),
@@ -93,7 +95,7 @@ def extract_private(public_dir: Path, out_dir: Path, content_dir: Path | None = 
         ts = item.get("ts")
         if isinstance(ts, (int, float)):
             return (float(ts), item.get("slug", ""))
-        iso = item.get("iso_date", "")
+        iso = item.get("iso_updated") or item.get("iso_date", "")
         try:
             return (datetime.fromisoformat(iso).timestamp(), item.get("slug", ""))
         except ValueError:
