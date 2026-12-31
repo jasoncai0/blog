@@ -1322,6 +1322,15 @@
   "pre": 1,
   "table": 0
  },
+ "hybrid-search-normalization-dedup-and-rerank": {
+  "figure": 4,
+  "h1": 1,
+  "h2": 5,
+  "h3": 8,
+  "hr": 5,
+  "pre": 2,
+  "table": 4
+ },
  "interactive-film-agent-architecture": {
   "figure": 4,
   "h1": 1,
@@ -1965,10 +1974,10 @@
   "figure": 15,
   "h1": 1,
   "h2": 12,
-  "h3": 31,
+  "h3": 32,
   "hr": 0,
   "pre": 13,
-  "table": 23
+  "table": 25
  },
  "video-agent-strategy-extensions-deep-dive": {
   "figure": 3,
