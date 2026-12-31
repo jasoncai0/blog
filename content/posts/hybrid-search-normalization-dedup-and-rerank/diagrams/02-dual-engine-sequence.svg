@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .h2-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .h2-title { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .h2-sub { font-size: 12px; fill: #52525b; }
+      .h2-actor { fill: #ffffff; stroke: #3f3f46; stroke-width: 1.5; }
+      .h2-actor-gw { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.6; }
+      .h2-actor-rr { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.6; }
+      .h2-at { font-size: 12.5px; font-weight: 700; fill: #18181b; }
+      .h2-as { font-size: 10.5px; fill: #52525b; }
+      .h2-life { stroke: #a1a1aa; stroke-width: 1.3; stroke-dasharray: 5 4; }
+      .h2-req { stroke: #27272a; stroke-width: 1.5; fill: none; }
+      .h2-res { stroke: #0f766e; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .h2-err { stroke: #dc2626; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+      .h2-lbl { font-size: 11.5px; fill: #18181b; font-weight: 500; }
+      .h2-lbl-s { font-size: 11px; fill: #0f766e; font-weight: 500; }
+      .h2-lbl-e { font-size: 11px; fill: #b91c1c; font-weight: 600; }
+      .h2-frame { fill: rgba(240, 253, 250, 0.45); stroke: #0f766e; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .h2-frame-alt { fill: rgba(238, 242, 255, 0.45); stroke: #4338ca; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .h2-tag { fill: #0f766e; }
+      .h2-tag-alt { fill: #4338ca; }
+      .h2-tt { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .h2-note { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.2; }
+      .h2-nt { font-size: 11.5px; fill: #92400e; font-weight: 600; }
+    </style>
+    <marker id="h2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#27272a" />
+    </marker>
+    <marker id="h2-arr-res" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f766e" />
+    </marker>
+    <marker id="h2-arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="598" rx="10" class="h2-bg" />
+  <text x="28" y="34" class="h2-title">双引擎解耦架构时序交互图与典型延迟预算（目标端到端 P99 ≤ 120–180 ms）</text>
+  <text x="28" y="53" class="h2-sub">网关并发编排 ES + 向量库，独立调用 GPU Rerank 服务并配置超时熔断降级</text>
+
+  <!-- Actors (centers: 95, 275, 455, 635, 815, 985) -->
+  <rect x="28" y="68" width="134" height="44" rx="6" class="h2-actor" />
+  <text x="95" y="88" text-anchor="middle" class="h2-at">Client / RAG</text>
+  <text x="95" y="103" text-anchor="middle" class="h2-as">业务调用方</text>
+
+  <rect x="200" y="68" width="150" height="44" rx="6" class="h2-actor-gw" />
+  <text x="275" y="88" text-anchor="middle" class="h2-at">Search Gateway</text>
+  <text x="275" y="103" text-anchor="middle" class="h2-as">并发编排与融合层</text>
+
+  <rect x="385" y="68" width="140" height="44" rx="6" class="h2-actor" />
+  <text x="455" y="88" text-anchor="middle" class="h2-at">Embedding 服务</text>
+  <text x="455" y="103" text-anchor="middle" class="h2-as">BGE / Qwen3-Emb</text>
+
+  <rect x="565" y="68" width="140" height="44" rx="6" class="h2-actor" />
+  <text x="635" y="88" text-anchor="middle" class="h2-at">Elasticsearch</text>
+  <text x="635" y="103" text-anchor="middle" class="h2-as">BM25 倒排索引</text>
+
+  <rect x="745" y="68" width="140" height="44" rx="6" class="h2-actor" />
+  <text x="815" y="88" text-anchor="middle" class="h2-at">Vector DB</text>
+  <text x="815" y="103" text-anchor="middle" class="h2-as">Milvus / Qdrant</text>
+
+  <rect x="915" y="68" width="140" height="44" rx="6" class="h2-actor-rr" />
+  <text x="985" y="88" text-anchor="middle" class="h2-at">Rerank 服务</text>
+  <text x="985" y="103" text-anchor="middle" class="h2-as">vLLM / TEI / API</text>
+
+  <!-- Lifelines -->
+  <line x1="95" y1="112" x2="95" y2="588" class="h2-life" />
+  <line x1="275" y1="112" x2="275" y2="588" class="h2-life" />
+  <line x1="455" y1="112" x2="455" y2="588" class="h2-life" />
+  <line x1="635" y1="112" x2="635" y2="588" class="h2-life" />
+  <line x1="815" y1="112" x2="815" y2="588" class="h2-life" />
+  <line x1="985" y1="112" x2="985" y2="588" class="h2-life" />
+
+  <!-- Step 1 -->
+  <path d="M 95 138 L 270 138" class="h2-req" marker-end="url(#h2-arr)" />
+  <text x="108" y="132" class="h2-lbl">1. Search(query, filters, topK=10)</text>
+
+  <!-- PAR block -->
+  <rect x="242" y="154" width="606" height="148" rx="6" class="h2-frame" />
+  <rect x="242" y="154" width="148" height="20" rx="4" class="h2-tag" />
+  <text x="316" y="168" text-anchor="middle" class="h2-tt">PAR 并行召回 (~20–40ms)</text>
+
+  <!-- Branch 1: ES -->
+  <path d="M 275 190 L 630 190" class="h2-req" marker-end="url(#h2-arr)" />
+  <text x="290" y="184" class="h2-lbl">2a. BM25 + filter 查询 (size=100)</text>
+  <path d="M 635 212 L 280 212" class="h2-res" marker-end="url(#h2-arr-res)" />
+  <text x="415" y="206" class="h2-lbl-s">List A (doc_id, bm25_score) ~15–25ms</text>
+
+  <!-- Branch 2: Emb + VDB -->
+  <path d="M 275 238 L 450 238" class="h2-req" marker-end="url(#h2-arr)" />
+  <text x="290" y="232" class="h2-lbl">2b. Encode(query)</text>
+  <path d="M 455 256 L 280 256" class="h2-res" marker-end="url(#h2-arr-res)" />
+  <text x="302" y="251" class="h2-lbl-s">query_vector (~10–15ms)</text>
+
+  <path d="M 275 276 L 810 276" class="h2-req" marker-end="url(#h2-arr)" />
+  <text x="485" y="270" class="h2-lbl">2c. ANN + pre-filter (topK=100)</text>
+  <path d="M 815 294 L 280 294" class="h2-res" marker-end="url(#h2-arr-res)" />
+  <text x="565" y="289" class="h2-lbl-s">List B (doc_id, cosine_score) ~10–25ms</text>
+
+  <!-- Note: Fusion -->
+  <rect x="135" y="318" width="440" height="36" rx="5" class="h2-note" />
+  <text x="355" y="340" text-anchor="middle" class="h2-nt">3. 内存 L1 主键归并 + 粗排融合 (RRF/DBSF) + L2 折叠 → Top-50 (~2–5ms)</text>
+
+  <!-- Step 4: Rerank -->
+  <path d="M 275 376 L 980 376" class="h2-req" marker-end="url(#h2-arr)" />
+  <text x="485" y="370" class="h2-lbl">4. Rerank(query, top50_texts)  [超时阈值：100ms]</text>
+
+  <!-- ALT block -->
+  <rect x="242" y="390" width="776" height="104" rx="6" class="h2-frame-alt" />
+  <rect x="242" y="390" width="164" height="20" rx="4" class="h2-tag-alt" />
+  <text x="324" y="404" text-anchor="middle" class="h2-tt">ALT 精排正常 vs 超时降级</text>
+
+  <path d="M 985 426 L 280 426" class="h2-res" marker-end="url(#h2-arr-res)" />
+  <text x="520" y="420" class="h2-lbl-s">[正常返回 ~50–90ms] Cross-Encoder 相关性得分列表</text>
+
+  <line x1="242" y1="448" x2="1018" y2="448" stroke="#c7d2fe" stroke-width="1.2" stroke-dasharray="4 3" />
+
+  <path d="M 985 474 L 280 474" class="h2-err" marker-end="url(#h2-arr-err)" />
+  <text x="470" y="468" class="h2-lbl-e">[超时 &gt;100ms 或 5xx 异常] 熔断降级：直接沿用 Stage 1 粗排顺序</text>
+
+  <!-- Note: Post Process -->
+  <rect x="135" y="508" width="440" height="32" rx="5" class="h2-note" />
+  <text x="355" y="528" text-anchor="middle" class="h2-nt">5. 精确命中加权 / 时效衰减 / L3 MMR 去重 / 低分阈值截断 (~3ms)</text>
+
+  <!-- Final Response -->
+  <path d="M 275 566 L 100 566" class="h2-res" marker-end="url(#h2-arr-res)" />
+  <text x="112" y="560" class="h2-lbl-s">6. Top-10 结果 + 归因分数</text>
+</svg>

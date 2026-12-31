@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .h1-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .h1-title { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .h1-sub { font-size: 12px; fill: #52525b; }
+      .h1-stage-0 { fill: #f4f4f5; stroke: #d4d4d8; stroke-width: 1.3; }
+      .h1-stage-1 { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.3; }
+      .h1-stage-2 { fill: #eef2ff; stroke: #c7d2fe; stroke-width: 1.3; }
+      .h1-stage-3 { fill: #fffbeb; stroke: #fde68a; stroke-width: 1.3; }
+      .h1-st-0 { font-size: 13px; font-weight: 700; fill: #3f3f46; }
+      .h1-st-1 { font-size: 13px; font-weight: 700; fill: #0f766e; }
+      .h1-st-2 { font-size: 13px; font-weight: 700; fill: #3730a3; }
+      .h1-st-3 { font-size: 13px; font-weight: 700; fill: #b45309; }
+      .h1-box { fill: #ffffff; stroke: #52525b; stroke-width: 1.4; }
+      .h1-box-1 { fill: #ffffff; stroke: #0f766e; stroke-width: 1.5; }
+      .h1-box-2 { fill: #ffffff; stroke: #4338ca; stroke-width: 1.5; }
+      .h1-box-3 { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; }
+      .h1-bt { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .h1-bd { font-size: 11.5px; fill: #52525b; }
+      .h1-pill { fill: #e4e4e7; }
+      .h1-pill-1 { fill: #ccfbf1; }
+      .h1-pill-2 { fill: #e0e7ff; }
+      .h1-pill-3 { fill: #fef3c7; }
+      .h1-pt { font-size: 11px; font-weight: 600; fill: #27272a; }
+      .h1-edge { stroke: #52525b; stroke-width: 1.6; fill: none; }
+      .h1-lbl { font-size: 11px; fill: #52525b; font-weight: 500; }
+    </style>
+    <marker id="h1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="628" rx="10" class="h1-bg" />
+  <text x="28" y="34" class="h1-title">混合搜索端到端多阶段排序漏斗（Recall → Fusion → Rerank → Post-Process）</text>
+  <text x="28" y="53" class="h1-sub">设计原则：Retrieve Wide, Rerank Narrow —— 粗排拉高 Recall@50，精排拉高 NDCG@10，后处理兜底业务确定性</text>
+
+  <!-- Stage 0: Query Understanding -->
+  <rect x="24" y="68" width="1032" height="84" rx="8" class="h1-stage-0" />
+  <text x="40" y="90" class="h1-st-0">Stage 0 · 查询理解与硬过滤下推（Pre-Filter &amp; Query Routing）</text>
+  <rect x="40" y="100" width="220" height="40" rx="6" class="h1-box" />
+  <text x="150" y="124" text-anchor="middle" class="h1-bt">用户 Query + 上下文权限</text>
+  <path d="M 260 120 L 312 120" class="h1-edge" marker-end="url(#h1-arr)" />
+  <rect x="316" y="100" width="720" height="40" rx="6" class="h1-box" />
+  <text x="332" y="118" class="h1-bt">分词 / 实体抽取 / 精确意图判定（错误码、单号、专有名词） / 租户与权限条件提取</text>
+  <text x="332" y="134" class="h1-bd">输出：ES 关键词查询 + filter 条件 ｜ Query Embedding + Pre-filter 条件 ｜ 动态路权重提示 α</text>
+
+  <!-- Arrows from Stage 0 to Stage 1 -->
+  <path d="M 480 152 L 280 180" class="h1-edge" marker-end="url(#h1-arr)" />
+  <path d="M 680 152 L 800 180" class="h1-edge" marker-end="url(#h1-arr)" />
+
+  <!-- Stage 1: Dual Retrieval & Coarse Fusion -->
+  <rect x="24" y="182" width="1032" height="196" rx="8" class="h1-stage-1" />
+  <text x="40" y="204" class="h1-st-1">Stage 1 · 双路并行召回 + L1/L2 去重 + 粗排融合（目标：高召回 Recall@50~100）</text>
+  <rect x="886" y="190" width="154" height="22" rx="11" class="h1-pill-1" />
+  <text x="963" y="205" text-anchor="middle" class="h1-pt">候选量：百万 → Top-50</text>
+
+  <!-- ES Box -->
+  <rect x="40" y="218" width="460" height="62" rx="6" class="h1-box-1" />
+  <text x="56" y="240" class="h1-bt">Elasticsearch 倒排检索（Lexical / Exact）</text>
+  <text x="56" y="258" class="h1-bd">BM25 / Phrase / Term 精确匹配 + 硬过滤（tenant_id / status / time）</text>
+  <text x="56" y="273" class="h1-lbl">输出 List A：Top-100 (doc_id, bm25_score, rank_a)</text>
+
+  <!-- Vector Box -->
+  <rect x="580" y="218" width="460" height="62" rx="6" class="h1-box-1" />
+  <text x="596" y="240" class="h1-bt">向量检索（Dense Semantic ANN）</text>
+  <text x="596" y="258" class="h1-bd">HNSW / IVF 余弦相似度或内积 + Pre-filter 标量过滤</text>
+  <text x="596" y="273" class="h1-lbl">输出 List B：Top-100 (doc_id, vec_score, rank_b)</text>
+
+  <!-- Merge arrows -->
+  <path d="M 270 280 L 270 302 L 320 302" class="h1-edge" marker-end="url(#h1-arr)" />
+  <path d="M 810 280 L 810 302 L 760 302" class="h1-edge" marker-end="url(#h1-arr)" />
+
+  <!-- L1 + Fusion + L2 -->
+  <rect x="40" y="308" width="300" height="56" rx="6" class="h1-box-1" />
+  <text x="56" y="330" class="h1-bt">L1 主键去重与特征归并</text>
+  <text x="56" y="348" class="h1-bd">按 doc_id / chunk_id 合并，保留两路原分与名次</text>
+
+  <path d="M 340 336 L 374 336" class="h1-edge" marker-end="url(#h1-arr)" />
+
+  <rect x="378" y="308" width="344" height="56" rx="6" class="h1-box-1" />
+  <text x="394" y="330" class="h1-bt">粗排融合（Fusion）</text>
+  <text x="394" y="348" class="h1-bd">冷启动：RRF (k=60) ｜ 调优期：DBSF + 凸组合</text>
+
+  <path d="M 722 336 L 756 336" class="h1-edge" marker-end="url(#h1-arr)" />
+
+  <rect x="760" y="308" width="280" height="56" rx="6" class="h1-box-1" />
+  <text x="776" y="330" class="h1-bt">L2 父文档折叠与截断</text>
+  <text x="776" y="348" class="h1-bd">单文档 Chunk 限额 / MaxP → 取 Top-50</text>
+
+  <!-- Arrow Stage 1 -> Stage 2 -->
+  <path d="M 540 378 L 540 404" class="h1-edge" marker-end="url(#h1-arr)" />
+
+  <!-- Stage 2: Neural Rerank -->
+  <rect x="24" y="408" width="1032" height="96" rx="8" class="h1-stage-2" />
+  <text x="40" y="430" class="h1-st-2">Stage 2 · 语义精排（目标：高精度 NDCG@5~10）</text>
+  <rect x="886" y="416" width="154" height="22" rx="11" class="h1-pill-2" />
+  <text x="963" y="431" text-anchor="middle" class="h1-pt">候选量：50 → Top-20</text>
+
+  <rect x="40" y="442" width="480" height="48" rx="6" class="h1-box-2" />
+  <text x="56" y="462" class="h1-bt">Cross-Encoder 深度交叉注意力打分（主流 RAG/知识库标配）</text>
+  <text x="56" y="479" class="h1-bd">Qwen3-Reranker (0.6B/4B/8B) / BGE-Reranker-v2-m3 / Cohere Rerank 3.5</text>
+
+  <rect x="556" y="442" width="484" height="48" rx="6" class="h1-box-2" />
+  <text x="572" y="462" class="h1-bt">可选：LTR 多特征融合（电商 / 资讯 / 强行为信号场景）</text>
+  <text x="572" y="479" class="h1-bd">LightGBM / LambdaMART（融合 BM25 + 向量 + Cross-Encoder + 点击/时效）</text>
+
+  <!-- Arrow Stage 2 -> Stage 3 -->
+  <path d="M 540 504 L 540 526" class="h1-edge" marker-end="url(#h1-arr)" />
+
+  <!-- Stage 3: Post Rerank -->
+  <rect x="24" y="530" width="1032" height="88" rx="8" class="h1-stage-3" />
+  <text x="40" y="552" class="h1-st-3">Stage 3 · 业务重排、多样性打散与兜底截断（Post-Rerank）</text>
+  <rect x="886" y="538" width="154" height="22" rx="11" class="h1-pill-3" />
+  <text x="963" y="553" text-anchor="middle" class="h1-pt">最终输出：Top-5 ~ 10</text>
+
+  <rect x="40" y="564" width="232" height="40" rx="6" class="h1-box-3" />
+  <text x="156" y="588" text-anchor="middle" class="h1-bt">精确匹配置顶 / Pinning</text>
+
+  <rect x="292" y="564" width="232" height="40" rx="6" class="h1-box-3" />
+  <text x="408" y="588" text-anchor="middle" class="h1-bt">时效衰减（Time Decay）</text>
+
+  <rect x="544" y="564" width="232" height="40" rx="6" class="h1-box-3" />
+  <text x="660" y="588" text-anchor="middle" class="h1-bt">L3 语义去重与 MMR 打散</text>
+
+  <rect x="796" y="564" width="244" height="40" rx="6" class="h1-box-3" />
+  <text x="918" y="588" text-anchor="middle" class="h1-bt">低分阈值截断（防幻觉）</text>
+</svg>

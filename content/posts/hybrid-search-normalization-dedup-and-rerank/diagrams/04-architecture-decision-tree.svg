@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <style>
+      .h4-bg { fill: #fcfcfb; stroke: #e5e5e0; stroke-width: 1.2; }
+      .h4-title { font-size: 16px; font-weight: 700; fill: #18181b; }
+      .h4-sub { font-size: 12px; fill: #52525b; }
+      .h4-q { fill: #f4f4f5; stroke: #3f3f46; stroke-width: 1.5; }
+      .h4-a1 { fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; }
+      .h4-a2 { fill: #eef2ff; stroke: #4338ca; stroke-width: 1.5; }
+      .h4-a3 { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+      .h4-bt { font-size: 13px; font-weight: 700; fill: #18181b; }
+      .h4-bd { font-size: 11.5px; fill: #52525b; }
+      .h4-edge { stroke: #52525b; stroke-width: 1.5; fill: none; }
+      .h4-yes { font-size: 11.5px; font-weight: 700; fill: #0f766e; }
+      .h4-no { font-size: 11.5px; font-weight: 700; fill: #b45309; }
+      .h4-sec { font-size: 12px; font-weight: 700; fill: #71717a; }
+    </style>
+    <marker id="h4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#52525b" />
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="1068" height="548" rx="10" class="h4-bg" />
+  <text x="28" y="34" class="h4-title">混合搜索底座、融合算法与精排服务选型决策树</text>
+  <text x="28" y="53" class="h4-sub">按「底座选型 → 融合算法 → 精排部署」三个正交维度依次拍板</text>
+
+  <!-- Step 1 Label -->
+  <text x="28" y="88" class="h4-sec">决策 1：检索底座</text>
+  <rect x="330" y="68" width="420" height="44" rx="8" class="h4-q" />
+  <text x="540" y="95" text-anchor="middle" class="h4-bt">已有存量 Elasticsearch 且向量规模 &lt; 5000 万？</text>
+
+  <!-- Branch Yes -> ES Native -->
+  <path d="M 410 112 L 210 156" class="h4-edge" marker-end="url(#h4-arr)" />
+  <text x="280" y="132" class="h4-yes">是</text>
+  <rect x="32" y="160" width="330" height="72" rx="8" class="h4-a1" />
+  <text x="48" y="184" class="h4-bt">方案 1：ES 原生一体混合检索</text>
+  <text x="48" y="203" class="h4-bd">standard + knn + rrf / linear retriever</text>
+  <text x="48" y="220" class="h4-bd">运维一套集群，倒排与复杂过滤能力最强</text>
+
+  <!-- Branch No -> Q2 -->
+  <path d="M 670 112 L 750 156" class="h4-edge" marker-end="url(#h4-arr)" />
+  <text x="725" y="132" class="h4-no">否</text>
+  <rect x="570" y="160" width="360" height="44" rx="8" class="h4-q" />
+  <text x="750" y="187" text-anchor="middle" class="h4-bt">是否强依赖复杂全文语法 / 聚合 / 存量 ES？</text>
+
+  <!-- Q2 Yes -> Dual Engine -->
+  <path d="M 660 204 L 545 246" class="h4-edge" marker-end="url(#h4-arr)" />
+  <text x="582" y="226" class="h4-yes">是</text>
+  <rect x="390" y="250" width="310" height="72" rx="8" class="h4-a1" />
+  <text x="406" y="274" class="h4-bt">方案 2：双引擎解耦架构</text>
+  <text x="406" y="293" class="h4-bd">ES 倒排 + Milvus/Qdrant + 网关编排</text>
+  <text x="406" y="310" class="h4-bd">独立扩缩容，CDC/Kafka 保双写一致</text>
+
+  <!-- Q2 No -> Vector Native -->
+  <path d="M 840 204 L 890 246" class="h4-edge" marker-end="url(#h4-arr)" />
+  <text x="875" y="226" class="h4-no">否</text>
+  <rect x="724" y="250" width="324" height="72" rx="8" class="h4-a1" />
+  <text x="740" y="274" class="h4-bt">方案 3：单引擎原生混合</text>
+  <text x="740" y="293" class="h4-bd">Milvus (Dense+Sparse) / Qdrant (DBSF)</text>
+  <text x="740" y="310" class="h4-bd">或 OpenSearch / Vespa（高并发标杆）</text>
+
+  <!-- Converge to Decision 2 -->
+  <path d="M 197 232 L 197 344 L 330 344" class="h4-edge" marker-end="url(#h4-arr)" />
+  <path d="M 545 322 L 545 344" class="h4-edge" marker-end="url(#h4-arr)" />
+  <path d="M 886 322 L 886 344 L 750 344" class="h4-edge" marker-end="url(#h4-arr)" />
+
+  <!-- Step 2 Label -->
+  <text x="28" y="368" class="h4-sec">决策 2：融合算法</text>
+  <rect x="334" y="346" width="412" height="40" rx="8" class="h4-q" />
+  <text x="540" y="371" text-anchor="middle" class="h4-bt">是否已有领域标注评估集（Golden Q&amp;A / 点击日志）？</text>
+
+  <path d="M 420 386 L 285 412" class="h4-edge" marker-end="url(#h4-arr)" />
+  <text x="320" y="402" class="h4-no">无（冷启动）</text>
+  <rect x="44" y="416" width="464" height="46" rx="8" class="h4-a2" />
+  <text x="60" y="436" class="h4-bt">Stage 1 用 RRF (k=60) + Stage 2 接 Cross-Encoder (Top-50)</text>
+  <text x="60" y="453" class="h4-bd">零调参、抗分布漂移，1–2 天跑通稳健生产基线</text>
+
+  <path d="M 660 386 L 795 412" class="h4-edge" marker-end="url(#h4-arr)" />
+  <text x="735" y="402" class="h4-yes">有（调优期）</text>
+  <rect x="572" y="416" width="464" height="46" rx="8" class="h4-a2" />
+  <text x="588" y="436" class="h4-bt">Stage 1 用 DBSF/饱和函数 + 动态 α ｜ Stage 2 可升 LTR</text>
+  <text x="588" y="453" class="h4-bd">保留置信度差距；强行为场景用 LightGBM 融点击/时效</text>
+
+  <!-- Step 3: Rerank Deployment -->
+  <text x="28" y="514" class="h4-sec">决策 3：精排部署</text>
+  <path d="M 276 462 L 276 486" class="h4-edge" marker-end="url(#h4-arr)" />
+  <path d="M 804 462 L 804 486" class="h4-edge" marker-end="url(#h4-arr)" />
+
+  <rect x="148" y="490" width="416" height="48" rx="8" class="h4-a3" />
+  <text x="164" y="511" class="h4-bt">低 QPS / 允许出公网 → 云端 Rerank API</text>
+  <text x="164" y="528" class="h4-bd">Cohere Rerank 3.5 / Google Vertex AI（免运维，100–300ms）</text>
+
+  <rect x="588" y="490" width="448" height="48" rx="8" class="h4-a3" />
+  <text x="604" y="511" class="h4-bt">私有化 / 高 QPS → 自建 GPU 推理（vLLM / TEI）</text>
+  <text x="604" y="528" class="h4-bd">Qwen3-Reranker-0.6B/4B 或 BGE-Reranker-v2-m3（40–100ms）</text>
+</svg>
