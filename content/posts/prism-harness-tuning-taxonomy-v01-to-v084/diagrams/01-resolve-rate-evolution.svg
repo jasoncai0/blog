@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" role="img" aria-label="Prism-Harness v0.1 到 v0.8.4 Rust 27 隐藏测试通过率演进曲线">
+  <defs>
+    <linearGradient id="f1-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
+    </linearGradient>
+    <filter id="f1-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <style>
+    .f1-bg { fill: #f8fafc; }
+    .f1-card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; rx: 12; }
+    .f1-title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+    .f1-sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+    .f1-axis { stroke: #cbd5e1; stroke-width: 1; }
+    .f1-grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 4 4; }
+    .f1-tick { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #64748b; }
+    .f1-x { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+    .f1-xsub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #64748b; }
+    .f1-base-dsh { stroke: #ef4444; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .f1-base-g2 { stroke: #f59e0b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .f1-line { fill: none; stroke: #2563eb; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .f1-dot { fill: #2563eb; stroke: #ffffff; stroke-width: 2.5; }
+    .f1-dot-dip { fill: #dc2626; stroke: #ffffff; stroke-width: 2.5; }
+    .f1-dot-top { fill: #059669; stroke: #ffffff; stroke-width: 2.8; }
+    .f1-val { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e3a8a; }
+    .f1-val-dip { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b91c1c; }
+    .f1-val-top { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #047857; }
+    .f1-note { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+    .f1-note-dip { font: 500 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+    .f1-leg { font: 600 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+  </style>
+
+  <rect width="980" height="460" class="f1-bg"/>
+  <rect x="16" y="14" width="948" height="432" class="f1-card" filter="url(#f1-shadow)"/>
+
+  <text x="40" y="46" class="f1-title">Rust 27 隐藏测试集（Clean Verified）通过率演进：v0.5.2 → v0.8.4</text>
+  <text x="40" y="66" class="f1-sub">对称反作弊审计后口径（剔除联网抓取与宿主机题库泄露）；蓝色主线为单泳道 G3，红色节点为被 A/B 实验及时叫停的负收益探索</text>
+
+  <!-- Legend -->
+  <line x1="650" y1="42" x2="678" y2="42" class="f1-line"/>
+  <text x="684" y="46" class="f1-leg">G3 单泳道演进</text>
+  <line x1="782" y1="42" x2="808" y2="42" class="f1-base-g2"/>
+  <text x="814" y="46" class="f1-leg">G2 基线</text>
+  <line x1="872" y1="42" x2="898" y2="42" class="f1-base-dsh"/>
+  <text x="904" y="46" class="f1-leg">DSH</text>
+
+  <!-- Plot Area: x=92..930, y=100..360 (height=260 => 100%..30% => 70pp range, 3.714px per pp) -->
+  <!-- Y Grid: 100%=100, 90%=137, 80%=174, 70%=211, 60%=249, 50%=286, 40%=323, 30%=360 -->
+  <line x1="92" y1="100" x2="930" y2="100" class="f1-grid"/>
+  <line x1="92" y1="137" x2="930" y2="137" class="f1-grid"/>
+  <line x1="92" y1="174" x2="930" y2="174" class="f1-grid"/>
+  <line x1="92" y1="211" x2="930" y2="211" class="f1-grid"/>
+  <line x1="92" y1="249" x2="930" y2="249" class="f1-grid"/>
+  <line x1="92" y1="286" x2="930" y2="286" class="f1-grid"/>
+  <line x1="92" y1="323" x2="930" y2="323" class="f1-grid"/>
+  <line x1="92" y1="360" x2="930" y2="360" class="f1-axis"/>
+  <line x1="92" y1="100" x2="92" y2="360" class="f1-axis"/>
+
+  <text x="82" y="104" text-anchor="end" class="f1-tick">100%</text>
+  <text x="82" y="141" text-anchor="end" class="f1-tick">90%</text>
+  <text x="82" y="178" text-anchor="end" class="f1-tick">80%</text>
+  <text x="82" y="215" text-anchor="end" class="f1-tick">70%</text>
+  <text x="82" y="253" text-anchor="end" class="f1-tick">60%</text>
+  <text x="82" y="290" text-anchor="end" class="f1-tick">50%</text>
+  <text x="82" y="327" text-anchor="end" class="f1-tick">40%</text>
+  <text x="82" y="364" text-anchor="end" class="f1-tick">30%</text>
+
+  <!-- Reference baselines -->
+  <!-- G2 = 14/27 = 51.9% => y = 100 + (100-51.9)*3.714 = 278.6 -->
+  <line x1="92" y1="279" x2="930" y2="279" class="f1-base-g2"/>
+  <text x="926" y="273" text-anchor="end" class="f1-tick" style="fill:#b45309">G2 单模型基线: 14/27 (51.9%)</text>
+
+  <!-- DSH Clean = 12/27 = 44.4% => y = 100 + (100-44.4)*3.714 = 306.5 -->
+  <line x1="92" y1="307" x2="930" y2="307" class="f1-base-dsh"/>
+  <text x="926" y="321" text-anchor="end" class="f1-tick" style="fill:#b91c1c">DSH 官方干净基线: 12/27 (44.4%, 剔除7例联网作弊)</text>
+
+  <!-- Data points (8 milestones):
+    x1=135: V0.5.2 激进Critic实验 17/27 (63.0%) => y=237
+    x2=245: V0.6 对抗单测实验 15/27 (55.6%) => y=265
+    x3=355: V0.7 BoN-2 并行 19/27 (70.4%) => y=210 (marked separately as dashed reference)
+    Actually let's plot the chronological G3 evolution cleanly across 7 points:
+    P1 (x=140): V0.5.2 激进Critic -> 17/27 (63.0%), y=237 [dip]
+    P2 (x=265): V0.6 对抗测试生成 -> 15/27 (55.6%), y=265 [dip]
+    P3 (x=390): V0.8.0 内核四件套 -> 18/27* (17/27干净, 63.0%), y=237
+    P4 (x=515): V0.8.2 长程R1+边界锁 -> 18/27 (66.7%), y=224
+    P5 (x=645): V0.8.3 glm-5+30轮 -> 22/27 (81.5%), y=169
+    P6 (x=780): V0.8.4 Diff折叠+Kimi切流 -> 24/27 (88.9%), y=141 [top]
+  -->
+  <!-- Area fill under main curve -->
+  <path d="M140,237 L265,265 L390,237 L515,224 L645,169 L780,141 L780,360 L140,360 Z" fill="url(#f1-area)"/>
+
+  <!-- Main curve -->
+  <polyline points="140,237 265,265 390,237 515,224 645,169 780,141" class="f1-line"/>
+
+  <!-- BoN-2 reference marker at x=390, y=210 (19/27 = 70.4%, $0.0607) -->
+  <circle cx="390" cy="210" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+  <text x="390" y="196" text-anchor="middle" class="f1-tick" style="fill:#6d28d9">V0.7 BoN-2: 19/27 (70.4%, $0.061)</text>
+
+  <!-- Dots & Value Labels -->
+  <circle cx="140" cy="237" r="5.5" class="f1-dot-dip"/>
+  <text x="140" y="222" text-anchor="middle" class="f1-val-dip">17/27 (63.0%)</text>
+  <text x="140" y="256" text-anchor="middle" class="f1-note-dip">过审回退 → 废弃</text>
+
+  <circle cx="265" cy="265" r="5.5" class="f1-dot-dip"/>
+  <text x="265" y="251" text-anchor="middle" class="f1-val-dip">15/27 (55.6%)</text>
+  <text x="265" y="286" text-anchor="middle" class="f1-note-dip">23/24 编译丢弃 → 废弃</text>
+
+  <circle cx="390" cy="237" r="5.5" class="f1-dot"/>
+  <text x="390" y="257" text-anchor="middle" class="f1-val">17/27 (63.0%)</text>
+
+  <circle cx="515" cy="224" r="5.5" class="f1-dot"/>
+  <text x="515" y="209" text-anchor="middle" class="f1-val">18/27 (66.7%)</text>
+  <text x="515" y="244" text-anchor="middle" class="f1-note">0 作弊 / 0 回滚</text>
+
+  <circle cx="645" cy="169" r="6" class="f1-dot"/>
+  <text x="645" y="153" text-anchor="middle" class="f1-val">22/27 (81.5%)</text>
+  <text x="645" y="189" text-anchor="middle" class="f1-note">glm-5 + 16k + 30轮</text>
+
+  <circle cx="780" cy="141" r="7" class="f1-dot-top"/>
+  <text x="780" y="123" text-anchor="middle" class="f1-val-top">24/27 (88.9%)</text>
+  <text x="780" y="162" text-anchor="middle" class="f1-note" style="fill:#047857">Diff降噪 + 跨商切流 ($0.036)</text>
+
+  <!-- X-axis labels -->
+  <text x="140" y="384" text-anchor="middle" class="f1-x">v0.5.2</text>
+  <text x="140" y="400" text-anchor="middle" class="f1-xsub">激进 Critic 试错</text>
+
+  <text x="265" y="384" text-anchor="middle" class="f1-x">v0.6</text>
+  <text x="265" y="400" text-anchor="middle" class="f1-xsub">GLM 对抗单测试错</text>
+
+  <text x="390" y="384" text-anchor="middle" class="f1-x">v0.8.0–0.8.1</text>
+  <text x="390" y="400" text-anchor="middle" class="f1-xsub">内核四件套+反作弊</text>
+
+  <text x="515" y="384" text-anchor="middle" class="f1-x">v0.8.2</text>
+  <text x="515" y="400" text-anchor="middle" class="f1-xsub">长程R1+边界锁</text>
+
+  <text x="645" y="384" text-anchor="middle" class="f1-x">v0.8.3</text>
+  <text x="645" y="400" text-anchor="middle" class="f1-xsub">推理 Critic 扩容</text>
+
+  <text x="780" y="384" text-anchor="middle" class="f1-x">v0.8.4</text>
+  <text x="780" y="400" text-anchor="middle" class="f1-xsub">Diff折叠+Kimi兜底</text>
+
+  <!-- Footer callout -->
+  <rect x="40" y="416" width="900" height="22" rx="6" fill="#eff6ff"/>
+  <text x="490" y="431" text-anchor="middle" class="f1-sub" style="fill:#1e40af">核心发现：单泳道内核调优（0.8.4 达 88.9% @ $0.036）在通过率与成本两项指标上全面支配并行 BoN-2（70.4% @ $0.061）</text>
+</svg>

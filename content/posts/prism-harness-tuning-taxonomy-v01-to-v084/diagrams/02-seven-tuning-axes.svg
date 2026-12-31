@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img" aria-label="Coding Agent Harness 七大调优方向全景图">
+  <defs>
+    <filter id="f2-sh" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <style>
+    .f2-bg { fill: #f8fafc; }
+    .f2-title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #0f172a; }
+    .f2-sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #475569; }
+    .f2-box { fill: #ffffff; stroke-width: 1.5; rx: 10; }
+    .f2-h { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    .f2-b { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #334155; }
+    .f2-tag { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .f2-base { fill: #0f172a; rx: 10; }
+    .f2-base-h { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #f8fafc; }
+    .f2-base-b { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #cbd5e1; }
+    .f2-anti { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.5; rx: 10; }
+    .f2-anti-h { font: 700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #991b1b; }
+    .f2-anti-b { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #7f1d1d; }
+  </style>
+
+  <rect width="980" height="560" class="f2-bg"/>
+  <text x="28" y="38" class="f2-title">Prism-Harness v0.1–v0.8.4：七大调优方向与工程分层全景</text>
+  <text x="28" y="58" class="f2-sub">所有正向提分均来自「通用内核机制 + 数据驱动减法」，零题目特化 Hack</text>
+
+  <!-- Row 1: 3 Core Positive Pillars -->
+  <!-- Pillar 1: Execution & Verification -->
+  <rect x="28" y="76" width="296" height="148" class="f2-box" stroke="#2563eb" filter="url(#f2-sh)"/>
+  <rect x="28" y="76" width="296" height="32" rx="10" fill="#dbeafe"/>
+  <text x="42" y="97" class="f2-h" fill="#1e40af">1. 确定性执行与验证闭环</text>
+  <text x="42" y="128" class="f2-b">• bash -o pipefail 消除管道假绿 (v0.5)</text>
+  <text x="42" y="148" class="f2-b">• 0-test 门禁防 0 通过误绿 (v0.6)</text>
+  <text x="42" y="168" class="f2-b">• 词边界正则修 "0 failed" 误报 (v0.5.2)</text>
+  <text x="42" y="188" class="f2-b">• 连续写而不测守卫 >=3 轮 (v0.8.1)</text>
+  <text x="42" y="210" class="f2-tag" fill="#1d4ed8">效果: Polyglot 30/32 → 32/32 (100%)</text>
+
+  <!-- Pillar 2: Context & KV Cache -->
+  <rect x="342" y="76" width="296" height="148" class="f2-box" stroke="#0891b2" filter="url(#f2-sh)"/>
+  <rect x="342" y="76" width="296" height="32" rx="10" fill="#cffafe"/>
+  <text x="356" y="97" class="f2-h" fill="#155e75">2. 上下文工程与 KV 稳定</text>
+  <text x="356" y="128" class="f2-b">• 动态路径移出 System Prefix (v0.5.1)</text>
+  <text x="356" y="148" class="f2-b">• 迟滞水位观察掩码防缓存抖动 (v0.2)</text>
+  <text x="356" y="168" class="f2-b">• 语义修剪过时 Shell 报错 #3 (v0.8)</text>
+  <text x="356" y="188" class="f2-b">• Error-First 截断锚定根因 #5 (v0.8)</text>
+  <text x="356" y="210" class="f2-tag" fill="#0e7490">效果: KV 命中 88–95% / 降本 26%</text>
+
+  <!-- Pillar 3: Heterogeneous Critic -->
+  <rect x="656" y="76" width="296" height="148" class="f2-box" stroke="#059669" filter="url(#f2-sh)"/>
+  <rect x="656" y="76" width="296" height="32" rx="10" fill="#d1fae5"/>
+  <text x="670" y="97" class="f2-h" fill="#065f46">3. 异构 Critic 质量与防副作用</text>
+  <text x="670" y="128" class="f2-b">• Pre-Critic 事务回滚守卫 (v0.4.3)</text>
+  <text x="670" y="148" class="f2-b">• 推理 Critic glm-5 + 16k 上限 (v0.8.3)</text>
+  <text x="670" y="168" class="f2-b">• Diff 折叠内联测试 + 四维核对 (v0.8.4)</text>
+  <text x="670" y="188" class="f2-b">• 429 余额耗尽切流 Kimi 推理 (v0.8.4)</text>
+  <text x="670" y="210" class="f2-tag" fill="#047857">效果: Rust 27 18/27 → 24/27 (88.9%)</text>
+
+  <!-- Row 2: Routing & Scaling -->
+  <!-- Pillar 4: Adaptive Routing -->
+  <rect x="28" y="242" width="452" height="122" class="f2-box" stroke="#7c3aed" filter="url(#f2-sh)"/>
+  <rect x="28" y="242" width="452" height="30" rx="10" fill="#ede9fe"/>
+  <text x="42" y="262" class="f2-h" fill="#5b21b6">4. 自适应算力路由与收敛预算管理</text>
+  <text x="42" y="292" class="f2-b">• 简单题跑 deepseek-chat，连败 2 次 / 验证失败自动升档 R1 (v0.5)</text>
+  <text x="42" y="312" class="f2-b">• Turn 10 长程不收敛升档 + maxMainTurns 20→30 + Wrap-up 逃生 (v0.8.2–0.8.3)</text>
+  <text x="42" y="332" class="f2-b">• 只读连击熔断 8→24，释放 32 文件仓库并行探索 (v0.7)</text>
+  <text x="42" y="352" class="f2-tag" fill="#6d28d9">效果: 释放 react / scale-generator / fizzy / dot-dsl 长程收敛</text>
+
+  <!-- Pillar 5: Test-Time Scaling -->
+  <rect x="500" y="242" width="452" height="122" class="f2-box" stroke="#d97706" filter="url(#f2-sh)"/>
+  <rect x="500" y="242" width="452" height="30" rx="10" fill="#fef3c7"/>
+  <text x="514" y="262" class="f2-h" fill="#92400e">5. 测试期并行扩展（Best-of-N 边界探索）</text>
+  <text x="514" y="292" class="f2-b">• Worktree 隔离 BoN-2 + 内联自测交叉互测 + GLM 裁判 (v0.7)</text>
+  <text x="514" y="312" class="f2-b">• 交叉互测门禁 crossTestPasses &gt; 0 消除编译不对称偏置 (v0.7.1)</text>
+  <text x="514" y="332" class="f2-b">• 帕累托验证：强单泳道 (88.9%/$0.036) 优于盲目并行 BoN (70.4%/$0.061)</text>
+  <text x="514" y="352" class="f2-tag" fill="#b45309">定位: 仅作极高不确定性任务的按需外挂，不替代内核调优</text>
+
+  <!-- Row 3: Foundation (Pillar 6) + Anti-Patterns (Pillar 7) -->
+  <!-- Pillar 6: Observability & Eval Infrastructure -->
+  <rect x="28" y="382" width="452" height="154" class="f2-base" filter="url(#f2-sh)"/>
+  <text x="44" y="408" class="f2-base-h">6. 底座：可观测性、反作弊与防跷跷板门禁</text>
+  <text x="44" y="434" class="f2-base-b">• Langfuse 兼容 prism.trace.v1 瀑布对比：所有根因均从 Trace 实证定位</text>
+  <text x="44" y="456" class="f2-base-b">• 对称反作弊审计 auditTraceIntegrity()：抓出 DSH 7/19 题联网作弊</text>
+  <text x="44" y="478" class="f2-base-b">• blockedShellPatterns 沙箱边界锁：0.8.2 起 0 作弊 / 0 宿主机泄露</text>
+  <text x="44" y="500" class="f2-base-b">• 防跷跷板门禁 npm run eval:regress：强制校验 PASS→FAIL 回退</text>
+  <text x="44" y="522" class="f2-tag" fill="#38bdf8">工程铁律: 性能未稳守 0.x.x，无回归证明不合并</text>
+
+  <!-- Pillar 7: Reverted / Abandoned Anti-Patterns -->
+  <rect x="500" y="382" width="452" height="154" class="f2-anti" filter="url(#f2-sh)"/>
+  <text x="516" y="408" class="f2-anti-h">7. 减法纪律：被 A/B 数据果断弃用的 4 类“伪优化”</text>
+  <text x="516" y="434" class="f2-anti-b">✗ 题名关键词 Dual-Entry 路由 (v0.6→0.6.1)：过拟合 + 241s 超时</text>
+  <text x="516" y="456" class="f2-anti-b">✗ GLM 写 Rust 对抗集成测试 (v0.6→0.6.1)：23/24 编译失败，负 ROI</text>
+  <text x="516" y="478" class="f2-anti-b">✗ 激进对抗 Critic Prompt (v0.5.2)：隐藏集无回滚锚，19→17 回退</text>
+  <text x="516" y="500" class="f2-anti-b">✗ 串行 1x 早退 Adaptive BoN-2 (v0.7.1)：自测绿≠真绿，漏 3 题且变慢</text>
+  <text x="516" y="522" class="f2-tag" fill="#b91c1c">原则: 拒绝 Tricky 特化，任何负 ROI 机制立即下线</text>
+</svg>
