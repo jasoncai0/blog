@@ -522,13 +522,13 @@
   "table": 14
  },
  "design-agent-sp-tuning": {
-  "figure": 2,
+  "figure": 4,
   "h1": 1,
-  "h2": 5,
+  "h2": 6,
   "h3": 12,
-  "hr": 5,
+  "hr": 6,
   "pre": 11,
-  "table": 2
+  "table": 4
  },
  "design-agent-visual-oss-and-v2-architecture": {
   "figure": 3,

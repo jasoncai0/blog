@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-labelledby="f3-title f3-desc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif">
+  <title id="f3-title">Badcase 并非全是 Case by Case：从表象故障到三层分流收敛</title>
+  <desc id="f3-desc">线上故障经过失败签名聚合后分为三层：约 20%-30% 为非策略问题（环境、题集、裁判、代码 Bug）直接剥离；约 60%-70% 收敛到有限结构性故障类（C1-C6）靠动作卡与职责下沉成批解决；仅约 10%-15% 是真正的 Case by Case 未知长尾，进入判断台账累积后再升格。</desc>
+  <defs>
+    <marker id="f3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4a5568"/>
+    </marker>
+    <marker id="f3-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c53030"/>
+    </marker>
+    <marker id="f3-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2c7a7b"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="470" fill="#f7f7f4"/>
+  <text x="32" y="36" font-size="17" font-weight="700" fill="#1f2a33">表象是 Case by Case，根因是「三层分流 + 类级收敛」</text>
+  <text x="32" y="58" font-size="12" fill="#5c6b78">只有不做签名聚类与出口剥离时，所有故障才会显得各自独立、只能靠堆 Prompt 补丁硬修</text>
+
+  <!-- 左侧输入：线上/回测失败池 -->
+  <rect x="32" y="88" width="210" height="224" rx="12" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="32" y="88" width="210" height="36" rx="12" fill="#2d3748"/>
+  <rect x="32" y="112" width="210" height="12" fill="#2d3748"/>
+  <text x="137" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">原始失败样本池 (100%)</text>
+
+  <rect x="46" y="138" width="182" height="32" rx="6" fill="#edf2f7"/>
+  <text x="137" y="158" text-anchor="middle" font-size="11" fill="#2d3748">海报标题折行压住副标题</text>
+  <rect x="46" y="178" width="182" height="32" rx="6" fill="#edf2f7"/>
+  <text x="137" y="198" text-anchor="middle" font-size="11" fill="#2d3748">改柠檬时把背景整张重画</text>
+  <rect x="46" y="218" width="182" height="32" rx="6" fill="#edf2f7"/>
+  <text x="137" y="238" text-anchor="middle" font-size="11" fill="#2d3748">品牌主色 ΔE=4.2 超标</text>
+  <rect x="46" y="258" width="182" height="32" rx="6" fill="#edf2f7"/>
+  <text x="137" y="278" text-anchor="middle" font-size="11" fill="#2d3748">「不够高级 / 太像 AI 模板」</text>
+
+  <!-- 左下反模式框 -->
+  <rect x="32" y="336" width="210" height="106" rx="10" fill="#fff5f5" stroke="#feb2b2"/>
+  <text x="46" y="360" font-size="12.5" font-weight="700" fill="#9b2c2c">反模式：直接逐条打补丁</text>
+  <text x="46" y="381" font-size="11" fill="#742a2a">每来 1 条坏例往主 SP 加 2 句</text>
+  <text x="46" y="399" font-size="11" fill="#742a2a">→ 8000+ Token 补丁墙</text>
+  <text x="46" y="417" font-size="11" fill="#742a2a">→ 跷跷板效应（修 A 坏 B）</text>
+  <line x1="137" y1="312" x2="137" y2="334" stroke="#c53030" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#f3-arr-red)"/>
+
+  <!-- 中间节点：签名聚合闸 -->
+  <line x1="242" y1="200" x2="282" y2="200" stroke="#4a5568" stroke-width="1.6" marker-end="url(#f3-arr)"/>
+  <rect x="286" y="138" width="144" height="124" rx="12" fill="#ebf8ff" stroke="#90cdf4"/>
+  <text x="358" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#2b6cb0">失败签名聚合</text>
+  <text x="358" y="186" text-anchor="middle" font-size="11" fill="#2c5282">failureSignature</text>
+  <text x="358" y="206" text-anchor="middle" font-size="11" fill="#4a5568">按频次排序</text>
+  <text x="358" y="224" text-anchor="middle" font-size="11" fill="#4a5568">先摘非策略问题</text>
+  <text x="358" y="242" text-anchor="middle" font-size="11" fill="#4a5568">再走 G1–G6 证伪</text>
+
+  <!-- 分流箭头 -->
+  <path d="M430 162 L476 130" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#f3-arr)"/>
+  <path d="M430 200 L476 238" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#f3-arr)"/>
+  <path d="M430 238 L476 368" stroke="#4a5568" stroke-width="1.5" fill="none" marker-end="url(#f3-arr)"/>
+
+  <!-- 右侧第一层：非策略问题 -->
+  <rect x="480" y="84" width="468" height="92" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <rect x="480" y="84" width="8" height="92" rx="4" fill="#718096"/>
+  <text x="502" y="108" font-size="13.5" font-weight="700" fill="#1f2a33">第一层：非策略问题（先剥离，约 20%–30%）</text>
+  <text x="838" y="108" font-size="11" font-weight="700" fill="#4a5568">绝不进调优器</text>
+  <text x="502" y="131" font-size="11.5" fill="#4a5568">• 环境（字体缺失 / 色彩配置错 / 沙箱断连）→ 修 Runner 重跑</text>
+  <text x="502" y="150" font-size="11.5" fill="#4a5568">• 题集（brief 矛盾）→ 修题升 revision ｜ 裁判偏差 → 校准 Rubric</text>
+  <text x="502" y="168" font-size="11.5" fill="#4a5568">• 确定性渲染/写入 Bug → 直接修代码或回滚</text>
+
+  <!-- 右侧第二层：结构性故障类 -->
+  <rect x="480" y="190" width="468" height="122" rx="10" fill="#ffffff" stroke="#90cdf4"/>
+  <rect x="480" y="190" width="8" height="122" rx="4" fill="#2b6cb0"/>
+  <text x="502" y="214" font-size="13.5" font-weight="700" fill="#1f2a33">第二层：结构性故障类（主力，约 60%–70%）</text>
+  <text x="832" y="214" font-size="11" font-weight="700" fill="#2b6cb0">类级成批解决</text>
+  <text x="502" y="237" font-size="11.5" fill="#4a5568">收敛至有限六类：C1 召回缺失 · C2 技能未激活 · C3 工具超时</text>
+  <text x="502" y="256" font-size="11.5" fill="#4a5568">C4 上下文预算截断 · C5 提示/编译歧义 · C6 模型能力不足</text>
+  <rect x="502" y="269" width="430" height="30" rx="6" fill="#ebf8ff"/>
+  <text x="514" y="288" font-size="11" font-weight="600" fill="#2c5282">解法：动作卡（固定参数 × 对数步长）+ 四层职责下沉（代码 &gt; Schema &gt; Skill &gt; SP）</text>
+
+  <!-- 右侧第三层：未知长尾 -->
+  <rect x="480" y="326" width="468" height="116" rx="10" fill="#ffffff" stroke="#81e6d9"/>
+  <rect x="480" y="326" width="8" height="116" rx="4" fill="#319795"/>
+  <text x="502" y="350" font-size="13.5" font-weight="700" fill="#1f2a33">第三层：真正的 Case by Case 未知桶（约 10%–15%）</text>
+  <text x="832" y="350" font-size="11" font-weight="700" fill="#2c7a7b">允许长期存在</text>
+  <text x="502" y="373" font-size="11.5" fill="#4a5568">新品类、未抽象的审美分歧、极端多约束冲突：严禁硬塞进 C1–C6</text>
+  <text x="502" y="392" font-size="11.5" fill="#4a5568">路径：结果画廊人看 → 记入判断台账（原话 + 反例 + 验证方式）</text>
+  <text x="502" y="411" font-size="11.5" fill="#2c7a7b" font-weight="600">同类长尾重复出现 ≥ 3 次 → 升格为新 Rubric / 新 Skill / 新故障类</text>
+
+  <!-- 升格回流虚线箭头 -->
+  <path d="M948 384 L966 384 L966 250 L950 250" stroke="#2c7a7b" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#f3-arr-teal)"/>
+</svg>
